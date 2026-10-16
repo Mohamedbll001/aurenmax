@@ -2,7 +2,7 @@
 
 ## Phase 1: Foundation
 - [x] M0: Environment and CLAUDE.md
-- [ ] M1: Scaffold and theme
+- [x] M1: Scaffold and theme
 - [ ] M2: Navigation shell
 - [ ] M3: Encrypted database
 - [ ] M4: Onboarding, age gate, consent
