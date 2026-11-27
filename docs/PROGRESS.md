@@ -5,7 +5,7 @@
 - [x] M1: Scaffold and theme
 - [x] M2: Navigation shell
 - [x] M3: Encrypted database
-- [ ] M4: Onboarding, age gate, consent
+- [x] M4: Onboarding, age gate, consent
 
 ## Phase 2: Daily loop (the habit engine)
 - [ ] M5: Today screen with rule-based plan

@@ -25,3 +25,9 @@
 - The blueprint said SQLCipher. sqlcipher_flutter_libs is end-of-life, and drift 2.32+ with sqlite3 3.x supports SQLite3MultipleCiphers through build hooks (pubspec.yaml: hooks.user_defines.sqlite3.source: sqlite3mc).
 - The key is 256-bit random, stored in the Android Keystore (flutter_secure_storage). The app refuses to open an unencrypted database.
 - android:allowBackup is false so the encrypted database is never restored without its key.
+
+## D6: Age gate uses birth year only
+- We store only the birth year (privacy). Rule: current year - birth year >= 18.
+- Trade-off: someone turning 18 later in the year can pass up to 12 months early. Accepted for privacy.
+- Nothing is written to the database if the user is under 18 or consents are missing.
+- Onboarding completion writes 3 consents + the profile in one transaction.

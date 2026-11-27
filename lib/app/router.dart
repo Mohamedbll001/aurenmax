@@ -1,62 +1,94 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'navigation_bar.dart';
-import '../features/today/presentation/today_screen.dart';
-import '../features/scan/presentation/scan_screen.dart';
 import '../features/coach/presentation/coach_screen.dart';
-import '../features/progress/presentation/progress_screen.dart';
 import '../features/me/presentation/me_screen.dart';
+import '../features/onboarding/application/onboarding_done_provider.dart';
+import '../features/onboarding/presentation/onboarding_screen.dart';
+import '../features/progress/presentation/progress_screen.dart';
+import '../features/scan/presentation/scan_screen.dart';
+import '../features/today/presentation/today_screen.dart';
 
-final router = GoRouter(
-  initialLocation: '/today',
-  routes: [
-    StatefulShellRoute.indexedStack(
-      builder: (context, state, navigationShell) {
-        return Scaffold(
-          body: navigationShell,
-          bottomNavigationBar: AppNavigationBar(shell: navigationShell),
-        );
-      },
-      branches: [
-        StatefulShellBranch(
-          routes: [
-            GoRoute(
-              path: '/today',
-              builder: (context, state) => const TodayScreen(),
-            ),
-          ],
-        ),
-        StatefulShellBranch(
-          routes: [
-            GoRoute(
-              path: '/scan',
-              builder: (context, state) => const ScanScreen(),
-            ),
-          ],
-        ),
-        StatefulShellBranch(
-          routes: [
-            GoRoute(
-              path: '/coach',
-              builder: (context, state) => const CoachScreen(),
-            ),
-          ],
-        ),
-        StatefulShellBranch(
-          routes: [
-            GoRoute(
-              path: '/progress',
-              builder: (context, state) => const ProgressScreen(),
-            ),
-          ],
-        ),
-        StatefulShellBranch(
-          routes: [
-            GoRoute(path: '/me', builder: (context, state) => const MeScreen()),
-          ],
-        ),
-      ],
-    ),
-  ],
-);
+const String onboardingPath = '/onboarding';
+
+final routerProvider = Provider<GoRouter>((ref) {
+  final refresh = ValueNotifier<int>(0);
+  ref.listen(onboardingDoneProvider, (previous, next) => refresh.value++);
+
+  final router = GoRouter(
+    initialLocation: '/today',
+    refreshListenable: refresh,
+    redirect: (context, state) {
+      final done = ref.read(onboardingDoneProvider).valueOrNull;
+      if (done == null) return null;
+      final onOnboarding = state.matchedLocation == onboardingPath;
+      if (!done && !onOnboarding) return onboardingPath;
+      if (done && onOnboarding) return '/today';
+      return null;
+    },
+    routes: [
+      GoRoute(
+        path: onboardingPath,
+        builder: (context, state) => const OnboardingScreen(),
+      ),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, navigationShell) {
+          return Scaffold(
+            body: navigationShell,
+            bottomNavigationBar: AppNavigationBar(shell: navigationShell),
+          );
+        },
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/today',
+                builder: (context, state) => const TodayScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/scan',
+                builder: (context, state) => const ScanScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/coach',
+                builder: (context, state) => const CoachScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/progress',
+                builder: (context, state) => const ProgressScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/me',
+                builder: (context, state) => const MeScreen(),
+              ),
+            ],
+          ),
+        ],
+      ),
+    ],
+  );
+
+  ref.onDispose(() {
+    router.dispose();
+    refresh.dispose();
+  });
+  return router;
+});

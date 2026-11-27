@@ -1,0 +1,128 @@
+import 'dart:convert';
+
+import 'package:drift/drift.dart' show Value;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/database/app_database.dart';
+import '../../../core/database/database_providers.dart';
+import '../domain/age_gate.dart';
+import '../domain/onboarding_constants.dart';
+import 'onboarding_done_provider.dart';
+
+/// Overridable clock (tests use a fixed date).
+final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
+
+enum OnboardingResult { success, invalidYear, underAge, missingConsent }
+
+class OnboardingState {
+  final int? birthYear;
+  final bool privacyLocal;
+  final bool notMedicalAdvice;
+  final bool aiEstimates;
+  final String displayName;
+  final Set<String> goals;
+
+  const OnboardingState({
+    this.birthYear,
+    this.privacyLocal = false,
+    this.notMedicalAdvice = false,
+    this.aiEstimates = false,
+    this.displayName = '',
+    this.goals = const {},
+  });
+
+  bool get allConsentsGranted =>
+      privacyLocal && notMedicalAdvice && aiEstimates;
+
+  OnboardingState copyWith({
+    int? birthYear,
+    bool? privacyLocal,
+    bool? notMedicalAdvice,
+    bool? aiEstimates,
+    String? displayName,
+    Set<String>? goals,
+  }) => OnboardingState(
+    birthYear: birthYear ?? this.birthYear,
+    privacyLocal: privacyLocal ?? this.privacyLocal,
+    notMedicalAdvice: notMedicalAdvice ?? this.notMedicalAdvice,
+    aiEstimates: aiEstimates ?? this.aiEstimates,
+    displayName: displayName ?? this.displayName,
+    goals: goals ?? this.goals,
+  );
+}
+
+final onboardingControllerProvider =
+    NotifierProvider<OnboardingController, OnboardingState>(
+      OnboardingController.new,
+    );
+
+class OnboardingController extends Notifier<OnboardingState> {
+  @override
+  OnboardingState build() => const OnboardingState();
+
+  void setBirthYear(int? year) => state = OnboardingState(
+    birthYear: year,
+    privacyLocal: state.privacyLocal,
+    notMedicalAdvice: state.notMedicalAdvice,
+    aiEstimates: state.aiEstimates,
+    displayName: state.displayName,
+    goals: state.goals,
+  );
+
+  void setPrivacyLocal(bool v) => state = state.copyWith(privacyLocal: v);
+  void setNotMedicalAdvice(bool v) =>
+      state = state.copyWith(notMedicalAdvice: v);
+  void setAiEstimates(bool v) => state = state.copyWith(aiEstimates: v);
+  void setDisplayName(String v) => state = state.copyWith(displayName: v);
+
+  void toggleGoal(String goal) {
+    final next = {...state.goals};
+    if (!next.remove(goal)) next.add(goal);
+    state = state.copyWith(goals: next);
+  }
+
+  /// Validates everything, then writes consents + profile in ONE transaction.
+  /// Writes nothing unless the result is [OnboardingResult.success].
+  Future<OnboardingResult> complete() async {
+    final now = ref.read(clockProvider)();
+    final s = state;
+
+    final year = s.birthYear;
+    if (year == null || !isValidBirthYear(year, now)) {
+      return OnboardingResult.invalidYear;
+    }
+    if (!isAdult(year, now)) return OnboardingResult.underAge;
+    if (!s.allConsentsGranted) return OnboardingResult.missingConsent;
+
+    final db = await ref.read(appDatabaseProvider.future);
+    await _save(db, s, year);
+    await ref.read(onboardingDoneProvider.notifier).markDone();
+    return OnboardingResult.success;
+  }
+
+  Future<void> _save(AppDatabase db, OnboardingState s, int year) {
+    final name = s.displayName.trim();
+    final trimmed = name.length > maxDisplayNameLength
+        ? name.substring(0, maxDisplayNameLength)
+        : name;
+    final goals = OnboardingGoals.all.where(s.goals.contains).toList();
+
+    return db.transaction(() async {
+      for (final type in ConsentTypes.all) {
+        await db.consentDao.record(
+          consentType: type,
+          granted: true,
+          policyVersion: policyVersion,
+        );
+      }
+      await db.profileDao.saveProfile(
+        UserProfilesCompanion(
+          displayName: Value(trimmed.isEmpty ? null : trimmed),
+          birthYear: Value(year),
+          goalsJson: Value(jsonEncode(goals)),
+          onboardingDone: const Value(true),
+        ),
+      );
+    });
+  }
+}
