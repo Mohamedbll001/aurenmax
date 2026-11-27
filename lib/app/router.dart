@@ -15,9 +15,7 @@ final router = GoRouter(
       builder: (context, state, navigationShell) {
         return Scaffold(
           body: navigationShell,
-          bottomNavigationBar: AppNavigationBar(
-            currentIndex: navigationShell.currentIndex,
-          ),
+          bottomNavigationBar: AppNavigationBar(shell: navigationShell),
         );
       },
       branches: [
