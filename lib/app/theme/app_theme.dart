@@ -6,6 +6,7 @@ import 'app_typography.dart';
 class AppTheme {
   static ThemeData get darkTheme {
     return ThemeData(
+      fontFamily: AppFonts.body,
       useMaterial3: true,
       brightness: Brightness.dark,
       scaffoldBackgroundColor: AppColors.background,
