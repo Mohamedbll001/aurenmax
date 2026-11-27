@@ -4,7 +4,7 @@
 - [x] M0: Environment and CLAUDE.md
 - [x] M1: Scaffold and theme
 - [x] M2: Navigation shell
-- [ ] M3: Encrypted database
+- [x] M3: Encrypted database
 - [ ] M4: Onboarding, age gate, consent
 
 ## Phase 2: Daily loop (the habit engine)
