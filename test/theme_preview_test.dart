@@ -6,11 +6,7 @@ import 'package:aurenmax/features/theme_preview/presentation/theme_preview_scree
 void main() {
   testWidgets('Theme Preview screen smoke test', (WidgetTester tester) async {
     await tester.pumpWidget(
-      const ProviderScope(
-        child: MaterialApp(
-          home: ThemePreviewScreen(),
-        ),
-      ),
+      const ProviderScope(child: MaterialApp(home: ThemePreviewScreen())),
     );
     await tester.pumpAndSettle();
 
