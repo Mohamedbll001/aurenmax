@@ -111,14 +111,20 @@ class _MeScreenState extends ConsumerState<MeScreen> {
                 Expanded(
                   child: OutlinedButton(
                     onPressed: () => _pick(true),
-                    child: Text('Bedtime $bedLabel'),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text('Bedtime $bedLabel'),
+                    ),
                   ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: OutlinedButton(
                     onPressed: () => _pick(false),
-                    child: Text('Wake $wakeLabel'),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text('Wake $wakeLabel'),
+                    ),
                   ),
                 ),
               ],
