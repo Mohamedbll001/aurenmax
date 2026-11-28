@@ -28,6 +28,8 @@ void main() {
     expect(find.text('AurenMax is 18+ only'), findsOneWidget);
     expect(await tester.runAsync(() => db.consentDao.all()), isEmpty);
     expect(await tester.runAsync(() => db.profileDao.getProfile()), isNull);
+
+    await disposeApp(tester);
   });
 
   testWidgets('full flow saves everything and lands on Today', (tester) async {
@@ -51,11 +53,13 @@ void main() {
     await tester.tap(find.text('Finish'));
     await settle(tester);
 
-    expect(find.text('Today Screen Placeholder'), findsOneWidget);
+    expect(find.text('Drink water through the day'), findsOneWidget);
 
     final profile = await tester.runAsync(() => db.profileDao.getProfile());
     expect(profile!.onboardingDone, isTrue);
     expect(profile.displayName, 'Goblin');
     expect(await tester.runAsync(() => db.consentDao.all()), hasLength(3));
+
+    await disposeApp(tester);
   });
 }

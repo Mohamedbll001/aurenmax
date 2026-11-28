@@ -1,0 +1,51 @@
+import 'package:drift/drift.dart';
+
+import '../app_database.dart';
+import '../tables.dart';
+
+part 'daily_tasks_dao.g.dart';
+
+@DriftAccessor(tables: [DailyTasks])
+class DailyTasksDao extends DatabaseAccessor<AppDatabase>
+    with _$DailyTasksDaoMixin {
+  DailyTasksDao(super.db);
+
+  Future<List<DailyTask>> tasksFor(String date) =>
+      (select(dailyTasks)
+            ..where((t) => t.date.equals(date))
+            ..orderBy([(t) => OrderingTerm.asc(t.id)]))
+          .get();
+
+  Stream<List<DailyTask>> watchTasksFor(String date) =>
+      (select(dailyTasks)
+            ..where((t) => t.date.equals(date))
+            ..orderBy([(t) => OrderingTerm.asc(t.id)]))
+          .watch();
+
+  /// Inserts the plan only if this day has no tasks yet.
+  /// Returns true if the plan was created.
+  Future<bool> createPlanIfMissing(String date, List<String> taskKeys) {
+    return transaction(() async {
+      final existing = await tasksFor(date);
+      if (existing.isNotEmpty) return false;
+      for (final key in taskKeys) {
+        await into(dailyTasks).insert(
+          DailyTasksCompanion.insert(date: date, taskKey: key),
+          mode: InsertMode.insertOrIgnore,
+        );
+      }
+      return true;
+    });
+  }
+
+  Future<void> setDone(String date, String taskKey, bool done) {
+    return (update(
+      dailyTasks,
+    )..where((t) => t.date.equals(date) & t.taskKey.equals(taskKey))).write(
+      DailyTasksCompanion(
+        done: Value(done),
+        doneAt: Value(done ? DateTime.now() : null),
+      ),
+    );
+  }
+}

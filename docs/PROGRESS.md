@@ -8,7 +8,7 @@
 - [x] M4: Onboarding, age gate, consent
 
 ## Phase 2: Daily loop (the habit engine)
-- [ ] M5: Today screen with rule-based plan
+- [x] M5: Today screen with rule-based plan
 - [ ] M6: Streaks, XP, levels, achievements
 - [ ] M7: Trackers: water, sleep
 - [ ] M8: Local notifications

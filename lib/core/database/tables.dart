@@ -49,3 +49,26 @@ class ConsentLogs extends Table {
   TextColumn get policyVersion => text()();
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
 }
+
+/// One row per task per day. The plan of a day is created once and then
+/// only `done` / `doneAt` change.
+@DataClassName('DailyTask')
+class DailyTasks extends Table {
+  @override
+  String get tableName => 'daily_tasks';
+
+  IntColumn get id => integer().autoIncrement()();
+
+  /// Local date as yyyy-MM-dd.
+  TextColumn get date => text()();
+
+  /// Stable key of the task template (see plan_templates.dart).
+  TextColumn get taskKey => text()();
+  BoolColumn get done => boolean().withDefault(const Constant(false))();
+  DateTimeColumn get doneAt => dateTime().nullable()();
+
+  @override
+  List<Set<Column>> get uniqueKeys => [
+    {date, taskKey},
+  ];
+}

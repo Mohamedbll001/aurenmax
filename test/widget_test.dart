@@ -7,6 +7,8 @@ void main() {
     await pumpAurenMax(tester, onboarded: true);
 
     expect(find.text('Today'), findsWidgets);
-    expect(find.text('Today Screen Placeholder'), findsOneWidget);
+    expect(find.text('Drink water through the day'), findsOneWidget);
+
+    await disposeApp(tester);
   });
 }

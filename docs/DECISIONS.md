@@ -31,3 +31,10 @@
 - Trade-off: someone turning 18 later in the year can pass up to 12 months early. Accepted for privacy.
 - Nothing is written to the database if the user is under 18 or consents are missing.
 - Onboarding completion writes 3 consents + the profile in one transaction.
+
+## D7: Daily plan is rule-based and fixed per day
+- The plan has 3-5 tasks from templates (lib/features/today/domain), always including water. No AI until M12.
+- It is deterministic (goals + date) and rotates daily so the plan does not repeat.
+- It is created once per day in `daily_tasks` (UNIQUE date + taskKey). Changing goals affects the next day, not today.
+- Template keys are stored in the DB: never rename a key, add a new one instead.
+- Schema v2 adds `daily_tasks` (migration `from < 2`).

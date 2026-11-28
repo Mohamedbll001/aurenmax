@@ -7,12 +7,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// Lets real async work (database) finish, then settles the widget tree.
+/// Lets real async work (database) finish, then pumps a bounded number of
+/// frames. Bounded on purpose: never wait for an endless animation.
 Future<void> settle(WidgetTester tester) async {
-  await tester.runAsync(
-    () => Future<void>.delayed(const Duration(milliseconds: 300)),
-  );
-  await tester.pumpAndSettle();
+  for (var i = 0; i < 4; i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 100)),
+    );
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+  await tester.pump(const Duration(seconds: 1));
 }
 
 /// Starts the whole app with an in-memory database.
@@ -25,7 +29,7 @@ Future<AppDatabase> pumpAurenMax(
   addTearDown(tester.view.reset);
 
   final db = AppDatabase(NativeDatabase.memory());
-  addTearDown(db.close);
+  addTearDown(() => tester.runAsync(db.close));
   if (onboarded) {
     await tester.runAsync(() => db.profileDao.markOnboardingDone());
   }
@@ -41,4 +45,12 @@ Future<AppDatabase> pumpAurenMax(
   );
   await settle(tester);
   return db;
+}
+
+/// Call at the END of every widget test that used [pumpAurenMax].
+/// Unmounts the app and lets drift's zero-duration cleanup timer fire
+/// before the test finishes (otherwise: "A Timer is still pending").
+Future<void> disposeApp(WidgetTester tester) async {
+  await tester.pumpWidget(const SizedBox());
+  await tester.pump(const Duration(seconds: 1));
 }

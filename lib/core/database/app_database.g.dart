@@ -1178,15 +1178,367 @@ class ConsentLogsCompanion extends UpdateCompanion<ConsentLogEntry> {
   }
 }
 
+class $DailyTasksTable extends DailyTasks
+    with TableInfo<$DailyTasksTable, DailyTask> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $DailyTasksTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _dateMeta = const VerificationMeta('date');
+  @override
+  late final GeneratedColumn<String> date = GeneratedColumn<String>(
+    'date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _taskKeyMeta = const VerificationMeta(
+    'taskKey',
+  );
+  @override
+  late final GeneratedColumn<String> taskKey = GeneratedColumn<String>(
+    'task_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _doneMeta = const VerificationMeta('done');
+  @override
+  late final GeneratedColumn<bool> done = GeneratedColumn<bool>(
+    'done',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("done" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _doneAtMeta = const VerificationMeta('doneAt');
+  @override
+  late final GeneratedColumn<DateTime> doneAt = GeneratedColumn<DateTime>(
+    'done_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, date, taskKey, done, doneAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'daily_tasks';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<DailyTask> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('date')) {
+      context.handle(
+        _dateMeta,
+        date.isAcceptableOrUnknown(data['date']!, _dateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dateMeta);
+    }
+    if (data.containsKey('task_key')) {
+      context.handle(
+        _taskKeyMeta,
+        taskKey.isAcceptableOrUnknown(data['task_key']!, _taskKeyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_taskKeyMeta);
+    }
+    if (data.containsKey('done')) {
+      context.handle(
+        _doneMeta,
+        done.isAcceptableOrUnknown(data['done']!, _doneMeta),
+      );
+    }
+    if (data.containsKey('done_at')) {
+      context.handle(
+        _doneAtMeta,
+        doneAt.isAcceptableOrUnknown(data['done_at']!, _doneAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {date, taskKey},
+  ];
+  @override
+  DailyTask map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DailyTask(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      date: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}date'],
+      )!,
+      taskKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}task_key'],
+      )!,
+      done: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}done'],
+      )!,
+      doneAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}done_at'],
+      ),
+    );
+  }
+
+  @override
+  $DailyTasksTable createAlias(String alias) {
+    return $DailyTasksTable(attachedDatabase, alias);
+  }
+}
+
+class DailyTask extends DataClass implements Insertable<DailyTask> {
+  final int id;
+
+  /// Local date as yyyy-MM-dd.
+  final String date;
+
+  /// Stable key of the task template (see plan_templates.dart).
+  final String taskKey;
+  final bool done;
+  final DateTime? doneAt;
+  const DailyTask({
+    required this.id,
+    required this.date,
+    required this.taskKey,
+    required this.done,
+    this.doneAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['date'] = Variable<String>(date);
+    map['task_key'] = Variable<String>(taskKey);
+    map['done'] = Variable<bool>(done);
+    if (!nullToAbsent || doneAt != null) {
+      map['done_at'] = Variable<DateTime>(doneAt);
+    }
+    return map;
+  }
+
+  DailyTasksCompanion toCompanion(bool nullToAbsent) {
+    return DailyTasksCompanion(
+      id: Value(id),
+      date: Value(date),
+      taskKey: Value(taskKey),
+      done: Value(done),
+      doneAt: doneAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(doneAt),
+    );
+  }
+
+  factory DailyTask.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DailyTask(
+      id: serializer.fromJson<int>(json['id']),
+      date: serializer.fromJson<String>(json['date']),
+      taskKey: serializer.fromJson<String>(json['taskKey']),
+      done: serializer.fromJson<bool>(json['done']),
+      doneAt: serializer.fromJson<DateTime?>(json['doneAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'date': serializer.toJson<String>(date),
+      'taskKey': serializer.toJson<String>(taskKey),
+      'done': serializer.toJson<bool>(done),
+      'doneAt': serializer.toJson<DateTime?>(doneAt),
+    };
+  }
+
+  DailyTask copyWith({
+    int? id,
+    String? date,
+    String? taskKey,
+    bool? done,
+    Value<DateTime?> doneAt = const Value.absent(),
+  }) => DailyTask(
+    id: id ?? this.id,
+    date: date ?? this.date,
+    taskKey: taskKey ?? this.taskKey,
+    done: done ?? this.done,
+    doneAt: doneAt.present ? doneAt.value : this.doneAt,
+  );
+  DailyTask copyWithCompanion(DailyTasksCompanion data) {
+    return DailyTask(
+      id: data.id.present ? data.id.value : this.id,
+      date: data.date.present ? data.date.value : this.date,
+      taskKey: data.taskKey.present ? data.taskKey.value : this.taskKey,
+      done: data.done.present ? data.done.value : this.done,
+      doneAt: data.doneAt.present ? data.doneAt.value : this.doneAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DailyTask(')
+          ..write('id: $id, ')
+          ..write('date: $date, ')
+          ..write('taskKey: $taskKey, ')
+          ..write('done: $done, ')
+          ..write('doneAt: $doneAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, date, taskKey, done, doneAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DailyTask &&
+          other.id == this.id &&
+          other.date == this.date &&
+          other.taskKey == this.taskKey &&
+          other.done == this.done &&
+          other.doneAt == this.doneAt);
+}
+
+class DailyTasksCompanion extends UpdateCompanion<DailyTask> {
+  final Value<int> id;
+  final Value<String> date;
+  final Value<String> taskKey;
+  final Value<bool> done;
+  final Value<DateTime?> doneAt;
+  const DailyTasksCompanion({
+    this.id = const Value.absent(),
+    this.date = const Value.absent(),
+    this.taskKey = const Value.absent(),
+    this.done = const Value.absent(),
+    this.doneAt = const Value.absent(),
+  });
+  DailyTasksCompanion.insert({
+    this.id = const Value.absent(),
+    required String date,
+    required String taskKey,
+    this.done = const Value.absent(),
+    this.doneAt = const Value.absent(),
+  }) : date = Value(date),
+       taskKey = Value(taskKey);
+  static Insertable<DailyTask> custom({
+    Expression<int>? id,
+    Expression<String>? date,
+    Expression<String>? taskKey,
+    Expression<bool>? done,
+    Expression<DateTime>? doneAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (date != null) 'date': date,
+      if (taskKey != null) 'task_key': taskKey,
+      if (done != null) 'done': done,
+      if (doneAt != null) 'done_at': doneAt,
+    });
+  }
+
+  DailyTasksCompanion copyWith({
+    Value<int>? id,
+    Value<String>? date,
+    Value<String>? taskKey,
+    Value<bool>? done,
+    Value<DateTime?>? doneAt,
+  }) {
+    return DailyTasksCompanion(
+      id: id ?? this.id,
+      date: date ?? this.date,
+      taskKey: taskKey ?? this.taskKey,
+      done: done ?? this.done,
+      doneAt: doneAt ?? this.doneAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (date.present) {
+      map['date'] = Variable<String>(date.value);
+    }
+    if (taskKey.present) {
+      map['task_key'] = Variable<String>(taskKey.value);
+    }
+    if (done.present) {
+      map['done'] = Variable<bool>(done.value);
+    }
+    if (doneAt.present) {
+      map['done_at'] = Variable<DateTime>(doneAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DailyTasksCompanion(')
+          ..write('id: $id, ')
+          ..write('date: $date, ')
+          ..write('taskKey: $taskKey, ')
+          ..write('done: $done, ')
+          ..write('doneAt: $doneAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $UserProfilesTable userProfiles = $UserProfilesTable(this);
   late final $AppSettingsTable appSettings = $AppSettingsTable(this);
   late final $ConsentLogsTable consentLogs = $ConsentLogsTable(this);
+  late final $DailyTasksTable dailyTasks = $DailyTasksTable(this);
   late final ProfileDao profileDao = ProfileDao(this as AppDatabase);
   late final SettingsDao settingsDao = SettingsDao(this as AppDatabase);
   late final ConsentDao consentDao = ConsentDao(this as AppDatabase);
+  late final DailyTasksDao dailyTasksDao = DailyTasksDao(this as AppDatabase);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -1195,6 +1547,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     userProfiles,
     appSettings,
     consentLogs,
+    dailyTasks,
   ];
 }
 
@@ -1854,6 +2207,204 @@ typedef $$ConsentLogsTableProcessedTableManager =
       ConsentLogEntry,
       PrefetchHooks Function()
     >;
+typedef $$DailyTasksTableCreateCompanionBuilder = DailyTasksCompanion Function({
+  Value<int> id,
+  required String date,
+  required String taskKey,
+  Value<bool> done,
+  Value<DateTime?> doneAt,
+});
+typedef $$DailyTasksTableUpdateCompanionBuilder = DailyTasksCompanion Function({
+  Value<int> id,
+  Value<String> date,
+  Value<String> taskKey,
+  Value<bool> done,
+  Value<DateTime?> doneAt,
+});
+
+class $$DailyTasksTableFilterComposer
+    extends Composer<_$AppDatabase, $DailyTasksTable> {
+  $$DailyTasksTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get taskKey => $composableBuilder(
+    column: $table.taskKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get done => $composableBuilder(
+    column: $table.done,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get doneAt => $composableBuilder(
+    column: $table.doneAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$DailyTasksTableOrderingComposer
+    extends Composer<_$AppDatabase, $DailyTasksTable> {
+  $$DailyTasksTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get taskKey => $composableBuilder(
+    column: $table.taskKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get done => $composableBuilder(
+    column: $table.done,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get doneAt => $composableBuilder(
+    column: $table.doneAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$DailyTasksTableAnnotationComposer
+    extends Composer<_$AppDatabase, $DailyTasksTable> {
+  $$DailyTasksTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => column);
+
+  GeneratedColumn<String> get taskKey =>
+      $composableBuilder(column: $table.taskKey, builder: (column) => column);
+
+  GeneratedColumn<bool> get done =>
+      $composableBuilder(column: $table.done, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get doneAt =>
+      $composableBuilder(column: $table.doneAt, builder: (column) => column);
+}
+
+class $$DailyTasksTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $DailyTasksTable,
+          DailyTask,
+          $$DailyTasksTableFilterComposer,
+          $$DailyTasksTableOrderingComposer,
+          $$DailyTasksTableAnnotationComposer,
+          $$DailyTasksTableCreateCompanionBuilder,
+          $$DailyTasksTableUpdateCompanionBuilder,
+          (
+            DailyTask,
+            BaseReferences<_$AppDatabase, $DailyTasksTable, DailyTask>,
+          ),
+          DailyTask,
+          PrefetchHooks Function()
+        > {
+  $$DailyTasksTableTableManager(_$AppDatabase db, $DailyTasksTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$DailyTasksTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$DailyTasksTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$DailyTasksTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> date = const Value.absent(),
+                Value<String> taskKey = const Value.absent(),
+                Value<bool> done = const Value.absent(),
+                Value<DateTime?> doneAt = const Value.absent(),
+              }) => DailyTasksCompanion(
+                id: id,
+                date: date,
+                taskKey: taskKey,
+                done: done,
+                doneAt: doneAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String date,
+                required String taskKey,
+                Value<bool> done = const Value.absent(),
+                Value<DateTime?> doneAt = const Value.absent(),
+              }) => DailyTasksCompanion.insert(
+                id: id,
+                date: date,
+                taskKey: taskKey,
+                done: done,
+                doneAt: doneAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$DailyTasksTable, DailyTask>(table),
+                  BaseReferences<_$AppDatabase, $DailyTasksTable, DailyTask>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$DailyTasksTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $DailyTasksTable,
+      DailyTask,
+      $$DailyTasksTableFilterComposer,
+      $$DailyTasksTableOrderingComposer,
+      $$DailyTasksTableAnnotationComposer,
+      $$DailyTasksTableCreateCompanionBuilder,
+      $$DailyTasksTableUpdateCompanionBuilder,
+      (DailyTask, BaseReferences<_$AppDatabase, $DailyTasksTable, DailyTask>),
+      DailyTask,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -1864,4 +2415,6 @@ class $AppDatabaseManager {
       $$AppSettingsTableTableManager(_db, _db.appSettings);
   $$ConsentLogsTableTableManager get consentLogs =>
       $$ConsentLogsTableTableManager(_db, _db.consentLogs);
+  $$DailyTasksTableTableManager get dailyTasks =>
+      $$DailyTasksTableTableManager(_db, _db.dailyTasks);
 }

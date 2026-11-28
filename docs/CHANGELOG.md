@@ -13,3 +13,21 @@
 - `routerProvider` (Riverpod) with `redirect`: onboarding not done goes to `/onboarding`.
 - `AurenMaxApp` shows the logo until `onboardingDoneProvider` is known (no flash of /today).
 - Tests: age gate, controller, redirect, full UI flow (23 tests total).
+
+## M5: Today screen with rule-based plan
+- Schema v2: `daily_tasks` table (migration from v1 keeps all data).
+- Rule-based plan generator (3-5 tasks, always water, rotates daily, no AI).
+- Today screen: greeting, progress ring, task rows, detail sheet with "why it matters" and Mark done.
+- The plan is rebuilt when the app resumes on a new day.
+
+## M5: Today screen with rule-based plan
+- Schema v2: `daily_tasks` table (migration from v1 keeps all data).
+- Rule-based plan generator (3-5 tasks, always water, rotates daily, no AI).
+- Today screen: greeting, progress ring, task rows, detail sheet with "why it matters" and Mark done.
+- The plan is rebuilt when the app resumes on a new day.
+
+## M5: Today screen with rule-based plan
+- Schema v2: `daily_tasks` table (migration from v1 keeps all data).
+- Rule-based plan generator (3-5 tasks, always water, rotates daily, no AI).
+- Today screen: greeting, progress ring, task rows, detail sheet with "why it matters" and Mark done.
+- The plan is rebuilt when the app resumes on a new day.
