@@ -56,3 +56,9 @@
 - Weekly bars use calendar dates (`DateTime(y, m, d - i)`), so DST never skips a day. Days without data are 0.
 - No medical claims: no "sleep deficit" or diagnosis wording.
 - Schema v4: water_logs, sleep_logs.
+
+## D10: Reminders (M8)
+- Inexact mode, so no exact-alarm permission. Delivery can be about 1 hour late: times less than 60 minutes before quiet hours are rejected, and wind down defaults to 21:00.
+- Battery restrictions can delay delivery further; exact times are not promised.
+- "Today or tomorrow" uses the phone clock: the `timezone` package data can differ from the device (seen with Morocco's 2026 move to GMT).
+- compileSdk 37 with AGP 9.1.0: warning suppressed in gradle.properties; revisit when upgrading AGP.

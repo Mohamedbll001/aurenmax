@@ -43,3 +43,10 @@
 - Today: water card (+250 ml, undo, progress toward the goal).
 - Me: water goal, sleep entry (two time pickers, optional quality), weekly bars drawn with Flutter widgets.
 - Invalid sleep (under 1 h or over 16 h) is rejected and not saved.
+
+## M8: Local reminders
+- Reminders card on Me: daily plan, water, wind down. Off by default, max 2 a day, quiet hours 22:00-08:00.
+- Permission primer dialog before the Android prompt.
+- Inexact daily scheduling (no exact-alarm permission), re-applied at app start.
+- compileSdk 37 for flutter_local_notifications 23 and androidx.core 1.19; targetSdk and minSdk unchanged.
+- Emulator (API 35): notification shown and next day scheduled. Real-device and reboot tests pending.

@@ -55,3 +55,9 @@ Privacy-first AI coach using a layered, feature-first architecture.
 - `features/trackers/application`: providers (goal, today, week) and `TrackersActions`.
 - `features/trackers/presentation`: `WaterCard`, `WeeklyBars`. `features/me/presentation/me_screen.dart` has the water goal and sleep entry.
 - `core/database/daos/trackers_dao.dart`.
+
+## Reminders (M8)
+- `features/reminders/domain`: pure Dart rules and storage keys in `app_settings`.
+- `application`: `NotificationScheduler` interface and `RemindersService` (validate, save, apply).
+- `data/local_notifications_scheduler.dart`: the only file using the plugin.
+- `presentation`: `RemindersCard` (Me screen) and `ReminderBoot` (re-applies at start).

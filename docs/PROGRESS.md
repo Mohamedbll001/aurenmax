@@ -11,7 +11,7 @@
 - [x] M5: Today screen with rule-based plan
 - [x] M6: Streaks, XP, levels, achievements
 - [x] M7: Trackers: water, sleep
-- [ ] M8: Local notifications
+- [x] M8: Local notifications (emulator; real-device test pending)
 
 ## Phase 3: AI core
 - [ ] M9: AI provider abstraction + Ollama

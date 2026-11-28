@@ -6,6 +6,7 @@ import '../../../app/theme/app_typography.dart';
 import '../../trackers/application/trackers_providers.dart';
 import '../../trackers/domain/water_logic.dart';
 import '../../trackers/presentation/weekly_bars.dart';
+import '../../reminders/presentation/reminders_card.dart';
 
 class MeScreen extends ConsumerStatefulWidget {
   const MeScreen({super.key});
@@ -142,6 +143,7 @@ class _MeScreenState extends ConsumerState<MeScreen> {
             const SizedBox(height: 12),
             ElevatedButton(onPressed: _save, child: const Text('Save sleep')),
           ]),
+          const RemindersCard(),
         ],
       ),
     );

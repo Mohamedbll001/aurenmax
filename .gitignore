@@ -56,3 +56,6 @@ app.*.map.json
 # Signing config
 key.properties
 **/key.properties
+
+# Android build output
+android/build/
