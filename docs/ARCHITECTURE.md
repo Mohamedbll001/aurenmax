@@ -55,3 +55,8 @@ Privacy-first AI coach using a layered, feature-first architecture.
 - `application`: `NotificationScheduler` interface and `RemindersService` (validate, save, apply).
 - `data/local_notifications_scheduler.dart`: the only file using the plugin.
 - `presentation`: `RemindersCard` (Me screen) and `ReminderBoot` (re-applies at start).
+
+## AI provider (M9)
+- `features/ai/domain`: `AiProvider`, messages, failures, local-only rules (pure Dart).
+- `features/ai/data/ollama_provider.dart`: `/api/chat` line-delimited streaming.
+- `features/ai/application`: `aiProvider`, configured with `--dart-define`.

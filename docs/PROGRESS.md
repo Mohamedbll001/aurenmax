@@ -14,7 +14,7 @@
 - [x] M8: Local notifications (emulator; real-device test pending)
 
 ## Phase 3: AI core
-- [ ] M9: AI provider abstraction + Ollama
+- [x] M9: AI provider abstraction + Ollama
 - [ ] M10: Coach chat
 - [ ] M11: Coach memory
 - [ ] M12: AI plan generation

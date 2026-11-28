@@ -38,3 +38,7 @@
 - Inexact daily scheduling (no exact-alarm permission), re-applied at app start.
 - compileSdk 37 for flutter_local_notifications 23 and androidx.core 1.19; targetSdk and minSdk unchanged.
 - Emulator (API 35): notification shown and next day scheduled. Real-device and reboot tests pending.
+
+## M9: AI provider and Ollama
+- `AiProvider` interface with streaming replies and typed failures.
+- Ollama provider for debug builds, unit tests, and `tool/ai_smoke.dart`.

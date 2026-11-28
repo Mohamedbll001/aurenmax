@@ -62,3 +62,8 @@
 - Battery restrictions can delay delivery further; exact times are not promised.
 - "Today or tomorrow" uses the phone clock: the `timezone` package data can differ from the device (seen with Morocco's 2026 move to GMT).
 - compileSdk 37 with AGP 9.1.0: warning suppressed in gradle.properties; revisit when upgrading AGP.
+
+## D11: Ollama for development only (M9)
+- Debug builds only, local or private addresses only, cloud models refused.
+- Checked in Dart code, without relying on Android cleartext settings.
+- Default model `qwen3:8b` with thinking off (fits the laptop's RAM better than 12B).
