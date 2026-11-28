@@ -20,18 +20,6 @@
 - Today screen: greeting, progress ring, task rows, detail sheet with "why it matters" and Mark done.
 - The plan is rebuilt when the app resumes on a new day.
 
-## M5: Today screen with rule-based plan
-- Schema v2: `daily_tasks` table (migration from v1 keeps all data).
-- Rule-based plan generator (3-5 tasks, always water, rotates daily, no AI).
-- Today screen: greeting, progress ring, task rows, detail sheet with "why it matters" and Mark done.
-- The plan is rebuilt when the app resumes on a new day.
-
-## M5: Today screen with rule-based plan
-- Schema v2: `daily_tasks` table (migration from v1 keeps all data).
-- Rule-based plan generator (3-5 tasks, always water, rotates daily, no AI).
-- Today screen: greeting, progress ring, task rows, detail sheet with "why it matters" and Mark done.
-- The plan is rebuilt when the app resumes on a new day.
-
 ## M6: Streaks, XP, levels, achievements
 - Schema v3: `xp_events` (idempotent ledger), `streaks`, `user_achievements` (migration keeps all data).
 - Pure logic with unit tests: streak (missed day, month/year, DST, clock back), levels, achievements.

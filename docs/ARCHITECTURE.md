@@ -36,12 +36,6 @@ Privacy-first AI coach using a layered, feature-first architecture.
 - `features/today/application`: `todayKeyProvider`, `profileProvider`, `todayTasksProvider` (creates the day's plan, then streams tasks).
 - `features/today/presentation`: `TodayScreen` (invalidates `todayKeyProvider` on app resume).
 - `core/database/daos/daily_tasks_dao.dart`, `core/date_key.dart`.
-
-## Today (M5)
-- `features/today/domain`: `plan_templates.dart` (templates by goal), `plan_generator.dart` (pure `buildPlan`).
-- `features/today/application`: `todayKeyProvider`, `profileProvider`, `todayTasksProvider` (creates the day's plan, then streams tasks).
-- `features/today/presentation`: `TodayScreen` (invalidates `todayKeyProvider` on app resume).
-- `core/database/daos/daily_tasks_dao.dart`, `core/date_key.dart`.
 - Widget tests: `test/helpers/pump_app.dart`. Call `await disposeApp(tester)` at the end of every `testWidgets` that uses `pumpAurenMax` (flushes drift's cleanup timer). `settle()` pumps a bounded number of frames, never `pumpAndSettle`.
 
 ## Gamification (M6)
