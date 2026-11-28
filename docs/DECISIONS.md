@@ -38,3 +38,12 @@
 - It is created once per day in `daily_tasks` (UNIQUE date + taskKey). Changing goals affects the next day, not today.
 - Template keys are stored in the DB: never rename a key, add a new one instead.
 - Schema v2 adds `daily_tasks` (migration `from < 2`).
+
+## D8: Gamification rules (M6)
+- 10 XP per task, once ever: `xp_events` has UNIQUE(source_type, source_id) with source_id = "date:taskKey". Undo never removes XP.
+- Level L starts at 25*(L-1)*L total XP (L2=50, L3=150, L4=300, L5=500).
+- Daily streak: a day counts when at least one task is done. Next day +1, missed day resets to 1, `best` is kept. Dates are yyyy-MM-dd and day gaps are computed in UTC (no DST bugs). A clock that goes back changes nothing.
+- The UI shows `displayStreak` (0 when the last active day is older than yesterday).
+- Achievements live in Dart (`achievement_rules.dart`), only `user_achievements` is stored. Keys are never renamed.
+- Table `streaks` uses `kind` as primary key (Blueprint had an id) so upsert is simple. A `habit_id` can be added later with a migration.
+- Schema v3: xp_events, streaks, user_achievements.

@@ -43,3 +43,9 @@ Privacy-first AI coach using a layered, feature-first architecture.
 - `features/today/presentation`: `TodayScreen` (invalidates `todayKeyProvider` on app resume).
 - `core/database/daos/daily_tasks_dao.dart`, `core/date_key.dart`.
 - Widget tests: `test/helpers/pump_app.dart`. Call `await disposeApp(tester)` at the end of every `testWidgets` that uses `pumpAurenMax` (flushes drift's cleanup timer). `settle()` pumps a bounded number of frames, never `pumpAndSettle`.
+
+## Gamification (M6)
+- `features/gamification/domain`: `streak_logic.dart`, `level_logic.dart`, `achievement_rules.dart` (pure Dart).
+- `features/gamification/application`: `GamificationService` (one transaction per completion), `gamification_providers.dart`.
+- `features/gamification/presentation`: `ProgressCard` and the achievements sheet.
+- `core/database/daos/gamification_dao.dart`.

@@ -9,7 +9,7 @@
 
 ## Phase 2: Daily loop (the habit engine)
 - [x] M5: Today screen with rule-based plan
-- [ ] M6: Streaks, XP, levels, achievements
+- [x] M6: Streaks, XP, levels, achievements
 - [ ] M7: Trackers: water, sleep
 - [ ] M8: Local notifications
 

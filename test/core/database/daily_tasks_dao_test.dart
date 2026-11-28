@@ -43,6 +43,39 @@ void main() {
     expect(tasks.firstWhere((t) => t.taskKey == 'a').doneAt, isNull);
   });
 
+  test('upgrade from schema v2 keeps tasks and adds the M6 tables', () async {
+    final executor = NativeDatabase.memory(
+      setup: (raw) {
+        raw.execute('''
+          CREATE TABLE daily_tasks (
+            id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+            date TEXT NOT NULL,
+            task_key TEXT NOT NULL,
+            done INTEGER NOT NULL DEFAULT 0,
+            done_at INTEGER NULL,
+            UNIQUE (date, task_key)
+          );
+        ''');
+        raw.execute(
+          "INSERT INTO daily_tasks (date, task_key, done) "
+          "VALUES ('2026-11-27', 'water', 1);",
+        );
+        raw.execute('PRAGMA user_version = 2;');
+      },
+    );
+    final old = AppDatabase(executor);
+    addTearDown(old.close);
+
+    final tasks = await old.dailyTasksDao.tasksFor('2026-11-27');
+    expect(tasks.single.done, isTrue);
+
+    expect(await old.gamificationDao.totalXp(), 0);
+    await old.gamificationDao.addEvent('task', 'x', 10);
+    expect(await old.gamificationDao.totalXp(), 10);
+    await old.gamificationDao.unlock('first_step');
+    expect(await old.gamificationDao.unlockedKeys(), {'first_step'});
+  });
+
   test('upgrade from schema v1 keeps data and adds daily_tasks', () async {
     final executor = NativeDatabase.memory(
       setup: (raw) {

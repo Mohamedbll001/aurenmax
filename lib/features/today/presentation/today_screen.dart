@@ -4,7 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_typography.dart';
 import '../../../core/database/app_database.dart';
-import '../../../core/database/database_providers.dart';
+import '../../gamification/application/gamification_providers.dart';
+import '../../gamification/domain/achievement_rules.dart';
+import '../../gamification/presentation/gamification_widgets.dart';
 import '../../onboarding/application/onboarding_controller.dart';
 import '../application/today_providers.dart';
 import '../domain/plan_templates.dart';
@@ -39,8 +41,24 @@ class _TodayScreenState extends ConsumerState<TodayScreen>
   }
 
   Future<void> _setDone(String taskKey, bool done) async {
-    final db = await ref.read(appDatabaseProvider.future);
-    await db.dailyTasksDao.setDone(ref.read(todayKeyProvider), taskKey, done);
+    final service = await ref.read(gamificationServiceProvider.future);
+    final date = ref.read(todayKeyProvider);
+    if (!done) {
+      await service.uncompleteTask(date, taskKey);
+      return;
+    }
+    final r = await service.completeTask(date, taskKey);
+    if (!mounted) return;
+    final parts = <String>[
+      if (r.xpGained > 0) '+${r.xpGained} XP',
+      if (r.leveledUp) 'Level ${r.level}!',
+      for (final key in r.unlocked)
+        'Achievement: ${achievementCatalog.firstWhere((a) => a.key == key).title}',
+    ];
+    if (parts.isEmpty) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(parts.join('  ·  '))));
   }
 
   void _openDetail(DailyTask task) {
@@ -103,6 +121,8 @@ class _TodayScreenState extends ConsumerState<TodayScreen>
             children: [
               Text(greeting, style: AppTypography.h1),
               const SizedBox(height: 16),
+              const ProgressCard(),
+              const SizedBox(height: 12),
               _SummaryCard(done: done, total: list.length),
               const SizedBox(height: 16),
               for (final task in list)

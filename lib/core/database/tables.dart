@@ -72,3 +72,49 @@ class DailyTasks extends Table {
     {date, taskKey},
   ];
 }
+
+/// Ledger of XP. Total XP is the sum. UNIQUE(source_type, source_id) makes
+/// every reward idempotent (a task gives XP once, ever).
+@DataClassName('XpEvent')
+class XpEvents extends Table {
+  @override
+  String get tableName => 'xp_events';
+
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get sourceType => text()();
+  TextColumn get sourceId => text()();
+  IntColumn get xp => integer()();
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+
+  @override
+  List<Set<Column>> get uniqueKeys => [
+    {sourceType, sourceId},
+  ];
+}
+
+/// One row per streak kind (only 'daily' for now).
+@DataClassName('StreakEntry')
+class Streaks extends Table {
+  @override
+  String get tableName => 'streaks';
+
+  TextColumn get kind => text()();
+  IntColumn get currentCount => integer().withDefault(const Constant(0))();
+  IntColumn get bestCount => integer().withDefault(const Constant(0))();
+
+  /// Local date as yyyy-MM-dd.
+  TextColumn get lastActiveDate => text().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {kind};
+}
+
+@DataClassName('UserAchievement')
+class UserAchievements extends Table {
+  @override
+  String get tableName => 'user_achievements';
+
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get achievementKey => text().unique()();
+  DateTimeColumn get unlockedAt => dateTime().withDefault(currentDateAndTime)();
+}

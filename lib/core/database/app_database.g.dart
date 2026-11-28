@@ -1528,6 +1528,945 @@ class DailyTasksCompanion extends UpdateCompanion<DailyTask> {
   }
 }
 
+class $XpEventsTable extends XpEvents with TableInfo<$XpEventsTable, XpEvent> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $XpEventsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _sourceTypeMeta = const VerificationMeta(
+    'sourceType',
+  );
+  @override
+  late final GeneratedColumn<String> sourceType = GeneratedColumn<String>(
+    'source_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sourceIdMeta = const VerificationMeta(
+    'sourceId',
+  );
+  @override
+  late final GeneratedColumn<String> sourceId = GeneratedColumn<String>(
+    'source_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _xpMeta = const VerificationMeta('xp');
+  @override
+  late final GeneratedColumn<int> xp = GeneratedColumn<int>(
+    'xp',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    sourceType,
+    sourceId,
+    xp,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'xp_events';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<XpEvent> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('source_type')) {
+      context.handle(
+        _sourceTypeMeta,
+        sourceType.isAcceptableOrUnknown(data['source_type']!, _sourceTypeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sourceTypeMeta);
+    }
+    if (data.containsKey('source_id')) {
+      context.handle(
+        _sourceIdMeta,
+        sourceId.isAcceptableOrUnknown(data['source_id']!, _sourceIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sourceIdMeta);
+    }
+    if (data.containsKey('xp')) {
+      context.handle(_xpMeta, xp.isAcceptableOrUnknown(data['xp']!, _xpMeta));
+    } else if (isInserting) {
+      context.missing(_xpMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {sourceType, sourceId},
+  ];
+  @override
+  XpEvent map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return XpEvent(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      sourceType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source_type'],
+      )!,
+      sourceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source_id'],
+      )!,
+      xp: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}xp'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $XpEventsTable createAlias(String alias) {
+    return $XpEventsTable(attachedDatabase, alias);
+  }
+}
+
+class XpEvent extends DataClass implements Insertable<XpEvent> {
+  final int id;
+  final String sourceType;
+  final String sourceId;
+  final int xp;
+  final DateTime createdAt;
+  const XpEvent({
+    required this.id,
+    required this.sourceType,
+    required this.sourceId,
+    required this.xp,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['source_type'] = Variable<String>(sourceType);
+    map['source_id'] = Variable<String>(sourceId);
+    map['xp'] = Variable<int>(xp);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  XpEventsCompanion toCompanion(bool nullToAbsent) {
+    return XpEventsCompanion(
+      id: Value(id),
+      sourceType: Value(sourceType),
+      sourceId: Value(sourceId),
+      xp: Value(xp),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory XpEvent.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return XpEvent(
+      id: serializer.fromJson<int>(json['id']),
+      sourceType: serializer.fromJson<String>(json['sourceType']),
+      sourceId: serializer.fromJson<String>(json['sourceId']),
+      xp: serializer.fromJson<int>(json['xp']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'sourceType': serializer.toJson<String>(sourceType),
+      'sourceId': serializer.toJson<String>(sourceId),
+      'xp': serializer.toJson<int>(xp),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  XpEvent copyWith({
+    int? id,
+    String? sourceType,
+    String? sourceId,
+    int? xp,
+    DateTime? createdAt,
+  }) => XpEvent(
+    id: id ?? this.id,
+    sourceType: sourceType ?? this.sourceType,
+    sourceId: sourceId ?? this.sourceId,
+    xp: xp ?? this.xp,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  XpEvent copyWithCompanion(XpEventsCompanion data) {
+    return XpEvent(
+      id: data.id.present ? data.id.value : this.id,
+      sourceType: data.sourceType.present
+          ? data.sourceType.value
+          : this.sourceType,
+      sourceId: data.sourceId.present ? data.sourceId.value : this.sourceId,
+      xp: data.xp.present ? data.xp.value : this.xp,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('XpEvent(')
+          ..write('id: $id, ')
+          ..write('sourceType: $sourceType, ')
+          ..write('sourceId: $sourceId, ')
+          ..write('xp: $xp, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, sourceType, sourceId, xp, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is XpEvent &&
+          other.id == this.id &&
+          other.sourceType == this.sourceType &&
+          other.sourceId == this.sourceId &&
+          other.xp == this.xp &&
+          other.createdAt == this.createdAt);
+}
+
+class XpEventsCompanion extends UpdateCompanion<XpEvent> {
+  final Value<int> id;
+  final Value<String> sourceType;
+  final Value<String> sourceId;
+  final Value<int> xp;
+  final Value<DateTime> createdAt;
+  const XpEventsCompanion({
+    this.id = const Value.absent(),
+    this.sourceType = const Value.absent(),
+    this.sourceId = const Value.absent(),
+    this.xp = const Value.absent(),
+    this.createdAt = const Value.absent(),
+  });
+  XpEventsCompanion.insert({
+    this.id = const Value.absent(),
+    required String sourceType,
+    required String sourceId,
+    required int xp,
+    this.createdAt = const Value.absent(),
+  }) : sourceType = Value(sourceType),
+       sourceId = Value(sourceId),
+       xp = Value(xp);
+  static Insertable<XpEvent> custom({
+    Expression<int>? id,
+    Expression<String>? sourceType,
+    Expression<String>? sourceId,
+    Expression<int>? xp,
+    Expression<DateTime>? createdAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (sourceType != null) 'source_type': sourceType,
+      if (sourceId != null) 'source_id': sourceId,
+      if (xp != null) 'xp': xp,
+      if (createdAt != null) 'created_at': createdAt,
+    });
+  }
+
+  XpEventsCompanion copyWith({
+    Value<int>? id,
+    Value<String>? sourceType,
+    Value<String>? sourceId,
+    Value<int>? xp,
+    Value<DateTime>? createdAt,
+  }) {
+    return XpEventsCompanion(
+      id: id ?? this.id,
+      sourceType: sourceType ?? this.sourceType,
+      sourceId: sourceId ?? this.sourceId,
+      xp: xp ?? this.xp,
+      createdAt: createdAt ?? this.createdAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (sourceType.present) {
+      map['source_type'] = Variable<String>(sourceType.value);
+    }
+    if (sourceId.present) {
+      map['source_id'] = Variable<String>(sourceId.value);
+    }
+    if (xp.present) {
+      map['xp'] = Variable<int>(xp.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('XpEventsCompanion(')
+          ..write('id: $id, ')
+          ..write('sourceType: $sourceType, ')
+          ..write('sourceId: $sourceId, ')
+          ..write('xp: $xp, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $StreaksTable extends Streaks with TableInfo<$StreaksTable, StreakEntry> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $StreaksTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _currentCountMeta = const VerificationMeta(
+    'currentCount',
+  );
+  @override
+  late final GeneratedColumn<int> currentCount = GeneratedColumn<int>(
+    'current_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _bestCountMeta = const VerificationMeta(
+    'bestCount',
+  );
+  @override
+  late final GeneratedColumn<int> bestCount = GeneratedColumn<int>(
+    'best_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _lastActiveDateMeta = const VerificationMeta(
+    'lastActiveDate',
+  );
+  @override
+  late final GeneratedColumn<String> lastActiveDate = GeneratedColumn<String>(
+    'last_active_date',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    kind,
+    currentCount,
+    bestCount,
+    lastActiveDate,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'streaks';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<StreakEntry> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('current_count')) {
+      context.handle(
+        _currentCountMeta,
+        currentCount.isAcceptableOrUnknown(
+          data['current_count']!,
+          _currentCountMeta,
+        ),
+      );
+    }
+    if (data.containsKey('best_count')) {
+      context.handle(
+        _bestCountMeta,
+        bestCount.isAcceptableOrUnknown(data['best_count']!, _bestCountMeta),
+      );
+    }
+    if (data.containsKey('last_active_date')) {
+      context.handle(
+        _lastActiveDateMeta,
+        lastActiveDate.isAcceptableOrUnknown(
+          data['last_active_date']!,
+          _lastActiveDateMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {kind};
+  @override
+  StreakEntry map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return StreakEntry(
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      currentCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}current_count'],
+      )!,
+      bestCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}best_count'],
+      )!,
+      lastActiveDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}last_active_date'],
+      ),
+    );
+  }
+
+  @override
+  $StreaksTable createAlias(String alias) {
+    return $StreaksTable(attachedDatabase, alias);
+  }
+}
+
+class StreakEntry extends DataClass implements Insertable<StreakEntry> {
+  final String kind;
+  final int currentCount;
+  final int bestCount;
+
+  /// Local date as yyyy-MM-dd.
+  final String? lastActiveDate;
+  const StreakEntry({
+    required this.kind,
+    required this.currentCount,
+    required this.bestCount,
+    this.lastActiveDate,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['kind'] = Variable<String>(kind);
+    map['current_count'] = Variable<int>(currentCount);
+    map['best_count'] = Variable<int>(bestCount);
+    if (!nullToAbsent || lastActiveDate != null) {
+      map['last_active_date'] = Variable<String>(lastActiveDate);
+    }
+    return map;
+  }
+
+  StreaksCompanion toCompanion(bool nullToAbsent) {
+    return StreaksCompanion(
+      kind: Value(kind),
+      currentCount: Value(currentCount),
+      bestCount: Value(bestCount),
+      lastActiveDate: lastActiveDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastActiveDate),
+    );
+  }
+
+  factory StreakEntry.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return StreakEntry(
+      kind: serializer.fromJson<String>(json['kind']),
+      currentCount: serializer.fromJson<int>(json['currentCount']),
+      bestCount: serializer.fromJson<int>(json['bestCount']),
+      lastActiveDate: serializer.fromJson<String?>(json['lastActiveDate']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'kind': serializer.toJson<String>(kind),
+      'currentCount': serializer.toJson<int>(currentCount),
+      'bestCount': serializer.toJson<int>(bestCount),
+      'lastActiveDate': serializer.toJson<String?>(lastActiveDate),
+    };
+  }
+
+  StreakEntry copyWith({
+    String? kind,
+    int? currentCount,
+    int? bestCount,
+    Value<String?> lastActiveDate = const Value.absent(),
+  }) => StreakEntry(
+    kind: kind ?? this.kind,
+    currentCount: currentCount ?? this.currentCount,
+    bestCount: bestCount ?? this.bestCount,
+    lastActiveDate: lastActiveDate.present
+        ? lastActiveDate.value
+        : this.lastActiveDate,
+  );
+  StreakEntry copyWithCompanion(StreaksCompanion data) {
+    return StreakEntry(
+      kind: data.kind.present ? data.kind.value : this.kind,
+      currentCount: data.currentCount.present
+          ? data.currentCount.value
+          : this.currentCount,
+      bestCount: data.bestCount.present ? data.bestCount.value : this.bestCount,
+      lastActiveDate: data.lastActiveDate.present
+          ? data.lastActiveDate.value
+          : this.lastActiveDate,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StreakEntry(')
+          ..write('kind: $kind, ')
+          ..write('currentCount: $currentCount, ')
+          ..write('bestCount: $bestCount, ')
+          ..write('lastActiveDate: $lastActiveDate')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(kind, currentCount, bestCount, lastActiveDate);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is StreakEntry &&
+          other.kind == this.kind &&
+          other.currentCount == this.currentCount &&
+          other.bestCount == this.bestCount &&
+          other.lastActiveDate == this.lastActiveDate);
+}
+
+class StreaksCompanion extends UpdateCompanion<StreakEntry> {
+  final Value<String> kind;
+  final Value<int> currentCount;
+  final Value<int> bestCount;
+  final Value<String?> lastActiveDate;
+  final Value<int> rowid;
+  const StreaksCompanion({
+    this.kind = const Value.absent(),
+    this.currentCount = const Value.absent(),
+    this.bestCount = const Value.absent(),
+    this.lastActiveDate = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  StreaksCompanion.insert({
+    required String kind,
+    this.currentCount = const Value.absent(),
+    this.bestCount = const Value.absent(),
+    this.lastActiveDate = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : kind = Value(kind);
+  static Insertable<StreakEntry> custom({
+    Expression<String>? kind,
+    Expression<int>? currentCount,
+    Expression<int>? bestCount,
+    Expression<String>? lastActiveDate,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (kind != null) 'kind': kind,
+      if (currentCount != null) 'current_count': currentCount,
+      if (bestCount != null) 'best_count': bestCount,
+      if (lastActiveDate != null) 'last_active_date': lastActiveDate,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  StreaksCompanion copyWith({
+    Value<String>? kind,
+    Value<int>? currentCount,
+    Value<int>? bestCount,
+    Value<String?>? lastActiveDate,
+    Value<int>? rowid,
+  }) {
+    return StreaksCompanion(
+      kind: kind ?? this.kind,
+      currentCount: currentCount ?? this.currentCount,
+      bestCount: bestCount ?? this.bestCount,
+      lastActiveDate: lastActiveDate ?? this.lastActiveDate,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (currentCount.present) {
+      map['current_count'] = Variable<int>(currentCount.value);
+    }
+    if (bestCount.present) {
+      map['best_count'] = Variable<int>(bestCount.value);
+    }
+    if (lastActiveDate.present) {
+      map['last_active_date'] = Variable<String>(lastActiveDate.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StreaksCompanion(')
+          ..write('kind: $kind, ')
+          ..write('currentCount: $currentCount, ')
+          ..write('bestCount: $bestCount, ')
+          ..write('lastActiveDate: $lastActiveDate, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $UserAchievementsTable extends UserAchievements
+    with TableInfo<$UserAchievementsTable, UserAchievement> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $UserAchievementsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _achievementKeyMeta = const VerificationMeta(
+    'achievementKey',
+  );
+  @override
+  late final GeneratedColumn<String> achievementKey = GeneratedColumn<String>(
+    'achievement_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _unlockedAtMeta = const VerificationMeta(
+    'unlockedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> unlockedAt = GeneratedColumn<DateTime>(
+    'unlocked_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, achievementKey, unlockedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'user_achievements';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<UserAchievement> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('achievement_key')) {
+      context.handle(
+        _achievementKeyMeta,
+        achievementKey.isAcceptableOrUnknown(
+          data['achievement_key']!,
+          _achievementKeyMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_achievementKeyMeta);
+    }
+    if (data.containsKey('unlocked_at')) {
+      context.handle(
+        _unlockedAtMeta,
+        unlockedAt.isAcceptableOrUnknown(data['unlocked_at']!, _unlockedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  UserAchievement map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return UserAchievement(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      achievementKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}achievement_key'],
+      )!,
+      unlockedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}unlocked_at'],
+      )!,
+    );
+  }
+
+  @override
+  $UserAchievementsTable createAlias(String alias) {
+    return $UserAchievementsTable(attachedDatabase, alias);
+  }
+}
+
+class UserAchievement extends DataClass implements Insertable<UserAchievement> {
+  final int id;
+  final String achievementKey;
+  final DateTime unlockedAt;
+  const UserAchievement({
+    required this.id,
+    required this.achievementKey,
+    required this.unlockedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['achievement_key'] = Variable<String>(achievementKey);
+    map['unlocked_at'] = Variable<DateTime>(unlockedAt);
+    return map;
+  }
+
+  UserAchievementsCompanion toCompanion(bool nullToAbsent) {
+    return UserAchievementsCompanion(
+      id: Value(id),
+      achievementKey: Value(achievementKey),
+      unlockedAt: Value(unlockedAt),
+    );
+  }
+
+  factory UserAchievement.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return UserAchievement(
+      id: serializer.fromJson<int>(json['id']),
+      achievementKey: serializer.fromJson<String>(json['achievementKey']),
+      unlockedAt: serializer.fromJson<DateTime>(json['unlockedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'achievementKey': serializer.toJson<String>(achievementKey),
+      'unlockedAt': serializer.toJson<DateTime>(unlockedAt),
+    };
+  }
+
+  UserAchievement copyWith({
+    int? id,
+    String? achievementKey,
+    DateTime? unlockedAt,
+  }) => UserAchievement(
+    id: id ?? this.id,
+    achievementKey: achievementKey ?? this.achievementKey,
+    unlockedAt: unlockedAt ?? this.unlockedAt,
+  );
+  UserAchievement copyWithCompanion(UserAchievementsCompanion data) {
+    return UserAchievement(
+      id: data.id.present ? data.id.value : this.id,
+      achievementKey: data.achievementKey.present
+          ? data.achievementKey.value
+          : this.achievementKey,
+      unlockedAt: data.unlockedAt.present
+          ? data.unlockedAt.value
+          : this.unlockedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('UserAchievement(')
+          ..write('id: $id, ')
+          ..write('achievementKey: $achievementKey, ')
+          ..write('unlockedAt: $unlockedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, achievementKey, unlockedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is UserAchievement &&
+          other.id == this.id &&
+          other.achievementKey == this.achievementKey &&
+          other.unlockedAt == this.unlockedAt);
+}
+
+class UserAchievementsCompanion extends UpdateCompanion<UserAchievement> {
+  final Value<int> id;
+  final Value<String> achievementKey;
+  final Value<DateTime> unlockedAt;
+  const UserAchievementsCompanion({
+    this.id = const Value.absent(),
+    this.achievementKey = const Value.absent(),
+    this.unlockedAt = const Value.absent(),
+  });
+  UserAchievementsCompanion.insert({
+    this.id = const Value.absent(),
+    required String achievementKey,
+    this.unlockedAt = const Value.absent(),
+  }) : achievementKey = Value(achievementKey);
+  static Insertable<UserAchievement> custom({
+    Expression<int>? id,
+    Expression<String>? achievementKey,
+    Expression<DateTime>? unlockedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (achievementKey != null) 'achievement_key': achievementKey,
+      if (unlockedAt != null) 'unlocked_at': unlockedAt,
+    });
+  }
+
+  UserAchievementsCompanion copyWith({
+    Value<int>? id,
+    Value<String>? achievementKey,
+    Value<DateTime>? unlockedAt,
+  }) {
+    return UserAchievementsCompanion(
+      id: id ?? this.id,
+      achievementKey: achievementKey ?? this.achievementKey,
+      unlockedAt: unlockedAt ?? this.unlockedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (achievementKey.present) {
+      map['achievement_key'] = Variable<String>(achievementKey.value);
+    }
+    if (unlockedAt.present) {
+      map['unlocked_at'] = Variable<DateTime>(unlockedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('UserAchievementsCompanion(')
+          ..write('id: $id, ')
+          ..write('achievementKey: $achievementKey, ')
+          ..write('unlockedAt: $unlockedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -1535,10 +2474,18 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $AppSettingsTable appSettings = $AppSettingsTable(this);
   late final $ConsentLogsTable consentLogs = $ConsentLogsTable(this);
   late final $DailyTasksTable dailyTasks = $DailyTasksTable(this);
+  late final $XpEventsTable xpEvents = $XpEventsTable(this);
+  late final $StreaksTable streaks = $StreaksTable(this);
+  late final $UserAchievementsTable userAchievements = $UserAchievementsTable(
+    this,
+  );
   late final ProfileDao profileDao = ProfileDao(this as AppDatabase);
   late final SettingsDao settingsDao = SettingsDao(this as AppDatabase);
   late final ConsentDao consentDao = ConsentDao(this as AppDatabase);
   late final DailyTasksDao dailyTasksDao = DailyTasksDao(this as AppDatabase);
+  late final GamificationDao gamificationDao = GamificationDao(
+    this as AppDatabase,
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -1548,6 +2495,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     appSettings,
     consentLogs,
     dailyTasks,
+    xpEvents,
+    streaks,
+    userAchievements,
   ];
 }
 
@@ -2405,6 +3355,567 @@ typedef $$DailyTasksTableProcessedTableManager =
       DailyTask,
       PrefetchHooks Function()
     >;
+typedef $$XpEventsTableCreateCompanionBuilder = XpEventsCompanion Function({
+  Value<int> id,
+  required String sourceType,
+  required String sourceId,
+  required int xp,
+  Value<DateTime> createdAt,
+});
+typedef $$XpEventsTableUpdateCompanionBuilder = XpEventsCompanion Function({
+  Value<int> id,
+  Value<String> sourceType,
+  Value<String> sourceId,
+  Value<int> xp,
+  Value<DateTime> createdAt,
+});
+
+class $$XpEventsTableFilterComposer
+    extends Composer<_$AppDatabase, $XpEventsTable> {
+  $$XpEventsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sourceType => $composableBuilder(
+    column: $table.sourceType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sourceId => $composableBuilder(
+    column: $table.sourceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get xp => $composableBuilder(
+    column: $table.xp,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$XpEventsTableOrderingComposer
+    extends Composer<_$AppDatabase, $XpEventsTable> {
+  $$XpEventsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sourceType => $composableBuilder(
+    column: $table.sourceType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sourceId => $composableBuilder(
+    column: $table.sourceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get xp => $composableBuilder(
+    column: $table.xp,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$XpEventsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $XpEventsTable> {
+  $$XpEventsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get sourceType => $composableBuilder(
+    column: $table.sourceType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get sourceId =>
+      $composableBuilder(column: $table.sourceId, builder: (column) => column);
+
+  GeneratedColumn<int> get xp =>
+      $composableBuilder(column: $table.xp, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$XpEventsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $XpEventsTable,
+          XpEvent,
+          $$XpEventsTableFilterComposer,
+          $$XpEventsTableOrderingComposer,
+          $$XpEventsTableAnnotationComposer,
+          $$XpEventsTableCreateCompanionBuilder,
+          $$XpEventsTableUpdateCompanionBuilder,
+          (XpEvent, BaseReferences<_$AppDatabase, $XpEventsTable, XpEvent>),
+          XpEvent,
+          PrefetchHooks Function()
+        > {
+  $$XpEventsTableTableManager(_$AppDatabase db, $XpEventsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$XpEventsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$XpEventsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$XpEventsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> sourceType = const Value.absent(),
+                Value<String> sourceId = const Value.absent(),
+                Value<int> xp = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+              }) => XpEventsCompanion(
+                id: id,
+                sourceType: sourceType,
+                sourceId: sourceId,
+                xp: xp,
+                createdAt: createdAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String sourceType,
+                required String sourceId,
+                required int xp,
+                Value<DateTime> createdAt = const Value.absent(),
+              }) => XpEventsCompanion.insert(
+                id: id,
+                sourceType: sourceType,
+                sourceId: sourceId,
+                xp: xp,
+                createdAt: createdAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$XpEventsTable, XpEvent>(table),
+                  BaseReferences<_$AppDatabase, $XpEventsTable, XpEvent>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$XpEventsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $XpEventsTable,
+      XpEvent,
+      $$XpEventsTableFilterComposer,
+      $$XpEventsTableOrderingComposer,
+      $$XpEventsTableAnnotationComposer,
+      $$XpEventsTableCreateCompanionBuilder,
+      $$XpEventsTableUpdateCompanionBuilder,
+      (XpEvent, BaseReferences<_$AppDatabase, $XpEventsTable, XpEvent>),
+      XpEvent,
+      PrefetchHooks Function()
+    >;
+typedef $$StreaksTableCreateCompanionBuilder = StreaksCompanion Function({
+  required String kind,
+  Value<int> currentCount,
+  Value<int> bestCount,
+  Value<String?> lastActiveDate,
+  Value<int> rowid,
+});
+typedef $$StreaksTableUpdateCompanionBuilder = StreaksCompanion Function({
+  Value<String> kind,
+  Value<int> currentCount,
+  Value<int> bestCount,
+  Value<String?> lastActiveDate,
+  Value<int> rowid,
+});
+
+class $$StreaksTableFilterComposer
+    extends Composer<_$AppDatabase, $StreaksTable> {
+  $$StreaksTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get currentCount => $composableBuilder(
+    column: $table.currentCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get bestCount => $composableBuilder(
+    column: $table.bestCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get lastActiveDate => $composableBuilder(
+    column: $table.lastActiveDate,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$StreaksTableOrderingComposer
+    extends Composer<_$AppDatabase, $StreaksTable> {
+  $$StreaksTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get currentCount => $composableBuilder(
+    column: $table.currentCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get bestCount => $composableBuilder(
+    column: $table.bestCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get lastActiveDate => $composableBuilder(
+    column: $table.lastActiveDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$StreaksTableAnnotationComposer
+    extends Composer<_$AppDatabase, $StreaksTable> {
+  $$StreaksTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<int> get currentCount => $composableBuilder(
+    column: $table.currentCount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get bestCount =>
+      $composableBuilder(column: $table.bestCount, builder: (column) => column);
+
+  GeneratedColumn<String> get lastActiveDate => $composableBuilder(
+    column: $table.lastActiveDate,
+    builder: (column) => column,
+  );
+}
+
+class $$StreaksTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $StreaksTable,
+          StreakEntry,
+          $$StreaksTableFilterComposer,
+          $$StreaksTableOrderingComposer,
+          $$StreaksTableAnnotationComposer,
+          $$StreaksTableCreateCompanionBuilder,
+          $$StreaksTableUpdateCompanionBuilder,
+          (
+            StreakEntry,
+            BaseReferences<_$AppDatabase, $StreaksTable, StreakEntry>,
+          ),
+          StreakEntry,
+          PrefetchHooks Function()
+        > {
+  $$StreaksTableTableManager(_$AppDatabase db, $StreaksTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$StreaksTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$StreaksTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$StreaksTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> kind = const Value.absent(),
+                Value<int> currentCount = const Value.absent(),
+                Value<int> bestCount = const Value.absent(),
+                Value<String?> lastActiveDate = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => StreaksCompanion(
+                kind: kind,
+                currentCount: currentCount,
+                bestCount: bestCount,
+                lastActiveDate: lastActiveDate,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String kind,
+                Value<int> currentCount = const Value.absent(),
+                Value<int> bestCount = const Value.absent(),
+                Value<String?> lastActiveDate = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => StreaksCompanion.insert(
+                kind: kind,
+                currentCount: currentCount,
+                bestCount: bestCount,
+                lastActiveDate: lastActiveDate,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$StreaksTable, StreakEntry>(table),
+                  BaseReferences<_$AppDatabase, $StreaksTable, StreakEntry>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$StreaksTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $StreaksTable,
+      StreakEntry,
+      $$StreaksTableFilterComposer,
+      $$StreaksTableOrderingComposer,
+      $$StreaksTableAnnotationComposer,
+      $$StreaksTableCreateCompanionBuilder,
+      $$StreaksTableUpdateCompanionBuilder,
+      (StreakEntry, BaseReferences<_$AppDatabase, $StreaksTable, StreakEntry>),
+      StreakEntry,
+      PrefetchHooks Function()
+    >;
+typedef $$UserAchievementsTableCreateCompanionBuilder =
+    UserAchievementsCompanion Function({
+      Value<int> id,
+      required String achievementKey,
+      Value<DateTime> unlockedAt,
+    });
+typedef $$UserAchievementsTableUpdateCompanionBuilder =
+    UserAchievementsCompanion Function({
+      Value<int> id,
+      Value<String> achievementKey,
+      Value<DateTime> unlockedAt,
+    });
+
+class $$UserAchievementsTableFilterComposer
+    extends Composer<_$AppDatabase, $UserAchievementsTable> {
+  $$UserAchievementsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get achievementKey => $composableBuilder(
+    column: $table.achievementKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get unlockedAt => $composableBuilder(
+    column: $table.unlockedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$UserAchievementsTableOrderingComposer
+    extends Composer<_$AppDatabase, $UserAchievementsTable> {
+  $$UserAchievementsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get achievementKey => $composableBuilder(
+    column: $table.achievementKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get unlockedAt => $composableBuilder(
+    column: $table.unlockedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$UserAchievementsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $UserAchievementsTable> {
+  $$UserAchievementsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get achievementKey => $composableBuilder(
+    column: $table.achievementKey,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get unlockedAt => $composableBuilder(
+    column: $table.unlockedAt,
+    builder: (column) => column,
+  );
+}
+
+class $$UserAchievementsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $UserAchievementsTable,
+          UserAchievement,
+          $$UserAchievementsTableFilterComposer,
+          $$UserAchievementsTableOrderingComposer,
+          $$UserAchievementsTableAnnotationComposer,
+          $$UserAchievementsTableCreateCompanionBuilder,
+          $$UserAchievementsTableUpdateCompanionBuilder,
+          (
+            UserAchievement,
+            BaseReferences<
+              _$AppDatabase,
+              $UserAchievementsTable,
+              UserAchievement
+            >,
+          ),
+          UserAchievement,
+          PrefetchHooks Function()
+        > {
+  $$UserAchievementsTableTableManager(
+    _$AppDatabase db,
+    $UserAchievementsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$UserAchievementsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$UserAchievementsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$UserAchievementsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> achievementKey = const Value.absent(),
+                Value<DateTime> unlockedAt = const Value.absent(),
+              }) => UserAchievementsCompanion(
+                id: id,
+                achievementKey: achievementKey,
+                unlockedAt: unlockedAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String achievementKey,
+                Value<DateTime> unlockedAt = const Value.absent(),
+              }) => UserAchievementsCompanion.insert(
+                id: id,
+                achievementKey: achievementKey,
+                unlockedAt: unlockedAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$UserAchievementsTable, UserAchievement>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $UserAchievementsTable,
+                    UserAchievement
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$UserAchievementsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $UserAchievementsTable,
+      UserAchievement,
+      $$UserAchievementsTableFilterComposer,
+      $$UserAchievementsTableOrderingComposer,
+      $$UserAchievementsTableAnnotationComposer,
+      $$UserAchievementsTableCreateCompanionBuilder,
+      $$UserAchievementsTableUpdateCompanionBuilder,
+      (
+        UserAchievement,
+        BaseReferences<_$AppDatabase, $UserAchievementsTable, UserAchievement>,
+      ),
+      UserAchievement,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -2417,4 +3928,10 @@ class $AppDatabaseManager {
       $$ConsentLogsTableTableManager(_db, _db.consentLogs);
   $$DailyTasksTableTableManager get dailyTasks =>
       $$DailyTasksTableTableManager(_db, _db.dailyTasks);
+  $$XpEventsTableTableManager get xpEvents =>
+      $$XpEventsTableTableManager(_db, _db.xpEvents);
+  $$StreaksTableTableManager get streaks =>
+      $$StreaksTableTableManager(_db, _db.streaks);
+  $$UserAchievementsTableTableManager get userAchievements =>
+      $$UserAchievementsTableTableManager(_db, _db.userAchievements);
 }
