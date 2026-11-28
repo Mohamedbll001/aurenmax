@@ -118,3 +118,29 @@ class UserAchievements extends Table {
   TextColumn get achievementKey => text().unique()();
   DateTimeColumn get unlockedAt => dateTime().withDefault(currentDateAndTime)();
 }
+
+/// One row per glass/drink logged. Daily total = sum for that local day.
+@DataClassName('WaterLog')
+class WaterLogs extends Table {
+  @override
+  String get tableName => 'water_logs';
+
+  IntColumn get id => integer().autoIncrement()();
+  DateTimeColumn get loggedAt => dateTime()();
+  IntColumn get amountMl => integer()();
+}
+
+/// One night per date (the date you WOKE UP, yyyy-MM-dd).
+@DataClassName('SleepLog')
+class SleepLogs extends Table {
+  @override
+  String get tableName => 'sleep_logs';
+
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get date => text().unique()();
+  DateTimeColumn get bedtime => dateTime()();
+  DateTimeColumn get wakeTime => dateTime()();
+
+  /// 1-5, optional.
+  IntColumn get quality => integer().nullable()();
+}

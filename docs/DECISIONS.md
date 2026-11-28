@@ -47,3 +47,12 @@
 - Achievements live in Dart (`achievement_rules.dart`), only `user_achievements` is stored. Keys are never renamed.
 - Table `streaks` uses `kind` as primary key (Blueprint had an id) so upsert is simple. A `habit_id` can be added later with a migration.
 - Schema v3: xp_events, streaks, user_achievements.
+
+## D9: Trackers (M7)
+- Water: one row per drink (`water_logs`), one tap = 250 ml. Daily total = sum of the local day. Undo removes only the latest log of the day.
+- Water goal: default 2000 ml, clamped to 500-5000 ml, stored in `app_settings` (`water_goal_ml`).
+- Sleep: one row per WAKE date (`sleep_logs.date` is unique, saving again replaces it). Duration must be 1-16 h (typo guard). Quality 1-5 is optional.
+- Bedtime/wake are built from two clock times: if bedtime is not before wake, bedtime is the evening before.
+- Weekly bars use calendar dates (`DateTime(y, m, d - i)`), so DST never skips a day. Days without data are 0.
+- No medical claims: no "sleep deficit" or diagnosis wording.
+- Schema v4: water_logs, sleep_logs.

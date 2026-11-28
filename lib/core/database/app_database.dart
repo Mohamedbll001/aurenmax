@@ -5,6 +5,7 @@ import 'daos/daily_tasks_dao.dart';
 import 'daos/gamification_dao.dart';
 import 'daos/profile_dao.dart';
 import 'daos/settings_dao.dart';
+import 'daos/trackers_dao.dart';
 import 'tables.dart';
 
 part 'app_database.g.dart';
@@ -18,14 +19,23 @@ part 'app_database.g.dart';
     XpEvents,
     Streaks,
     UserAchievements,
+    WaterLogs,
+    SleepLogs,
   ],
-  daos: [ProfileDao, SettingsDao, ConsentDao, DailyTasksDao, GamificationDao],
+  daos: [
+    ProfileDao,
+    SettingsDao,
+    ConsentDao,
+    DailyTasksDao,
+    GamificationDao,
+    TrackersDao,
+  ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -40,6 +50,11 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(xpEvents);
         await m.createTable(streaks);
         await m.createTable(userAchievements);
+      }
+      if (from < 4) {
+        // M7: trackers
+        await m.createTable(waterLogs);
+        await m.createTable(sleepLogs);
       }
     },
     beforeOpen: (details) async {

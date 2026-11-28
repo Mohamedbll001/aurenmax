@@ -49,3 +49,9 @@ Privacy-first AI coach using a layered, feature-first architecture.
 - `features/gamification/application`: `GamificationService` (one transaction per completion), `gamification_providers.dart`.
 - `features/gamification/presentation`: `ProgressCard` and the achievements sheet.
 - `core/database/daos/gamification_dao.dart`.
+
+## Trackers (M7)
+- `features/trackers/domain`: `water_logic.dart`, `sleep_logic.dart` (pure Dart).
+- `features/trackers/application`: providers (goal, today, week) and `TrackersActions`.
+- `features/trackers/presentation`: `WaterCard`, `WeeklyBars`. `features/me/presentation/me_screen.dart` has the water goal and sleep entry.
+- `core/database/daos/trackers_dao.dart`.

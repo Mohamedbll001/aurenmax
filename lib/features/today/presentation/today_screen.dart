@@ -8,6 +8,7 @@ import '../../gamification/application/gamification_providers.dart';
 import '../../gamification/domain/achievement_rules.dart';
 import '../../gamification/presentation/gamification_widgets.dart';
 import '../../onboarding/application/onboarding_controller.dart';
+import '../../trackers/presentation/water_card.dart';
 import '../application/today_providers.dart';
 import '../domain/plan_templates.dart';
 
@@ -122,6 +123,8 @@ class _TodayScreenState extends ConsumerState<TodayScreen>
               Text(greeting, style: AppTypography.h1),
               const SizedBox(height: 16),
               const ProgressCard(),
+              const SizedBox(height: 12),
+              const WaterCard(),
               const SizedBox(height: 12),
               _SummaryCard(done: done, total: list.length),
               const SizedBox(height: 16),

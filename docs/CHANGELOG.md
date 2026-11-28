@@ -37,3 +37,9 @@
 - Pure logic with unit tests: streak (missed day, month/year, DST, clock back), levels, achievements.
 - `GamificationService.completeTask` does task + XP + streak + achievements in one transaction.
 - Today: streak flame, XP / level bar, +XP snackbar, achievements sheet.
+
+## M7: Trackers (water, sleep)
+- Schema v4: `water_logs`, `sleep_logs` (migration keeps all data).
+- Today: water card (+250 ml, undo, progress toward the goal).
+- Me: water goal, sleep entry (two time pickers, optional quality), weekly bars drawn with Flutter widgets.
+- Invalid sleep (under 1 h or over 16 h) is rejected and not saved.
