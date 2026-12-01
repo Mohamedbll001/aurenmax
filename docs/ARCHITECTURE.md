@@ -66,3 +66,9 @@ Privacy-first AI coach using a layered, feature-first architecture.
 - `application/coach_controller.dart`: send, stop, retry, clear. A turn counter stops old async work.
 - `presentation/coach_screen.dart`: chat UI. It only depends on `AiProvider`.
 - `core/database/daos/chat_dao.dart`: chat history.
+
+## Localization (M10.5)
+- `lib/l10n/*.arb` are the source of the texts. `flutter gen-l10n` writes `app_localizations*.dart` next to them.
+- `features/localization/domain`: supported languages and storage rules (pure Dart).
+- `application`: `languageChoiceProvider`, `appLocaleProvider`, `resolveAppLocale`.
+- `presentation/language_card.dart`: the picker on the Me screen.

@@ -49,3 +49,9 @@
 - Safety: system prompt rules, plus a crisis phrase check that runs before the model is called.
 - Replies are capped at 400 tokens (stops repetition loops). History limit 12 messages, input limit 1000 characters.
 - Emulator: streaming and saved history checked against a local Ollama.
+
+## M10.5 (part 1): Localization setup
+- `flutter_localizations` and `intl`. ARB files in `lib/l10n` (en, fr, ar, es). The generated code is committed.
+- Language picker on Me: phone language or one of the four. Saved in `app_settings` (key `language`).
+- A phone language we do not support gets English.
+- Next: each screen moves to translated strings, one commit per area.

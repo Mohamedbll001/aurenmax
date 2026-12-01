@@ -74,3 +74,9 @@
 - Dev model is `qwen3:8b`: `gemma4:12b` answers better in several languages but was OOM-killed on this 14 GB laptop next to the emulator. Use `--dart-define=OLLAMA_MODEL=...` to change it.
 - Open: Darija in Latin letters is unreliable with both models. The app is for everyone, so M10.5 adds localization (English, French, Arabic, Spanish) and per-language safety checks.
 - Open: the production AI (on-device or cloud with consent) is decided later, after testing on a real phone.
+
+## D13: Languages (M10.5)
+- English, French, Arabic (right to left) and Spanish. The app is for everyone, not only Morocco. Darija is not a UI language.
+- Translations are written by the assistant. Native speakers must review them before launch, especially consents and safety texts.
+- Arabic uses the phone's system font, because Plus Jakarta Sans has no Arabic letters. Check the look; bundle Noto Sans Arabic (OFL) only if needed.
+- Unsupported phone languages get English, not the first language of the list.
