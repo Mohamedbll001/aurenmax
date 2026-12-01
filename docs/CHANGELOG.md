@@ -42,3 +42,10 @@
 ## M9: AI provider and Ollama
 - `AiProvider` interface with streaming replies and typed failures.
 - Ollama provider for debug builds, unit tests, and `tool/ai_smoke.dart`.
+
+## M10: Coach chat
+- Coach screen: streaming replies, Stop, Retry, delete chat, suggestions, "AI can be wrong" note.
+- Schema v5: `chat_messages` in the encrypted database (migration test from v4).
+- Safety: system prompt rules, plus a crisis phrase check that runs before the model is called.
+- Replies are capped at 400 tokens (stops repetition loops). History limit 12 messages, input limit 1000 characters.
+- Emulator: streaming and saved history checked against a local Ollama.

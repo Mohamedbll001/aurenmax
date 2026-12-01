@@ -67,3 +67,10 @@
 - Debug builds only, local or private addresses only, cloud models refused.
 - Checked in Dart code, without relying on Android cleartext settings.
 - Default model `qwen3:8b` with thinking off (fits the laptop's RAM better than 12B).
+
+## D12: Coach chat (M10)
+- Chat history stays on the phone in the encrypted database. Nothing is sent anywhere except to the AI provider.
+- The crisis check does not depend on the model. It is a safety net, not a full detector.
+- Dev model is `qwen3:8b`: `gemma4:12b` answers better in several languages but was OOM-killed on this 14 GB laptop next to the emulator. Use `--dart-define=OLLAMA_MODEL=...` to change it.
+- Open: Darija in Latin letters is unreliable with both models. The app is for everyone, so M10.5 adds localization (English, French, Arabic, Spanish) and per-language safety checks.
+- Open: the production AI (on-device or cloud with consent) is decided later, after testing on a real phone.

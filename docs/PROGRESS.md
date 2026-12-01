@@ -15,7 +15,7 @@
 
 ## Phase 3: AI core
 - [x] M9: AI provider abstraction + Ollama
-- [ ] M10: Coach chat
+- [x] M10: Coach chat
 - [ ] M11: Coach memory
 - [ ] M12: AI plan generation
 

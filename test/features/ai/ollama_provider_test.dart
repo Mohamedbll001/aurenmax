@@ -64,6 +64,7 @@ void main() {
     await _provider(client).chat(_messages).drain<void>();
     expect(sent!['model'], 'qwen3:8b');
     expect(sent!['think'], false);
+    expect(sent!['options'], {'num_predict': OllamaProvider.maxReplyTokens});
     expect(sent!['messages'], [
       {'role': 'user', 'content': 'hi'},
     ]);

@@ -144,3 +144,17 @@ class SleepLogs extends Table {
   /// 1-5, optional.
   IntColumn get quality => integer().nullable()();
 }
+
+/// Coach conversation. Stays on the device, in the encrypted database.
+@DataClassName('ChatMessage')
+class ChatMessages extends Table {
+  @override
+  String get tableName => 'chat_messages';
+
+  IntColumn get id => integer().autoIncrement()();
+
+  /// 'user' or 'assistant'.
+  TextColumn get role => text()();
+  TextColumn get content => text()();
+  DateTimeColumn get createdAt => dateTime()();
+}

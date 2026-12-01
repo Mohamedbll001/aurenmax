@@ -1,0 +1,94 @@
+import 'package:aurenmax/core/database/app_database.dart';
+import 'package:aurenmax/core/database/database_providers.dart';
+import 'package:aurenmax/features/ai/application/ai_providers.dart';
+import 'package:aurenmax/features/ai/domain/ai_provider.dart';
+import 'package:aurenmax/features/coach/application/coach_controller.dart';
+import 'package:aurenmax/features/coach/domain/coach_rules.dart';
+import 'package:aurenmax/features/onboarding/application/onboarding_controller.dart'
+    show clockProvider;
+import 'package:drift/native.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/fake_ai.dart';
+
+Future<void> _flush() => Future<void>.delayed(const Duration(milliseconds: 50));
+
+void main() {
+  late AppDatabase db;
+  late FakeAi ai;
+  late ProviderContainer container;
+  late CoachController coach;
+
+  setUp(() {
+    db = AppDatabase(NativeDatabase.memory());
+    ai = FakeAi();
+    container = ProviderContainer(
+      overrides: [
+        appDatabaseProvider.overrideWith((ref) async => db),
+        aiProvider.overrideWithValue(ai),
+        clockProvider.overrideWithValue(() => DateTime(2026, 11, 28)),
+      ],
+    );
+    coach = container.read(coachControllerProvider.notifier);
+  });
+  tearDown(() async {
+    container.dispose();
+    await db.close();
+  });
+
+  Future<List<String>> saved() async => [
+    for (final m in await db.chatDao.latest(20)) m.content,
+  ];
+
+  test('saves the question and the streamed reply', () async {
+    await coach.send('hi');
+    ai.reply
+      ..add('Hel')
+      ..add('lo');
+    await _flush();
+    expect(container.read(coachControllerProvider).partial, 'Hello');
+    await ai.reply.close();
+    await _flush();
+    expect(await saved(), ['hi', 'Hello']);
+    expect(container.read(coachControllerProvider).replying, isFalse);
+    expect(ai.calls.single.first.role, AiRole.system);
+  });
+
+  test('a failure can be retried', () async {
+    await coach.send('hi');
+    ai.reply.addError(const AiException(AiFailure.unavailable, 'off'));
+    await _flush();
+    expect(
+      container.read(coachControllerProvider).failure,
+      AiFailure.unavailable,
+    );
+    await coach.retry();
+    ai.reply.add('ok');
+    await ai.reply.close();
+    await _flush();
+    expect(await saved(), ['hi', 'ok']);
+    expect(ai.calls, hasLength(2));
+  });
+
+  test('stop keeps the partial reply', () async {
+    await coach.send('hi');
+    ai.reply.add('Part');
+    await _flush();
+    await coach.stop();
+    expect(await saved(), ['hi', 'Part']);
+    expect(container.read(coachControllerProvider).replying, isFalse);
+  });
+
+  test('a crisis message never reaches the model', () async {
+    await coach.send('I want to die');
+    expect(ai.calls, isEmpty);
+    expect(await saved(), ['I want to die', crisisReply]);
+  });
+
+  test('clear removes everything', () async {
+    await coach.send('hi');
+    await coach.clear();
+    expect(await saved(), isEmpty);
+  });
+}

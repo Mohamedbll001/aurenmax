@@ -60,3 +60,9 @@ Privacy-first AI coach using a layered, feature-first architecture.
 - `features/ai/domain`: `AiProvider`, messages, failures, local-only rules (pure Dart).
 - `features/ai/data/ollama_provider.dart`: `/api/chat` line-delimited streaming.
 - `features/ai/application`: `aiProvider`, configured with `--dart-define`.
+
+## Coach (M10)
+- `features/coach/domain/coach_rules.dart`: prompt, crisis check, limits (pure Dart).
+- `application/coach_controller.dart`: send, stop, retry, clear. A turn counter stops old async work.
+- `presentation/coach_screen.dart`: chat UI. It only depends on `AiProvider`.
+- `core/database/daos/chat_dao.dart`: chat history.

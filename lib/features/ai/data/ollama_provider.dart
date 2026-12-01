@@ -8,6 +8,8 @@ import '../domain/ai_provider.dart';
 /// Development provider: streams replies from Ollama's /api/chat (one JSON
 /// object per line). Pure Dart, so tool/ai_smoke.dart can run it too.
 class OllamaProvider implements AiProvider {
+  static const maxReplyTokens = 400;
+
   final Uri baseUrl;
   final String model;
   final http.Client client;
@@ -35,6 +37,8 @@ class OllamaProvider implements AiProvider {
         'model': model,
         'stream': true,
         'think': false,
+        // Stops a model that gets stuck repeating itself.
+        'options': {'num_predict': maxReplyTokens},
         'messages': [
           for (final m in messages) {'role': m.role.name, 'content': m.content},
         ],
