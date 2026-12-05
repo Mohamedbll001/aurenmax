@@ -7,7 +7,7 @@ Last updated: 2026-12-05
 **Hard rule.** Free MVP: $0 until launch. No Firebase, RevenueCat, cloud or servers (M25-M27 skipped). Play account ($25) only at M30-M31.
 
 ## Current milestone
-M10.5 localization: committed as part 1 (setup + language picker). Completion across all screens is UNVERIFIED. M10.6 Hardening and M11 Coach memory are proposed, not started.
+M10.5 localization is INCOMPLETE (verified): only the language picker exists. M10.5b (finish), M10.6 Hardening and M11 Coach memory are proposed, not started.
 
 ## Completed work
 - M0-M7: setup, dark theme, navigation (5 tabs), bundled fonts, encrypted Drift DB, onboarding + 18+ age gate + consent log, Today plan, streaks/XP/levels/achievements, water and sleep trackers (schema v4).
@@ -82,5 +82,15 @@ Age gate with full date, key-loss recovery screen, wrong-key/missing-key tests, 
 - Out of scope: embeddings, cloud sync, auto-extraction.
 Owner decisions needed: (1) approve manual-only v1; (2) allow user-typed health items.
 
+### Verification results (Claude, read-only checks)
+- Localization: each .arb file (en, fr, ar, es) has only 3 keys. About 41 hardcoded `Text('...')` remain in 10 files (me_screen 10, reminders_card 7, coach_screen 7, water_card 4, today_screen 3, onboarding_screen 3, others 1-2), plus snackbars and dialogs. PROGRESS.md was wrong to mark M10.5 done.
+- Age gate confirmed weak: `isAdult` is `now.year - birthYear >= minimumAge`, so some 17-year-olds pass.
+- No logging of keys, PRAGMA or passwords found in lib/.
+- Tests unchanged: analyze clean, 134 tests passed.
+
+### Proposed M10.5b Finish localization (not started)
+All user-visible strings into the .arb files (en template, then fr/ar/es), replace hardcoded texts with AppLocalizations, include snackbars, dialogs, reminder notification texts and safety texts. Tests: every locale has the same keys, no hardcoded `Text('...')` left (a grep-based test), RTL layout and overflow checks for Arabic, language choice persists. Native-speaker review stays a pre-launch task.
+Proposed order: M10.5b, then M10.6, then M11, so that new screens use localized strings from the start.
+
 ## Next approved task
-None approved by the owner yet. Proposed order: verify M10.5, then M10.6 Hardening, then M11. Do not start any of them before approval.
+None approved by the owner yet. Proposed order: M10.5b (finish localization), M10.6 (hardening), M11 (coach memory). Do not start any of them before approval.

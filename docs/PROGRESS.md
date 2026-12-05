@@ -16,7 +16,7 @@
 ## Phase 3: AI core
 - [x] M9: AI provider abstraction + Ollama
 - [x] M10: Coach chat
-- [ ] M10.5: Localization (part 1 done; all screens unverified)
+- [ ] M10.5: Localization (picker only; screens not translated, see HANDOFF)
 - [ ] M11: Coach memory
 - [ ] M12: AI plan generation
 
