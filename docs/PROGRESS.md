@@ -19,7 +19,7 @@
 - [x] M10.5 and M10.5b: English, French, Arabic and Spanish localization
 - [x] M10.6: Security hardening
 - [x] M11: Coach memory
-- [ ] M12: AI plan generation
+- [x] M12: Schema-validated AI daily plans with offline fallback
 
 ## Phase 4: Face scan
 - [ ] M13: Camera and quality check

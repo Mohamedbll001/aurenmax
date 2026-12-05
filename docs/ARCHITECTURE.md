@@ -76,6 +76,12 @@ Privacy-first AI coach using a layered, feature-first architecture.
 - The editor under Me supports manual goals, routines and preferences. A memory starts local-only and may be enabled for AI per item.
 - The coach loads enabled memories for each request. It sends up to ten entries as one JSON data message of at most 800 characters, separate from the system rules. The app does not add this context message to chat history.
 
+## AI plan generation (M12)
+
+- `today/domain/plan_generator.dart` keeps deterministic template selection and defines `PlanGenerator`. `plan_schema.dart` validates the model's task-key selection against the eligible catalog. The only output is three to five unique existing keys with water included.
+- `today/data/ai_plan_generator.dart` sends goals, date and approved bounded memory to the development AI provider. It requests schema-constrained JSON, validates the response independently, retries invalid output once, and falls back to the rule-based plan on failure. [Ollama structured outputs](https://docs.ollama.com/capabilities/structured-outputs)
+- The Today stream checks the encrypted database first, cancels work on disposal, and uses the existing atomic create-if-missing DAO. The database row identities and gamification rules remain compatible with earlier plans.
+
 ## Localization (M10.5)
 - `lib/l10n/*.arb` are the source of the texts. `flutter gen-l10n` writes `app_localizations*.dart` next to them.
 - `features/localization/domain`: supported languages and storage rules (pure Dart).

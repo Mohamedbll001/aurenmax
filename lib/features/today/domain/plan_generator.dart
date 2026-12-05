@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'plan_templates.dart';
 
 const int minPlanSize = 3;
@@ -5,6 +7,31 @@ const int maxPlanSize = 5;
 
 /// Used when the user picked no goals.
 const List<String> defaultGoals = ['skin', 'fitness', 'sleep'];
+
+abstract interface class PlanGenerator {
+  Future<List<String>> generate({
+    required List<String> goals,
+    required DateTime date,
+    required PlanCancellation cancellation,
+    String? memoryContext,
+  });
+}
+
+class PlanCancellation {
+  final _signal = Completer<void>();
+
+  bool get isCancelled => _signal.isCompleted;
+  Future<void> get whenCancelled => _signal.future;
+
+  void cancel() {
+    if (!_signal.isCompleted) _signal.complete();
+  }
+}
+
+List<String> effectivePlanGoals(List<String> goals) {
+  final selected = planTemplatesByGoal.keys.where(goals.contains).toList();
+  return selected.isEmpty ? defaultGoals : selected;
+}
 
 /// Day number inside the year (Jan 1 = 0). Uses UTC to ignore DST.
 int dayOfYear(DateTime d) => DateTime.utc(
@@ -19,11 +46,7 @@ List<PlanTemplate> buildPlan({
   required List<String> goals,
   required DateTime date,
 }) {
-  final selected = [
-    for (final g in planTemplatesByGoal.keys)
-      if (goals.contains(g)) g,
-  ];
-  final chosen = selected.isEmpty ? defaultGoals : selected;
+  final chosen = effectivePlanGoals(goals);
 
   final day = dayOfYear(date);
   final start = day % chosen.length;

@@ -71,3 +71,8 @@
 
 - Added a localized memory editor under Me with manual add, edit, per-entry AI opt-in, and confirmed individual and bulk deletion.
 - Added the encrypted v5-to-v6 migration and bounded coach context. Tests cover migration, concurrent limits, disabled memories, quoting, and vault reset.
+
+## M12 — AI plan generation
+
+- The development AI can choose a missing day's tasks from the existing catalog using goals and enabled memories. Plans use schema-constrained output with local validation, one retry for invalid output and deterministic offline fallback.
+- Added deadlines and transport cancellation. Existing plans, localization and task rewards continue to use the stable stored task keys.

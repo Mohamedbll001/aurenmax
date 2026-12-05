@@ -31,26 +31,56 @@ class OllamaProvider implements AiProvider {
   String get name => 'Ollama ($model)';
 
   @override
-  Stream<String> chat(List<AiMessage> messages) async* {
+  Stream<String> chat(
+    List<AiMessage> messages, {
+    Map<String, Object>? jsonSchema,
+  }) => Stream.multi((out) {
+    final abort = Completer<void>();
+    final subscription = _chat(
+      messages,
+      jsonSchema,
+      abort.future,
+    ).listen(out.addSync, onError: out.addErrorSync, onDone: out.closeSync);
+    out.onPause = subscription.pause;
+    out.onResume = subscription.resume;
+    out.onCancel = () {
+      final stopped = subscription.cancel();
+      if (!abort.isCompleted) abort.complete();
+      return stopped;
+    };
+  });
+
+  Stream<String> _chat(
+    List<AiMessage> messages,
+    Map<String, Object>? jsonSchema,
+    Future<void> abort,
+  ) async* {
     if (ollamaConfigProblem(baseUrl, model) != null) {
       throw const AiException(
         AiFailure.unavailable,
         'invalid development configuration',
       );
     }
-    final request = http.Request('POST', baseUrl.resolve('/api/chat'))
-      ..followRedirects = false
-      ..headers['content-type'] = 'application/json'
-      ..body = jsonEncode({
-        'model': model,
-        'stream': true,
-        'think': false,
-        // Stops a model that gets stuck repeating itself.
-        'options': {'num_predict': maxReplyTokens},
-        'messages': [
-          for (final m in messages) {'role': m.role.name, 'content': m.content},
-        ],
-      });
+    final request =
+        http.AbortableRequest(
+            'POST',
+            baseUrl.resolve('/api/chat'),
+            abortTrigger: abort,
+          )
+          ..followRedirects = false
+          ..headers['content-type'] = 'application/json'
+          ..body = jsonEncode({
+            'model': model,
+            'stream': true,
+            'think': false,
+            'format': ?jsonSchema,
+            // Stops a model that gets stuck repeating itself.
+            'options': {'num_predict': maxReplyTokens},
+            'messages': [
+              for (final m in messages)
+                {'role': m.role.name, 'content': m.content},
+            ],
+          });
 
     try {
       final response = await client.send(request).timeout(firstResponseTimeout);
@@ -74,6 +104,8 @@ class OllamaProvider implements AiProvider {
         if (chunk.done) return;
       }
       throw const AiException(AiFailure.badResponse, 'reply ended early');
+    } on http.RequestAbortedException {
+      return;
     } on TimeoutException {
       throw const AiException(AiFailure.timeout, 'no answer in time');
     } on http.ClientException {

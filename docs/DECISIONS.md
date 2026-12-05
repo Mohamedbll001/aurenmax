@@ -94,3 +94,9 @@
 - Memories are capped at 30 entries of 200 Unicode code points each. They start disabled for AI and can be enabled only by the user. The editor asks users to keep health details out of memory and rejects recognized sensitive content. Text matching has limited coverage.
 - The app sends only enabled entries, up to ten and 800 serialized characters. JSON quoting and a user-role message keep the memory separate from system instructions. The model may still misinterpret text, so coach safety checks continue to apply.
 - The existing M10 chat database already used schema v5. M11 migrates v5 to v6.
+
+## D16 — Catalog-based AI plan selection (M12)
+
+- The model selects existing catalog keys for a missing day. The app validates count, uniqueness, water, and eligibility. Display strings come from the ARBs, and reward identity uses the existing date and key.
+- The request contains the date, goal keys and enabled memories within the existing bound. A silent request has a 12-second deadline. Invalid structured output gets one retry. An unavailable provider, timeout, or exhausted retry uses the deterministic plan.
+- In-flight work is cancelled when the Today provider is disposed. Ollama receives transport cancellation. A completed daily plan stays fixed for the day.

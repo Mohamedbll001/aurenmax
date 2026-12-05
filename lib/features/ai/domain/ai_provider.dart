@@ -28,7 +28,10 @@ abstract class AiProvider {
   String get name;
 
   /// Streams the reply in pieces. Errors arrive as [AiException].
-  Stream<String> chat(List<AiMessage> messages);
+  Stream<String> chat(
+    List<AiMessage> messages, {
+    Map<String, Object>? jsonSchema,
+  });
 }
 
 /// Used when no model can be reached in this build.
@@ -41,6 +44,8 @@ class UnavailableAiProvider implements AiProvider {
   String get name => 'Unavailable';
 
   @override
-  Stream<String> chat(List<AiMessage> messages) =>
-      Stream.error(AiException(AiFailure.unavailable, reason));
+  Stream<String> chat(
+    List<AiMessage> messages, {
+    Map<String, Object>? jsonSchema,
+  }) => Stream.error(AiException(AiFailure.unavailable, reason));
 }

@@ -115,4 +115,28 @@ void main() {
       _fails(AiFailure.unavailable),
     );
   });
+
+  test(
+    'sends a JSON schema and aborts a cancelled transport request',
+    () async {
+      const schema = {'type': 'object'};
+      final started = Completer<void>();
+      final aborted = Completer<void>();
+      final client = MockClient.streaming((request, body) async {
+        final options =
+            jsonDecode(await body.bytesToString()) as Map<String, dynamic>;
+        expect(options['format'], schema);
+        started.complete();
+        await (request as http.AbortableRequest).abortTrigger;
+        aborted.complete();
+        throw http.RequestAbortedException();
+      });
+      final subscription = _provider(client)
+          .chat(_messages, jsonSchema: schema)
+          .listen((_) {});
+      await started.future;
+      await subscription.cancel().timeout(const Duration(seconds: 1));
+      await aborted.future.timeout(const Duration(seconds: 1));
+    },
+  );
 }

@@ -7,20 +7,21 @@ Last updated: 2026-12-05
 **Hard rule.** Free MVP: $0 until launch. No Firebase, RevenueCat, cloud or servers (M25-M27 skipped). Play account ($25) only at M30-M31.
 
 ## Current milestone
-M10.5b, M10.6 and M11 are complete on `sprint/ai-core`. M12 plan generation is next. [Batch 0 audit](AUDIT_M10_5b.md)
+M10.5b, M10.6, M11 and M12 are complete on `sprint/ai-core`. Review the sprint and device checklist before authorizing M13. [Sprint report](SPRINT_REPORT.md)
 
 ## Completed work
 - M0-M7: setup, dark theme, navigation (5 tabs), bundled fonts, encrypted Drift DB, onboarding + 18+ age gate + consent log, Today plan, streaks/XP/levels/achievements, water and sleep trackers (schema v4).
 - M8: local reminders (max 2/day, quiet hours, inexact alarms, permission primer). Emulator-tested only.
 - M9: AI provider abstraction + Ollama (dev AI on the PC).
 - M10: coach chat with encrypted history and safety rules.
+- M12: schema-validated daily task selection from the shipped catalog, with deterministic offline fallback.
 - M11: encrypted manual memories under Me, with per-entry opt-in and bounded model context.
 - M10.6: full-date adult gate, legacy age recheck, confirmed vault reset, debug loopback Ollama and deterministic multilingual coach safety.
 - M10.5 and M10.5b: localized UI, consent, reminder notifications and deterministic crisis copy for en, fr, ar and es. Arabic direction, localized year input and locale persistence are covered by tests.
 - Design mockups (Home, Scan, Results, Coach) exist as a Claude artifact.
 
 ## Remaining tasks
-1. M12 AI plan generation.
+1. Sprint review and physical Android tests for vault recovery, reminders and USB Ollama.
 2. Face scan (M13-M17), progress and skin (M18-M21), wellbeing guardrails (M22), nutrition/workouts/body (M23-M24).
 3. Before launch: native-speaker review of translations (consents and safety texts first); decide the production AI path after real-phone tests.
 4. M29 polish and accessibility, M30 store assets and legal, M31 closed testing, M32 production.
@@ -48,8 +49,8 @@ M10.5b, M10.6 and M11 are complete on `sprint/ai-core`. M12 plan generation is n
 
 ## Latest test results
 - `flutter analyze --no-pub` passed with no issues.
-- `flutter test --no-pub --reporter expanded` passed all 160 tests for M11, including the v5-to-v6 migration, memory limits, editor, serialized context and vault reset.
-- The previous `flutter build apk --debug` passed. The sprint includes a fresh build after M12.
+- `flutter test --no-pub --reporter expanded` passed 167 tests at the end of M12.
+- `flutter build apk --debug --no-pub` produced `build/app/outputs/flutter-apk/app-debug.apk`. The packaged manifest and backup rules were inspected.
 
 ## Questions for ChatGPT
 1. DB encryption design (Keystore key, hex PRAGMA key, no backup): any gaps?
@@ -100,4 +101,4 @@ Memory is manual and encrypted in schema v6. Use Me → Coach memory to add, edi
 
 ## Next sprint milestone
 
-M12 adds validated AI selection from the existing localized task catalog and keeps deterministic daily templates as the fallback.
+M13 camera guidance and quality checks are proposed after owner approval and sprint review.
