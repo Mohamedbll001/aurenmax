@@ -1,0 +1,102 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:aurenmax/core/database/database_key_store.dart';
+import 'package:aurenmax/core/database/encrypted_database_store.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+const _keyName = 'aurenmax_db_key_v1';
+const _marker = 'synthetic-private-database-content-7f84';
+
+void main() {
+  late Directory dir;
+  late File file;
+  late EncryptedDatabaseStore store;
+
+  setUp(() async {
+    dir = await Directory.systemTemp.createTemp('aurenmax-encrypted-');
+    file = File('${dir.path}/aurenmax.sqlite');
+    FlutterSecureStorage.setMockInitialValues({});
+    store = EncryptedDatabaseStore(
+      DatabaseKeyStore(),
+      locate: () async => file,
+      tempPath: dir.path,
+    );
+  });
+  tearDown(() => dir.delete(recursive: true));
+
+  test(
+    'missing and incorrect keys preserve the original encrypted database',
+    () async {
+      final original = await store.open();
+      await original.settingsDao.setValue('probe', _marker);
+      await store.close(original);
+      final key = (await const FlutterSecureStorage().read(key: _keyName))!;
+      final bytes = await file.readAsBytes();
+
+      FlutterSecureStorage.setMockInitialValues({});
+      await expectLater(store.open(), throwsA(isA<DatabaseKeyUnavailable>()));
+      expect(await const FlutterSecureStorage().read(key: _keyName), isNull);
+      expect(await file.readAsBytes(), bytes);
+
+      FlutterSecureStorage.setMockInitialValues({_keyName: 'a' * 64});
+      await expectLater(store.open(), throwsException);
+      expect(await file.readAsBytes(), bytes);
+
+      FlutterSecureStorage.setMockInitialValues({_keyName: key});
+      final reopened = await store.open();
+      addTearDown(() => store.close(reopened));
+      expect(await reopened.settingsDao.getValue('probe'), _marker);
+    },
+  );
+
+  test('file, rollback journal and WAL omit plaintext data', () async {
+    final db = await store.open();
+    addTearDown(() => store.close(db));
+    await db.customSelect('PRAGMA journal_mode=DELETE').get();
+    await db.settingsDao.setValue('probe', _marker);
+    Future<void> expectOpaque(File data) async {
+      expect(await data.exists(), isTrue);
+      final bytes = await data.readAsBytes();
+      expect(bytes.length, greaterThan(32));
+      expect(latin1.decode(bytes), isNot(contains(_marker)));
+    }
+
+    await expectOpaque(file);
+    expect(
+      latin1.decode(await file.readAsBytes()),
+      isNot(startsWith('SQLite format 3')),
+    );
+
+    await db.transaction(() async {
+      await db.settingsDao.setValue('probe', 'replacement');
+      await expectOpaque(File('${file.path}-journal'));
+    });
+
+    await db.customSelect('PRAGMA journal_mode=WAL').get();
+    await db.settingsDao.setValue('probe', _marker);
+    await expectOpaque(File('${file.path}-wal'));
+    expect(await db.settingsDao.getValue('probe'), _marker);
+  });
+
+  test(
+    'confirmed recovery removes the unusable vault and creates a fresh key',
+    () async {
+      final db = await store.open();
+      await db.settingsDao.setValue('probe', _marker);
+      await store.close(db);
+      final oldKey = await const FlutterSecureStorage().read(key: _keyName);
+      FlutterSecureStorage.setMockInitialValues({});
+      await store.reset();
+      expect(await file.exists(), isFalse);
+      final fresh = await store.open();
+      addTearDown(() => store.close(fresh));
+      expect(await fresh.settingsDao.getValue('probe'), isNull);
+      expect(
+        await const FlutterSecureStorage().read(key: _keyName),
+        isNot(oldKey),
+      );
+    },
+  );
+}

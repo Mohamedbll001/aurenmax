@@ -7,13 +7,14 @@ Last updated: 2026-12-05
 **Hard rule.** Free MVP: $0 until launch. No Firebase, RevenueCat, cloud or servers (M25-M27 skipped). Play account ($25) only at M30-M31.
 
 ## Current milestone
-M10.5b is complete on `sprint/ai-core`. M10.6 security hardening is next in the authorized sprint. [Batch 0 audit](AUDIT_M10_5b.md)
+M10.5b and M10.6 are complete on `sprint/ai-core`. M11 coach memory is next in the authorized sprint. [Batch 0 audit](AUDIT_M10_5b.md)
 
 ## Completed work
 - M0-M7: setup, dark theme, navigation (5 tabs), bundled fonts, encrypted Drift DB, onboarding + 18+ age gate + consent log, Today plan, streaks/XP/levels/achievements, water and sleep trackers (schema v4).
 - M8: local reminders (max 2/day, quiet hours, inexact alarms, permission primer). Emulator-tested only.
 - M9: AI provider abstraction + Ollama (dev AI on the PC).
 - M10: coach chat with encrypted history and safety rules.
+- M10.6: full-date adult gate, legacy age recheck, confirmed vault reset, debug loopback Ollama and deterministic multilingual coach safety.
 - M10.5 and M10.5b: localized UI, consent, reminder notifications and deterministic crisis copy for en, fr, ar and es. Arabic direction, localized year input and locale persistence are covered by tests.
 - Design mockups (Home, Scan, Results, Coach) exist as a Claude artifact.
 
@@ -30,14 +31,14 @@ M10.5b is complete on `sprint/ai-core`. M10.6 security hardening is next in the 
 - Reminders: inexact alarms, max 2/day, quiet hours 22:00-08:00, all OFF by default.
 - compileSdk 37 (needed by flutter_local_notifications 23).
 - Reminders can arrive up to ~1 h late (inexact): times less than 60 min before quiet hours are rejected; wind down defaults to 21:00.
-- AI: provider interface. Ollama is dev-only (debug builds, local/private addresses only, cloud models refused). Default model `qwen3:8b`, thinking off. Production AI is undecided.
+- AI: provider interface. Ollama is dev-only (debug builds, USB loopback or emulator host alias only, cloud models refused). Default model `qwen3:8b`, thinking off. Production AI is undecided.
 - Coach chat: history encrypted on the phone. The crisis check does not depend on the model (a safety net, not a full detector).
 - Languages: en, fr, ar (RTL), es. Darija is not a UI language. Unsupported phone language falls back to English. Arabic uses the system font.
 - Full list: `docs/DECISIONS.md` (D1-D13).
 
 ## Known bugs
 - Android emulator (Pixel_7, API 35 `sdk gphone16k`) often turns off or loses connection: start with `flutter emulators --launch Pixel_7 --cold`.
-- Notifications and coach-over-LAN not tested on a real phone (phone is at home).
+- Notifications and USB Ollama remain to be tested on a physical phone.
 - Harmless warning in builds: "SDK XML version 4" (Android tools versions).
 - Darija in Latin letters is unreliable with the local models (qwen3:8b, gemma4:12b).
 - gemma4:12b is OOM-killed on the 14 GB dev laptop next to the emulator.
@@ -46,7 +47,7 @@ M10.5b is complete on `sprint/ai-core`. M10.6 security hardening is next in the 
 
 ## Latest test results
 - `flutter analyze --no-pub` passed with no issues.
-- `flutter test --no-pub --reporter expanded` passed all 143 tests for M10.5b.
+- `flutter test --no-pub --reporter expanded` passed all 153 tests for M10.6, including missing key, incorrect key, encrypted WAL and rollback journal, and confirmed reset.
 - The previous `flutter build apk --debug` passed. The sprint includes a fresh build after M12.
 
 ## Questions for ChatGPT
@@ -69,8 +70,16 @@ Accepted:
 6. Localization: ChatGPT is right. CHANGELOG says "part 1" while PROGRESS said done (Claude marked it from the commit message). Status is UNVERIFIED until every screen is checked in en/fr/ar/es (RTL, overflow, persistence, safety phrases).
 Disagreements: none material. Only ordering: age-gate and key-loss fixes go before M11, because M11 stores more user data.
 
-### Proposed M10.6 Hardening (small, not started)
-Age gate with full date, key-loss recovery screen, wrong-key/missing-key tests, WAL/journal check, key-logging grep, Ollama via adb reverse. Report button and multilingual output filter go to M22 but before any release.
+### M10.6 Android device verification
+
+Keep Ollama listening on the development computer's loopback address. Use a local model and connect an authorized Android device by USB.
+
+```bash
+adb reverse tcp:11434 tcp:11434
+flutter run --debug --dart-define=OLLAMA_URL=http://127.0.0.1:11434
+```
+
+On the emulator use the default host alias. On a disposable install, verify recovery confirmation and the age recheck, then verify reminder delivery in each locale. Use the device's backup and transfer test workflow to verify nothing is restored.
 
 ### Proposed M11 Coach memory (not started)
 - Local, encrypted (same DB), editable, deletable. Schema v5: `coach_memories(id, category, text, enabled, created_at, updated_at)`. Max 30 items, 200 chars each. Hard delete.
@@ -96,4 +105,4 @@ Owner decisions needed: (1) approve manual-only v1; (2) allow user-typed health 
 
 ## Next sprint milestone
 
-M10.6 checks full-date adult eligibility, adds confirmed recovery for unusable encrypted storage, restricts Ollama to USB reverse or emulator loopback, and strengthens deterministic coach safety. M11 and M12 follow after M10.6 verification.
+M11 adds manual, encrypted coach memory and context limits. M12 follows after verification.

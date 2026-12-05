@@ -15,13 +15,13 @@ enum AiFailure { unavailable, modelMissing, timeout, badResponse }
 class AiException implements Exception {
   final AiFailure failure;
 
-  /// For logs only, never shown to the user as is.
+  /// Diagnostic context for the provider. Presentation uses [failure].
   final String detail;
 
   const AiException(this.failure, this.detail);
 
   @override
-  String toString() => 'AiException(${failure.name}: $detail)';
+  String toString() => 'AiException(${failure.name})';
 }
 
 abstract class AiProvider {

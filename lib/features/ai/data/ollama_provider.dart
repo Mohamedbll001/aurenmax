@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../domain/ai_provider.dart';
+import '../domain/ollama_rules.dart';
 
 /// Development provider: streams replies from Ollama's /api/chat (one JSON
 /// object per line). Pure Dart, so tool/ai_smoke.dart can run it too.
@@ -31,7 +32,14 @@ class OllamaProvider implements AiProvider {
 
   @override
   Stream<String> chat(List<AiMessage> messages) async* {
+    if (ollamaConfigProblem(baseUrl, model) != null) {
+      throw const AiException(
+        AiFailure.unavailable,
+        'invalid development configuration',
+      );
+    }
     final request = http.Request('POST', baseUrl.resolve('/api/chat'))
+      ..followRedirects = false
       ..headers['content-type'] = 'application/json'
       ..body = jsonEncode({
         'model': model,
@@ -47,12 +55,12 @@ class OllamaProvider implements AiProvider {
     try {
       final response = await client.send(request).timeout(firstResponseTimeout);
       if (response.statusCode != 200) {
-        final body = await response.stream.bytesToString().timeout(idleTimeout);
+        await response.stream.drain<void>().timeout(idleTimeout);
         throw AiException(
           response.statusCode == 404
               ? AiFailure.modelMissing
               : AiFailure.badResponse,
-          'HTTP ${response.statusCode}: $body',
+          'HTTP ${response.statusCode}',
         );
       }
 
@@ -68,10 +76,10 @@ class OllamaProvider implements AiProvider {
       throw const AiException(AiFailure.badResponse, 'reply ended early');
     } on TimeoutException {
       throw const AiException(AiFailure.timeout, 'no answer in time');
-    } on http.ClientException catch (e) {
-      throw AiException(AiFailure.unavailable, e.message);
-    } on FormatException catch (e) {
-      throw AiException(AiFailure.badResponse, e.message);
+    } on http.ClientException {
+      throw const AiException(AiFailure.unavailable, 'connection failed');
+    } on FormatException {
+      throw const AiException(AiFailure.badResponse, 'invalid response format');
     }
   }
 
@@ -80,8 +88,9 @@ class OllamaProvider implements AiProvider {
     if (json is! Map<String, dynamic>) {
       throw const FormatException('not a JSON object');
     }
-    final error = json['error'];
-    if (error != null) throw AiException(AiFailure.badResponse, '$error');
+    if (json['error'] != null) {
+      throw const AiException(AiFailure.badResponse, 'model returned an error');
+    }
     final message = json['message'];
     final content = message is Map ? message['content'] : null;
     return (text: content is String ? content : '', done: json['done'] == true);

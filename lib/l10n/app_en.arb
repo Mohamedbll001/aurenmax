@@ -156,17 +156,7 @@
   "welcome": "Welcome to AurenMax",
   "welcomeBody": "Your private self-improvement coach. Your data stays on your phone, encrypted. For adults (18+) only.",
   "getStarted": "Get started",
-  "birthYearTitle": "What year were you born?",
-  "birthYearBody": "We only keep the year, never your full birth date. AurenMax is for people 18 and older.",
   "birthYear": "Birth year",
-  "invalidYear": "Enter a valid year, like {example}.",
-  "@invalidYear": {
-    "placeholders": {
-      "example": {
-        "type": "String"
-      }
-    }
-  },
   "consentTitle": "Before we start",
   "consentInstructions": "Please read and accept all three.",
   "consentPrivacy": "My stored data stays encrypted on this phone. In a development build, coach messages can be sent to a developer’s local AI model.",
@@ -185,7 +175,6 @@
   "confidence": "Confidence",
   "adultsOnly": "AurenMax is 18+ only",
   "underAgeBody": "You must be 18 or older to use this app. Nothing was saved.",
-  "retryBirthYear": "Entered the wrong year?",
   "coachSleepPrompt": "How can I sleep better?",
   "coachWaterPrompt": "Help me drink more water",
   "coachMorningPrompt": "A simple morning routine",
@@ -337,5 +326,22 @@
   "previewComponents": "Components",
   "previewCard": "Card Component",
   "previewCorners": "Using surface color and 24px corners.",
-  "previewAction": "Primary Action Button"
+  "previewAction": "Primary Action Button",
+  "birthDateTitle": "What is your date of birth?",
+  "birthDateBody": "AurenMax is for people 18 and older. We check your full date and store only the year and your adult confirmation.",
+  "birthDateRecheck": "Confirm your date of birth to continue using your existing profile.",
+  "birthMonth": "Month",
+  "birthDay": "Day",
+  "invalidBirthDate": "Enter a valid birth date.",
+  "retryBirthDate": "Entered the wrong date?",
+  "resetData": "Erase local data",
+  "resetTitle": "Permanently erase local data?",
+  "resetBody": "This erases your profile, plans, chat, trackers and settings on this phone. You will start over. This cannot be undone.",
+  "resetFailed": "The reset could not finish. Try again.",
+  "coachAdultOnly": "AurenMax is for adults. You can talk with a trusted adult if you need support.",
+  "coachRestrictive": "I can help with everyday habits. For worries about food, weight or exercise, a qualified professional can offer support tailored to you.",
+  "coachAppearance": "I can help you build a routine that feels manageable. If how you feel about your appearance is weighing on you, consider talking with someone you trust.",
+  "coachMedical": "A healthcare professional can help you assess symptoms or decide on treatment.",
+  "coachRanking": "I can suggest a grooming or confidence habit. Your appearance doesn’t need a score.",
+  "coachSafetyFallback": "I can help with everyday routines and habits. What would you like to work on?"
 }

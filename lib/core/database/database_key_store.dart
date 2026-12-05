@@ -12,9 +12,13 @@ class DatabaseKeyStore {
   final FlutterSecureStorage _storage;
 
   /// Returns a 64-character hex key (256 bits). Creates it on first call.
-  Future<String> getOrCreateKey() async {
+  Future<String> getOrCreateKey({required bool databaseExists}) async {
     final existing = await _storage.read(key: _keyName);
-    if (existing != null) return existing;
+    if (existing != null) {
+      if (!isDatabaseKey(existing)) throw const DatabaseKeyUnavailable();
+      return existing;
+    }
+    if (databaseExists) throw const DatabaseKeyUnavailable();
 
     final random = Random.secure();
     final bytes = List<int>.generate(32, (_) => random.nextInt(256));
@@ -22,4 +26,12 @@ class DatabaseKeyStore {
     await _storage.write(key: _keyName, value: key);
     return key;
   }
+
+  Future<void> deleteKey() => _storage.delete(key: _keyName);
+}
+
+bool isDatabaseKey(String key) => RegExp(r'^[0-9a-fA-F]{64}$').hasMatch(key);
+
+class DatabaseKeyUnavailable implements Exception {
+  const DatabaseKeyUnavailable();
 }

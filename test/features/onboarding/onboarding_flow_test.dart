@@ -9,8 +9,11 @@ Future<void> _goToAgePage(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
-Future<void> _enterYear(WidgetTester tester, String year) async {
-  await tester.enterText(find.byType(TextField), year);
+Future<void> _enterDate(WidgetTester tester, String year) async {
+  final fields = find.byType(TextField);
+  await tester.enterText(fields.at(0), year);
+  await tester.enterText(fields.at(1), '١٢');
+  await tester.enterText(fields.at(2), '٠١');
   await tester.pumpAndSettle();
   await tester.tap(find.text('Continue'));
   await tester.pumpAndSettle();
@@ -23,7 +26,7 @@ void main() {
     final AppDatabase db = await pumpAurenMax(tester);
 
     await _goToAgePage(tester);
-    await _enterYear(tester, '2012');
+    await _enterDate(tester, '٢٠٠٨');
 
     expect(find.text('AurenMax is 18+ only'), findsOneWidget);
     expect(await tester.runAsync(() => db.consentDao.all()), isEmpty);
@@ -36,7 +39,7 @@ void main() {
     final AppDatabase db = await pumpAurenMax(tester);
 
     await _goToAgePage(tester);
-    await _enterYear(tester, '1995');
+    await _enterDate(tester, '1995');
 
     // Consent page: accept all three.
     for (var i = 0; i < 3; i++) {

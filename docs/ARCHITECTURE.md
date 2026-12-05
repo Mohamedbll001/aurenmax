@@ -16,6 +16,7 @@ Privacy-first AI coach using a layered, feature-first architecture.
 ## Data Privacy
 - **Encrypted Vault**: Photos and the database are encrypted at rest.
 - **Local-First**: The device is the source of truth; cloud sync is opt-in only.
+- M10.6 opens the encrypted database before returning it to callers. `EncryptedDatabaseStore` handles key availability, file authentication and the confirmed reset of the database, SQLite sidecars and key. The gate cancels reminders as part of reset. Android excludes app data from backup and device transfers. [Android backup rules](https://developer.android.com/identity/data/autobackup)
 
 ## Onboarding (M4)
 - `features/onboarding/domain`: `age_gate.dart` (pure functions), `onboarding_constants.dart` (consent types, goals, policy version).
@@ -23,6 +24,7 @@ Privacy-first AI coach using a layered, feature-first architecture.
 - `features/onboarding/presentation`: `OnboardingScreen` (4 steps with AnimatedSwitcher, plus the 18+ blocked view).
 - `app/router.dart`: `routerProvider` with `redirect` driven by `onboardingDoneProvider`, `refreshListenable` updated when it changes.
 - `app/app.dart`: waits for `onboardingDoneProvider` before building the router.
+- M10.6 checks the full birth date in memory and stores the birth year and adult confirmation. Legacy profiles in a borderline year or with missing age data enter an age recheck and keep their existing data.
 - Tests use `test/helpers/pump_app.dart` (in-memory DB + fixed clock).
 
 ## Today (M5)
@@ -66,6 +68,7 @@ Privacy-first AI coach using a layered, feature-first architecture.
 - `application/coach_controller.dart`: send, stop, retry, clear. A turn counter stops old async work.
 - `presentation/coach_screen.dart`: chat UI. It only depends on `AiProvider`.
 - `core/database/daos/chat_dao.dart`: chat history.
+- M10.6 uses deterministic localized replies for matched safety concerns and examines model output before publishing each accumulated update. Recognized sensitive user turns are omitted from later model context.
 
 ## Localization (M10.5)
 - `lib/l10n/*.arb` are the source of the texts. `flutter gen-l10n` writes `app_localizations*.dart` next to them.

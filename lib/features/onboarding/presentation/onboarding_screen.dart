@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_typography.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../localization/application/localized_numbers.dart';
 import '../application/onboarding_controller.dart';
-import '../domain/age_gate.dart';
+import '../application/onboarding_done_provider.dart';
 import '../domain/onboarding_constants.dart';
+import 'birth_date_page.dart';
+import 'onboarding_page_layout.dart';
 
 const int _stepCount = 4;
 
@@ -25,15 +25,15 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   void _go(int step) => setState(() => _step = step);
 
-  Widget _page() {
+  Widget _page(bool recheck) {
+    if (recheck) {
+      return BirthDatePage(recheck: true, onAdult: () {}, onUnderAge: _block);
+    }
     switch (_step) {
       case 0:
         return _WelcomePage(onNext: () => _go(1));
       case 1:
-        return _AgePage(
-          onAdult: () => _go(2),
-          onUnderAge: () => setState(() => _blocked = true),
-        );
+        return BirthDatePage(onAdult: () => _go(2), onUnderAge: _block);
       case 2:
         return _ConsentPage(onNext: () => _go(3));
       default:
@@ -41,8 +41,13 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     }
   }
 
+  void _block() => setState(() => _blocked = true);
+
   @override
   Widget build(BuildContext context) {
+    final recheck =
+        ref.watch(onboardingDoneProvider).valueOrNull ==
+        OnboardingAccess.confirmAge;
     if (_blocked) {
       return _UnderAgeView(onRetry: () => setState(() => _blocked = false));
     }
@@ -58,7 +63,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             child: Column(
               children: [
                 LinearProgressIndicator(
-                  value: (_step + 1) / _stepCount,
+                  value: recheck ? 1 : (_step + 1) / _stepCount,
                   minHeight: 4,
                   borderRadius: BorderRadius.circular(2),
                   backgroundColor: AppColors.surfaceVariant,
@@ -68,7 +73,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 Expanded(
                   child: AnimatedSwitcher(
                     duration: const Duration(milliseconds: 250),
-                    child: KeyedSubtree(key: ValueKey(_step), child: _page()),
+                    child: KeyedSubtree(
+                      key: ValueKey(_step),
+                      child: _page(recheck),
+                    ),
                   ),
                 ),
               ],
@@ -76,49 +84,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           ),
         ),
       ),
-    );
-  }
-}
-
-/// Shared layout: scrollable content + one big button at the bottom.
-class _PageLayout extends StatelessWidget {
-  final String title;
-  final String subtitle;
-  final Widget? child;
-  final String buttonLabel;
-  final VoidCallback? onPressed;
-
-  const _PageLayout({
-    required this.title,
-    required this.subtitle,
-    required this.buttonLabel,
-    required this.onPressed,
-    this.child,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Expanded(
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(title, style: AppTypography.h1),
-                const SizedBox(height: 8),
-                Text(subtitle, style: AppTypography.bodyMedium),
-                if (child != null) ...[const SizedBox(height: 24), child!],
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(height: 16),
-        SizedBox(
-          width: double.infinity,
-          child: ElevatedButton(onPressed: onPressed, child: Text(buttonLabel)),
-        ),
-      ],
     );
   }
 }
@@ -131,7 +96,7 @@ class _WelcomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return _PageLayout(
+    return OnboardingPageLayout(
       title: l10n.welcome,
       subtitle: l10n.welcomeBody,
       buttonLabel: l10n.getStarted,
@@ -142,82 +107,6 @@ class _WelcomePage extends StatelessWidget {
           width: 96,
           semanticLabel: 'AurenMax',
         ),
-      ),
-    );
-  }
-}
-
-class _AgePage extends ConsumerStatefulWidget {
-  final VoidCallback onAdult;
-  final VoidCallback onUnderAge;
-
-  const _AgePage({required this.onAdult, required this.onUnderAge});
-
-  @override
-  ConsumerState<_AgePage> createState() => _AgePageState();
-}
-
-class _AgePageState extends ConsumerState<_AgePage> {
-  late final TextEditingController _text;
-  bool _invalidYear = false;
-
-  @override
-  void initState() {
-    super.initState();
-    final year = ref.read(onboardingControllerProvider).birthYear;
-    _text = TextEditingController(text: year?.toString() ?? '');
-  }
-
-  @override
-  void dispose() {
-    _text.dispose();
-    super.dispose();
-  }
-
-  void _submit() {
-    final year = int.tryParse(asciiDigits(_text.text));
-    final now = ref.read(clockProvider)();
-    if (year == null || !isValidBirthYear(year, now)) {
-      setState(() => _invalidYear = true);
-      return;
-    }
-    final controller = ref.read(onboardingControllerProvider.notifier);
-    if (isAdult(year, now)) {
-      controller.setBirthYear(year);
-      widget.onAdult();
-    } else {
-      controller.setBirthYear(null);
-      widget.onUnderAge();
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return _PageLayout(
-      title: l10n.birthYearTitle,
-      subtitle: l10n.birthYearBody,
-      buttonLabel: l10n.continueLabel,
-      onPressed: _text.text.length == 4 ? _submit : null,
-      child: TextField(
-        controller: _text,
-        keyboardType: TextInputType.number,
-        textDirection: TextDirection.ltr,
-        inputFormatters: [
-          FilteringTextInputFormatter.allow(RegExp(r'[0-9٠-٩۰-۹]')),
-          LengthLimitingTextInputFormatter(4),
-        ],
-        decoration: InputDecoration(
-          labelText: l10n.birthYear,
-          hintText: localizedNumber(l10n, 1995),
-          errorText: _invalidYear
-              ? l10n.invalidYear(localizedNumber(l10n, 1995))
-              : null,
-        ),
-        onChanged: (_) => setState(() => _invalidYear = false),
-        onSubmitted: (_) {
-          if (_text.text.length == 4) _submit();
-        },
       ),
     );
   }
@@ -244,7 +133,7 @@ class _ConsentPage extends ConsumerWidget {
     }
 
     final l10n = AppLocalizations.of(context);
-    return _PageLayout(
+    return OnboardingPageLayout(
       title: l10n.consentTitle,
       subtitle: l10n.consentInstructions,
       buttonLabel: l10n.continueLabel,
@@ -306,7 +195,7 @@ class _ProfilePageState extends ConsumerState<_ProfilePage> {
     switch (result) {
       case OnboardingResult.success:
         break; // the router redirects to /today
-      case OnboardingResult.invalidYear:
+      case OnboardingResult.invalidDate:
       case OnboardingResult.underAge:
         widget.onBackToAge();
       case OnboardingResult.missingConsent:
@@ -323,7 +212,7 @@ class _ProfilePageState extends ConsumerState<_ProfilePage> {
 
     final l10n = AppLocalizations.of(context);
     final labels = _goalLabels(l10n);
-    return _PageLayout(
+    return OnboardingPageLayout(
       title: l10n.aboutYou,
       subtitle: l10n.profileOptional,
       buttonLabel: l10n.finish,
@@ -388,7 +277,7 @@ class _UnderAgeView extends StatelessWidget {
                 const SizedBox(height: 24),
                 TextButton(
                   onPressed: onRetry,
-                  child: Text(l10n.retryBirthYear),
+                  child: Text(l10n.retryBirthDate),
                 ),
               ],
             ),

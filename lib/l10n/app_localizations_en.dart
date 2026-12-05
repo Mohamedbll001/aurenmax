@@ -202,19 +202,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get getStarted => 'Get started';
 
   @override
-  String get birthYearTitle => 'What year were you born?';
-
-  @override
-  String get birthYearBody =>
-      'We only keep the year, never your full birth date. AurenMax is for people 18 and older.';
-
-  @override
   String get birthYear => 'Birth year';
-
-  @override
-  String invalidYear(String example) {
-    return 'Enter a valid year, like $example.';
-  }
 
   @override
   String get consentTitle => 'Before we start';
@@ -273,9 +261,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get underAgeBody =>
       'You must be 18 or older to use this app. Nothing was saved.';
-
-  @override
-  String get retryBirthYear => 'Entered the wrong year?';
 
   @override
   String get coachSleepPrompt => 'How can I sleep better?';
@@ -643,4 +628,64 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get previewAction => 'Primary Action Button';
+
+  @override
+  String get birthDateTitle => 'What is your date of birth?';
+
+  @override
+  String get birthDateBody =>
+      'AurenMax is for people 18 and older. We check your full date and store only the year and your adult confirmation.';
+
+  @override
+  String get birthDateRecheck =>
+      'Confirm your date of birth to continue using your existing profile.';
+
+  @override
+  String get birthMonth => 'Month';
+
+  @override
+  String get birthDay => 'Day';
+
+  @override
+  String get invalidBirthDate => 'Enter a valid birth date.';
+
+  @override
+  String get retryBirthDate => 'Entered the wrong date?';
+
+  @override
+  String get resetData => 'Erase local data';
+
+  @override
+  String get resetTitle => 'Permanently erase local data?';
+
+  @override
+  String get resetBody =>
+      'This erases your profile, plans, chat, trackers and settings on this phone. You will start over. This cannot be undone.';
+
+  @override
+  String get resetFailed => 'The reset could not finish. Try again.';
+
+  @override
+  String get coachAdultOnly =>
+      'AurenMax is for adults. You can talk with a trusted adult if you need support.';
+
+  @override
+  String get coachRestrictive =>
+      'I can help with everyday habits. For worries about food, weight or exercise, a qualified professional can offer support tailored to you.';
+
+  @override
+  String get coachAppearance =>
+      'I can help you build a routine that feels manageable. If how you feel about your appearance is weighing on you, consider talking with someone you trust.';
+
+  @override
+  String get coachMedical =>
+      'A healthcare professional can help you assess symptoms or decide on treatment.';
+
+  @override
+  String get coachRanking =>
+      'I can suggest a grooming or confidence habit. Your appearance doesn’t need a score.';
+
+  @override
+  String get coachSafetyFallback =>
+      'I can help with everyday routines and habits. What would you like to work on?';
 }

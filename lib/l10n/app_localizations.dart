@@ -426,29 +426,11 @@ abstract class AppLocalizations {
   /// **'Get started'**
   String get getStarted;
 
-  /// No description provided for @birthYearTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'What year were you born?'**
-  String get birthYearTitle;
-
-  /// No description provided for @birthYearBody.
-  ///
-  /// In en, this message translates to:
-  /// **'We only keep the year, never your full birth date. AurenMax is for people 18 and older.'**
-  String get birthYearBody;
-
   /// No description provided for @birthYear.
   ///
   /// In en, this message translates to:
   /// **'Birth year'**
   String get birthYear;
-
-  /// No description provided for @invalidYear.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a valid year, like {example}.'**
-  String invalidYear(String example);
 
   /// No description provided for @consentTitle.
   ///
@@ -557,12 +539,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You must be 18 or older to use this app. Nothing was saved.'**
   String get underAgeBody;
-
-  /// No description provided for @retryBirthYear.
-  ///
-  /// In en, this message translates to:
-  /// **'Entered the wrong year?'**
-  String get retryBirthYear;
 
   /// No description provided for @coachSleepPrompt.
   ///
@@ -1223,6 +1199,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Primary Action Button'**
   String get previewAction;
+
+  /// No description provided for @birthDateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What is your date of birth?'**
+  String get birthDateTitle;
+
+  /// No description provided for @birthDateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'AurenMax is for people 18 and older. We check your full date and store only the year and your adult confirmation.'**
+  String get birthDateBody;
+
+  /// No description provided for @birthDateRecheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your date of birth to continue using your existing profile.'**
+  String get birthDateRecheck;
+
+  /// No description provided for @birthMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get birthMonth;
+
+  /// No description provided for @birthDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get birthDay;
+
+  /// No description provided for @invalidBirthDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid birth date.'**
+  String get invalidBirthDate;
+
+  /// No description provided for @retryBirthDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Entered the wrong date?'**
+  String get retryBirthDate;
+
+  /// No description provided for @resetData.
+  ///
+  /// In en, this message translates to:
+  /// **'Erase local data'**
+  String get resetData;
+
+  /// No description provided for @resetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently erase local data?'**
+  String get resetTitle;
+
+  /// No description provided for @resetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This erases your profile, plans, chat, trackers and settings on this phone. You will start over. This cannot be undone.'**
+  String get resetBody;
+
+  /// No description provided for @resetFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The reset could not finish. Try again.'**
+  String get resetFailed;
+
+  /// No description provided for @coachAdultOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'AurenMax is for adults. You can talk with a trusted adult if you need support.'**
+  String get coachAdultOnly;
+
+  /// No description provided for @coachRestrictive.
+  ///
+  /// In en, this message translates to:
+  /// **'I can help with everyday habits. For worries about food, weight or exercise, a qualified professional can offer support tailored to you.'**
+  String get coachRestrictive;
+
+  /// No description provided for @coachAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'I can help you build a routine that feels manageable. If how you feel about your appearance is weighing on you, consider talking with someone you trust.'**
+  String get coachAppearance;
+
+  /// No description provided for @coachMedical.
+  ///
+  /// In en, this message translates to:
+  /// **'A healthcare professional can help you assess symptoms or decide on treatment.'**
+  String get coachMedical;
+
+  /// No description provided for @coachRanking.
+  ///
+  /// In en, this message translates to:
+  /// **'I can suggest a grooming or confidence habit. Your appearance doesn’t need a score.'**
+  String get coachRanking;
+
+  /// No description provided for @coachSafetyFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'I can help with everyday routines and habits. What would you like to work on?'**
+  String get coachSafetyFallback;
 }
 
 class _AppLocalizationsDelegate

@@ -31,8 +31,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
     ),
     redirect: (context, state) {
-      final done = ref.read(onboardingDoneProvider).valueOrNull;
-      if (done == null) return null;
+      final status = ref.read(onboardingDoneProvider).valueOrNull;
+      if (status == null) return null;
+      final done = status == OnboardingAccess.complete;
       final onOnboarding = state.matchedLocation == onboardingPath;
       if (!done && !onOnboarding) return onboardingPath;
       if (done && onOnboarding) return '/today';

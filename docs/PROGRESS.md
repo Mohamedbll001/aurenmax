@@ -17,7 +17,7 @@
 - [x] M9: AI provider abstraction + Ollama
 - [x] M10: Coach chat
 - [x] M10.5 and M10.5b: English, French, Arabic and Spanish localization
-- [ ] M10.6: Security hardening
+- [x] M10.6: Security hardening
 - [ ] M11: Coach memory
 - [ ] M12: AI plan generation
 

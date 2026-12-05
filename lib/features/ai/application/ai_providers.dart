@@ -1,6 +1,9 @@
+import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
+import 'package:http/io_client.dart';
 
 import '../data/ollama_provider.dart';
 import '../domain/ai_provider.dart';
@@ -18,7 +21,7 @@ const _ollamaModel = String.fromEnvironment(
 );
 
 final aiHttpClientProvider = Provider<http.Client>((ref) {
-  final client = http.Client();
+  final client = IOClient(HttpClient()..findProxy = (_) => 'DIRECT');
   ref.onDispose(client.close);
   return client;
 });

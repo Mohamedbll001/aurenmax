@@ -55,6 +55,7 @@ void main() {
     Map<String, dynamic>? sent;
     final client = MockClient.streaming((request, body) async {
       expect(request.url.path, '/api/chat');
+      expect(request.followRedirects, isFalse);
       sent = jsonDecode(await body.bytesToString()) as Map<String, dynamic>;
       return http.StreamedResponse(
         Stream.value(utf8.encode(_line('ok', done: true))),

@@ -9,13 +9,12 @@ import '../domain/age_gate.dart';
 import '../domain/onboarding_constants.dart';
 import 'onboarding_done_provider.dart';
 
-/// Overridable clock (tests use a fixed date).
-final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
+export 'onboarding_done_provider.dart' show clockProvider;
 
-enum OnboardingResult { success, invalidYear, underAge, missingConsent }
+enum OnboardingResult { success, invalidDate, underAge, missingConsent }
 
 class OnboardingState {
-  final int? birthYear;
+  final DateTime? birthDate;
   final bool privacyLocal;
   final bool notMedicalAdvice;
   final bool aiEstimates;
@@ -23,7 +22,7 @@ class OnboardingState {
   final Set<String> goals;
 
   const OnboardingState({
-    this.birthYear,
+    this.birthDate,
     this.privacyLocal = false,
     this.notMedicalAdvice = false,
     this.aiEstimates = false,
@@ -35,14 +34,13 @@ class OnboardingState {
       privacyLocal && notMedicalAdvice && aiEstimates;
 
   OnboardingState copyWith({
-    int? birthYear,
     bool? privacyLocal,
     bool? notMedicalAdvice,
     bool? aiEstimates,
     String? displayName,
     Set<String>? goals,
   }) => OnboardingState(
-    birthYear: birthYear ?? this.birthYear,
+    birthDate: birthDate,
     privacyLocal: privacyLocal ?? this.privacyLocal,
     notMedicalAdvice: notMedicalAdvice ?? this.notMedicalAdvice,
     aiEstimates: aiEstimates ?? this.aiEstimates,
@@ -60,8 +58,8 @@ class OnboardingController extends Notifier<OnboardingState> {
   @override
   OnboardingState build() => const OnboardingState();
 
-  void setBirthYear(int? year) => state = OnboardingState(
-    birthYear: year,
+  void setBirthDate(DateTime? date) => state = OnboardingState(
+    birthDate: date,
     privacyLocal: state.privacyLocal,
     notMedicalAdvice: state.notMedicalAdvice,
     aiEstimates: state.aiEstimates,
@@ -87,17 +85,35 @@ class OnboardingController extends Notifier<OnboardingState> {
     final now = ref.read(clockProvider)();
     final s = state;
 
-    final year = s.birthYear;
-    if (year == null || !isValidBirthYear(year, now)) {
-      return OnboardingResult.invalidYear;
+    final date = s.birthDate;
+    if (date == null || !isValidBirthDate(date, now)) {
+      return OnboardingResult.invalidDate;
     }
-    if (!isAdult(year, now)) return OnboardingResult.underAge;
+    if (!isAdult(date, now)) return OnboardingResult.underAge;
     if (!s.allConsentsGranted) return OnboardingResult.missingConsent;
 
     final db = await ref.read(appDatabaseProvider.future);
-    await _save(db, s, year);
+    await _save(db, s, date.year);
+    setBirthDate(null);
     await ref.read(onboardingDoneProvider.notifier).markDone();
     return OnboardingResult.success;
+  }
+
+  /// Re-checks a legacy profile without changing its goals, consents or history.
+  Future<void> confirmExistingAge(DateTime date) async {
+    if (!isAdult(date, ref.read(clockProvider)())) return;
+    if (await ref.read(onboardingDoneProvider.future) !=
+        OnboardingAccess.confirmAge) {
+      return;
+    }
+    final db = await ref.read(appDatabaseProvider.future);
+    await db.transaction(() async {
+      await db.profileDao.saveProfile(
+        UserProfilesCompanion(birthYear: Value(date.year)),
+      );
+      await db.settingsDao.setValue(adultConfirmationSetting, '1');
+    });
+    await ref.read(onboardingDoneProvider.notifier).markDone();
   }
 
   Future<void> _save(AppDatabase db, OnboardingState s, int year) {
@@ -123,6 +139,7 @@ class OnboardingController extends Notifier<OnboardingState> {
           onboardingDone: const Value(true),
         ),
       );
+      await db.settingsDao.setValue(adultConfirmationSetting, '1');
     });
   }
 }

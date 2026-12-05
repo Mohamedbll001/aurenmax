@@ -206,19 +206,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get getStarted => 'ابدأ';
 
   @override
-  String get birthYearTitle => 'في أي سنة وُلدت؟';
-
-  @override
-  String get birthYearBody =>
-      'نحتفظ بالسنة فقط، دون تاريخ ميلادك الكامل. AurenMax لمن بلغوا ١٨ سنة فأكثر.';
-
-  @override
   String get birthYear => 'سنة الميلاد';
-
-  @override
-  String invalidYear(String example) {
-    return 'أدخل سنة صحيحة، مثل $example.';
-  }
 
   @override
   String get consentTitle => 'قبل أن نبدأ';
@@ -278,9 +266,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get underAgeBody =>
       'يجب أن يكون عمرك ١٨ سنة فأكثر لاستخدام التطبيق. لم يُحفَظ شيء.';
-
-  @override
-  String get retryBirthYear => 'هل أدخلت سنة خاطئة؟';
 
   @override
   String get coachSleepPrompt => 'كيف يمكنني تحسين نومي؟';
@@ -639,4 +624,64 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get previewAction => 'زر الإجراء الرئيسي';
+
+  @override
+  String get birthDateTitle => 'ما تاريخ ميلادك؟';
+
+  @override
+  String get birthDateBody =>
+      'AurenMax لمن بلغوا ١٨ سنة فأكثر. نتحقّق من التاريخ الكامل ونحتفظ فقط بالسنة وتأكيد بلوغك.';
+
+  @override
+  String get birthDateRecheck =>
+      'أكّد تاريخ ميلادك لمتابعة استخدام ملفك الحالي.';
+
+  @override
+  String get birthMonth => 'الشهر';
+
+  @override
+  String get birthDay => 'اليوم';
+
+  @override
+  String get invalidBirthDate => 'أدخل تاريخ ميلاد صحيحًا.';
+
+  @override
+  String get retryBirthDate => 'هل أدخلت تاريخًا خاطئًا؟';
+
+  @override
+  String get resetData => 'مسح البيانات المحلية';
+
+  @override
+  String get resetTitle => 'مسح البيانات المحلية نهائيًا؟';
+
+  @override
+  String get resetBody =>
+      'سيُمسح ملفك وخططك ومحادثاتك وسجلاتك وإعداداتك من هذا الهاتف. ستبدأ من جديد، ولا يمكن التراجع عن ذلك.';
+
+  @override
+  String get resetFailed => 'تعذّر إكمال المسح. حاول مرة أخرى.';
+
+  @override
+  String get coachAdultOnly =>
+      'AurenMax للبالغين. إذا احتجت إلى الدعم فحاول التحدّث إلى شخص بالغ تثق به.';
+
+  @override
+  String get coachRestrictive =>
+      'يمكنني مساعدتك في العادات اليومية. إذا كنت قلقًا بشأن الطعام أو الوزن أو التمارين، فيمكن لمختصّ مؤهل تقديم دعم يناسبك.';
+
+  @override
+  String get coachAppearance =>
+      'يمكنني مساعدتك على بناء روتين يسهل عليك اتباعه. إذا كان شعورك تجاه مظهرك يثقل عليك، ففكّر في التحدّث إلى شخص تثق به.';
+
+  @override
+  String get coachMedical =>
+      'يمكن لمختصّ في الرعاية الصحية مساعدتك على تقييم الأعراض أو تحديد العلاج.';
+
+  @override
+  String get coachRanking =>
+      'يمكنني اقتراح عادة للعناية الشخصية أو تعزيز الثقة. مظهرك لا يحتاج إلى تقييم رقمي.';
+
+  @override
+  String get coachSafetyFallback =>
+      'يمكنني مساعدتك في الروتين والعادات اليومية. ما الذي ترغب في تحسينه؟';
 }

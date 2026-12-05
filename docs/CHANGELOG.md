@@ -60,3 +60,9 @@
 
 - Localized the screens, accessibility labels, background reminders, consent and deterministic crisis copy in English, French, Arabic and Spanish.
 - Added translation and placeholder checks, Arabic restart and narrow-layout coverage, Arabic digit entry and reminder locale tests. The hardcoded-copy baseline is now empty.
+
+## M10.6 — Security hardening
+
+- Checks full-date adult eligibility and rechecks borderline legacy profiles without changing their goals or history.
+- Requires the correct key for an existing vault, adds confirmed local reset, and excludes local data from Android backup and transfer.
+- Restricts debug Ollama to host loopback, removes raw provider and storage logs, and adds multilingual input and streamed-output safety checks.

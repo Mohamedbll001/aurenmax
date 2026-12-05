@@ -3,6 +3,7 @@ import 'package:aurenmax/core/database/app_database.dart';
 import 'package:aurenmax/core/database/database_providers.dart';
 import 'package:aurenmax/features/onboarding/application/onboarding_controller.dart';
 import 'package:drift/native.dart';
+import 'package:drift/drift.dart' show Value;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -31,7 +32,14 @@ Future<AppDatabase> pumpAurenMax(
   final db = AppDatabase(NativeDatabase.memory());
   addTearDown(() => tester.runAsync(db.close));
   if (onboarded) {
-    await tester.runAsync(() => db.profileDao.markOnboardingDone());
+    await tester.runAsync(
+      () => db.profileDao.saveProfile(
+        const UserProfilesCompanion(
+          birthYear: Value(1995),
+          onboardingDone: Value(true),
+        ),
+      ),
+    );
   }
 
   await tester.pumpWidget(

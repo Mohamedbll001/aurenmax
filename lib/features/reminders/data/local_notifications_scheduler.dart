@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
@@ -32,8 +31,8 @@ class LocalNotificationsScheduler implements NotificationScheduler {
     try {
       final info = await FlutterTimezone.getLocalTimezone();
       tz.setLocalLocation(tz.getLocation(info.identifier));
-    } catch (e) {
-      debugPrint('AurenMax: could not read the time zone ($e)');
+    } catch (_) {
+      // The timezone package retains its UTC default if the device lookup fails.
     }
     await _plugin.initialize(
       settings: const InitializationSettings(
@@ -51,8 +50,7 @@ class LocalNotificationsScheduler implements NotificationScheduler {
     try {
       await _ensureInit();
       return await body();
-    } catch (e) {
-      debugPrint('AurenMax notifications: $e');
+    } catch (_) {
       return fallback;
     }
   }

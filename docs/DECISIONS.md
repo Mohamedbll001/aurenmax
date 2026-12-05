@@ -82,3 +82,9 @@
 - Unsupported phone languages get English, not the first language of the list.
 - M10.5b resolves display copy at render or scheduling time. Stored task, achievement and reminder identifiers remain stable. Reminder saves and locale rescheduling run in order to keep the latest saved times and language.
 - Consent copy version 1.1 describes encrypted phone storage and the development-only Ollama message path. Native speakers should review consent and safety translations before release.
+
+## D14 — Adult eligibility and vault recovery (M10.6)
+
+- Supersedes the year-only age check in D6. The full date is checked against the local calendar, then discarded. February 29 birthdays qualify on March 1 in non-leap years. Legacy profiles can continue if their entire stored birth year is old enough. Borderline or missing ages require confirmation before access.
+- Existing vault files require a valid key to open. Confirmed erasure closes the database, removes its files and the stored key, and returns to onboarding. Android backup and migration rules exclude app data. [Android backup rules](https://developer.android.com/identity/data/autobackup)
+- Supersedes LAN configuration in D11. Debug Ollama accepts loopback and the emulator host alias. The client skips redirects and proxies. The Android release manifest has no internet permission.
