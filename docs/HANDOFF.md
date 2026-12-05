@@ -18,9 +18,9 @@ M10.5 (localization en/fr/ar/es) is committed. Next planned: M11 Coach memory. N
 - Design mockups (Home, Scan, Results, Coach) exist as a Claude artifact.
 
 ## Remaining tasks
-1. Housekeeping: untracked folder `aurenmax/` inside the repo (check, then delete or ignore).
-2. M11 coach memory, M12 AI plan generation.
-3. Face scan (M13-M17), progress and skin (M18-M21), wellbeing guardrails (M22), nutrition/workouts/body (M23-M24).
+1. M11 coach memory, M12 AI plan generation.
+2. Face scan (M13-M17), progress and skin (M18-M21), wellbeing guardrails (M22), nutrition/workouts/body (M23-M24).
+3. Before launch: native-speaker review of translations (consents and safety texts first); decide the production AI path after real-phone tests.
 4. M29 polish and accessibility, M30 store assets and legal, M31 closed testing, M32 production.
 
 ## Technical decisions
@@ -29,12 +29,20 @@ M10.5 (localization en/fr/ar/es) is committed. Next planned: M11 Coach memory. N
 - Fonts bundled (offline-first): Plus Jakarta Sans, Space Grotesk. Dark-first design, violet accent.
 - Reminders: inexact alarms, max 2/day, quiet hours 22:00-08:00, all OFF by default.
 - compileSdk 37 (needed by flutter_local_notifications 23).
-- Full list: `docs/DECISIONS.md`.
+- Reminders can arrive up to ~1 h late (inexact): times less than 60 min before quiet hours are rejected; wind down defaults to 21:00.
+- AI: provider interface. Ollama is dev-only (debug builds, local/private addresses only, cloud models refused). Default model `qwen3:8b`, thinking off. Production AI is undecided.
+- Coach chat: history encrypted on the phone. The crisis check does not depend on the model (a safety net, not a full detector).
+- Languages: en, fr, ar (RTL), es. Darija is not a UI language. Unsupported phone language falls back to English. Arabic uses the system font.
+- Full list: `docs/DECISIONS.md` (D1-D13).
 
 ## Known bugs
 - Android emulator (Pixel_7, API 35 `sdk gphone16k`) often turns off or loses connection: start with `flutter emulators --launch Pixel_7 --cold`.
 - Notifications and coach-over-LAN not tested on a real phone (phone is at home).
 - Harmless warning in builds: "SDK XML version 4" (Android tools versions).
+- Darija in Latin letters is unreliable with the local models (qwen3:8b, gemma4:12b).
+- gemma4:12b is OOM-killed on the 14 GB dev laptop next to the emulator.
+- `timezone` package data can differ from the phone (seen with Morocco's 2026 GMT change): reminders use the phone clock.
+- Translations (en/fr/ar/es) were written by the assistant and are not reviewed by native speakers.
 
 ## Latest test results
 - `flutter analyze`: No issues found.
@@ -54,4 +62,4 @@ M10.5 (localization en/fr/ar/es) is committed. Next planned: M11 Coach memory. N
 _(empty. Paste feedback here; Claude triages it before coding.)_
 
 ## Next approved task
-None approved yet. Proposed: clean the stray `aurenmax/` folder, then M11 only after ChatGPT review of M9-M10.
+None approved yet. Proposed: ChatGPT reviews D10-D13 and the coach safety rules; then M11 (Coach memory).
