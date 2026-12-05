@@ -55,6 +55,8 @@ The final `flutter build apk --debug --no-pub` passed. Gradle assembled the debu
 
 All four engineering milestones passed their local verification. Physical-device access and language reviewers are needed for the remaining manual checks.
 
+Publishing the branch requires an authenticated GitHub terminal. The noninteractive push exited 128 before uploading. [Blocker and push command](BLOCKERS.md)
+
 ## Questions for ChatGPT
 
 1. Does the legacy age policy appropriately balance data preservation with rechecking users whose birth year alone cannot establish eligibility?
@@ -77,6 +79,7 @@ android/app/src/main/AndroidManifest.xml
 android/app/src/main/res/xml/backup_rules.xml
 android/app/src/main/res/xml/data_extraction_rules.xml
 docs/ARCHITECTURE.md
+docs/BLOCKERS.md
 docs/CHANGELOG.md
 docs/DECISIONS.md
 docs/HANDOFF.md
