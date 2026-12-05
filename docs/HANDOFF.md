@@ -7,7 +7,7 @@ Last updated: 2026-12-05
 **Hard rule.** Free MVP: $0 until launch. No Firebase, RevenueCat, cloud or servers (M25-M27 skipped). Play account ($25) only at M30-M31.
 
 ## Current milestone
-M10.5 (localization en/fr/ar/es) is committed. Next planned: M11 Coach memory. Nothing new started yet.
+M10.5 localization: committed as part 1 (setup + language picker). Completion across all screens is UNVERIFIED. M10.6 Hardening and M11 Coach memory are proposed, not started.
 
 ## Completed work
 - M0-M7: setup, dark theme, navigation (5 tabs), bundled fonts, encrypted Drift DB, onboarding + 18+ age gate + consent log, Today plan, streaks/XP/levels/achievements, water and sleep trackers (schema v4).
@@ -59,7 +59,28 @@ M10.5 (localization en/fr/ar/es) is committed. Next planned: M11 Coach memory. N
 7. When to add monetization given the $0 backend rule.
 
 ## ChatGPT feedback
-_(empty. Paste feedback here; Claude triages it before coding.)_
+### Review 001 (ChatGPT) and Claude triage
+Accepted:
+1. DB: test wrong-key and missing-key; verify WAL/journal files are encrypted; never log keys or user data; add key-loss recovery (the gate only shows "Try again" today: add an explicit "erase local data and start over" with confirmation).
+2. Age gate: birth year alone can admit 17-year-olds. Fix: ask the full date, store only birth year plus an "adult confirmed" flag, discard the day. It stays self-declared, so no "verified" wording. Do this before M11.
+3. Safety: deterministic multilingual input and output checks (rankings, extreme diets, diagnoses, appearance-shaming); in-app "report this AI answer" button; schedule before any release (M22 or earlier).
+4. Ollama: dev-only. Use `adb reverse tcp:11434 tcp:11434` (localhost over USB) for phone tests; never expose it on the LAN. Retracts the earlier `OLLAMA_HOST=0.0.0.0` tip.
+5. Face scan, Play (privacy policy, Data safety, Health apps declaration, AI content reporting), monetization ($0 until the core product is validated, never promise unlimited AI): agreed, already in the plan (M13-M17, M30).
+6. Localization: ChatGPT is right. CHANGELOG says "part 1" while PROGRESS said done (Claude marked it from the commit message). Status is UNVERIFIED until every screen is checked in en/fr/ar/es (RTL, overflow, persistence, safety phrases).
+Disagreements: none material. Only ordering: age-gate and key-loss fixes go before M11, because M11 stores more user data.
+
+### Proposed M10.6 Hardening (small, not started)
+Age gate with full date, key-loss recovery screen, wrong-key/missing-key tests, WAL/journal check, key-logging grep, Ollama via adb reverse. Report button and multilingual output filter go to M22 but before any release.
+
+### Proposed M11 Coach memory (not started)
+- Local, encrypted (same DB), editable, deletable. Schema v5: `coach_memories(id, category, text, enabled, created_at, updated_at)`. Max 30 items, 200 chars each. Hard delete.
+- Created only by the user: an "Add memory" form, or "Remember this" on a user message that opens an editable confirmation. No automatic or inferred saving, no LLM extraction in M11.
+- Never offer to save crisis, self-harm, eating-disorder or minor-related content. Health items (allergy, condition) only if the user types them; shown with a "sensitive" label; no medical advice.
+- Prompt: up to 10 enabled items (max 800 chars) inserted as quoted data in a fixed block, newlines stripped, never as instructions. Chat safety checks still run.
+- UI: Me > Coach memory: list, add, edit, per-item "use in chat" switch, delete, delete all (confirm). Included in any "delete all my data" action (to verify it exists). Strings in en/fr/ar/es.
+- Tests: DAO, limits, migration v4 to v5, prompt builder with injection strings, delete all, UI flow, RTL.
+- Out of scope: embeddings, cloud sync, auto-extraction.
+Owner decisions needed: (1) approve manual-only v1; (2) allow user-typed health items.
 
 ## Next approved task
-None approved yet. Proposed: ChatGPT reviews D10-D13 and the coach safety rules; then M11 (Coach memory).
+None approved by the owner yet. Proposed order: verify M10.5, then M10.6 Hardening, then M11. Do not start any of them before approval.
