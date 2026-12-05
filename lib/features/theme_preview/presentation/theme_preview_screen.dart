@@ -1,3 +1,5 @@
+import 'package:aurenmax/l10n/app_localizations.dart';
+
 import 'package:flutter/material.dart';
 
 import 'package:aurenmax/app/theme/app_colors.dart';
@@ -8,9 +10,10 @@ class ThemePreviewScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Theme Preview'),
+        title: Text(l10n.previewTheme),
         backgroundColor: AppColors.background,
         elevation: 0,
       ),
@@ -19,41 +22,45 @@ class ThemePreviewScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildSection('Typography', [
-              _buildTextSample('H1 (28px)', AppTypography.h1, 'AurenMax Coach'),
+            _buildSection(l10n.previewTypography, [
               _buildTextSample(
-                'H2 (20px)',
+                l10n.previewH1,
+                AppTypography.h1,
+                l10n.previewCoach,
+              ),
+              _buildTextSample(
+                l10n.previewH2,
                 AppTypography.h2,
-                'Your Daily Focus',
+                l10n.previewFocus,
               ),
               _buildTextSample(
-                'Body Large (16px)',
+                l10n.previewLarge,
                 AppTypography.bodyLarge,
-                'This is how the primary reading text looks in the app.',
+                l10n.previewReading,
               ),
               _buildTextSample(
-                'Body Medium (14px)',
+                l10n.previewMedium,
                 AppTypography.bodyMedium,
-                'Secondary text used for hints and descriptions.',
+                l10n.previewSecondary,
               ),
               _buildTextSample(
-                'Label Small (12px)',
+                l10n.previewSmall,
                 AppTypography.labelSmall,
-                'METRIC LABEL',
+                l10n.previewMetric,
               ),
             ]),
             const SizedBox(height: 32),
-            _buildSection('Colors', [
-              _buildColorChip('Accent (Electric Violet)', AppColors.accent),
-              _buildColorChip('Background', AppColors.background),
-              _buildColorChip('Surface', AppColors.surface),
-              _buildColorChip('Surface Variant', AppColors.surfaceVariant),
-              _buildColorChip('Success', AppColors.success),
-              _buildColorChip('Warning', AppColors.warning),
-              _buildColorChip('Error', AppColors.error),
+            _buildSection(l10n.previewColors, [
+              _buildColorChip(l10n.previewAccent, AppColors.accent),
+              _buildColorChip(l10n.previewBackground, AppColors.background),
+              _buildColorChip(l10n.previewSurface, AppColors.surface),
+              _buildColorChip(l10n.previewVariant, AppColors.surfaceVariant),
+              _buildColorChip(l10n.previewSuccess, AppColors.success),
+              _buildColorChip(l10n.previewWarning, AppColors.warning),
+              _buildColorChip(l10n.previewError, AppColors.error),
             ]),
             const SizedBox(height: 32),
-            _buildSection('Components', [
+            _buildSection(l10n.previewComponents, [
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(16),
@@ -61,12 +68,12 @@ class ThemePreviewScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Card Component',
+                        l10n.previewCard,
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        'Using surface color and 24px corners.',
+                        l10n.previewCorners,
                         style: Theme.of(context).textTheme.bodyMedium,
                       ),
                     ],
@@ -74,10 +81,7 @@ class ThemePreviewScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 16),
-              ElevatedButton(
-                onPressed: () {},
-                child: const Text('Primary Action Button'),
-              ),
+              ElevatedButton(onPressed: () {}, child: Text(l10n.previewAction)),
             ]),
           ],
         ),

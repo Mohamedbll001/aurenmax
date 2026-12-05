@@ -119,6 +119,1110 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The app changes language right away.'**
   String get languageNote;
+
+  /// No description provided for @today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
+
+  /// No description provided for @scan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan'**
+  String get scan;
+
+  /// No description provided for @coach.
+  ///
+  /// In en, this message translates to:
+  /// **'Coach'**
+  String get coach;
+
+  /// No description provided for @progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get progress;
+
+  /// No description provided for @me.
+  ///
+  /// In en, this message translates to:
+  /// **'Me'**
+  String get me;
+
+  /// No description provided for @scanPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan Screen Placeholder'**
+  String get scanPlaceholder;
+
+  /// No description provided for @progressPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress Screen Placeholder'**
+  String get progressPlaceholder;
+
+  /// No description provided for @databaseError.
+  ///
+  /// In en, this message translates to:
+  /// **'AurenMax could not open its secure database.'**
+  String get databaseError;
+
+  /// No description provided for @startupError.
+  ///
+  /// In en, this message translates to:
+  /// **'AurenMax could not finish starting.'**
+  String get startupError;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get tryAgain;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// No description provided for @pageMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Page not found'**
+  String get pageMissing;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @continueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueLabel;
+
+  /// No description provided for @planError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan could not be loaded.'**
+  String get planError;
+
+  /// No description provided for @earnedXp.
+  ///
+  /// In en, this message translates to:
+  /// **'+{xp} XP'**
+  String earnedXp(String xp);
+
+  /// No description provided for @newLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}!'**
+  String newLevel(String level);
+
+  /// No description provided for @achievementAward.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievement: {title}'**
+  String achievementAward(String title);
+
+  /// No description provided for @summarySeparator.
+  ///
+  /// In en, this message translates to:
+  /// **'  ·  '**
+  String get summarySeparator;
+
+  /// No description provided for @markDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark done'**
+  String get markDone;
+
+  /// No description provided for @markPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as not done'**
+  String get markPending;
+
+  /// No description provided for @goodMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get goodMorning;
+
+  /// No description provided for @goodAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
+  String get goodAfternoon;
+
+  /// No description provided for @goodEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get goodEvening;
+
+  /// No description provided for @namedGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'{greeting}, {name}'**
+  String namedGreeting(String greeting, String name);
+
+  /// No description provided for @planCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String planCounts(String done, String total);
+
+  /// No description provided for @planComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'All done for today. Nice work.'**
+  String get planComplete;
+
+  /// No description provided for @taskDetailsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a task to see why it matters.'**
+  String get taskDetailsHint;
+
+  /// No description provided for @taskUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Task details unavailable'**
+  String get taskUnavailable;
+
+  /// No description provided for @streakDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, other{{number} day streak}}'**
+  String streakDays(int days, String number);
+
+  /// No description provided for @xpProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'XP {current} / {target} · Level {level}'**
+  String xpProgress(String current, String target, String level);
+
+  /// No description provided for @achievements.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievements'**
+  String get achievements;
+
+  /// No description provided for @water.
+  ///
+  /// In en, this message translates to:
+  /// **'Water'**
+  String get water;
+
+  /// No description provided for @waterCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} / {goal} ml'**
+  String waterCount(String amount, String goal);
+
+  /// No description provided for @addWater.
+  ///
+  /// In en, this message translates to:
+  /// **'+ {amount} ml'**
+  String addWater(String amount);
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @week.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get week;
+
+  /// No description provided for @waterGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goal: {goal} ml'**
+  String waterGoal(String goal);
+
+  /// No description provided for @lowerGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower goal'**
+  String get lowerGoal;
+
+  /// No description provided for @raiseGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Raise goal'**
+  String get raiseGoal;
+
+  /// No description provided for @sleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep'**
+  String get sleep;
+
+  /// No description provided for @bedtime.
+  ///
+  /// In en, this message translates to:
+  /// **'Bedtime {time}'**
+  String bedtime(String time);
+
+  /// No description provided for @wake.
+  ///
+  /// In en, this message translates to:
+  /// **'Wake {time}'**
+  String wake(String time);
+
+  /// No description provided for @sleepQuality.
+  ///
+  /// In en, this message translates to:
+  /// **'How did you sleep? (optional)'**
+  String get sleepQuality;
+
+  /// No description provided for @saveSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Save sleep'**
+  String get saveSleep;
+
+  /// No description provided for @sleepSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep saved'**
+  String get sleepSaved;
+
+  /// No description provided for @sleepTimesError.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your times'**
+  String get sleepTimesError;
+
+  /// No description provided for @welcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to AurenMax'**
+  String get welcome;
+
+  /// No description provided for @welcomeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your private self-improvement coach. Your data stays on your phone, encrypted. For adults (18+) only.'**
+  String get welcomeBody;
+
+  /// No description provided for @getStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get getStarted;
+
+  /// No description provided for @birthYearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What year were you born?'**
+  String get birthYearTitle;
+
+  /// No description provided for @birthYearBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We only keep the year, never your full birth date. AurenMax is for people 18 and older.'**
+  String get birthYearBody;
+
+  /// No description provided for @birthYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth year'**
+  String get birthYear;
+
+  /// No description provided for @invalidYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid year, like {example}.'**
+  String invalidYear(String example);
+
+  /// No description provided for @consentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Before we start'**
+  String get consentTitle;
+
+  /// No description provided for @consentInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Please read and accept all three.'**
+  String get consentInstructions;
+
+  /// No description provided for @consentPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'My stored data stays encrypted on this phone. In a development build, coach messages can be sent to a developer’s local AI model.'**
+  String get consentPrivacy;
+
+  /// No description provided for @consentMedical.
+  ///
+  /// In en, this message translates to:
+  /// **'AurenMax is not a medical service. It does not diagnose or treat anything.'**
+  String get consentMedical;
+
+  /// No description provided for @consentEstimates.
+  ///
+  /// In en, this message translates to:
+  /// **'Scores and AI results are rough estimates, not facts.'**
+  String get consentEstimates;
+
+  /// No description provided for @consentMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Please accept all three consents.'**
+  String get consentMissing;
+
+  /// No description provided for @aboutYou.
+  ///
+  /// In en, this message translates to:
+  /// **'About you'**
+  String get aboutYou;
+
+  /// No description provided for @profileOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. You can change all of this later.'**
+  String get profileOptional;
+
+  /// No description provided for @finish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get finish;
+
+  /// No description provided for @nickname.
+  ///
+  /// In en, this message translates to:
+  /// **'Nickname'**
+  String get nickname;
+
+  /// No description provided for @chooseGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you want to work on?'**
+  String get chooseGoals;
+
+  /// No description provided for @skin.
+  ///
+  /// In en, this message translates to:
+  /// **'Skin'**
+  String get skin;
+
+  /// No description provided for @hair.
+  ///
+  /// In en, this message translates to:
+  /// **'Hair'**
+  String get hair;
+
+  /// No description provided for @grooming.
+  ///
+  /// In en, this message translates to:
+  /// **'Grooming'**
+  String get grooming;
+
+  /// No description provided for @fitness.
+  ///
+  /// In en, this message translates to:
+  /// **'Fitness'**
+  String get fitness;
+
+  /// No description provided for @confidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Confidence'**
+  String get confidence;
+
+  /// No description provided for @adultsOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'AurenMax is 18+ only'**
+  String get adultsOnly;
+
+  /// No description provided for @underAgeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You must be 18 or older to use this app. Nothing was saved.'**
+  String get underAgeBody;
+
+  /// No description provided for @retryBirthYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Entered the wrong year?'**
+  String get retryBirthYear;
+
+  /// No description provided for @coachSleepPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'How can I sleep better?'**
+  String get coachSleepPrompt;
+
+  /// No description provided for @coachWaterPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Help me drink more water'**
+  String get coachWaterPrompt;
+
+  /// No description provided for @coachMorningPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'A simple morning routine'**
+  String get coachMorningPrompt;
+
+  /// No description provided for @coachUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t reach the AI model. Check that it is running.'**
+  String get coachUnavailable;
+
+  /// No description provided for @coachModelMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI model isn\'t installed.'**
+  String get coachModelMissing;
+
+  /// No description provided for @coachTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'The coach took too long.'**
+  String get coachTimeout;
+
+  /// No description provided for @coachBadResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong with the reply.'**
+  String get coachBadResponse;
+
+  /// No description provided for @deleteChatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this chat?'**
+  String get deleteChatTitle;
+
+  /// No description provided for @deleteChatBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All messages are removed from this phone.'**
+  String get deleteChatBody;
+
+  /// No description provided for @yourCoach.
+  ///
+  /// In en, this message translates to:
+  /// **'Your coach'**
+  String get yourCoach;
+
+  /// No description provided for @coachTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about sleep, water, routines or habits.'**
+  String get coachTopics;
+
+  /// No description provided for @coachNotEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'The coach isn\'t available in this version yet.'**
+  String get coachNotEnabled;
+
+  /// No description provided for @thinking.
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking...'**
+  String get thinking;
+
+  /// No description provided for @deleteChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete chat'**
+  String get deleteChat;
+
+  /// No description provided for @noReply.
+  ///
+  /// In en, this message translates to:
+  /// **'No reply yet.'**
+  String get noReply;
+
+  /// No description provided for @coachDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'AI can be wrong. Not medical advice.'**
+  String get coachDisclaimer;
+
+  /// No description provided for @coachMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message your coach'**
+  String get coachMessage;
+
+  /// No description provided for @stop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get stop;
+
+  /// No description provided for @send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get send;
+
+  /// No description provided for @crisisReply.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m glad you said something, and I\'m sorry it feels this heavy. I\'m an app, so I can\'t help in an emergency. Please contact your local emergency number or a doctor now, and tell someone you trust so you are not alone with this. If you might act on these thoughts, go to the nearest emergency department.'**
+  String get crisisReply;
+
+  /// No description provided for @dailyPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily plan'**
+  String get dailyPlan;
+
+  /// No description provided for @reminderWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Water break'**
+  String get reminderWater;
+
+  /// No description provided for @reminderSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Wind down'**
+  String get reminderSleep;
+
+  /// No description provided for @reminderLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You can have at most {count} reminders a day.'**
+  String reminderLimit(String count);
+
+  /// No description provided for @reminderTooClose.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is inside or too close to your quiet hours. Leave at least 1 hour before they start.'**
+  String reminderTooClose(String name);
+
+  /// No description provided for @notificationPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow notifications?'**
+  String get notificationPermission;
+
+  /// No description provided for @notificationPrimer.
+  ///
+  /// In en, this message translates to:
+  /// **'AurenMax sends at most {count} gentle reminders a day, planned outside your quiet hours. You can turn them off any time.'**
+  String notificationPrimer(String count);
+
+  /// No description provided for @notNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get notNow;
+
+  /// No description provided for @allow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get allow;
+
+  /// No description provided for @notificationsOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off for AurenMax. Turn them on in Android settings, then try again.'**
+  String get notificationsOff;
+
+  /// No description provided for @reminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get reminders;
+
+  /// No description provided for @reminderSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'At most {count} a day, outside quiet hours.'**
+  String reminderSummary(String count);
+
+  /// No description provided for @quietHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet hours'**
+  String get quietHours;
+
+  /// No description provided for @quietFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From {time}'**
+  String quietFrom(String time);
+
+  /// No description provided for @quietTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To {time}'**
+  String quietTo(String time);
+
+  /// No description provided for @planNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan for today'**
+  String get planNotificationTitle;
+
+  /// No description provided for @planNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Open AurenMax to see today\'s small steps.'**
+  String get planNotificationBody;
+
+  /// No description provided for @waterNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A glass of water now keeps today\'s goal easy.'**
+  String get waterNotificationBody;
+
+  /// No description provided for @sleepNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A good moment to start winding down for tonight.'**
+  String get sleepNotificationBody;
+
+  /// No description provided for @reminderChannelDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle daily reminders from AurenMax'**
+  String get reminderChannelDescription;
+
+  /// No description provided for @taskWaterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Drink water through the day'**
+  String get taskWaterTitle;
+
+  /// No description provided for @taskWaterWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep a bottle nearby and sip regularly. Easy habit, big payoff.'**
+  String get taskWaterWhy;
+
+  /// No description provided for @taskSkinMorningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning skin routine'**
+  String get taskSkinMorningTitle;
+
+  /// No description provided for @taskSkinMorningWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Cleanse and moisturize. A simple routine done daily beats a complicated one done rarely.'**
+  String get taskSkinMorningWhy;
+
+  /// No description provided for @taskSkinEveningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening skin routine'**
+  String get taskSkinEveningTitle;
+
+  /// No description provided for @taskSkinEveningWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Wash off the day before bed. Keep it simple and consistent.'**
+  String get taskSkinEveningWhy;
+
+  /// No description provided for @taskSkinSunscreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply sunscreen'**
+  String get taskSkinSunscreenTitle;
+
+  /// No description provided for @taskSkinSunscreenWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily sun protection is a basic habit for healthy-looking skin.'**
+  String get taskSkinSunscreenWhy;
+
+  /// No description provided for @taskHairScalpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'2-minute scalp massage'**
+  String get taskHairScalpTitle;
+
+  /// No description provided for @taskHairScalpWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'A tiny habit that helps you stay consistent with hair care.'**
+  String get taskHairScalpWhy;
+
+  /// No description provided for @taskHairStyleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Style your hair on purpose'**
+  String get taskHairStyleTitle;
+
+  /// No description provided for @taskHairStyleWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Take two minutes to style it before you leave the house.'**
+  String get taskHairStyleWhy;
+
+  /// No description provided for @taskGroomingCheckTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'5-minute grooming check'**
+  String get taskGroomingCheckTitle;
+
+  /// No description provided for @taskGroomingCheckWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Nails, beard or face, eyebrows. Small details are noticed.'**
+  String get taskGroomingCheckWhy;
+
+  /// No description provided for @taskGroomingTeethTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Brush and floss'**
+  String get taskGroomingTeethTitle;
+
+  /// No description provided for @taskGroomingTeethWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Oral care is the easiest grooming win.'**
+  String get taskGroomingTeethWhy;
+
+  /// No description provided for @taskFitnessWalkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'20-minute walk'**
+  String get taskFitnessWalkTitle;
+
+  /// No description provided for @taskFitnessWalkWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Light movement every day adds up over weeks.'**
+  String get taskFitnessWalkWhy;
+
+  /// No description provided for @taskFitnessPostureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'10-minute posture routine'**
+  String get taskFitnessPostureTitle;
+
+  /// No description provided for @taskFitnessPostureWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Stretch your chest and strengthen your upper back.'**
+  String get taskFitnessPostureWhy;
+
+  /// No description provided for @taskFitnessStrengthTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'15-minute bodyweight workout'**
+  String get taskFitnessStrengthTitle;
+
+  /// No description provided for @taskFitnessStrengthWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Short sessions you actually do beat long ones you skip.'**
+  String get taskFitnessStrengthWhy;
+
+  /// No description provided for @taskSleepScreensOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Screens off 30 minutes before bed'**
+  String get taskSleepScreensOffTitle;
+
+  /// No description provided for @taskSleepScreensOffWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'A calm wind-down makes it easier to fall asleep.'**
+  String get taskSleepScreensOffWhy;
+
+  /// No description provided for @taskSleepFixedTimeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to bed at your set time'**
+  String get taskSleepFixedTimeTitle;
+
+  /// No description provided for @taskSleepFixedTimeWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'A regular schedule is the base of good sleep.'**
+  String get taskSleepFixedTimeWhy;
+
+  /// No description provided for @taskConfidenceWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Write down one thing you did well'**
+  String get taskConfidenceWinTitle;
+
+  /// No description provided for @taskConfidenceWinWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Noticing your wins builds confidence step by step.'**
+  String get taskConfidenceWinWhy;
+
+  /// No description provided for @taskConfidenceStretchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Do one small thing outside your comfort zone'**
+  String get taskConfidenceStretchTitle;
+
+  /// No description provided for @taskConfidenceStretchWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Small brave actions grow into real confidence.'**
+  String get taskConfidenceStretchWhy;
+
+  /// No description provided for @achievementFirstStepTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'First step'**
+  String get achievementFirstStepTitle;
+
+  /// No description provided for @achievementFirstStepWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your first task.'**
+  String get achievementFirstStepWhy;
+
+  /// No description provided for @achievementStreak3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'3-day streak'**
+  String get achievementStreak3Title;
+
+  /// No description provided for @achievementStreak3Why.
+  ///
+  /// In en, this message translates to:
+  /// **'Be active 3 days in a row.'**
+  String get achievementStreak3Why;
+
+  /// No description provided for @achievementStreak7Title.
+  ///
+  /// In en, this message translates to:
+  /// **'7-day streak'**
+  String get achievementStreak7Title;
+
+  /// No description provided for @achievementStreak7Why.
+  ///
+  /// In en, this message translates to:
+  /// **'Be active 7 days in a row.'**
+  String get achievementStreak7Why;
+
+  /// No description provided for @achievementStreak30Title.
+  ///
+  /// In en, this message translates to:
+  /// **'30-day streak'**
+  String get achievementStreak30Title;
+
+  /// No description provided for @achievementStreak30Why.
+  ///
+  /// In en, this message translates to:
+  /// **'Be active 30 days in a row.'**
+  String get achievementStreak30Why;
+
+  /// No description provided for @achievementTasks10Title.
+  ///
+  /// In en, this message translates to:
+  /// **'10 tasks'**
+  String get achievementTasks10Title;
+
+  /// No description provided for @achievementTasks10Why.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete 10 tasks.'**
+  String get achievementTasks10Why;
+
+  /// No description provided for @achievementTasks50Title.
+  ///
+  /// In en, this message translates to:
+  /// **'50 tasks'**
+  String get achievementTasks50Title;
+
+  /// No description provided for @achievementTasks50Why.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete 50 tasks.'**
+  String get achievementTasks50Why;
+
+  /// No description provided for @achievementPerfectDayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Perfect day'**
+  String get achievementPerfectDayTitle;
+
+  /// No description provided for @achievementPerfectDayWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete every task of a day.'**
+  String get achievementPerfectDayWhy;
+
+  /// No description provided for @achievementLevel5Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Level 5'**
+  String get achievementLevel5Title;
+
+  /// No description provided for @achievementLevel5Why.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach level 5.'**
+  String get achievementLevel5Why;
+
+  /// No description provided for @previewTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme Preview'**
+  String get previewTheme;
+
+  /// No description provided for @previewTypography.
+  ///
+  /// In en, this message translates to:
+  /// **'Typography'**
+  String get previewTypography;
+
+  /// No description provided for @previewH1.
+  ///
+  /// In en, this message translates to:
+  /// **'H1 (28px)'**
+  String get previewH1;
+
+  /// No description provided for @previewCoach.
+  ///
+  /// In en, this message translates to:
+  /// **'AurenMax Coach'**
+  String get previewCoach;
+
+  /// No description provided for @previewH2.
+  ///
+  /// In en, this message translates to:
+  /// **'H2 (20px)'**
+  String get previewH2;
+
+  /// No description provided for @previewFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Daily Focus'**
+  String get previewFocus;
+
+  /// No description provided for @previewLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Body Large (16px)'**
+  String get previewLarge;
+
+  /// No description provided for @previewReading.
+  ///
+  /// In en, this message translates to:
+  /// **'This is how the primary reading text looks in the app.'**
+  String get previewReading;
+
+  /// No description provided for @previewMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Body Medium (14px)'**
+  String get previewMedium;
+
+  /// No description provided for @previewSecondary.
+  ///
+  /// In en, this message translates to:
+  /// **'Secondary text used for hints and descriptions.'**
+  String get previewSecondary;
+
+  /// No description provided for @previewSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'Label Small (12px)'**
+  String get previewSmall;
+
+  /// No description provided for @previewMetric.
+  ///
+  /// In en, this message translates to:
+  /// **'METRIC LABEL'**
+  String get previewMetric;
+
+  /// No description provided for @previewColors.
+  ///
+  /// In en, this message translates to:
+  /// **'Colors'**
+  String get previewColors;
+
+  /// No description provided for @previewAccent.
+  ///
+  /// In en, this message translates to:
+  /// **'Accent (Electric Violet)'**
+  String get previewAccent;
+
+  /// No description provided for @previewBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Background'**
+  String get previewBackground;
+
+  /// No description provided for @previewSurface.
+  ///
+  /// In en, this message translates to:
+  /// **'Surface'**
+  String get previewSurface;
+
+  /// No description provided for @previewVariant.
+  ///
+  /// In en, this message translates to:
+  /// **'Surface Variant'**
+  String get previewVariant;
+
+  /// No description provided for @previewSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Success'**
+  String get previewSuccess;
+
+  /// No description provided for @previewWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning'**
+  String get previewWarning;
+
+  /// No description provided for @previewError.
+  ///
+  /// In en, this message translates to:
+  /// **'Error'**
+  String get previewError;
+
+  /// No description provided for @previewComponents.
+  ///
+  /// In en, this message translates to:
+  /// **'Components'**
+  String get previewComponents;
+
+  /// No description provided for @previewCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Card Component'**
+  String get previewCard;
+
+  /// No description provided for @previewCorners.
+  ///
+  /// In en, this message translates to:
+  /// **'Using surface color and 24px corners.'**
+  String get previewCorners;
+
+  /// No description provided for @previewAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary Action Button'**
+  String get previewAction;
 }
 
 class _AppLocalizationsDelegate

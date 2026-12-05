@@ -1,3 +1,4 @@
+import 'package:aurenmax/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -6,7 +7,14 @@ import 'package:aurenmax/features/theme_preview/presentation/theme_preview_scree
 void main() {
   testWidgets('Theme Preview screen smoke test', (WidgetTester tester) async {
     await tester.pumpWidget(
-      const ProviderScope(child: MaterialApp(home: ThemePreviewScreen())),
+      const ProviderScope(
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: Locale('en'),
+          home: ThemePreviewScreen(),
+        ),
+      ),
     );
     await tester.pumpAndSettle();
 

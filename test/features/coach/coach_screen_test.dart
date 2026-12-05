@@ -1,3 +1,5 @@
+import 'package:aurenmax/l10n/app_localizations.dart';
+
 import 'dart:async';
 
 import 'package:aurenmax/core/database/app_database.dart';
@@ -24,7 +26,12 @@ void main() {
           appDatabaseProvider.overrideWith((ref) async => db),
           aiProvider.overrideWithValue(ai),
         ],
-        child: const MaterialApp(home: CoachScreen()),
+        child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: Locale('en'),
+          home: CoachScreen(),
+        ),
       ),
     );
     await settle(tester);

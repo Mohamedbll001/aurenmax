@@ -51,13 +51,6 @@ bool needsCrisisReply(String text) {
   return _crisisPhrases.any(lower.contains);
 }
 
-const String crisisReply =
-    "I'm glad you said something, and I'm sorry it feels this heavy. "
-    "I'm an app, so I can't help in an emergency. Please contact your local "
-    'emergency number or a doctor now, and tell someone you trust so you are '
-    'not alone with this. If you might act on these thoughts, go to the '
-    'nearest emergency department.';
-
 String limitInput(String text) =>
     String.fromCharCodes(text.trim().runes.take(coachMaxInputChars));
 

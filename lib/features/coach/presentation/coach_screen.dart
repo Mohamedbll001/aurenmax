@@ -1,27 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart' show Bidi;
 
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_typography.dart';
 import '../../../core/database/app_database.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../ai/application/ai_providers.dart';
 import '../../ai/domain/ai_provider.dart';
 import '../application/coach_controller.dart';
 import '../domain/coach_rules.dart';
 
-const _suggestions = [
-  'How can I sleep better?',
-  'Help me drink more water',
-  'A simple morning routine',
-];
-
-String _failureText(AiFailure f) => switch (f) {
-  AiFailure.unavailable =>
-    "Can't reach the AI model. Check that it is running.",
-  AiFailure.modelMissing => "The AI model isn't installed.",
-  AiFailure.timeout => 'The coach took too long.',
-  AiFailure.badResponse => 'Something went wrong with the reply.',
+String _failureText(AppLocalizations l10n, AiFailure f) => switch (f) {
+  AiFailure.unavailable => l10n.coachUnavailable,
+  AiFailure.modelMissing => l10n.coachModelMissing,
+  AiFailure.timeout => l10n.coachTimeout,
+  AiFailure.badResponse => l10n.coachBadResponse,
 };
 
 class CoachScreen extends ConsumerStatefulWidget {
@@ -49,19 +44,20 @@ class _CoachScreenState extends ConsumerState<CoachScreen> {
   }
 
   Future<void> _confirmClear() async {
+    final l10n = AppLocalizations.of(context);
     final ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Delete this chat?'),
-        content: const Text('All messages are removed from this phone.'),
+        title: Text(l10n.deleteChatTitle),
+        content: Text(l10n.deleteChatBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(c, false),
-            child: const Text('Cancel'),
+            child: Text(l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('Delete'),
+            child: Text(l10n.delete),
           ),
         ],
       ),
@@ -71,23 +67,25 @@ class _CoachScreenState extends ConsumerState<CoachScreen> {
     }
   }
 
-  Widget _empty(bool available) => Center(
+  Widget _empty(AppLocalizations l10n, bool available) => Center(
     child: SingleChildScrollView(
       padding: const EdgeInsets.all(24),
       child: Column(
         children: [
-          const Text('Your coach', style: AppTypography.h2),
+          Text(l10n.yourCoach, style: AppTypography.h2),
           const SizedBox(height: 8),
           Text(
-            available
-                ? 'Ask about sleep, water, routines or habits.'
-                : "The coach isn't available in this version yet.",
+            available ? l10n.coachTopics : l10n.coachNotEnabled,
             textAlign: TextAlign.center,
             style: AppTypography.bodyMedium,
           ),
           if (available) ...[
             const SizedBox(height: 16),
-            for (final s in _suggestions)
+            for (final s in [
+              l10n.coachSleepPrompt,
+              l10n.coachWaterPrompt,
+              l10n.coachMorningPrompt,
+            ])
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),
                 child: OutlinedButton(
@@ -103,6 +101,7 @@ class _CoachScreenState extends ConsumerState<CoachScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final state = ref.watch(coachControllerProvider);
     final controller = ref.read(coachControllerProvider.notifier);
     final messages =
@@ -119,19 +118,19 @@ class _CoachScreenState extends ConsumerState<CoachScreen> {
         _Bubble(text: m.content, mine: m.role == AiRole.user.name),
       if (state.replying)
         _Bubble(
-          text: state.partial.isEmpty ? 'Thinking...' : state.partial,
+          text: state.partial.isEmpty ? l10n.thinking : state.partial,
           mine: false,
         ),
     ];
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Coach'),
+        title: Text(l10n.coach),
         actions: [
           if (messages.isNotEmpty)
             IconButton(
               key: const ValueKey('coach-clear'),
-              tooltip: 'Delete chat',
+              tooltip: l10n.deleteChat,
               onPressed: _confirmClear,
               icon: const Icon(Icons.delete_outline),
             ),
@@ -143,7 +142,7 @@ class _CoachScreenState extends ConsumerState<CoachScreen> {
           children: [
             Expanded(
               child: bubbles.isEmpty
-                  ? _empty(available)
+                  ? _empty(l10n, available)
                   : ListView(
                       reverse: true,
                       padding: const EdgeInsets.symmetric(
@@ -161,23 +160,20 @@ class _CoachScreenState extends ConsumerState<CoachScreen> {
                     Expanded(
                       child: Text(
                         failure == null
-                            ? 'No reply yet.'
-                            : _failureText(failure),
+                            ? l10n.noReply
+                            : _failureText(l10n, failure),
                         style: AppTypography.bodyMedium,
                       ),
                     ),
                     TextButton(
                       key: const ValueKey('coach-retry'),
                       onPressed: available ? controller.retry : null,
-                      child: const Text('Retry'),
+                      child: Text(l10n.retry),
                     ),
                   ],
                 ),
               ),
-            Text(
-              'AI can be wrong. Not medical advice.',
-              style: AppTypography.labelSmall,
-            ),
+            Text(l10n.coachDisclaimer, style: AppTypography.labelSmall),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
               child: Row(
@@ -196,9 +192,9 @@ class _CoachScreenState extends ConsumerState<CoachScreen> {
                       inputFormatters: [
                         LengthLimitingTextInputFormatter(coachMaxInputChars),
                       ],
-                      decoration: const InputDecoration(
-                        hintText: 'Message your coach',
-                        border: OutlineInputBorder(
+                      decoration: InputDecoration(
+                        hintText: l10n.coachMessage,
+                        border: const OutlineInputBorder(
                           borderRadius: BorderRadius.all(Radius.circular(24)),
                         ),
                       ),
@@ -208,14 +204,14 @@ class _CoachScreenState extends ConsumerState<CoachScreen> {
                   if (state.replying)
                     IconButton.filled(
                       key: const ValueKey('coach-stop'),
-                      tooltip: 'Stop',
+                      tooltip: l10n.stop,
                       onPressed: controller.stop,
                       icon: const Icon(Icons.stop),
                     )
                   else
                     IconButton.filled(
                       key: const ValueKey('coach-send'),
-                      tooltip: 'Send',
+                      tooltip: l10n.send,
                       onPressed: available ? _send : null,
                       icon: const Icon(Icons.arrow_upward),
                     ),
@@ -238,7 +234,9 @@ class _Bubble extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Align(
-      alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
+      alignment: mine
+          ? AlignmentDirectional.centerEnd
+          : AlignmentDirectional.centerStart,
       child: Container(
         constraints: BoxConstraints(
           maxWidth: MediaQuery.sizeOf(context).width * 0.8,
@@ -251,6 +249,9 @@ class _Bubble extends StatelessWidget {
         ),
         child: Text(
           text,
+          textDirection: Bidi.detectRtlDirectionality(text)
+              ? TextDirection.rtl
+              : TextDirection.ltr,
           style: AppTypography.bodyLarge.copyWith(color: Colors.white),
         ),
       ),

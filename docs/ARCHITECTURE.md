@@ -72,3 +72,4 @@ Privacy-first AI coach using a layered, feature-first architecture.
 - `features/localization/domain`: supported languages and storage rules (pure Dart).
 - `application`: `languageChoiceProvider`, `appLocaleProvider`, `resolveAppLocale`.
 - `presentation/language_card.dart`: the picker on the Me screen.
+- M10.5b uses the same effective locale for widgets, reminder rescheduling and deterministic coach replies. Task and achievement copy looks up existing stable keys. The hardcoded-copy regression test has an empty baseline.

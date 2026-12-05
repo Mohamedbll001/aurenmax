@@ -55,3 +55,8 @@
 - Language picker on Me: phone language or one of the four. Saved in `app_settings` (key `language`).
 - A phone language we do not support gets English.
 - Next: each screen moves to translated strings, one commit per area.
+
+## M10.5b — Finish localization
+
+- Localized the screens, accessibility labels, background reminders, consent and deterministic crisis copy in English, French, Arabic and Spanish.
+- Added translation and placeholder checks, Arabic restart and narrow-layout coverage, Arabic digit entry and reminder locale tests. The hardcoded-copy baseline is now empty.

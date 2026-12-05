@@ -2,6 +2,9 @@ import 'package:aurenmax/core/database/app_database.dart';
 import 'package:aurenmax/features/reminders/application/notification_scheduler.dart';
 import 'package:aurenmax/features/reminders/application/reminders_service.dart';
 import 'package:aurenmax/features/reminders/domain/reminder_models.dart';
+import 'package:aurenmax/l10n/app_localizations.dart';
+import 'package:aurenmax/l10n/app_localizations_en.dart';
+import 'package:aurenmax/l10n/app_localizations_fr.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -130,4 +133,27 @@ void main() {
     await service.reapplyFromStorage();
     expect(scheduler.scheduled[ReminderKind.plan.id]!.hour, 8);
   });
+
+  test(
+    'locale reapply keeps IDs and times while replacing notification copy',
+    () async {
+      AppLocalizations messages = AppLocalizationsEn();
+      service = RemindersService(db, scheduler, messages: () => messages);
+      await service.save(_config([(ReminderKind.plan, 8, 15)]));
+      expect(
+        scheduler.scheduled[ReminderKind.plan.id]!.title,
+        messages.planNotificationTitle,
+      );
+
+      messages = AppLocalizationsFr();
+      await service.reapplyFromStorage();
+      expect(scheduler.scheduled, {
+        ReminderKind.plan.id: (
+          title: messages.planNotificationTitle,
+          hour: 8,
+          minute: 15,
+        ),
+      });
+    },
+  );
 }

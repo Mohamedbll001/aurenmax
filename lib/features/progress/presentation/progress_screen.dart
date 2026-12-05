@@ -1,3 +1,5 @@
+import 'package:aurenmax/l10n/app_localizations.dart';
+
 import 'package:flutter/material.dart';
 
 class ProgressScreen extends StatelessWidget {
@@ -5,9 +7,10 @@ class ProgressScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Progress')),
-      body: const Center(child: Text('Progress Screen Placeholder')),
+      appBar: AppBar(title: Text(l10n.progress)),
+      body: Center(child: Text(l10n.progressPlaceholder)),
     );
   }
 }

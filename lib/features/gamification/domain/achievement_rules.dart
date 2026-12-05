@@ -2,21 +2,19 @@
 /// Keys are stored in the database: never rename one, add a new one instead.
 class AchievementDef {
   final String key;
-  final String title;
-  final String description;
 
-  const AchievementDef(this.key, this.title, this.description);
+  const AchievementDef(this.key);
 }
 
 const List<AchievementDef> achievementCatalog = [
-  AchievementDef('first_step', 'First step', 'Complete your first task.'),
-  AchievementDef('streak_3', '3-day streak', 'Be active 3 days in a row.'),
-  AchievementDef('streak_7', '7-day streak', 'Be active 7 days in a row.'),
-  AchievementDef('streak_30', '30-day streak', 'Be active 30 days in a row.'),
-  AchievementDef('tasks_10', '10 tasks', 'Complete 10 tasks.'),
-  AchievementDef('tasks_50', '50 tasks', 'Complete 50 tasks.'),
-  AchievementDef('perfect_day', 'Perfect day', 'Complete every task of a day.'),
-  AchievementDef('level_5', 'Level 5', 'Reach level 5.'),
+  AchievementDef('first_step'),
+  AchievementDef('streak_3'),
+  AchievementDef('streak_7'),
+  AchievementDef('streak_30'),
+  AchievementDef('tasks_10'),
+  AchievementDef('tasks_50'),
+  AchievementDef('perfect_day'),
+  AchievementDef('level_5'),
 ];
 
 class AchievementContext {

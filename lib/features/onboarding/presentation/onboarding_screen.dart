@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_typography.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../localization/application/localized_numbers.dart';
 import '../application/onboarding_controller.dart';
 import '../domain/age_gate.dart';
 import '../domain/onboarding_constants.dart';
@@ -128,12 +130,11 @@ class _WelcomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return _PageLayout(
-      title: 'Welcome to AurenMax',
-      subtitle:
-          'Your private self-improvement coach. Your data stays on your '
-          'phone, encrypted. For adults (18+) only.',
-      buttonLabel: 'Get started',
+      title: l10n.welcome,
+      subtitle: l10n.welcomeBody,
+      buttonLabel: l10n.getStarted,
       onPressed: onNext,
       child: const Center(
         child: Image(
@@ -158,7 +159,7 @@ class _AgePage extends ConsumerStatefulWidget {
 
 class _AgePageState extends ConsumerState<_AgePage> {
   late final TextEditingController _text;
-  String? _error;
+  bool _invalidYear = false;
 
   @override
   void initState() {
@@ -174,10 +175,10 @@ class _AgePageState extends ConsumerState<_AgePage> {
   }
 
   void _submit() {
-    final year = int.tryParse(_text.text);
+    final year = int.tryParse(asciiDigits(_text.text));
     final now = ref.read(clockProvider)();
     if (year == null || !isValidBirthYear(year, now)) {
-      setState(() => _error = 'Enter a valid year, like 1995.');
+      setState(() => _invalidYear = true);
       return;
     }
     final controller = ref.read(onboardingControllerProvider.notifier);
@@ -192,26 +193,28 @@ class _AgePageState extends ConsumerState<_AgePage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return _PageLayout(
-      title: 'What year were you born?',
-      subtitle:
-          'We only keep the year, never your full birth date. '
-          'AurenMax is for people 18 and older.',
-      buttonLabel: 'Continue',
+      title: l10n.birthYearTitle,
+      subtitle: l10n.birthYearBody,
+      buttonLabel: l10n.continueLabel,
       onPressed: _text.text.length == 4 ? _submit : null,
       child: TextField(
         controller: _text,
         keyboardType: TextInputType.number,
+        textDirection: TextDirection.ltr,
         inputFormatters: [
-          FilteringTextInputFormatter.digitsOnly,
+          FilteringTextInputFormatter.allow(RegExp(r'[0-9٠-٩۰-۹]')),
           LengthLimitingTextInputFormatter(4),
         ],
         decoration: InputDecoration(
-          labelText: 'Birth year',
-          hintText: '1995',
-          errorText: _error,
+          labelText: l10n.birthYear,
+          hintText: localizedNumber(l10n, 1995),
+          errorText: _invalidYear
+              ? l10n.invalidYear(localizedNumber(l10n, 1995))
+              : null,
         ),
-        onChanged: (_) => setState(() => _error = null),
+        onChanged: (_) => setState(() => _invalidYear = false),
         onSubmitted: (_) {
           if (_text.text.length == 4) _submit();
         },
@@ -240,29 +243,17 @@ class _ConsentPage extends ConsumerWidget {
       );
     }
 
+    final l10n = AppLocalizations.of(context);
     return _PageLayout(
-      title: 'Before we start',
-      subtitle: 'Please read and accept all three.',
-      buttonLabel: 'Continue',
+      title: l10n.consentTitle,
+      subtitle: l10n.consentInstructions,
+      buttonLabel: l10n.continueLabel,
       onPressed: s.allConsentsGranted ? onNext : null,
       child: Column(
         children: [
-          tile(
-            'My photos and data stay on this phone, encrypted.',
-            s.privacyLocal,
-            c.setPrivacyLocal,
-          ),
-          tile(
-            'AurenMax is not a medical service. It does not diagnose or '
-            'treat anything.',
-            s.notMedicalAdvice,
-            c.setNotMedicalAdvice,
-          ),
-          tile(
-            'Scores and AI results are rough estimates, not facts.',
-            s.aiEstimates,
-            c.setAiEstimates,
-          ),
+          tile(l10n.consentPrivacy, s.privacyLocal, c.setPrivacyLocal),
+          tile(l10n.consentMedical, s.notMedicalAdvice, c.setNotMedicalAdvice),
+          tile(l10n.consentEstimates, s.aiEstimates, c.setAiEstimates),
         ],
       ),
     );
@@ -282,13 +273,13 @@ class _ProfilePageState extends ConsumerState<_ProfilePage> {
   late final TextEditingController _name;
   bool _busy = false;
 
-  static const Map<String, String> _goalLabels = {
-    'skin': 'Skin',
-    'hair': 'Hair',
-    'grooming': 'Grooming',
-    'fitness': 'Fitness',
-    'sleep': 'Sleep',
-    'confidence': 'Confidence',
+  Map<String, String> _goalLabels(AppLocalizations l10n) => {
+    'skin': l10n.skin,
+    'hair': l10n.hair,
+    'grooming': l10n.grooming,
+    'fitness': l10n.fitness,
+    'sleep': l10n.sleep,
+    'confidence': l10n.confidence,
   };
 
   @override
@@ -320,7 +311,7 @@ class _ProfilePageState extends ConsumerState<_ProfilePage> {
         widget.onBackToAge();
       case OnboardingResult.missingConsent:
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Please accept all three consents.')),
+          SnackBar(content: Text(AppLocalizations.of(context).consentMissing)),
         );
     }
   }
@@ -330,10 +321,12 @@ class _ProfilePageState extends ConsumerState<_ProfilePage> {
     final goals = ref.watch(onboardingControllerProvider).goals;
     final c = ref.read(onboardingControllerProvider.notifier);
 
+    final l10n = AppLocalizations.of(context);
+    final labels = _goalLabels(l10n);
     return _PageLayout(
-      title: 'About you',
-      subtitle: 'Optional. You can change all of this later.',
-      buttonLabel: 'Finish',
+      title: l10n.aboutYou,
+      subtitle: l10n.profileOptional,
+      buttonLabel: l10n.finish,
       onPressed: _busy ? null : _finish,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -341,11 +334,11 @@ class _ProfilePageState extends ConsumerState<_ProfilePage> {
           TextField(
             controller: _name,
             maxLength: maxDisplayNameLength,
-            decoration: const InputDecoration(labelText: 'Nickname'),
+            decoration: InputDecoration(labelText: l10n.nickname),
             onChanged: c.setDisplayName,
           ),
           const SizedBox(height: 16),
-          const Text('What do you want to work on?', style: AppTypography.h2),
+          Text(l10n.chooseGoals, style: AppTypography.h2),
           const SizedBox(height: 12),
           Wrap(
             spacing: 8,
@@ -353,7 +346,7 @@ class _ProfilePageState extends ConsumerState<_ProfilePage> {
             children: [
               for (final g in OnboardingGoals.all)
                 FilterChip(
-                  label: Text(_goalLabels[g] ?? g),
+                  label: Text(labels[g]!),
                   selected: goals.contains(g),
                   onSelected: (_) => c.toggleGoal(g),
                 ),
@@ -372,31 +365,33 @@ class _UnderAgeView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(32),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Text(
-                'AurenMax is 18+ only',
-                style: AppTypography.h1,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 12),
-              const Text(
-                'You must be 18 or older to use this app. '
-                'Nothing was saved.',
-                style: AppTypography.bodyMedium,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 24),
-              TextButton(
-                onPressed: onRetry,
-                child: const Text('Entered the wrong year?'),
-              ),
-            ],
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(32),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  l10n.adultsOnly,
+                  style: AppTypography.h1,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  l10n.underAgeBody,
+                  style: AppTypography.bodyMedium,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 24),
+                TextButton(
+                  onPressed: onRetry,
+                  child: Text(l10n.retryBirthYear),
+                ),
+              ],
+            ),
           ),
         ),
       ),

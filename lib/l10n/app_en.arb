@@ -2,5 +2,340 @@
   "@@locale": "en",
   "languageTitle": "Language",
   "languageSystem": "Phone language",
-  "languageNote": "The app changes language right away."
+  "languageNote": "The app changes language right away.",
+  "today": "Today",
+  "scan": "Scan",
+  "coach": "Coach",
+  "progress": "Progress",
+  "me": "Me",
+  "scanPlaceholder": "Scan Screen Placeholder",
+  "progressPlaceholder": "Progress Screen Placeholder",
+  "databaseError": "AurenMax could not open its secure database.",
+  "startupError": "AurenMax could not finish starting.",
+  "tryAgain": "Try again",
+  "retry": "Retry",
+  "pageMissing": "Page not found",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "continueLabel": "Continue",
+  "planError": "Your plan could not be loaded.",
+  "earnedXp": "+{xp} XP",
+  "@earnedXp": {
+    "placeholders": {
+      "xp": {
+        "type": "String"
+      }
+    }
+  },
+  "newLevel": "Level {level}!",
+  "@newLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "achievementAward": "Achievement: {title}",
+  "@achievementAward": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "summarySeparator": "  ·  ",
+  "markDone": "Mark done",
+  "markPending": "Mark as not done",
+  "goodMorning": "Good morning",
+  "goodAfternoon": "Good afternoon",
+  "goodEvening": "Good evening",
+  "namedGreeting": "{greeting}, {name}",
+  "@namedGreeting": {
+    "placeholders": {
+      "greeting": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "planCounts": "{done} of {total} done",
+  "@planCounts": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "planComplete": "All done for today. Nice work.",
+  "taskDetailsHint": "Tap a task to see why it matters.",
+  "taskUnavailable": "Task details unavailable",
+  "streakDays": "{days, plural, other{{number} day streak}}",
+  "@streakDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "xpProgress": "XP {current} / {target} · Level {level}",
+  "@xpProgress": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "achievements": "Achievements",
+  "water": "Water",
+  "waterCount": "{amount} / {goal} ml",
+  "@waterCount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "addWater": "+ {amount} ml",
+  "@addWater": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "undo": "Undo",
+  "week": "This week",
+  "waterGoal": "Daily goal: {goal} ml",
+  "@waterGoal": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "lowerGoal": "Lower goal",
+  "raiseGoal": "Raise goal",
+  "sleep": "Sleep",
+  "bedtime": "Bedtime {time}",
+  "@bedtime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "wake": "Wake {time}",
+  "@wake": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sleepQuality": "How did you sleep? (optional)",
+  "saveSleep": "Save sleep",
+  "sleepSaved": "Sleep saved",
+  "sleepTimesError": "Check your times",
+  "welcome": "Welcome to AurenMax",
+  "welcomeBody": "Your private self-improvement coach. Your data stays on your phone, encrypted. For adults (18+) only.",
+  "getStarted": "Get started",
+  "birthYearTitle": "What year were you born?",
+  "birthYearBody": "We only keep the year, never your full birth date. AurenMax is for people 18 and older.",
+  "birthYear": "Birth year",
+  "invalidYear": "Enter a valid year, like {example}.",
+  "@invalidYear": {
+    "placeholders": {
+      "example": {
+        "type": "String"
+      }
+    }
+  },
+  "consentTitle": "Before we start",
+  "consentInstructions": "Please read and accept all three.",
+  "consentPrivacy": "My stored data stays encrypted on this phone. In a development build, coach messages can be sent to a developer’s local AI model.",
+  "consentMedical": "AurenMax is not a medical service. It does not diagnose or treat anything.",
+  "consentEstimates": "Scores and AI results are rough estimates, not facts.",
+  "consentMissing": "Please accept all three consents.",
+  "aboutYou": "About you",
+  "profileOptional": "Optional. You can change all of this later.",
+  "finish": "Finish",
+  "nickname": "Nickname",
+  "chooseGoals": "What do you want to work on?",
+  "skin": "Skin",
+  "hair": "Hair",
+  "grooming": "Grooming",
+  "fitness": "Fitness",
+  "confidence": "Confidence",
+  "adultsOnly": "AurenMax is 18+ only",
+  "underAgeBody": "You must be 18 or older to use this app. Nothing was saved.",
+  "retryBirthYear": "Entered the wrong year?",
+  "coachSleepPrompt": "How can I sleep better?",
+  "coachWaterPrompt": "Help me drink more water",
+  "coachMorningPrompt": "A simple morning routine",
+  "coachUnavailable": "Can't reach the AI model. Check that it is running.",
+  "coachModelMissing": "The AI model isn't installed.",
+  "coachTimeout": "The coach took too long.",
+  "coachBadResponse": "Something went wrong with the reply.",
+  "deleteChatTitle": "Delete this chat?",
+  "deleteChatBody": "All messages are removed from this phone.",
+  "yourCoach": "Your coach",
+  "coachTopics": "Ask about sleep, water, routines or habits.",
+  "coachNotEnabled": "The coach isn't available in this version yet.",
+  "thinking": "Thinking...",
+  "deleteChat": "Delete chat",
+  "noReply": "No reply yet.",
+  "coachDisclaimer": "AI can be wrong. Not medical advice.",
+  "coachMessage": "Message your coach",
+  "stop": "Stop",
+  "send": "Send",
+  "crisisReply": "I'm glad you said something, and I'm sorry it feels this heavy. I'm an app, so I can't help in an emergency. Please contact your local emergency number or a doctor now, and tell someone you trust so you are not alone with this. If you might act on these thoughts, go to the nearest emergency department.",
+  "dailyPlan": "Daily plan",
+  "reminderWater": "Water break",
+  "reminderSleep": "Wind down",
+  "reminderLimit": "You can have at most {count} reminders a day.",
+  "@reminderLimit": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderTooClose": "{name} is inside or too close to your quiet hours. Leave at least 1 hour before they start.",
+  "@reminderTooClose": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationPermission": "Allow notifications?",
+  "notificationPrimer": "AurenMax sends at most {count} gentle reminders a day, planned outside your quiet hours. You can turn them off any time.",
+  "@notificationPrimer": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "notNow": "Not now",
+  "allow": "Allow",
+  "notificationsOff": "Notifications are off for AurenMax. Turn them on in Android settings, then try again.",
+  "reminders": "Reminders",
+  "reminderSummary": "At most {count} a day, outside quiet hours.",
+  "@reminderSummary": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "quietHours": "Quiet hours",
+  "quietFrom": "From {time}",
+  "@quietFrom": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "quietTo": "To {time}",
+  "@quietTo": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "planNotificationTitle": "Your plan for today",
+  "planNotificationBody": "Open AurenMax to see today's small steps.",
+  "waterNotificationBody": "A glass of water now keeps today's goal easy.",
+  "sleepNotificationBody": "A good moment to start winding down for tonight.",
+  "reminderChannelDescription": "Gentle daily reminders from AurenMax",
+  "taskWaterTitle": "Drink water through the day",
+  "taskWaterWhy": "Keep a bottle nearby and sip regularly. Easy habit, big payoff.",
+  "taskSkinMorningTitle": "Morning skin routine",
+  "taskSkinMorningWhy": "Cleanse and moisturize. A simple routine done daily beats a complicated one done rarely.",
+  "taskSkinEveningTitle": "Evening skin routine",
+  "taskSkinEveningWhy": "Wash off the day before bed. Keep it simple and consistent.",
+  "taskSkinSunscreenTitle": "Apply sunscreen",
+  "taskSkinSunscreenWhy": "Daily sun protection is a basic habit for healthy-looking skin.",
+  "taskHairScalpTitle": "2-minute scalp massage",
+  "taskHairScalpWhy": "A tiny habit that helps you stay consistent with hair care.",
+  "taskHairStyleTitle": "Style your hair on purpose",
+  "taskHairStyleWhy": "Take two minutes to style it before you leave the house.",
+  "taskGroomingCheckTitle": "5-minute grooming check",
+  "taskGroomingCheckWhy": "Nails, beard or face, eyebrows. Small details are noticed.",
+  "taskGroomingTeethTitle": "Brush and floss",
+  "taskGroomingTeethWhy": "Oral care is the easiest grooming win.",
+  "taskFitnessWalkTitle": "20-minute walk",
+  "taskFitnessWalkWhy": "Light movement every day adds up over weeks.",
+  "taskFitnessPostureTitle": "10-minute posture routine",
+  "taskFitnessPostureWhy": "Stretch your chest and strengthen your upper back.",
+  "taskFitnessStrengthTitle": "15-minute bodyweight workout",
+  "taskFitnessStrengthWhy": "Short sessions you actually do beat long ones you skip.",
+  "taskSleepScreensOffTitle": "Screens off 30 minutes before bed",
+  "taskSleepScreensOffWhy": "A calm wind-down makes it easier to fall asleep.",
+  "taskSleepFixedTimeTitle": "Go to bed at your set time",
+  "taskSleepFixedTimeWhy": "A regular schedule is the base of good sleep.",
+  "taskConfidenceWinTitle": "Write down one thing you did well",
+  "taskConfidenceWinWhy": "Noticing your wins builds confidence step by step.",
+  "taskConfidenceStretchTitle": "Do one small thing outside your comfort zone",
+  "taskConfidenceStretchWhy": "Small brave actions grow into real confidence.",
+  "achievementFirstStepTitle": "First step",
+  "achievementFirstStepWhy": "Complete your first task.",
+  "achievementStreak3Title": "3-day streak",
+  "achievementStreak3Why": "Be active 3 days in a row.",
+  "achievementStreak7Title": "7-day streak",
+  "achievementStreak7Why": "Be active 7 days in a row.",
+  "achievementStreak30Title": "30-day streak",
+  "achievementStreak30Why": "Be active 30 days in a row.",
+  "achievementTasks10Title": "10 tasks",
+  "achievementTasks10Why": "Complete 10 tasks.",
+  "achievementTasks50Title": "50 tasks",
+  "achievementTasks50Why": "Complete 50 tasks.",
+  "achievementPerfectDayTitle": "Perfect day",
+  "achievementPerfectDayWhy": "Complete every task of a day.",
+  "achievementLevel5Title": "Level 5",
+  "achievementLevel5Why": "Reach level 5.",
+  "previewTheme": "Theme Preview",
+  "previewTypography": "Typography",
+  "previewH1": "H1 (28px)",
+  "previewCoach": "AurenMax Coach",
+  "previewH2": "H2 (20px)",
+  "previewFocus": "Your Daily Focus",
+  "previewLarge": "Body Large (16px)",
+  "previewReading": "This is how the primary reading text looks in the app.",
+  "previewMedium": "Body Medium (14px)",
+  "previewSecondary": "Secondary text used for hints and descriptions.",
+  "previewSmall": "Label Small (12px)",
+  "previewMetric": "METRIC LABEL",
+  "previewColors": "Colors",
+  "previewAccent": "Accent (Electric Violet)",
+  "previewBackground": "Background",
+  "previewSurface": "Surface",
+  "previewVariant": "Surface Variant",
+  "previewSuccess": "Success",
+  "previewWarning": "Warning",
+  "previewError": "Error",
+  "previewComponents": "Components",
+  "previewCard": "Card Component",
+  "previewCorners": "Using surface color and 24px corners.",
+  "previewAction": "Primary Action Button"
 }

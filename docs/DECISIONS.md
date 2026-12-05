@@ -80,3 +80,5 @@
 - Translations are written by the assistant. Native speakers must review them before launch, especially consents and safety texts.
 - Arabic uses the phone's system font, because Plus Jakarta Sans has no Arabic letters. Check the look; bundle Noto Sans Arabic (OFL) only if needed.
 - Unsupported phone languages get English, not the first language of the list.
+- M10.5b resolves display copy at render or scheduling time. Stored task, achievement and reminder identifiers remain stable. Reminder saves and locale rescheduling run in order to keep the latest saved times and language.
+- Consent copy version 1.1 describes encrypted phone storage and the development-only Ollama message path. Native speakers should review consent and safety translations before release.

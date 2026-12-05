@@ -15,6 +15,7 @@ class AurenMaxApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final done = ref.watch(onboardingDoneProvider);
     final language = ref.watch(languageChoiceProvider);
+    final locale = ref.watch(appLocaleProvider);
 
     // Do not build the router until we know if onboarding is finished,
     // otherwise /today would flash before the redirect.
@@ -22,15 +23,21 @@ class AurenMaxApp extends ConsumerWidget {
       return MaterialApp(
         debugShowCheckedModeBanner: false,
         theme: AppTheme.darkTheme,
-        home: Scaffold(
-          body: Center(
-            child: done.hasError
-                ? Text('${done.error}')
-                : const Image(
-                    image: AssetImage('assets/logo/logo_white.png'),
-                    width: 96,
-                    semanticLabel: 'AurenMax',
-                  ),
+        locale: locale,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        localeResolutionCallback: resolveAppLocale,
+        home: Builder(
+          builder: (context) => Scaffold(
+            body: Center(
+              child: done.hasError
+                  ? Text(AppLocalizations.of(context).startupError)
+                  : const Image(
+                      image: AssetImage('assets/logo/logo_white.png'),
+                      width: 96,
+                      semanticLabel: 'AurenMax',
+                    ),
+            ),
           ),
         ),
       );
@@ -40,7 +47,7 @@ class AurenMaxApp extends ConsumerWidget {
       title: 'AurenMax',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.darkTheme,
-      locale: ref.watch(appLocaleProvider),
+      locale: locale,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       localeResolutionCallback: resolveAppLocale,

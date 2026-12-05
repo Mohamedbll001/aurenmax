@@ -1,3 +1,8 @@
+import 'package:aurenmax/l10n/app_localizations.dart';
+import 'package:aurenmax/features/localization/application/localized_numbers.dart';
+
+import 'achievement_copy.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -12,6 +17,7 @@ class ProgressCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
     final streak = ref.watch(streakDaysProvider).valueOrNull ?? 0;
     final p = ref.watch(levelProgressProvider);
 
@@ -35,11 +41,13 @@ class ProgressCard extends ConsumerWidget {
                         : AppColors.textTertiary,
                   ),
                   const SizedBox(width: 8),
-                  Text(
-                    streak == 1 ? '1 day streak' : '$streak day streak',
-                    style: AppTypography.h2,
+                  Expanded(
+                    child: Text(
+                      l10n.streakDays(streak, localizedNumber(l10n, streak)),
+                      style: AppTypography.h2,
+                    ),
                   ),
-                  const Spacer(),
+                  const SizedBox(width: 8),
                   const Icon(
                     Icons.emoji_events_outlined,
                     color: AppColors.textSecondary,
@@ -48,7 +56,11 @@ class ProgressCard extends ConsumerWidget {
               ),
               const SizedBox(height: 16),
               Text(
-                'XP ${p.totalXp} / ${p.nextLevelXp} · Level ${p.level}',
+                l10n.xpProgress(
+                  localizedNumber(l10n, p.totalXp),
+                  localizedNumber(l10n, p.nextLevelXp),
+                  localizedNumber(l10n, p.level),
+                ),
                 style: AppTypography.bodyMedium,
               ),
               const SizedBox(height: 8),
@@ -83,6 +95,7 @@ class _AchievementsSheet extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
     final unlocked = ref.watch(unlockedAchievementsProvider).valueOrNull ?? {};
     return SafeArea(
       child: Padding(
@@ -91,7 +104,7 @@ class _AchievementsSheet extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Achievements', style: AppTypography.h2),
+            Text(l10n.achievements, style: AppTypography.h2),
             const SizedBox(height: 12),
             Flexible(
               child: ListView(
@@ -108,9 +121,12 @@ class _AchievementsSheet extends ConsumerWidget {
                             ? AppColors.accent
                             : AppColors.textTertiary,
                       ),
-                      title: Text(a.title, style: AppTypography.bodyLarge),
+                      title: Text(
+                        achievementCopy(l10n, a.key).$1,
+                        style: AppTypography.bodyLarge,
+                      ),
                       subtitle: Text(
-                        a.description,
+                        achievementCopy(l10n, a.key).$2,
                         style: AppTypography.bodyMedium,
                       ),
                     ),

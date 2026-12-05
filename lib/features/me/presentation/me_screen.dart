@@ -1,3 +1,6 @@
+import 'package:aurenmax/l10n/app_localizations.dart';
+import 'package:aurenmax/features/localization/application/localized_numbers.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -40,8 +43,9 @@ class _MeScreenState extends ConsumerState<MeScreen> {
       quality: _quality,
     );
     if (!mounted) return;
+    final l10n = AppLocalizations.of(context);
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(ok ? 'Sleep saved' : 'Check your times')),
+      SnackBar(content: Text(ok ? l10n.sleepSaved : l10n.sleepTimesError)),
     );
   }
 
@@ -65,6 +69,7 @@ class _MeScreenState extends ConsumerState<MeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final goal = ref.watch(waterGoalProvider).valueOrNull ?? defaultWaterGoalMl;
     final water = ref.watch(weekWaterProvider).valueOrNull ?? const [];
     final sleep = ref.watch(weekSleepProvider).valueOrNull ?? const [];
@@ -72,28 +77,32 @@ class _MeScreenState extends ConsumerState<MeScreen> {
     final wakeLabel = _wake.format(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Me')),
+      appBar: AppBar(title: Text(l10n.me)),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 120),
         children: [
           _card([
-            const Text('Water', style: AppTypography.h2),
+            Text(l10n.water, style: AppTypography.h2),
             const SizedBox(height: 4),
-            Text('This week', style: AppTypography.bodyMedium),
+            Text(l10n.week, style: AppTypography.bodyMedium),
             const SizedBox(height: 12),
             WeeklyBars(data: water, goal: goal),
             const SizedBox(height: 12),
             Row(
               children: [
-                Text('Daily goal: $goal ml', style: AppTypography.bodyLarge),
-                const Spacer(),
+                Expanded(
+                  child: Text(
+                    l10n.waterGoal(localizedNumber(l10n, goal)),
+                    style: AppTypography.bodyLarge,
+                  ),
+                ),
                 IconButton(
-                  tooltip: 'Lower goal',
+                  tooltip: l10n.lowerGoal,
                   onPressed: () => _changeGoal(goal, -glassMl),
                   icon: const Icon(Icons.remove_circle_outline),
                 ),
                 IconButton(
-                  tooltip: 'Raise goal',
+                  tooltip: l10n.raiseGoal,
                   onPressed: () => _changeGoal(goal, glassMl),
                   icon: const Icon(Icons.add_circle_outline),
                 ),
@@ -101,9 +110,9 @@ class _MeScreenState extends ConsumerState<MeScreen> {
             ),
           ]),
           _card([
-            const Text('Sleep', style: AppTypography.h2),
+            Text(l10n.sleep, style: AppTypography.h2),
             const SizedBox(height: 4),
-            Text('This week', style: AppTypography.bodyMedium),
+            Text(l10n.week, style: AppTypography.bodyMedium),
             const SizedBox(height: 12),
             WeeklyBars(data: sleep, goal: 8 * 60),
             const SizedBox(height: 16),
@@ -114,7 +123,7 @@ class _MeScreenState extends ConsumerState<MeScreen> {
                     onPressed: () => _pick(true),
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
-                      child: Text('Bedtime $bedLabel'),
+                      child: Text(l10n.bedtime(bedLabel)),
                     ),
                   ),
                 ),
@@ -124,7 +133,7 @@ class _MeScreenState extends ConsumerState<MeScreen> {
                     onPressed: () => _pick(false),
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
-                      child: Text('Wake $wakeLabel'),
+                      child: Text(l10n.wake(wakeLabel)),
                     ),
                   ),
                 ),
@@ -136,19 +145,16 @@ class _MeScreenState extends ConsumerState<MeScreen> {
               children: [
                 for (var q = 1; q <= 5; q++)
                   ChoiceChip(
-                    label: Text('$q'),
+                    label: Text(localizedNumber(l10n, q)),
                     selected: _quality == q,
                     onSelected: (s) => setState(() => _quality = s ? q : null),
                   ),
               ],
             ),
             const SizedBox(height: 4),
-            Text(
-              'How did you sleep? (optional)',
-              style: AppTypography.labelSmall,
-            ),
+            Text(l10n.sleepQuality, style: AppTypography.labelSmall),
             const SizedBox(height: 12),
-            ElevatedButton(onPressed: _save, child: const Text('Save sleep')),
+            ElevatedButton(onPressed: _save, child: Text(l10n.saveSleep)),
           ]),
           const RemindersCard(),
           const LanguageCard(),

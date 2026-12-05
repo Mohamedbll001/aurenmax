@@ -1,3 +1,4 @@
+import 'package:aurenmax/l10n/app_localizations.dart';
 import 'package:aurenmax/core/database/app_database.dart';
 import 'package:aurenmax/core/database/database_providers.dart';
 import 'package:aurenmax/features/reminders/application/reminders_providers.dart';
@@ -8,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/pump_app.dart';
 import 'reminders_service_test.dart' show FakeScheduler;
 
 void main() {
@@ -25,6 +27,9 @@ void main() {
           notificationSchedulerProvider.overrideWithValue(scheduler),
         ],
         child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: Locale('en'),
           home: Scaffold(body: SingleChildScrollView(child: RemindersCard())),
         ),
       ),
@@ -56,5 +61,6 @@ void main() {
 
     expect(scheduler.requests, 1);
     expect(scheduler.scheduled.keys, {ReminderKind.plan.id});
+    await disposeApp(tester);
   });
 }

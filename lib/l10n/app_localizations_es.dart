@@ -17,4 +17,637 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get languageNote => 'La app cambia de idioma al instante.';
+
+  @override
+  String get today => 'Hoy';
+
+  @override
+  String get scan => 'Escanear';
+
+  @override
+  String get coach => 'Coach';
+
+  @override
+  String get progress => 'Progreso';
+
+  @override
+  String get me => 'Yo';
+
+  @override
+  String get scanPlaceholder =>
+      'La pantalla de escaneo estará disponible pronto.';
+
+  @override
+  String get progressPlaceholder =>
+      'La pantalla de progreso estará disponible pronto.';
+
+  @override
+  String get databaseError => 'AurenMax no pudo abrir la base de datos segura.';
+
+  @override
+  String get startupError => 'AurenMax no pudo terminar de iniciarse.';
+
+  @override
+  String get tryAgain => 'Volver a intentar';
+
+  @override
+  String get retry => 'Reintentar';
+
+  @override
+  String get pageMissing => 'Página no encontrada';
+
+  @override
+  String get cancel => 'Cancelar';
+
+  @override
+  String get delete => 'Eliminar';
+
+  @override
+  String get continueLabel => 'Continuar';
+
+  @override
+  String get planError => 'No se pudo cargar tu plan.';
+
+  @override
+  String earnedXp(String xp) {
+    return '+$xp XP';
+  }
+
+  @override
+  String newLevel(String level) {
+    return '¡Nivel $level!';
+  }
+
+  @override
+  String achievementAward(String title) {
+    return 'Logro: $title';
+  }
+
+  @override
+  String get summarySeparator => '  ·  ';
+
+  @override
+  String get markDone => 'Marcar como hecha';
+
+  @override
+  String get markPending => 'Marcar como pendiente';
+
+  @override
+  String get goodMorning => 'Buenos días';
+
+  @override
+  String get goodAfternoon => 'Buenas tardes';
+
+  @override
+  String get goodEvening => 'Buenas noches';
+
+  @override
+  String namedGreeting(String greeting, String name) {
+    return '$greeting, $name';
+  }
+
+  @override
+  String planCounts(String done, String total) {
+    return '$done de $total completadas';
+  }
+
+  @override
+  String get planComplete => 'Ya terminaste por hoy. ¡Buen trabajo!';
+
+  @override
+  String get taskDetailsHint => 'Toca una tarea para saber por qué es útil.';
+
+  @override
+  String get taskUnavailable => 'Detalles de la tarea no disponibles';
+
+  @override
+  String streakDays(int days, String number) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Racha de $number días',
+      one: 'Racha de $number día',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String xpProgress(String current, String target, String level) {
+    return 'XP $current / $target · Nivel $level';
+  }
+
+  @override
+  String get achievements => 'Logros';
+
+  @override
+  String get water => 'Agua';
+
+  @override
+  String waterCount(String amount, String goal) {
+    return '$amount / $goal ml';
+  }
+
+  @override
+  String addWater(String amount) {
+    return '+ $amount ml';
+  }
+
+  @override
+  String get undo => 'Deshacer';
+
+  @override
+  String get week => 'Esta semana';
+
+  @override
+  String waterGoal(String goal) {
+    return 'Meta diaria: $goal ml';
+  }
+
+  @override
+  String get lowerGoal => 'Bajar la meta';
+
+  @override
+  String get raiseGoal => 'Subir la meta';
+
+  @override
+  String get sleep => 'Sueño';
+
+  @override
+  String bedtime(String time) {
+    return 'Dormir a las $time';
+  }
+
+  @override
+  String wake(String time) {
+    return 'Despertar a las $time';
+  }
+
+  @override
+  String get sleepQuality => '¿Cómo dormiste? (opcional)';
+
+  @override
+  String get saveSleep => 'Guardar sueño';
+
+  @override
+  String get sleepSaved => 'Sueño guardado';
+
+  @override
+  String get sleepTimesError => 'Revisa las horas';
+
+  @override
+  String get welcome => 'Te damos la bienvenida a AurenMax';
+
+  @override
+  String get welcomeBody =>
+      'Tu coach personal y privado. Los datos guardados permanecen cifrados en tu teléfono. Solo para mayores de 18 años.';
+
+  @override
+  String get getStarted => 'Empezar';
+
+  @override
+  String get birthYearTitle => '¿En qué año naciste?';
+
+  @override
+  String get birthYearBody =>
+      'Solo guardamos el año, nunca la fecha de nacimiento completa. AurenMax es para personas de 18 años o más.';
+
+  @override
+  String get birthYear => 'Año de nacimiento';
+
+  @override
+  String invalidYear(String example) {
+    return 'Introduce un año válido, por ejemplo $example.';
+  }
+
+  @override
+  String get consentTitle => 'Antes de empezar';
+
+  @override
+  String get consentInstructions => 'Lee y acepta las tres condiciones.';
+
+  @override
+  String get consentPrivacy =>
+      'Mis datos guardados permanecen cifrados en este teléfono. En una versión de desarrollo, los mensajes del coach pueden enviarse al modelo local de IA del desarrollador.';
+
+  @override
+  String get consentMedical =>
+      'AurenMax no es un servicio médico y no ofrece diagnósticos ni tratamientos.';
+
+  @override
+  String get consentEstimates =>
+      'Los indicadores y resultados de IA son estimaciones aproximadas, no hechos.';
+
+  @override
+  String get consentMissing => 'Acepta las tres condiciones.';
+
+  @override
+  String get aboutYou => 'Sobre ti';
+
+  @override
+  String get profileOptional =>
+      'Opcional. Puedes cambiar todo esto más adelante.';
+
+  @override
+  String get finish => 'Terminar';
+
+  @override
+  String get nickname => 'Apodo';
+
+  @override
+  String get chooseGoals => '¿Qué quieres mejorar?';
+
+  @override
+  String get skin => 'Piel';
+
+  @override
+  String get hair => 'Cabello';
+
+  @override
+  String get grooming => 'Cuidado personal';
+
+  @override
+  String get fitness => 'Actividad física';
+
+  @override
+  String get confidence => 'Confianza';
+
+  @override
+  String get adultsOnly => 'AurenMax es solo para adultos';
+
+  @override
+  String get underAgeBody =>
+      'Debes tener al menos 18 años para usar esta app. No se guardó nada.';
+
+  @override
+  String get retryBirthYear => '¿Introdujiste un año incorrecto?';
+
+  @override
+  String get coachSleepPrompt => '¿Cómo puedo dormir mejor?';
+
+  @override
+  String get coachWaterPrompt => 'Ayúdame a beber más agua';
+
+  @override
+  String get coachMorningPrompt => 'Una rutina sencilla de mañana';
+
+  @override
+  String get coachUnavailable =>
+      'No se puede conectar con el modelo de IA. Comprueba que esté activo.';
+
+  @override
+  String get coachModelMissing => 'El modelo de IA no está instalado.';
+
+  @override
+  String get coachTimeout => 'El coach tardó demasiado en responder.';
+
+  @override
+  String get coachBadResponse => 'Hubo un problema al responder.';
+
+  @override
+  String get deleteChatTitle => '¿Eliminar este chat?';
+
+  @override
+  String get deleteChatBody =>
+      'Se eliminarán todos los mensajes de este teléfono.';
+
+  @override
+  String get yourCoach => 'Tu coach';
+
+  @override
+  String get coachTopics => 'Pregunta sobre sueño, agua, rutinas o hábitos.';
+
+  @override
+  String get coachNotEnabled =>
+      'El coach aún no está disponible en esta versión.';
+
+  @override
+  String get thinking => 'Pensando…';
+
+  @override
+  String get deleteChat => 'Eliminar chat';
+
+  @override
+  String get noReply => 'Aún no hay respuesta.';
+
+  @override
+  String get coachDisclaimer =>
+      'La IA puede equivocarse. Esto no es consejo médico.';
+
+  @override
+  String get coachMessage => 'Escribe a tu coach';
+
+  @override
+  String get stop => 'Detener';
+
+  @override
+  String get send => 'Enviar';
+
+  @override
+  String get crisisReply =>
+      'Gracias por contarlo. Lo que estás pasando parece muy difícil. Soy una aplicación y no puedo intervenir en una emergencia. Llama ahora al número local de emergencias o a un profesional médico y avisa a alguien de confianza para tener compañía. Si crees que podrías actuar siguiendo estos pensamientos, acude al servicio de urgencias más cercano.';
+
+  @override
+  String get dailyPlan => 'Plan diario';
+
+  @override
+  String get reminderWater => 'Pausa para beber agua';
+
+  @override
+  String get reminderSleep => 'Prepárate para dormir';
+
+  @override
+  String reminderLimit(String count) {
+    return 'Puedes tener hasta $count recordatorios al día.';
+  }
+
+  @override
+  String reminderTooClose(String name) {
+    return '«$name» cae dentro del horario de silencio o demasiado cerca de su inicio. Deja una hora de margen como mínimo.';
+  }
+
+  @override
+  String get notificationPermission => '¿Permitir notificaciones?';
+
+  @override
+  String notificationPrimer(String count) {
+    return 'AurenMax envía hasta $count recordatorios al día, fuera de las horas de silencio. Puedes desactivarlos en cualquier momento.';
+  }
+
+  @override
+  String get notNow => 'Ahora no';
+
+  @override
+  String get allow => 'Permitir';
+
+  @override
+  String get notificationsOff =>
+      'Las notificaciones de AurenMax están desactivadas. Actívalas en los ajustes de Android y vuelve a intentarlo.';
+
+  @override
+  String get reminders => 'Recordatorios';
+
+  @override
+  String reminderSummary(String count) {
+    return 'Hasta $count al día, fuera de las horas de silencio.';
+  }
+
+  @override
+  String get quietHours => 'Horas de silencio';
+
+  @override
+  String quietFrom(String time) {
+    return 'Desde $time';
+  }
+
+  @override
+  String quietTo(String time) {
+    return 'Hasta $time';
+  }
+
+  @override
+  String get planNotificationTitle => 'Tu plan de hoy';
+
+  @override
+  String get planNotificationBody =>
+      'Abre AurenMax para ver los pequeños pasos de hoy.';
+
+  @override
+  String get waterNotificationBody =>
+      'Un vaso de agua ahora te acerca a tu meta de hoy.';
+
+  @override
+  String get sleepNotificationBody =>
+      'Es un buen momento para empezar a relajarte antes de dormir.';
+
+  @override
+  String get reminderChannelDescription => 'Recordatorios diarios de AurenMax';
+
+  @override
+  String get taskWaterTitle => 'Bebe agua a lo largo del día';
+
+  @override
+  String get taskWaterWhy =>
+      'Ten una botella a mano y bebe a pequeños sorbos con regularidad.';
+
+  @override
+  String get taskSkinMorningTitle => 'Rutina matinal de la piel';
+
+  @override
+  String get taskSkinMorningWhy =>
+      'Limpia e hidrata tu piel. Una rutina sencilla y constante es más fácil de mantener.';
+
+  @override
+  String get taskSkinEveningTitle => 'Rutina nocturna de la piel';
+
+  @override
+  String get taskSkinEveningWhy =>
+      'Limpia tu piel antes de acostarte. Mantén una rutina sencilla y constante.';
+
+  @override
+  String get taskSkinSunscreenTitle => 'Aplica protector solar';
+
+  @override
+  String get taskSkinSunscreenWhy =>
+      'La protección solar es un hábito sencillo que puedes incorporar a tu día.';
+
+  @override
+  String get taskHairScalpTitle => 'Masaje del cuero cabelludo de 2 minutos';
+
+  @override
+  String get taskHairScalpWhy =>
+      'Un hábito breve para mantener la constancia en el cuidado del cabello.';
+
+  @override
+  String get taskHairStyleTitle => 'Peina tu cabello a tu gusto';
+
+  @override
+  String get taskHairStyleWhy =>
+      'Dedica dos minutos a peinarte antes de salir.';
+
+  @override
+  String get taskGroomingCheckTitle => '5 minutos de cuidado personal';
+
+  @override
+  String get taskGroomingCheckWhy =>
+      'Elige un pequeño cuidado para tus uñas, barba, rostro o cejas.';
+
+  @override
+  String get taskGroomingTeethTitle => 'Cepíllate y usa hilo dental';
+
+  @override
+  String get taskGroomingTeethWhy =>
+      'El cuidado dental es un hábito sencillo para tu rutina.';
+
+  @override
+  String get taskFitnessWalkTitle => 'Paseo de 20 minutos';
+
+  @override
+  String get taskFitnessWalkWhy =>
+      'Moverte un poco cada día ayuda a mantener una rutina activa.';
+
+  @override
+  String get taskFitnessPostureTitle => 'Rutina postural de 10 minutos';
+
+  @override
+  String get taskFitnessPostureWhy =>
+      'Estira suavemente el pecho y fortalece la parte alta de la espalda.';
+
+  @override
+  String get taskFitnessStrengthTitle =>
+      'Ejercicio de 15 minutos con peso corporal';
+
+  @override
+  String get taskFitnessStrengthWhy =>
+      'Las sesiones cortas son más fáciles de mantener.';
+
+  @override
+  String get taskSleepScreensOffTitle =>
+      'Apaga las pantallas 30 minutos antes de dormir';
+
+  @override
+  String get taskSleepScreensOffWhy =>
+      'Una transición tranquila puede ayudarte a conciliar el sueño.';
+
+  @override
+  String get taskSleepFixedTimeTitle => 'Acuéstate a la hora prevista';
+
+  @override
+  String get taskSleepFixedTimeWhy =>
+      'Un horario regular ayuda a establecer una rutina de sueño.';
+
+  @override
+  String get taskConfidenceWinTitle => 'Anota algo que hiciste bien';
+
+  @override
+  String get taskConfidenceWinWhy =>
+      'Reconocer tus logros ayuda a ganar confianza poco a poco.';
+
+  @override
+  String get taskConfidenceStretchTitle =>
+      'Da un pequeño paso fuera de tu zona de confort';
+
+  @override
+  String get taskConfidenceStretchWhy =>
+      'Los pequeños actos de valentía ayudan a ganar confianza.';
+
+  @override
+  String get achievementFirstStepTitle => 'Primer paso';
+
+  @override
+  String get achievementFirstStepWhy => 'Completa tu primera tarea.';
+
+  @override
+  String get achievementStreak3Title => 'Racha de 3 días';
+
+  @override
+  String get achievementStreak3Why => 'Mantén la actividad 3 días seguidos.';
+
+  @override
+  String get achievementStreak7Title => 'Racha de 7 días';
+
+  @override
+  String get achievementStreak7Why => 'Mantén la actividad 7 días seguidos.';
+
+  @override
+  String get achievementStreak30Title => 'Racha de 30 días';
+
+  @override
+  String get achievementStreak30Why => 'Mantén la actividad 30 días seguidos.';
+
+  @override
+  String get achievementTasks10Title => '10 tareas';
+
+  @override
+  String get achievementTasks10Why => 'Completa 10 tareas.';
+
+  @override
+  String get achievementTasks50Title => '50 tareas';
+
+  @override
+  String get achievementTasks50Why => 'Completa 50 tareas.';
+
+  @override
+  String get achievementPerfectDayTitle => 'Día completo';
+
+  @override
+  String get achievementPerfectDayWhy => 'Completa todas las tareas de un día.';
+
+  @override
+  String get achievementLevel5Title => 'Nivel 5';
+
+  @override
+  String get achievementLevel5Why => 'Alcanza el nivel 5.';
+
+  @override
+  String get previewTheme => 'Vista previa del tema';
+
+  @override
+  String get previewTypography => 'Tipografía';
+
+  @override
+  String get previewH1 => 'Título 1 (28 px)';
+
+  @override
+  String get previewCoach => 'Coach de AurenMax';
+
+  @override
+  String get previewH2 => 'Título 2 (20 px)';
+
+  @override
+  String get previewFocus => 'Tu prioridad del día';
+
+  @override
+  String get previewLarge => 'Texto grande (16 px)';
+
+  @override
+  String get previewReading => 'Así se ve el texto principal en la aplicación.';
+
+  @override
+  String get previewMedium => 'Texto mediano (14 px)';
+
+  @override
+  String get previewSecondary =>
+      'Texto secundario para indicaciones y descripciones.';
+
+  @override
+  String get previewSmall => 'Etiqueta pequeña (12 px)';
+
+  @override
+  String get previewMetric => 'ETIQUETA DE MÉTRICA';
+
+  @override
+  String get previewColors => 'Colores';
+
+  @override
+  String get previewAccent => 'Acento (violeta eléctrico)';
+
+  @override
+  String get previewBackground => 'Fondo';
+
+  @override
+  String get previewSurface => 'Superficie';
+
+  @override
+  String get previewVariant => 'Variante de superficie';
+
+  @override
+  String get previewSuccess => 'Éxito';
+
+  @override
+  String get previewWarning => 'Aviso';
+
+  @override
+  String get previewError => 'Error';
+
+  @override
+  String get previewComponents => 'Componentes';
+
+  @override
+  String get previewCard => 'Tarjeta';
+
+  @override
+  String get previewCorners => 'Color de superficie y esquinas de 24 px.';
+
+  @override
+  String get previewAction => 'Botón de acción principal';
 }

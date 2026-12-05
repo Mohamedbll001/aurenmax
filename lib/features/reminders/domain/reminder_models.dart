@@ -8,38 +8,15 @@ const int maxRemindersPerDay = 2;
 const int maxDeliveryDelayMinutes = 60;
 
 enum ReminderKind {
-  plan(
-    id: 1,
-    key: 'plan',
-    defaultHour: 9,
-    defaultMinute: 30,
-    title: "Your plan for today",
-    body: "Open AurenMax to see today's small steps.",
-  ),
-  water(
-    id: 2,
-    key: 'water',
-    defaultHour: 15,
-    defaultMinute: 0,
-    title: "Water break",
-    body: "A glass of water now keeps today's goal easy.",
-  ),
-  sleep(
-    id: 3,
-    key: 'sleep',
-    defaultHour: 21,
-    defaultMinute: 0,
-    title: "Wind down",
-    body: "A good moment to start winding down for tonight.",
-  );
+  plan(id: 1, key: 'plan', defaultHour: 9, defaultMinute: 30),
+  water(id: 2, key: 'water', defaultHour: 15, defaultMinute: 0),
+  sleep(id: 3, key: 'sleep', defaultHour: 21, defaultMinute: 0);
 
   const ReminderKind({
     required this.id,
     required this.key,
     required this.defaultHour,
     required this.defaultMinute,
-    required this.title,
-    required this.body,
   });
 
   /// Notification id used with the plugin (stable, never reuse).
@@ -47,8 +24,6 @@ enum ReminderKind {
   final String key;
   final int defaultHour;
   final int defaultMinute;
-  final String title;
-  final String body;
 }
 
 class ClockTime {

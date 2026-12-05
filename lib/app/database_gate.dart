@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/database/database_providers.dart';
+import '../features/localization/application/locale_resolution.dart';
+import '../l10n/app_localizations.dart';
 import 'theme/app_theme.dart';
 
 /// Shows [child] only after the encrypted database is open.
@@ -17,32 +19,30 @@ class DatabaseGate extends ConsumerWidget {
         .watch(launchCountProvider)
         .when(
           data: (_) => child,
-          loading: () => const _GateScreen(
-            child: Image(
+          loading: () => _GateScreen(
+            builder: (_) => const Image(
               image: AssetImage('assets/logo/logo_white.png'),
               width: 96,
               semanticLabel: 'AurenMax',
             ),
           ),
-          error: (error, _) => _GateScreen(
-            child: Padding(
+          error: (_, _) => _GateScreen(
+            builder: (context) => Padding(
               padding: const EdgeInsets.all(32),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Text(
-                    'AurenMax could not open its secure database.',
+                  Text(
+                    AppLocalizations.of(context).databaseError,
                     textAlign: TextAlign.center,
                   ),
-                  const SizedBox(height: 12),
-                  Text('$error', textAlign: TextAlign.center),
                   const SizedBox(height: 24),
                   ElevatedButton(
                     onPressed: () {
                       ref.invalidate(appDatabaseProvider);
                       ref.invalidate(launchCountProvider);
                     },
-                    child: const Text('Try again'),
+                    child: Text(AppLocalizations.of(context).tryAgain),
                   ),
                 ],
               ),
@@ -53,16 +53,21 @@ class DatabaseGate extends ConsumerWidget {
 }
 
 class _GateScreen extends StatelessWidget {
-  final Widget child;
+  final WidgetBuilder builder;
 
-  const _GateScreen({required this.child});
+  const _GateScreen({required this.builder});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: AppTheme.darkTheme,
-      home: Scaffold(body: Center(child: child)),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      localeResolutionCallback: resolveAppLocale,
+      home: Scaffold(
+        body: Center(child: Builder(builder: builder)),
+      ),
     );
   }
 }

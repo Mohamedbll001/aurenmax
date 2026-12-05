@@ -8,6 +8,7 @@ import '../../../core/database/daos/chat_dao.dart';
 import '../../../core/database/database_providers.dart';
 import '../../ai/application/ai_providers.dart';
 import '../../ai/domain/ai_provider.dart';
+import '../../localization/application/language_providers.dart';
 import '../../onboarding/application/onboarding_controller.dart'
     show clockProvider;
 import '../domain/coach_rules.dart';
@@ -90,7 +91,11 @@ class CoachController extends Notifier<CoachState> {
       return;
     }
     if (needsCrisisReply(history.last.content)) {
-      await _save(dao, AiRole.assistant, crisisReply);
+      await _save(
+        dao,
+        AiRole.assistant,
+        ref.read(appMessagesProvider).crisisReply,
+      );
       if (turn == _turn) state = const CoachState();
       return;
     }

@@ -1,3 +1,6 @@
+import 'package:aurenmax/l10n/app_localizations.dart';
+import 'package:aurenmax/features/localization/application/localized_numbers.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -5,12 +8,12 @@ import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_typography.dart';
 import '../../../core/database/app_database.dart';
 import '../../gamification/application/gamification_providers.dart';
-import '../../gamification/domain/achievement_rules.dart';
+import '../../gamification/presentation/achievement_copy.dart';
 import '../../gamification/presentation/gamification_widgets.dart';
 import '../../onboarding/application/onboarding_controller.dart';
 import '../../trackers/presentation/water_card.dart';
 import '../application/today_providers.dart';
-import '../domain/plan_templates.dart';
+import 'task_copy.dart';
 
 class TodayScreen extends ConsumerStatefulWidget {
   const TodayScreen({super.key});
@@ -50,33 +53,38 @@ class _TodayScreenState extends ConsumerState<TodayScreen>
     }
     final r = await service.completeTask(date, taskKey);
     if (!mounted) return;
+    final l10n = AppLocalizations.of(context);
     final parts = <String>[
-      if (r.xpGained > 0) '+${r.xpGained} XP',
-      if (r.leveledUp) 'Level ${r.level}!',
+      if (r.xpGained > 0) l10n.earnedXp(localizedNumber(l10n, r.xpGained)),
+      if (r.leveledUp) l10n.newLevel(localizedNumber(l10n, r.level)),
       for (final key in r.unlocked)
-        'Achievement: ${achievementCatalog.firstWhere((a) => a.key == key).title}',
+        l10n.achievementAward(achievementCopy(l10n, key).$1),
     ];
     if (parts.isEmpty) return;
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(parts.join('  ·  '))));
+      ..showSnackBar(
+        SnackBar(content: Text(parts.join(l10n.summarySeparator))),
+      );
   }
 
   void _openDetail(DailyTask task) {
-    final template = planTemplatesByKey[task.taskKey];
+    final l10n = AppLocalizations.of(context);
+    final (title, details) = taskCopy(l10n, task.taskKey);
     showModalBottomSheet<void>(
       context: context,
       backgroundColor: AppColors.surface,
+      isScrollControlled: true,
       builder: (sheetContext) => SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(template?.title ?? task.taskKey, style: AppTypography.h2),
+              Text(title, style: AppTypography.h2),
               const SizedBox(height: 8),
-              Text(template?.why ?? '', style: AppTypography.bodyMedium),
+              Text(details, style: AppTypography.bodyMedium),
               const SizedBox(height: 24),
               SizedBox(
                 width: double.infinity,
@@ -85,7 +93,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen>
                     Navigator.of(sheetContext).pop();
                     _setDone(task.taskKey, !task.done);
                   },
-                  child: Text(task.done ? 'Mark as not done' : 'Mark done'),
+                  child: Text(task.done ? l10n.markPending : l10n.markDone),
                 ),
               ),
             ],
@@ -95,26 +103,27 @@ class _TodayScreenState extends ConsumerState<TodayScreen>
     );
   }
 
-  String _greeting(int hour) {
-    if (hour < 12) return 'Good morning';
-    if (hour < 18) return 'Good afternoon';
-    return 'Good evening';
+  String _greeting(AppLocalizations l10n, int hour) {
+    if (hour < 12) return l10n.goodMorning;
+    if (hour < 18) return l10n.goodAfternoon;
+    return l10n.goodEvening;
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final tasks = ref.watch(todayTasksProvider);
     final name = ref.watch(profileProvider).valueOrNull?.displayName;
     final hour = ref.watch(clockProvider)().hour;
     final greeting = name == null || name.isEmpty
-        ? _greeting(hour)
-        : '${_greeting(hour)}, $name';
+        ? _greeting(l10n, hour)
+        : l10n.namedGreeting(_greeting(l10n, hour), name);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Today')),
+      appBar: AppBar(title: Text(l10n.today)),
       body: tasks.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, _) => Center(child: Text('$error')),
+        error: (error, _) => Center(child: Text(l10n.planError)),
         data: (list) {
           final done = list.where((t) => t.done).length;
           return ListView(
@@ -146,6 +155,7 @@ class _SummaryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final value = total == 0 ? 0.0 : done / total;
     final finished = total > 0 && done == total;
     return Container(
@@ -175,12 +185,16 @@ class _SummaryCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('$done of $total done', style: AppTypography.h2),
+                Text(
+                  l10n.planCounts(
+                    localizedNumber(l10n, done),
+                    localizedNumber(l10n, total),
+                  ),
+                  style: AppTypography.h2,
+                ),
                 const SizedBox(height: 4),
                 Text(
-                  finished
-                      ? 'All done for today. Nice work.'
-                      : 'Tap a task to see why it matters.',
+                  finished ? l10n.planComplete : l10n.taskDetailsHint,
                   style: AppTypography.bodyMedium,
                 ),
               ],
@@ -200,7 +214,8 @@ class _TaskRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final title = planTemplatesByKey[task.taskKey]?.title ?? task.taskKey;
+    final l10n = AppLocalizations.of(context);
+    final title = taskCopy(l10n, task.taskKey).$1;
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Material(

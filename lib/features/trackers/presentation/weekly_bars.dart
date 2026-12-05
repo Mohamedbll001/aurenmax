@@ -1,9 +1,9 @@
+import 'package:intl/intl.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_typography.dart';
-
-const _dayLetters = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 
 /// 7 simple bars. [data] is (yyyy-MM-dd, value), oldest first.
 class WeeklyBars extends StatelessWidget {
@@ -14,6 +14,7 @@ class WeeklyBars extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final weekday = DateFormat.E(Localizations.localeOf(context).toString());
     var maxValue = goal ?? 1;
     for (final d in data) {
       if (d.$2 > maxValue) maxValue = d.$2;
@@ -21,7 +22,7 @@ class WeeklyBars extends StatelessWidget {
     if (maxValue <= 0) maxValue = 1;
 
     return SizedBox(
-      height: 110,
+      height: 110 + MediaQuery.textScalerOf(context).scale(12) - 12,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
@@ -42,9 +43,13 @@ class WeeklyBars extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 6),
-                  Text(
-                    _dayLetters[DateTime.parse(date).weekday - 1],
-                    style: AppTypography.labelSmall,
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      weekday.format(DateTime.parse(date)),
+                      maxLines: 1,
+                      style: AppTypography.labelSmall,
+                    ),
                   ),
                 ],
               ),

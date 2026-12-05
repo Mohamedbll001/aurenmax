@@ -1,21 +1,31 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/database/database_providers.dart';
+import '../../localization/application/language_providers.dart';
 import '../data/local_notifications_scheduler.dart';
 import 'notification_scheduler.dart';
 import 'reminders_service.dart';
 
 final notificationSchedulerProvider = Provider<NotificationScheduler>(
-  (ref) => LocalNotificationsScheduler(),
+  (ref) => LocalNotificationsScheduler(
+    messages: () => ref.read(appMessagesProvider),
+  ),
 );
 
 final remindersServiceProvider = FutureProvider<RemindersService>((ref) async {
   final db = await ref.watch(appDatabaseProvider.future);
-  return RemindersService(db, ref.watch(notificationSchedulerProvider));
+  return RemindersService(
+    db,
+    ref.watch(notificationSchedulerProvider),
+    messages: () => ref.read(appMessagesProvider),
+  );
 });
 
-/// Runs once at app start: puts the saved reminders back on the schedule.
+/// Reapplies the saved schedule at startup and after locale changes.
 final remindersBootProvider = FutureProvider<void>((ref) async {
-  final service = await ref.watch(remindersServiceProvider.future);
-  await service.reapplyFromStorage();
+  final language = ref.watch(languageChoiceProvider.future);
+  final service = ref.watch(remindersServiceProvider.future);
+  ref.watch(appMessagesProvider);
+  await language;
+  await (await service).reapplyFromStorage();
 });

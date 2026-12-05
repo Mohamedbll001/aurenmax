@@ -3,7 +3,8 @@ import 'package:aurenmax/core/database/database_providers.dart';
 import 'package:aurenmax/features/ai/application/ai_providers.dart';
 import 'package:aurenmax/features/ai/domain/ai_provider.dart';
 import 'package:aurenmax/features/coach/application/coach_controller.dart';
-import 'package:aurenmax/features/coach/domain/coach_rules.dart';
+import 'package:aurenmax/features/localization/application/language_providers.dart';
+import 'package:aurenmax/l10n/app_localizations_en.dart';
 import 'package:aurenmax/features/onboarding/application/onboarding_controller.dart'
     show clockProvider;
 import 'package:drift/native.dart';
@@ -27,6 +28,7 @@ void main() {
       overrides: [
         appDatabaseProvider.overrideWith((ref) async => db),
         aiProvider.overrideWithValue(ai),
+        appMessagesProvider.overrideWithValue(AppLocalizationsEn()),
         clockProvider.overrideWithValue(() => DateTime(2026, 11, 28)),
       ],
     );
@@ -83,7 +85,7 @@ void main() {
   test('a crisis message never reaches the model', () async {
     await coach.send('I want to die');
     expect(ai.calls, isEmpty);
-    expect(await saved(), ['I want to die', crisisReply]);
+    expect(await saved(), ['I want to die', AppLocalizationsEn().crisisReply]);
   });
 
   test('clear removes everything', () async {

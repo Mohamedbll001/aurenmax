@@ -1,3 +1,6 @@
+import 'package:aurenmax/l10n/app_localizations.dart';
+import 'package:aurenmax/features/localization/application/localized_numbers.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -11,6 +14,7 @@ class WaterCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
     final ml = ref.watch(todayWaterMlProvider).valueOrNull ?? 0;
     final goal = ref.watch(waterGoalProvider).valueOrNull ?? defaultWaterGoalMl;
 
@@ -27,9 +31,17 @@ class WaterCard extends ConsumerWidget {
             children: [
               const Icon(Icons.water_drop_outlined, color: AppColors.accent),
               const SizedBox(width: 8),
-              Text('Water', style: AppTypography.h2),
-              const Spacer(),
-              Text('$ml / $goal ml', style: AppTypography.bodyMedium),
+              Expanded(child: Text(l10n.water, style: AppTypography.h2)),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(
+                  l10n.waterCount(
+                    localizedNumber(l10n, ml),
+                    localizedNumber(l10n, goal),
+                  ),
+                  style: AppTypography.bodyMedium,
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 12),
@@ -51,7 +63,7 @@ class WaterCard extends ConsumerWidget {
                     final a = await ref.read(trackersActionsProvider.future);
                     await a.addGlass();
                   },
-                  child: const Text('+ 250 ml'),
+                  child: Text(l10n.addWater(localizedNumber(l10n, glassMl))),
                 ),
               ),
               const SizedBox(width: 12),
@@ -64,7 +76,7 @@ class WaterCard extends ConsumerWidget {
                         );
                         await a.undoGlass();
                       },
-                child: const Text('Undo'),
+                child: Text(l10n.undo),
               ),
             ],
           ),

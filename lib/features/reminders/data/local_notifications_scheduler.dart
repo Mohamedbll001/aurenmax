@@ -4,6 +4,8 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../../l10n/app_localizations.dart';
+import '../../../l10n/app_localizations_en.dart';
 import '../application/notification_scheduler.dart';
 import '../domain/reminder_models.dart';
 
@@ -11,22 +13,17 @@ import '../domain/reminder_models.dart';
 /// Every call is guarded: in tests (no plugin) or on errors it does nothing
 /// and returns "not allowed" instead of crashing the app.
 class LocalNotificationsScheduler implements NotificationScheduler {
-  LocalNotificationsScheduler([FlutterLocalNotificationsPlugin? plugin])
-    : _plugin = plugin ?? FlutterLocalNotificationsPlugin();
+  static const _channelId = 'reminders';
+
+  LocalNotificationsScheduler({
+    FlutterLocalNotificationsPlugin? plugin,
+    AppLocalizations Function()? messages,
+  }) : _plugin = plugin ?? FlutterLocalNotificationsPlugin(),
+       _messages = messages ?? AppLocalizationsEn.new;
 
   final FlutterLocalNotificationsPlugin _plugin;
+  final AppLocalizations Function() _messages;
   Future<void>? _init;
-
-  static const _details = NotificationDetails(
-    android: AndroidNotificationDetails(
-      'reminders',
-      'Reminders',
-      channelDescription: 'Gentle daily reminders from AurenMax',
-      importance: Importance.defaultImportance,
-      priority: Priority.defaultPriority,
-      icon: 'ic_stat_notify',
-    ),
-  );
 
   Future<void> _ensureInit() => _init ??= _initialize();
 
@@ -92,12 +89,30 @@ class LocalNotificationsScheduler implements NotificationScheduler {
       hour,
       minute,
     );
+    final l10n = _messages();
+    await _android?.createNotificationChannel(
+      AndroidNotificationChannel(
+        _channelId,
+        l10n.reminders,
+        description: l10n.reminderChannelDescription,
+        importance: Importance.defaultImportance,
+      ),
+    );
     await _plugin.zonedSchedule(
       id: id,
       title: title,
       body: body,
       scheduledDate: when,
-      notificationDetails: _details,
+      notificationDetails: NotificationDetails(
+        android: AndroidNotificationDetails(
+          _channelId,
+          l10n.reminders,
+          channelDescription: l10n.reminderChannelDescription,
+          importance: Importance.defaultImportance,
+          priority: Priority.defaultPriority,
+          icon: 'ic_stat_notify',
+        ),
+      ),
       // Inexact: no special "exact alarm" permission is needed.
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
       matchDateTimeComponents: DateTimeComponents.time,

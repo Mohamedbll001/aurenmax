@@ -2,19 +2,19 @@
 
 Last updated: 2026-12-05
 
-**Roles.** Claude = main developer (writes code, runs milestones, updates docs). ChatGPT = second collaborator: architecture review, planning, security audits, business strategy. ChatGPT cannot see the repo: the owner pastes this file (plus docs/DECISIONS.md when needed). Claude updates this file after every session.
+**Roles.** Codex implements the sprint. ChatGPT is the architect and final technical reviewer. Claude handles unresolved specialist issues.
 **Project.** Privacy-first AI self-improvement coach, Android only, Flutter. applicationId `com.aurenmax.ai`, v1.0.0+1. Spec: `docs/BLUEPRINT.md`. Rules: `CLAUDE.md`.
 **Hard rule.** Free MVP: $0 until launch. No Firebase, RevenueCat, cloud or servers (M25-M27 skipped). Play account ($25) only at M30-M31.
 
 ## Current milestone
-M10.5 localization is INCOMPLETE (verified): only the language picker exists. M10.5b (finish), M10.6 Hardening and M11 Coach memory are proposed, not started.
+M10.5b is complete on `sprint/ai-core`. M10.6 security hardening is next in the authorized sprint. [Batch 0 audit](AUDIT_M10_5b.md)
 
 ## Completed work
 - M0-M7: setup, dark theme, navigation (5 tabs), bundled fonts, encrypted Drift DB, onboarding + 18+ age gate + consent log, Today plan, streaks/XP/levels/achievements, water and sleep trackers (schema v4).
 - M8: local reminders (max 2/day, quiet hours, inexact alarms, permission primer). Emulator-tested only.
 - M9: AI provider abstraction + Ollama (dev AI on the PC).
 - M10: coach chat with encrypted history and safety rules.
-- M10.5: localization setup and language picker (en, fr, ar, es).
+- M10.5 and M10.5b: localized UI, consent, reminder notifications and deterministic crisis copy for en, fr, ar and es. Arabic direction, localized year input and locale persistence are covered by tests.
 - Design mockups (Home, Scan, Results, Coach) exist as a Claude artifact.
 
 ## Remaining tasks
@@ -45,9 +45,9 @@ M10.5 localization is INCOMPLETE (verified): only the language picker exists. M1
 - Translations (en/fr/ar/es) were written by the assistant and are not reviewed by native speakers.
 
 ## Latest test results
-- `flutter analyze`: No issues found.
-- `flutter test`: 134 passed.
-- `flutter build apk --debug`: OK.
+- `flutter analyze --no-pub` passed with no issues.
+- `flutter test --no-pub --reporter expanded` passed all 143 tests for M10.5b.
+- The previous `flutter build apk --debug` passed. The sprint includes a fresh build after M12.
 
 ## Questions for ChatGPT
 1. DB encryption design (Keystore key, hex PRAGMA key, no backup): any gaps?
@@ -88,9 +88,12 @@ Owner decisions needed: (1) approve manual-only v1; (2) allow user-typed health 
 - No logging of keys, PRAGMA or passwords found in lib/.
 - Tests unchanged: analyze clean, 134 tests passed.
 
-### Proposed M10.5b Finish localization (not started)
-All user-visible strings into the .arb files (en template, then fr/ar/es), replace hardcoded texts with AppLocalizations, include snackbars, dialogs, reminder notification texts and safety texts. Tests: every locale has the same keys, no hardcoded `Text('...')` left (a grep-based test), RTL layout and overflow checks for Arabic, language choice persists. Native-speaker review stays a pre-launch task.
-Proposed order: M10.5b, then M10.6, then M11, so that new screens use localized strings from the start.
+### M10.5b Batch 1
 
-## Next approved task
-None approved by the owner yet. Proposed order: M10.5b (finish localization), M10.6 (hardening), M11 (coach memory). Do not start any of them before approval.
+- Added four checks for ARB message key parity, nonempty translations, and placeholder names and definitions in English, French, Arabic, and Spanish. Locales can inherit placeholder metadata from English. Supplied definitions must agree on formatting and types. Fixtures exercise nested ICU arguments, escaping, and mismatches. [ARB contract tests](../test/features/localization/arb_contract_test.dart)
+- Added two checks covering literal copy in presentation code, common display arguments, and the existing task, achievement, crisis, and notification copy sources. The temporary baseline records 205 occurrences across 19 files by path, text, and count. Additional occurrences and stale entries both fail. Decrement or delete entries as each later batch moves copy into ARBs. [String regression tests](../test/features/localization/hardcoded_strings_test.dart) · [Temporary baseline](../test/features/localization/hardcoded_strings_baseline.json)
+- Updated this handoff with the Batch 1 file list, test results, and next proposed batch. [Handoff](HANDOFF.md)
+
+## Next sprint milestone
+
+M10.6 checks full-date adult eligibility, adds confirmed recovery for unusable encrypted storage, restricts Ollama to USB reverse or emulator loopback, and strengthens deterministic coach safety. M11 and M12 follow after M10.6 verification.

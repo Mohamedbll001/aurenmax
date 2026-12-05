@@ -10,6 +10,7 @@ import '../features/onboarding/presentation/onboarding_screen.dart';
 import '../features/progress/presentation/progress_screen.dart';
 import '../features/scan/presentation/scan_screen.dart';
 import '../features/today/presentation/today_screen.dart';
+import '../l10n/app_localizations.dart';
 
 const String onboardingPath = '/onboarding';
 
@@ -20,6 +21,15 @@ final routerProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
     initialLocation: '/today',
     refreshListenable: refresh,
+    errorBuilder: (context, state) => Scaffold(
+      appBar: AppBar(title: Text(AppLocalizations.of(context).pageMissing)),
+      body: Center(
+        child: TextButton(
+          onPressed: () => context.go('/today'),
+          child: Text(AppLocalizations.of(context).today),
+        ),
+      ),
+    ),
     redirect: (context, state) {
       final done = ref.read(onboardingDoneProvider).valueOrNull;
       if (done == null) return null;

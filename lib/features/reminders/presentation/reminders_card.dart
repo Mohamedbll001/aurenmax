@@ -3,25 +3,26 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_typography.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../localization/application/localized_numbers.dart';
 import '../application/reminders_providers.dart';
 import '../domain/reminder_models.dart';
 
-String _label(ReminderKind k) => switch (k) {
-  ReminderKind.plan => 'Daily plan',
-  ReminderKind.water => 'Water break',
-  ReminderKind.sleep => 'Wind down',
+String _label(AppLocalizations l10n, ReminderKind k) => switch (k) {
+  ReminderKind.plan => l10n.dailyPlan,
+  ReminderKind.water => l10n.reminderWater,
+  ReminderKind.sleep => l10n.reminderSleep,
 };
 
 /// Follows the phone's 12/24 hour setting, like the time picker.
 String _clock(BuildContext context, ClockTime t) =>
     TimeOfDay(hour: t.hour, minute: t.minute).format(context);
 
-String _describe(ReminderProblem p) => switch (p) {
-  TooManyReminders() =>
-    'You can have at most $maxRemindersPerDay reminders a day.',
-  InsideQuietHours(:final kind) =>
-    '${_label(kind)} is inside or too close to your quiet hours. '
-        'Leave at least 1 hour before they start.',
+String _describe(AppLocalizations l10n, ReminderProblem p) => switch (p) {
+  TooManyReminders() => l10n.reminderLimit(
+    localizedNumber(l10n, maxRemindersPerDay),
+  ),
+  InsideQuietHours(:final kind) => l10n.reminderTooClose(_label(l10n, kind)),
 };
 
 class RemindersCard extends ConsumerStatefulWidget {
@@ -52,22 +53,22 @@ class _RemindersCardState extends ConsumerState<RemindersCard> {
   }
 
   Future<bool> _askFirst() async {
+    final l10n = AppLocalizations.of(context);
     final ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Allow notifications?'),
-        content: const Text(
-          'AurenMax sends at most 2 gentle reminders a day, planned outside '
-          'your quiet hours. You can turn them off any time.',
+        title: Text(l10n.notificationPermission),
+        content: Text(
+          l10n.notificationPrimer(localizedNumber(l10n, maxRemindersPerDay)),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(c, false),
-            child: const Text('Not now'),
+            child: Text(l10n.notNow),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('Allow'),
+            child: Text(l10n.allow),
           ),
         ],
       ),
@@ -78,7 +79,7 @@ class _RemindersCardState extends ConsumerState<RemindersCard> {
   Future<void> _change(ReminderConfig next, {bool enabling = false}) async {
     final problems = validateReminders(next);
     if (problems.isNotEmpty) {
-      _toast(_describe(problems.first));
+      _toast(_describe(AppLocalizations.of(context), problems.first));
       return;
     }
     final service = await ref.read(remindersServiceProvider.future);
@@ -89,10 +90,7 @@ class _RemindersCardState extends ConsumerState<RemindersCard> {
       if (!await _askFirst()) return;
       if (!await scheduler.requestPermission()) {
         if (mounted) {
-          _toast(
-            'Notifications are off for AurenMax. Turn them on in Android '
-            'settings, then try again.',
-          );
+          _toast(AppLocalizations.of(context).notificationsOff);
         }
         return;
       }
@@ -103,7 +101,7 @@ class _RemindersCardState extends ConsumerState<RemindersCard> {
     if (saved.isEmpty) {
       setState(() => _config = next);
     } else {
-      _toast(_describe(saved.first));
+      _toast(_describe(AppLocalizations.of(context), saved.first));
     }
   }
 
@@ -115,18 +113,25 @@ class _RemindersCardState extends ConsumerState<RemindersCard> {
     return t == null ? null : ClockTime(t.hour, t.minute);
   }
 
-  Widget _row(ReminderConfig config, ReminderKind kind) {
+  Widget _row(AppLocalizations l10n, ReminderConfig config, ReminderKind kind) {
     final s = config.settings[kind]!;
     return Row(
       children: [
-        Switch(
-          key: ValueKey('switch-${kind.key}'),
-          value: s.enabled,
-          onChanged: (v) =>
-              _change(config.withSetting(s.copyWith(enabled: v)), enabling: v),
+        Semantics(
+          label: _label(l10n, kind),
+          child: Switch(
+            key: ValueKey('switch-${kind.key}'),
+            value: s.enabled,
+            onChanged: (v) => _change(
+              config.withSetting(s.copyWith(enabled: v)),
+              enabling: v,
+            ),
+          ),
         ),
         const SizedBox(width: 8),
-        Expanded(child: Text(_label(kind), style: AppTypography.bodyLarge)),
+        Expanded(
+          child: Text(_label(l10n, kind), style: AppTypography.bodyLarge),
+        ),
         TextButton(
           key: ValueKey('time-${kind.key}'),
           onPressed: () async {
@@ -141,6 +146,7 @@ class _RemindersCardState extends ConsumerState<RemindersCard> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final config = _config;
     return Container(
       padding: const EdgeInsets.all(20),
@@ -156,12 +162,12 @@ class _RemindersCardState extends ConsumerState<RemindersCard> {
             children: [
               const Icon(Icons.notifications_outlined, color: AppColors.accent),
               const SizedBox(width: 8),
-              Text('Reminders', style: AppTypography.h2),
+              Flexible(child: Text(l10n.reminders, style: AppTypography.h2)),
             ],
           ),
           const SizedBox(height: 4),
           Text(
-            'At most $maxRemindersPerDay a day, outside quiet hours.',
+            l10n.reminderSummary(localizedNumber(l10n, maxRemindersPerDay)),
             style: AppTypography.bodyMedium,
           ),
           const SizedBox(height: 8),
@@ -171,9 +177,9 @@ class _RemindersCardState extends ConsumerState<RemindersCard> {
               child: Center(child: CircularProgressIndicator()),
             )
           else ...[
-            for (final kind in ReminderKind.values) _row(config, kind),
+            for (final kind in ReminderKind.values) _row(l10n, config, kind),
             const Divider(height: 24),
-            Text('Quiet hours', style: AppTypography.bodyLarge),
+            Text(l10n.quietHours, style: AppTypography.bodyLarge),
             const SizedBox(height: 8),
             Row(
               children: [
@@ -188,7 +194,9 @@ class _RemindersCardState extends ConsumerState<RemindersCard> {
                         );
                       }
                     },
-                    child: Text('From ${_clock(context, config.quiet.start)}'),
+                    child: Text(
+                      l10n.quietFrom(_clock(context, config.quiet.start)),
+                    ),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -203,7 +211,9 @@ class _RemindersCardState extends ConsumerState<RemindersCard> {
                         );
                       }
                     },
-                    child: Text('To ${_clock(context, config.quiet.end)}'),
+                    child: Text(
+                      l10n.quietTo(_clock(context, config.quiet.end)),
+                    ),
                   ),
                 ),
               ],
