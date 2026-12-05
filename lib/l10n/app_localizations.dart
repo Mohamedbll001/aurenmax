@@ -1257,7 +1257,7 @@ abstract class AppLocalizations {
   /// No description provided for @resetBody.
   ///
   /// In en, this message translates to:
-  /// **'This erases your profile, plans, chat, trackers and settings on this phone. You will start over. This cannot be undone.'**
+  /// **'This erases your profile, plans, chat, coach memories, trackers and settings on this phone. You will start over. This cannot be undone.'**
   String get resetBody;
 
   /// No description provided for @resetFailed.
@@ -1301,6 +1301,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I can help with everyday routines and habits. What would you like to work on?'**
   String get coachSafetyFallback;
+
+  /// No description provided for @coachMemory.
+  ///
+  /// In en, this message translates to:
+  /// **'Coach memory'**
+  String get coachMemory;
+
+  /// No description provided for @memoryIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Add goals, routines or preferences by hand. Keep health details out of memory.'**
+  String get memoryIntro;
+
+  /// No description provided for @memoryShareNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Enabled memories may be sent to the local AI model in a development build.'**
+  String get memoryShareNote;
+
+  /// No description provided for @memoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No memories yet.'**
+  String get memoryEmpty;
+
+  /// No description provided for @memoryAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add memory'**
+  String get memoryAdd;
+
+  /// No description provided for @memoryEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit memory'**
+  String get memoryEdit;
+
+  /// No description provided for @memoryDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete memory'**
+  String get memoryDelete;
+
+  /// No description provided for @memoryDeleteAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all memories'**
+  String get memoryDeleteAll;
+
+  /// No description provided for @memoryDeleteQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently delete this memory?'**
+  String get memoryDeleteQuestion;
+
+  /// No description provided for @memoryDeleteAllQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently delete all coach memories?'**
+  String get memoryDeleteAllQuestion;
+
+  /// No description provided for @memoryText.
+  ///
+  /// In en, this message translates to:
+  /// **'Memory'**
+  String get memoryText;
+
+  /// No description provided for @memoryCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get memoryCategory;
+
+  /// No description provided for @memoryGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal'**
+  String get memoryGoal;
+
+  /// No description provided for @memoryRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Routine'**
+  String get memoryRoutine;
+
+  /// No description provided for @memoryPreference.
+  ///
+  /// In en, this message translates to:
+  /// **'Preference'**
+  String get memoryPreference;
+
+  /// No description provided for @memoryUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use with AI'**
+  String get memoryUse;
+
+  /// No description provided for @memoryEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Used with AI'**
+  String get memoryEnabled;
+
+  /// No description provided for @memoryDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Local only'**
+  String get memoryDisabled;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @memoryBlank.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a memory.'**
+  String get memoryBlank;
+
+  /// No description provided for @memoryTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Use up to {limit} characters.'**
+  String memoryTooLong(String limit);
+
+  /// No description provided for @memoryAtLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You can keep up to {limit} memories.'**
+  String memoryAtLimit(String limit);
+
+  /// No description provided for @memorySensitive.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an everyday goal, routine or preference without sensitive details.'**
+  String get memorySensitive;
+
+  /// No description provided for @memoryFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'The memory change could not be completed.'**
+  String get memoryFailure;
+
+  /// No description provided for @memoryLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Coach memory could not be loaded.'**
+  String get memoryLoadFailed;
 }
 
 class _AppLocalizationsDelegate

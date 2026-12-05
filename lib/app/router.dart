@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import 'navigation_bar.dart';
 import '../features/coach/presentation/coach_screen.dart';
+import '../features/coach_memory/presentation/coach_memory_screen.dart';
 import '../features/me/presentation/me_screen.dart';
 import '../features/onboarding/application/onboarding_done_provider.dart';
 import '../features/onboarding/presentation/onboarding_screen.dart';
@@ -88,7 +89,15 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/me',
-                builder: (context, state) => const MeScreen(),
+                builder: (context, state) => MeScreen(
+                  onOpenMemories: () => context.push('/me/memories'),
+                ),
+                routes: [
+                  GoRoute(
+                    path: 'memories',
+                    builder: (context, state) => const CoachMemoryScreen(),
+                  ),
+                ],
               ),
             ],
           ),

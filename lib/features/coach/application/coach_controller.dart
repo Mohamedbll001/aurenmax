@@ -7,6 +7,7 @@ import '../../../core/database/daos/chat_dao.dart';
 import '../../../core/database/database_providers.dart';
 import '../../ai/application/ai_providers.dart';
 import '../../ai/domain/ai_provider.dart';
+import '../../coach_memory/application/memory_providers.dart';
 import '../../localization/application/language_providers.dart';
 import '../../onboarding/application/onboarding_controller.dart'
     show clockProvider;
@@ -114,15 +115,22 @@ class CoachController extends Notifier<CoachState> {
       return;
     }
 
+    final ai = ref.read(aiProvider);
+    final memoryContext = ai is UnavailableAiProvider
+        ? null
+        : await loadCoachMemoryContext(
+            await ref.read(appDatabaseProvider.future),
+          );
+    if (turn != _turn) return;
+
     final buffer = _pending = StringBuffer();
     final messages = buildCoachPrompt([
       for (final m in history)
         if (m.role == AiRole.user.name && coachConcern(m.content) == null ||
             m.role == AiRole.assistant.name && !unsafeCoachOutput(m.content))
           AiMessage(AiRole.values.byName(m.role), m.content),
-    ]);
-    _sub = ref
-        .read(aiProvider)
+    ], memoryContext: memoryContext);
+    _sub = ai
         .chat(messages)
         .listen(
           (piece) {

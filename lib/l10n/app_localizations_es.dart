@@ -667,7 +667,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get resetBody =>
-      'Se borrarán tu perfil, planes, chats, registros y ajustes de este teléfono. Empezarás de nuevo. Esta acción no se puede deshacer.';
+      'Se borrarán tu perfil, planes, chats, memorias del coach, registros y ajustes de este teléfono. Empezarás de nuevo. Esta acción no se puede deshacer.';
 
   @override
   String get resetFailed =>
@@ -696,4 +696,87 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get coachSafetyFallback =>
       'Puedo ayudarte con rutinas y hábitos cotidianos. ¿Qué te gustaría trabajar?';
+
+  @override
+  String get coachMemory => 'Memoria del coach';
+
+  @override
+  String get memoryIntro =>
+      'Añade objetivos, rutinas o preferencias de forma manual. Evita guardar datos de salud.';
+
+  @override
+  String get memoryShareNote =>
+      'En una versión de desarrollo, las memorias activadas pueden enviarse al modelo local de IA.';
+
+  @override
+  String get memoryEmpty => 'Aún no hay memorias.';
+
+  @override
+  String get memoryAdd => 'Añadir memoria';
+
+  @override
+  String get memoryEdit => 'Editar memoria';
+
+  @override
+  String get memoryDelete => 'Eliminar memoria';
+
+  @override
+  String get memoryDeleteAll => 'Eliminar todas las memorias';
+
+  @override
+  String get memoryDeleteQuestion => '¿Eliminar definitivamente esta memoria?';
+
+  @override
+  String get memoryDeleteAllQuestion =>
+      '¿Eliminar definitivamente todas las memorias del coach?';
+
+  @override
+  String get memoryText => 'Memoria';
+
+  @override
+  String get memoryCategory => 'Categoría';
+
+  @override
+  String get memoryGoal => 'Objetivo';
+
+  @override
+  String get memoryRoutine => 'Rutina';
+
+  @override
+  String get memoryPreference => 'Preferencia';
+
+  @override
+  String get memoryUse => 'Usar con IA';
+
+  @override
+  String get memoryEnabled => 'Se usa con IA';
+
+  @override
+  String get memoryDisabled => 'Solo en el dispositivo';
+
+  @override
+  String get save => 'Guardar';
+
+  @override
+  String get memoryBlank => 'Escribe una memoria.';
+
+  @override
+  String memoryTooLong(String limit) {
+    return 'Usa hasta $limit caracteres.';
+  }
+
+  @override
+  String memoryAtLimit(String limit) {
+    return 'Puedes guardar hasta $limit memorias.';
+  }
+
+  @override
+  String get memorySensitive =>
+      'Elige un objetivo, una rutina o una preferencia cotidiana sin datos sensibles.';
+
+  @override
+  String get memoryFailure => 'No se pudo completar el cambio en la memoria.';
+
+  @override
+  String get memoryLoadFailed => 'No se pudo cargar la memoria del coach.';
 }

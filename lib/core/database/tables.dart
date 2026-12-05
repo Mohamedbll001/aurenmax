@@ -158,3 +158,18 @@ class ChatMessages extends Table {
   TextColumn get content => text()();
   DateTimeColumn get createdAt => dateTime()();
 }
+
+/// Manual, local memories. Only enabled entries may reach model context.
+class CoachMemories extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get category => text()();
+  TextColumn get content => text().named('text')();
+  BoolColumn get enabled => boolean().withDefault(const Constant(false))();
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+
+  @override
+  List<String> get customConstraints => [
+    'CHECK (length(text) BETWEEN 1 AND 200)',
+    "CHECK (category IN ('goal', 'routine', 'preference'))",
+  ];
+}

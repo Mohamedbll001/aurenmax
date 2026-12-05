@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 
 import 'daos/chat_dao.dart';
+import 'daos/coach_memories_dao.dart';
 import 'daos/consent_dao.dart';
 import 'daos/daily_tasks_dao.dart';
 import 'daos/gamification_dao.dart';
@@ -23,6 +24,7 @@ part 'app_database.g.dart';
     WaterLogs,
     SleepLogs,
     ChatMessages,
+    CoachMemories,
   ],
   daos: [
     ProfileDao,
@@ -32,13 +34,14 @@ part 'app_database.g.dart';
     GamificationDao,
     TrackersDao,
     ChatDao,
+    CoachMemoriesDao,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -61,6 +64,9 @@ class AppDatabase extends _$AppDatabase {
       }
       if (from < 5) {
         await m.createTable(chatMessages); // M10: coach chat
+      }
+      if (from < 6) {
+        await m.createTable(coachMemories); // M11: manual coach memory
       }
     },
     beforeOpen: (details) async {

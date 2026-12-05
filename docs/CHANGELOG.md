@@ -66,3 +66,8 @@
 - Checks full-date adult eligibility and rechecks borderline legacy profiles without changing their goals or history.
 - Requires the correct key for an existing vault, adds confirmed local reset, and excludes local data from Android backup and transfer.
 - Restricts debug Ollama to host loopback, removes raw provider and storage logs, and adds multilingual input and streamed-output safety checks.
+
+## M11 — Coach memory
+
+- Added a localized memory editor under Me with manual add, edit, per-entry AI opt-in, and confirmed individual and bulk deletion.
+- Added the encrypted v5-to-v6 migration and bounded coach context. Tests cover migration, concurrent limits, disabled memories, quoting, and vault reset.

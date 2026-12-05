@@ -13,7 +13,9 @@ import '../../localization/presentation/language_card.dart';
 import '../../reminders/presentation/reminders_card.dart';
 
 class MeScreen extends ConsumerStatefulWidget {
-  const MeScreen({super.key});
+  const MeScreen({super.key, required this.onOpenMemories});
+
+  final VoidCallback onOpenMemories;
 
   @override
   ConsumerState<MeScreen> createState() => _MeScreenState();
@@ -158,6 +160,14 @@ class _MeScreenState extends ConsumerState<MeScreen> {
           ]),
           const RemindersCard(),
           const LanguageCard(),
+          Card(
+            margin: const EdgeInsets.only(bottom: 12),
+            child: ListTile(
+              leading: const Icon(Icons.bookmark_border),
+              title: Text(l10n.coachMemory),
+              onTap: widget.onOpenMemories,
+            ),
+          ),
         ],
       ),
     );

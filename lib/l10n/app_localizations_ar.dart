@@ -656,7 +656,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get resetBody =>
-      'سيُمسح ملفك وخططك ومحادثاتك وسجلاتك وإعداداتك من هذا الهاتف. ستبدأ من جديد، ولا يمكن التراجع عن ذلك.';
+      'سيُمسح ملفك وخططك ومحادثاتك وذاكرة المدرّب وسجلاتك وإعداداتك من هذا الهاتف. ستبدأ من جديد، ولا يمكن التراجع عن ذلك.';
 
   @override
   String get resetFailed => 'تعذّر إكمال المسح. حاول مرة أخرى.';
@@ -684,4 +684,86 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get coachSafetyFallback =>
       'يمكنني مساعدتك في الروتين والعادات اليومية. ما الذي ترغب في تحسينه؟';
+
+  @override
+  String get coachMemory => 'ذاكرة المدرّب';
+
+  @override
+  String get memoryIntro =>
+      'أضف أهدافًا أو عادات أو تفضيلات يدويًا، وتجنّب حفظ المعلومات الصحية.';
+
+  @override
+  String get memoryShareNote =>
+      'في نسخة التطوير، قد تُرسل عناصر الذاكرة المفعّلة إلى نموذج الذكاء الاصطناعي المحلي.';
+
+  @override
+  String get memoryEmpty => 'لا توجد عناصر في الذاكرة بعد.';
+
+  @override
+  String get memoryAdd => 'إضافة عنصر للذاكرة';
+
+  @override
+  String get memoryEdit => 'تعديل عنصر الذاكرة';
+
+  @override
+  String get memoryDelete => 'حذف عنصر الذاكرة';
+
+  @override
+  String get memoryDeleteAll => 'حذف جميع عناصر الذاكرة';
+
+  @override
+  String get memoryDeleteQuestion => 'حذف عنصر الذاكرة نهائيًا؟';
+
+  @override
+  String get memoryDeleteAllQuestion => 'حذف ذاكرة المدرّب كلها نهائيًا؟';
+
+  @override
+  String get memoryText => 'عنصر الذاكرة';
+
+  @override
+  String get memoryCategory => 'الفئة';
+
+  @override
+  String get memoryGoal => 'هدف';
+
+  @override
+  String get memoryRoutine => 'روتين';
+
+  @override
+  String get memoryPreference => 'تفضيل';
+
+  @override
+  String get memoryUse => 'الاستخدام مع الذكاء الاصطناعي';
+
+  @override
+  String get memoryEnabled => 'مفعّل مع الذكاء الاصطناعي';
+
+  @override
+  String get memoryDisabled => 'محلي فقط';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get memoryBlank => 'أدخل نصًّا للذاكرة.';
+
+  @override
+  String memoryTooLong(String limit) {
+    return 'استخدم $limit حرفًا كحد أقصى.';
+  }
+
+  @override
+  String memoryAtLimit(String limit) {
+    return 'يمكنك الاحتفاظ بما يصل إلى $limit عنصرًا في الذاكرة.';
+  }
+
+  @override
+  String get memorySensitive =>
+      'اختر هدفًا أو روتينًا أو تفضيلًا يوميًا دون تفاصيل حسّاسة.';
+
+  @override
+  String get memoryFailure => 'تعذّر إكمال تعديل الذاكرة.';
+
+  @override
+  String get memoryLoadFailed => 'تعذّر تحميل ذاكرة المدرّب.';
 }

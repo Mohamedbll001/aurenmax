@@ -88,6 +88,9 @@ final _displayArgument = RegExp(
   r'|\b(?:TextSpan|Tooltip|Semantics)\s*\(\s*'
   r'(?:text|message|label|hint)\s*:\s*$',
 );
+final _routerPath = RegExp(
+  r'(?:\bpath\s*:|\b(?:go|push)\s*\(|\b\w+Path\s*=)\s*$',
+);
 final _mapKeyPrefix = RegExp(r'[{,]\s*$');
 final _mapKeySuffix = RegExp(r'\s*:');
 final _switchPatternSuffix = RegExp(r'\s*=>');
@@ -158,7 +161,8 @@ Map<String, int> _scanFile(String path, String source) {
         .join();
     if (text.trim().isEmpty ||
         text == 'AurenMax' ||
-        (path == 'lib/app/router.dart' && text.startsWith('/'))) {
+        (path == 'lib/app/router.dart' &&
+            (text.startsWith('/') || _routerPath.hasMatch(prefix)))) {
       continue;
     }
     copies.update(text, (count) => count + 1, ifAbsent: () => 1);

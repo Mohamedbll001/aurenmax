@@ -1,3 +1,5 @@
+import 'package:aurenmax/features/coach_memory/domain/memory_rules.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -85,6 +87,11 @@ void main() {
     () async {
       final db = await store.open();
       await db.settingsDao.setValue('probe', _marker);
+      await db.coachMemoriesDao.save(
+        category: MemoryCategory.goal,
+        text: 'Go for a walk',
+        enabled: true,
+      );
       await store.close(db);
       final oldKey = await const FlutterSecureStorage().read(key: _keyName);
       FlutterSecureStorage.setMockInitialValues({});
@@ -93,6 +100,7 @@ void main() {
       final fresh = await store.open();
       addTearDown(() => store.close(fresh));
       expect(await fresh.settingsDao.getValue('probe'), isNull);
+      expect(await fresh.coachMemoriesDao.watchAll().first, isEmpty);
       expect(
         await const FlutterSecureStorage().read(key: _keyName),
         isNot(oldKey),

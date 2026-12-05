@@ -674,7 +674,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get resetBody =>
-      'Votre profil, vos programmes, vos conversations, vos suivis et vos réglages seront effacés de ce téléphone. Vous repartirez de zéro. Cette action est irréversible.';
+      'Votre profil, vos programmes, vos conversations, la mémoire du coach, vos suivis et vos réglages seront effacés de ce téléphone. Vous repartirez de zéro. Cette action est irréversible.';
 
   @override
   String get resetFailed =>
@@ -703,4 +703,88 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get coachSafetyFallback =>
       'Je peux vous aider à construire des habitudes et des routines. Sur quoi souhaitez-vous travailler ?';
+
+  @override
+  String get coachMemory => 'Mémoire du coach';
+
+  @override
+  String get memoryIntro =>
+      'Ajoutez manuellement des objectifs, des routines ou des préférences. Évitez de mémoriser des données de santé.';
+
+  @override
+  String get memoryShareNote =>
+      'Dans une version de développement, les souvenirs activés peuvent être transmis au modèle d’IA local.';
+
+  @override
+  String get memoryEmpty => 'Aucun élément mémorisé.';
+
+  @override
+  String get memoryAdd => 'Ajouter un souvenir';
+
+  @override
+  String get memoryEdit => 'Modifier le souvenir';
+
+  @override
+  String get memoryDelete => 'Supprimer le souvenir';
+
+  @override
+  String get memoryDeleteAll => 'Effacer toute la mémoire';
+
+  @override
+  String get memoryDeleteQuestion => 'Supprimer définitivement ce souvenir ?';
+
+  @override
+  String get memoryDeleteAllQuestion =>
+      'Effacer définitivement toute la mémoire du coach ?';
+
+  @override
+  String get memoryText => 'Souvenir';
+
+  @override
+  String get memoryCategory => 'Catégorie';
+
+  @override
+  String get memoryGoal => 'Objectif';
+
+  @override
+  String get memoryRoutine => 'Routine';
+
+  @override
+  String get memoryPreference => 'Préférence';
+
+  @override
+  String get memoryUse => 'Utiliser avec l’IA';
+
+  @override
+  String get memoryEnabled => 'Utilisé avec l’IA';
+
+  @override
+  String get memoryDisabled => 'Sur l’appareil uniquement';
+
+  @override
+  String get save => 'Enregistrer';
+
+  @override
+  String get memoryBlank => 'Saisissez un souvenir.';
+
+  @override
+  String memoryTooLong(String limit) {
+    return 'Utilisez jusqu’à $limit caractères.';
+  }
+
+  @override
+  String memoryAtLimit(String limit) {
+    return 'Vous pouvez conserver jusqu’à $limit souvenirs.';
+  }
+
+  @override
+  String get memorySensitive =>
+      'Choisissez un objectif, une routine ou une préférence du quotidien sans détail sensible.';
+
+  @override
+  String get memoryFailure =>
+      'Impossible d’enregistrer la modification de la mémoire.';
+
+  @override
+  String get memoryLoadFailed => 'Impossible de charger la mémoire du coach.';
 }

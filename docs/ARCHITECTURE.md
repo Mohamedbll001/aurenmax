@@ -70,6 +70,12 @@ Privacy-first AI coach using a layered, feature-first architecture.
 - `core/database/daos/chat_dao.dart`: chat history.
 - M10.6 uses deterministic localized replies for matched safety concerns and examines model output before publishing each accumulated update. Recognized sensitive user turns are omitted from later model context.
 
+## Coach memory (M11)
+
+- Drift schema v6 adds `coach_memories`. `CoachMemoriesDao` validates writes, enforces the 30-row limit in a transaction and hard-deletes rows. The encrypted vault reset includes the table.
+- The editor under Me supports manual goals, routines and preferences. A memory starts local-only and may be enabled for AI per item.
+- The coach loads enabled memories for each request. It sends up to ten entries as one JSON data message of at most 800 characters, separate from the system rules. The app does not add this context message to chat history.
+
 ## Localization (M10.5)
 - `lib/l10n/*.arb` are the source of the texts. `flutter gen-l10n` writes `app_localizations*.dart` next to them.
 - `features/localization/domain`: supported languages and storage rules (pure Dart).

@@ -660,7 +660,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resetBody =>
-      'This erases your profile, plans, chat, trackers and settings on this phone. You will start over. This cannot be undone.';
+      'This erases your profile, plans, chat, coach memories, trackers and settings on this phone. You will start over. This cannot be undone.';
 
   @override
   String get resetFailed => 'The reset could not finish. Try again.';
@@ -688,4 +688,87 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get coachSafetyFallback =>
       'I can help with everyday routines and habits. What would you like to work on?';
+
+  @override
+  String get coachMemory => 'Coach memory';
+
+  @override
+  String get memoryIntro =>
+      'Add goals, routines or preferences by hand. Keep health details out of memory.';
+
+  @override
+  String get memoryShareNote =>
+      'Enabled memories may be sent to the local AI model in a development build.';
+
+  @override
+  String get memoryEmpty => 'No memories yet.';
+
+  @override
+  String get memoryAdd => 'Add memory';
+
+  @override
+  String get memoryEdit => 'Edit memory';
+
+  @override
+  String get memoryDelete => 'Delete memory';
+
+  @override
+  String get memoryDeleteAll => 'Delete all memories';
+
+  @override
+  String get memoryDeleteQuestion => 'Permanently delete this memory?';
+
+  @override
+  String get memoryDeleteAllQuestion =>
+      'Permanently delete all coach memories?';
+
+  @override
+  String get memoryText => 'Memory';
+
+  @override
+  String get memoryCategory => 'Category';
+
+  @override
+  String get memoryGoal => 'Goal';
+
+  @override
+  String get memoryRoutine => 'Routine';
+
+  @override
+  String get memoryPreference => 'Preference';
+
+  @override
+  String get memoryUse => 'Use with AI';
+
+  @override
+  String get memoryEnabled => 'Used with AI';
+
+  @override
+  String get memoryDisabled => 'Local only';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get memoryBlank => 'Enter a memory.';
+
+  @override
+  String memoryTooLong(String limit) {
+    return 'Use up to $limit characters.';
+  }
+
+  @override
+  String memoryAtLimit(String limit) {
+    return 'You can keep up to $limit memories.';
+  }
+
+  @override
+  String get memorySensitive =>
+      'Choose an everyday goal, routine or preference without sensitive details.';
+
+  @override
+  String get memoryFailure => 'The memory change could not be completed.';
+
+  @override
+  String get memoryLoadFailed => 'Coach memory could not be loaded.';
 }

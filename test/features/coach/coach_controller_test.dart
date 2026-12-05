@@ -1,3 +1,4 @@
+import 'package:aurenmax/features/coach_memory/domain/memory_rules.dart';
 import 'package:aurenmax/core/database/app_database.dart';
 import 'package:aurenmax/core/database/database_providers.dart';
 import 'package:aurenmax/features/ai/application/ai_providers.dart';
@@ -128,4 +129,32 @@ void main() {
       await ai.reply.close();
     },
   );
+
+  test('only opted-in memory is supplied as extra context and never saved as a chat turn', () async {
+    final dao = db.coachMemoriesDao;
+    await dao.save(
+      category: MemoryCategory.preference,
+      text: 'Prefer evening walks',
+      enabled: true,
+    );
+    await dao.save(
+      category: MemoryCategory.goal,
+      text: 'Read every morning',
+      enabled: false,
+    );
+    await coach.send('Suggest a routine');
+    final messages = ai.calls.single;
+    expect(
+      messages.map((m) => m.content).join(),
+      contains('Prefer evening walks'),
+    );
+    expect(
+      messages.map((m) => m.content).join(),
+      isNot(contains('Read every morning')),
+    );
+    expect(messages[1].role, AiRole.user);
+    expect(await saved(), ['Suggest a routine']);
+    await ai.reply.close();
+    await _flush();
+  });
 }

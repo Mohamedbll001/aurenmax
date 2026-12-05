@@ -88,3 +88,9 @@
 - Supersedes the year-only age check in D6. The full date is checked against the local calendar, then discarded. February 29 birthdays qualify on March 1 in non-leap years. Legacy profiles can continue if their entire stored birth year is old enough. Borderline or missing ages require confirmation before access.
 - Existing vault files require a valid key to open. Confirmed erasure closes the database, removes its files and the stored key, and returns to onboarding. Android backup and migration rules exclude app data. [Android backup rules](https://developer.android.com/identity/data/autobackup)
 - Supersedes LAN configuration in D11. Debug Ollama accepts loopback and the emulator host alias. The client skips redirects and proxies. The Android release manifest has no internet permission.
+
+## D15 — Manual coach memory (M11)
+
+- Memories are capped at 30 entries of 200 Unicode code points each. They start disabled for AI and can be enabled only by the user. The editor asks users to keep health details out of memory and rejects recognized sensitive content. Text matching has limited coverage.
+- The app sends only enabled entries, up to ten and 800 serialized characters. JSON quoting and a user-role message keep the memory separate from system instructions. The model may still misinterpret text, so coach safety checks continue to apply.
+- The existing M10 chat database already used schema v5. M11 migrates v5 to v6.

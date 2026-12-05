@@ -7,19 +7,20 @@ Last updated: 2026-12-05
 **Hard rule.** Free MVP: $0 until launch. No Firebase, RevenueCat, cloud or servers (M25-M27 skipped). Play account ($25) only at M30-M31.
 
 ## Current milestone
-M10.5b and M10.6 are complete on `sprint/ai-core`. M11 coach memory is next in the authorized sprint. [Batch 0 audit](AUDIT_M10_5b.md)
+M10.5b, M10.6 and M11 are complete on `sprint/ai-core`. M12 plan generation is next. [Batch 0 audit](AUDIT_M10_5b.md)
 
 ## Completed work
 - M0-M7: setup, dark theme, navigation (5 tabs), bundled fonts, encrypted Drift DB, onboarding + 18+ age gate + consent log, Today plan, streaks/XP/levels/achievements, water and sleep trackers (schema v4).
 - M8: local reminders (max 2/day, quiet hours, inexact alarms, permission primer). Emulator-tested only.
 - M9: AI provider abstraction + Ollama (dev AI on the PC).
 - M10: coach chat with encrypted history and safety rules.
+- M11: encrypted manual memories under Me, with per-entry opt-in and bounded model context.
 - M10.6: full-date adult gate, legacy age recheck, confirmed vault reset, debug loopback Ollama and deterministic multilingual coach safety.
 - M10.5 and M10.5b: localized UI, consent, reminder notifications and deterministic crisis copy for en, fr, ar and es. Arabic direction, localized year input and locale persistence are covered by tests.
 - Design mockups (Home, Scan, Results, Coach) exist as a Claude artifact.
 
 ## Remaining tasks
-1. M11 coach memory, M12 AI plan generation.
+1. M12 AI plan generation.
 2. Face scan (M13-M17), progress and skin (M18-M21), wellbeing guardrails (M22), nutrition/workouts/body (M23-M24).
 3. Before launch: native-speaker review of translations (consents and safety texts first); decide the production AI path after real-phone tests.
 4. M29 polish and accessibility, M30 store assets and legal, M31 closed testing, M32 production.
@@ -47,7 +48,7 @@ M10.5b and M10.6 are complete on `sprint/ai-core`. M11 coach memory is next in t
 
 ## Latest test results
 - `flutter analyze --no-pub` passed with no issues.
-- `flutter test --no-pub --reporter expanded` passed all 153 tests for M10.6, including missing key, incorrect key, encrypted WAL and rollback journal, and confirmed reset.
+- `flutter test --no-pub --reporter expanded` passed all 160 tests for M11, including the v5-to-v6 migration, memory limits, editor, serialized context and vault reset.
 - The previous `flutter build apk --debug` passed. The sprint includes a fresh build after M12.
 
 ## Questions for ChatGPT
@@ -81,15 +82,9 @@ flutter run --debug --dart-define=OLLAMA_URL=http://127.0.0.1:11434
 
 On the emulator use the default host alias. On a disposable install, verify recovery confirmation and the age recheck, then verify reminder delivery in each locale. Use the device's backup and transfer test workflow to verify nothing is restored.
 
-### Proposed M11 Coach memory (not started)
-- Local, encrypted (same DB), editable, deletable. Schema v5: `coach_memories(id, category, text, enabled, created_at, updated_at)`. Max 30 items, 200 chars each. Hard delete.
-- Created only by the user: an "Add memory" form, or "Remember this" on a user message that opens an editable confirmation. No automatic or inferred saving, no LLM extraction in M11.
-- Never offer to save crisis, self-harm, eating-disorder or minor-related content. Health items (allergy, condition) only if the user types them; shown with a "sensitive" label; no medical advice.
-- Prompt: up to 10 enabled items (max 800 chars) inserted as quoted data in a fixed block, newlines stripped, never as instructions. Chat safety checks still run.
-- UI: Me > Coach memory: list, add, edit, per-item "use in chat" switch, delete, delete all (confirm). Included in any "delete all my data" action (to verify it exists). Strings in en/fr/ar/es.
-- Tests: DAO, limits, migration v4 to v5, prompt builder with injection strings, delete all, UI flow, RTL.
-- Out of scope: embeddings, cloud sync, auto-extraction.
-Owner decisions needed: (1) approve manual-only v1; (2) allow user-typed health items.
+### M11 Coach memory
+
+Memory is manual and encrypted in schema v6. Use Me → Coach memory to add, edit, enable, disable or delete memories, or clear the list after confirmation. Each new entry starts local-only. Enabled entries may be sent to local developer Ollama with the next request. Recognized health and safety details are rejected. The model sees bounded serialized user-level data, and vault reset erases the table.
 
 ### Verification results (Claude, read-only checks)
 - Localization: each .arb file (en, fr, ar, es) has only 3 keys. About 41 hardcoded `Text('...')` remain in 10 files (me_screen 10, reminders_card 7, coach_screen 7, water_card 4, today_screen 3, onboarding_screen 3, others 1-2), plus snackbars and dialogs. PROGRESS.md was wrong to mark M10.5 done.
@@ -105,4 +100,4 @@ Owner decisions needed: (1) approve manual-only v1; (2) allow user-typed health 
 
 ## Next sprint milestone
 
-M11 adds manual, encrypted coach memory and context limits. M12 follows after verification.
+M12 adds validated AI selection from the existing localized task catalog and keeps deterministic daily templates as the fallback.

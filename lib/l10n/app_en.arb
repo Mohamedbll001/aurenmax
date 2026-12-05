@@ -336,12 +336,51 @@
   "retryBirthDate": "Entered the wrong date?",
   "resetData": "Erase local data",
   "resetTitle": "Permanently erase local data?",
-  "resetBody": "This erases your profile, plans, chat, trackers and settings on this phone. You will start over. This cannot be undone.",
+  "resetBody": "This erases your profile, plans, chat, coach memories, trackers and settings on this phone. You will start over. This cannot be undone.",
   "resetFailed": "The reset could not finish. Try again.",
   "coachAdultOnly": "AurenMax is for adults. You can talk with a trusted adult if you need support.",
   "coachRestrictive": "I can help with everyday habits. For worries about food, weight or exercise, a qualified professional can offer support tailored to you.",
   "coachAppearance": "I can help you build a routine that feels manageable. If how you feel about your appearance is weighing on you, consider talking with someone you trust.",
   "coachMedical": "A healthcare professional can help you assess symptoms or decide on treatment.",
   "coachRanking": "I can suggest a grooming or confidence habit. Your appearance doesn’t need a score.",
-  "coachSafetyFallback": "I can help with everyday routines and habits. What would you like to work on?"
+  "coachSafetyFallback": "I can help with everyday routines and habits. What would you like to work on?",
+  "coachMemory": "Coach memory",
+  "memoryIntro": "Add goals, routines or preferences by hand. Keep health details out of memory.",
+  "memoryShareNote": "Enabled memories may be sent to the local AI model in a development build.",
+  "memoryEmpty": "No memories yet.",
+  "memoryAdd": "Add memory",
+  "memoryEdit": "Edit memory",
+  "memoryDelete": "Delete memory",
+  "memoryDeleteAll": "Delete all memories",
+  "memoryDeleteQuestion": "Permanently delete this memory?",
+  "memoryDeleteAllQuestion": "Permanently delete all coach memories?",
+  "memoryText": "Memory",
+  "memoryCategory": "Category",
+  "memoryGoal": "Goal",
+  "memoryRoutine": "Routine",
+  "memoryPreference": "Preference",
+  "memoryUse": "Use with AI",
+  "memoryEnabled": "Used with AI",
+  "memoryDisabled": "Local only",
+  "save": "Save",
+  "memoryBlank": "Enter a memory.",
+  "memoryTooLong": "Use up to {limit} characters.",
+  "@memoryTooLong": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "memoryAtLimit": "You can keep up to {limit} memories.",
+  "@memoryAtLimit": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "memorySensitive": "Choose an everyday goal, routine or preference without sensitive details.",
+  "memoryFailure": "The memory change could not be completed.",
+  "memoryLoadFailed": "Coach memory could not be loaded."
 }
