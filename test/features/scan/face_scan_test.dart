@@ -12,6 +12,7 @@ import 'package:aurenmax/features/scan/domain/face_geometry.dart';
 import 'package:aurenmax/features/scan/domain/scan_capture.dart';
 import 'package:aurenmax/features/scan/presentation/scan_capture_screen.dart';
 import 'package:aurenmax/features/scan/presentation/scan_screen.dart';
+import 'package:aurenmax/features/wellbeing/application/wellbeing_providers.dart';
 import 'package:aurenmax/features/wellbeing/domain/wellbeing_rules.dart';
 import 'package:aurenmax/l10n/app_localizations.dart';
 import 'package:drift/native.dart';
@@ -115,6 +116,41 @@ void main() {
       decodeScanAttempts(await db.settingsDao.getValue(scanAttemptsSettingKey)),
       hasLength(scanAttemptThreshold),
     );
+  });
+
+  test('dismissing the pause requires three new blocked attempts', () async {
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    final repository = ScanRepository(db, _Vault());
+    expect(await repository.save(_front, _side, _now), ScanSaveResult.saved);
+
+    for (var hour = 1; hour <= 3; hour++) {
+      expect(
+        await repository.canSave(_now.add(Duration(hours: hour))),
+        isFalse,
+      );
+    }
+    expect(await db.wellbeingDao.open(), hasLength(1));
+
+    await WellbeingActions(db).dismissScanCheckIn();
+    expect(await db.wellbeingDao.open(), isEmpty);
+    expect(await db.settingsDao.getValue(scanAttemptsSettingKey), isNull);
+
+    expect(
+      await repository.canSave(_now.add(const Duration(hours: 4))),
+      isFalse,
+    );
+    expect(await db.wellbeingDao.open(), isEmpty);
+    expect(
+      await repository.canSave(_now.add(const Duration(hours: 5))),
+      isFalse,
+    );
+    expect(await db.wellbeingDao.open(), isEmpty);
+    expect(
+      await repository.canSave(_now.add(const Duration(hours: 6))),
+      isFalse,
+    );
+    expect(await db.wellbeingDao.open(), hasLength(1));
   });
 
   test(

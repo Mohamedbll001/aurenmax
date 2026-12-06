@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/database/app_database.dart';
 import '../../../core/database/daos/wellbeing_dao.dart';
 import '../../../core/database/database_providers.dart';
 import '../domain/wellbeing_rules.dart';
@@ -20,14 +21,19 @@ final scanCheckInProvider = StreamProvider<bool>((ref) async* {
 });
 
 final wellbeingActionsProvider = FutureProvider<WellbeingActions>((ref) async {
-  return WellbeingActions(await ref.watch(wellbeingDaoProvider.future));
+  return WellbeingActions(await ref.watch(appDatabaseProvider.future));
 });
 
 class WellbeingActions {
-  const WellbeingActions(this._dao);
+  const WellbeingActions(this._db);
 
-  final WellbeingDao _dao;
+  final AppDatabase _db;
 
-  Future<void> dismissScanCheckIn() =>
-      _dao.resolve(WellbeingFlagKind.scanFrequency.storageKey);
+  /// Dismissing the pause consumes the current attempt history. The scan
+  /// cooldown stays active, but three new blocked attempts are required before
+  /// the pause can return.
+  Future<void> dismissScanCheckIn() => _db.transaction(() async {
+    await _db.wellbeingDao.resolve(WellbeingFlagKind.scanFrequency.storageKey);
+    await _db.settingsDao.deleteValue(scanAttemptsSettingKey);
+  });
 }
