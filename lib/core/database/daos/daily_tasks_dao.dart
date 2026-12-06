@@ -26,6 +26,15 @@ class DailyTasksDao extends DatabaseAccessor<AppDatabase>
     dailyTasks,
   )..where((t) => t.date.isBetweenValues(from, until))).watch();
 
+  Future<String?> firstPlanDate() async {
+    final date = dailyTasks.date;
+    final query = selectOnly(dailyTasks)
+      ..addColumns([date])
+      ..orderBy([OrderingTerm.asc(date)])
+      ..limit(1);
+    return (await query.getSingleOrNull())?.read(date);
+  }
+
   /// Inserts the plan only if this day has no tasks yet.
   /// Returns true if the plan was created.
   Future<bool> createPlanIfMissing(String date, List<String> taskKeys) {

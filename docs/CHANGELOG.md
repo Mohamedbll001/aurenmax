@@ -96,3 +96,8 @@
 
 - Added encrypted photo history and an interactive comparison of two saved dates.
 - Added rolling habit reports, editable morning and evening routines, and a history of non-diagnostic appearance observations entered by the user. Routine completion reuses matching daily tasks and their existing rewards.
+
+## Commercial MVP — Habit ranks, challenges and sharing
+
+- Added Auren Score, seven habit ranks, reduced-motion-aware rank transitions, daily and weekly challenges, local monthly seasons and the existing achievements as badges.
+- Added private profile customization and shareable PNG cards with only habit score, rank and app branding. Prepared a future opt-in leaderboard interface.

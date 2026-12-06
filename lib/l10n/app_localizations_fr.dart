@@ -1150,4 +1150,86 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get skinRecentObservations => 'Notes d’aspect récentes';
+
+  @override
+  String get aurenScore => 'Score Auren';
+
+  @override
+  String get aurenScoreHint =>
+      'Fondé sur les habitudes terminées au cours des 28 derniers jours.';
+
+  @override
+  String get habitRankBronze => 'Bronze';
+
+  @override
+  String get habitRankSilver => 'Argent';
+
+  @override
+  String get habitRankGold => 'Or';
+
+  @override
+  String get habitRankPlatinum => 'Platine';
+
+  @override
+  String get habitRankDiamond => 'Diamant';
+
+  @override
+  String get habitRankMaster => 'Maître';
+
+  @override
+  String get habitRankElite => 'Élite';
+
+  @override
+  String get dailyHabitChallenge => 'Défi du jour';
+
+  @override
+  String get dailyHabitChallengeHint =>
+      'Terminez une habitude du programme du jour.';
+
+  @override
+  String get weeklyHabitChallenge => 'Défi de la semaine';
+
+  @override
+  String get weeklyHabitChallengeHint =>
+      'Terminez une habitude lors de trois jours différents cette semaine.';
+
+  @override
+  String get seasonHabitChallenge => 'Saison du mois';
+
+  @override
+  String get seasonHabitChallengeHint =>
+      'Terminez une habitude lors de douze jours différents ce mois-ci.';
+
+  @override
+  String get shareHabitCard => 'Partager la carte de progression';
+
+  @override
+  String get shareHabitError =>
+      'Impossible de partager la carte sur cet appareil.';
+
+  @override
+  String get shareHabitPreviewHint =>
+      'Cette carte contient votre score d’habitudes et votre rang. Votre nom, vos photos et vos mesures en sont exclus.';
+
+  @override
+  String get profileCustomize => 'Personnaliser le profil';
+
+  @override
+  String get profileAvatar => 'Choisir un avatar';
+
+  @override
+  String get profileAvatarStar => 'Étoile';
+
+  @override
+  String get profileAvatarMoon => 'Lune';
+
+  @override
+  String get profileAvatarLeaf => 'Feuille';
+
+  @override
+  String get profileAvatarPeak => 'Montagne';
+
+  @override
+  String get profileSaveError =>
+      'Impossible d’enregistrer votre profil. Réessayez.';
 }

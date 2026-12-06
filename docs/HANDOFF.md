@@ -49,7 +49,7 @@ M10.5b, M10.6, M11 and M12 are complete on `sprint/ai-core`. Review the sprint a
 
 ## Latest test results
 - `flutter analyze --no-pub` passed with no issues.
-- `flutter test --no-pub --reporter expanded` passed all 192 tests after the progress and skincare milestone.
+- `flutter test --no-pub --reporter expanded` passed all 195 tests after the habit ranks and sharing milestone.
 - `flutter build apk --debug --no-pub` produced `build/app/outputs/flutter-apk/app-debug.apk`. Gradle emitted Java native-access and SDK XML version warnings.
 
 ## Questions for ChatGPT
@@ -133,3 +133,4 @@ Verify the cold launch, Today header spacing, tab bar, and TalkBack on a physica
 - Physical Android acceptance is pending. Verify permission denial, varied lighting, pose and distance rejection, front-camera rotation, repeatability, reboot, screenshot protection, deletion and recovery. The host's ADB device list was empty. [Blocker](BLOCKERS.md#physical-android-acceptance-and-camera-calibration)
 - The appearance report displays optional geometry and locally generated style recommendations. The narrow Arabic layout and uncertain-shape wording are covered by widget tests.
 - Progress now offers encrypted photo history, a two-date slider and rolling habit reports. Skin routines reuse existing matching tasks and use subjective, editable notes with lighting guidance. Phone acceptance still needs photo slider, rotation and secure window checks.
+- Habit ranks, day-based challenges and monthly seasons are local. Progress can export a habit-only PNG. Me has avatar and nickname controls. Verify the Android chooser and image receipt on a phone.

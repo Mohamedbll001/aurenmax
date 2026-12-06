@@ -11,6 +11,7 @@ import '../../trackers/domain/water_logic.dart';
 import '../../trackers/presentation/weekly_bars.dart';
 import '../../localization/presentation/language_card.dart';
 import '../../reminders/presentation/reminders_card.dart';
+import 'profile_customization_card.dart';
 
 class MeScreen extends ConsumerStatefulWidget {
   const MeScreen({super.key, required this.onOpenMemories});
@@ -83,6 +84,8 @@ class _MeScreenState extends ConsumerState<MeScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 120),
         children: [
+          const ProfileCustomizationCard(),
+          const SizedBox(height: 12),
           _card([
             Text(l10n.water, style: AppTypography.h2),
             const SizedBox(height: 4),

@@ -6,10 +6,12 @@ import io.flutter.embedding.engine.FlutterEngine
 
 class MainActivity : FlutterActivity() {
     private var scanBridge: ScanBridge? = null
+    private var progressShareBridge: ProgressShareBridge? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         scanBridge = ScanBridge(this, flutterEngine)
+        progressShareBridge = ProgressShareBridge(this, flutterEngine)
     }
 
     override fun onRequestPermissionsResult(
@@ -22,6 +24,8 @@ class MainActivity : FlutterActivity() {
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
         scanBridge?.dispose()
         scanBridge = null
+        progressShareBridge?.dispose()
+        progressShareBridge = null
         super.cleanUpFlutterEngine(flutterEngine)
     }
 }

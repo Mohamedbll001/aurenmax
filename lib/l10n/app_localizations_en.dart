@@ -1123,4 +1123,83 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get skinRecentObservations => 'Recent appearance notes';
+
+  @override
+  String get aurenScore => 'Auren Score';
+
+  @override
+  String get aurenScoreHint =>
+      'Based on habit completion over the last 28 days.';
+
+  @override
+  String get habitRankBronze => 'Bronze';
+
+  @override
+  String get habitRankSilver => 'Silver';
+
+  @override
+  String get habitRankGold => 'Gold';
+
+  @override
+  String get habitRankPlatinum => 'Platinum';
+
+  @override
+  String get habitRankDiamond => 'Diamond';
+
+  @override
+  String get habitRankMaster => 'Master';
+
+  @override
+  String get habitRankElite => 'Elite';
+
+  @override
+  String get dailyHabitChallenge => 'Daily challenge';
+
+  @override
+  String get dailyHabitChallengeHint => 'Complete one habit from today’s plan.';
+
+  @override
+  String get weeklyHabitChallenge => 'Weekly challenge';
+
+  @override
+  String get weeklyHabitChallengeHint =>
+      'Complete a habit on three different days this week.';
+
+  @override
+  String get seasonHabitChallenge => 'Monthly season';
+
+  @override
+  String get seasonHabitChallengeHint =>
+      'Complete a habit on twelve different days this month.';
+
+  @override
+  String get shareHabitCard => 'Share progress card';
+
+  @override
+  String get shareHabitError => 'Couldn’t share the card on this device.';
+
+  @override
+  String get shareHabitPreviewHint =>
+      'This card includes your habit score and rank. It leaves out your name, photos and measurements.';
+
+  @override
+  String get profileCustomize => 'Customize profile';
+
+  @override
+  String get profileAvatar => 'Choose an avatar';
+
+  @override
+  String get profileAvatarStar => 'Star';
+
+  @override
+  String get profileAvatarMoon => 'Moon';
+
+  @override
+  String get profileAvatarLeaf => 'Leaf';
+
+  @override
+  String get profileAvatarPeak => 'Mountain';
+
+  @override
+  String get profileSaveError => 'Couldn’t save your profile. Try again.';
 }

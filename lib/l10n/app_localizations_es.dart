@@ -1139,4 +1139,85 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get skinRecentObservations => 'Notas de aspecto recientes';
+
+  @override
+  String get aurenScore => 'Puntuación Auren';
+
+  @override
+  String get aurenScoreHint =>
+      'Se basa en los hábitos completados en los últimos 28 días.';
+
+  @override
+  String get habitRankBronze => 'Bronce';
+
+  @override
+  String get habitRankSilver => 'Plata';
+
+  @override
+  String get habitRankGold => 'Oro';
+
+  @override
+  String get habitRankPlatinum => 'Platino';
+
+  @override
+  String get habitRankDiamond => 'Diamante';
+
+  @override
+  String get habitRankMaster => 'Maestro';
+
+  @override
+  String get habitRankElite => 'Élite';
+
+  @override
+  String get dailyHabitChallenge => 'Reto diario';
+
+  @override
+  String get dailyHabitChallengeHint => 'Completa un hábito del plan de hoy.';
+
+  @override
+  String get weeklyHabitChallenge => 'Reto semanal';
+
+  @override
+  String get weeklyHabitChallengeHint =>
+      'Completa un hábito en tres días distintos esta semana.';
+
+  @override
+  String get seasonHabitChallenge => 'Temporada mensual';
+
+  @override
+  String get seasonHabitChallengeHint =>
+      'Completa un hábito en doce días distintos este mes.';
+
+  @override
+  String get shareHabitCard => 'Compartir tarjeta de progreso';
+
+  @override
+  String get shareHabitError =>
+      'No se pudo compartir la tarjeta en este dispositivo.';
+
+  @override
+  String get shareHabitPreviewHint =>
+      'Esta tarjeta incluye tu puntuación de hábitos y tu rango. Omite tu nombre, tus fotos y tus medidas.';
+
+  @override
+  String get profileCustomize => 'Personalizar perfil';
+
+  @override
+  String get profileAvatar => 'Elegir un avatar';
+
+  @override
+  String get profileAvatarStar => 'Estrella';
+
+  @override
+  String get profileAvatarMoon => 'Luna';
+
+  @override
+  String get profileAvatarLeaf => 'Hoja';
+
+  @override
+  String get profileAvatarPeak => 'Montaña';
+
+  @override
+  String get profileSaveError =>
+      'No se pudo guardar tu perfil. Inténtalo de nuevo.';
 }

@@ -34,6 +34,7 @@
 - [ ] M19: Local, subjective skin observations are available. Photo-derived skin estimates remain deferred pending calibration.
 - [x] M20: Morning and evening routine builder connected to existing tasks.
 - [x] M21: Rolling seven- and thirty-day habit reports.
+- [x] Commercial sprint: habit score, ranks, local challenges, badges, profile customization and share cards. Native share-target acceptance is pending.
 
 ## Phase 6: Wellbeing and body tools
 - [ ] M22: Wellbeing guardrails

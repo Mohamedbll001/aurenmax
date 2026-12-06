@@ -1115,4 +1115,82 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get skinRecentObservations => 'ملاحظات المظهر الأخيرة';
+
+  @override
+  String get aurenScore => 'نتيجة Auren';
+
+  @override
+  String get aurenScoreHint => 'تستند إلى إكمال العادات خلال آخر 28 يومًا.';
+
+  @override
+  String get habitRankBronze => 'برونزي';
+
+  @override
+  String get habitRankSilver => 'فضي';
+
+  @override
+  String get habitRankGold => 'ذهبي';
+
+  @override
+  String get habitRankPlatinum => 'بلاتيني';
+
+  @override
+  String get habitRankDiamond => 'ألماسي';
+
+  @override
+  String get habitRankMaster => 'ماستر';
+
+  @override
+  String get habitRankElite => 'نخبة';
+
+  @override
+  String get dailyHabitChallenge => 'التحدي اليومي';
+
+  @override
+  String get dailyHabitChallengeHint => 'أكمل عادة واحدة من خطة اليوم.';
+
+  @override
+  String get weeklyHabitChallenge => 'التحدي الأسبوعي';
+
+  @override
+  String get weeklyHabitChallengeHint =>
+      'أكمل عادة في ثلاثة أيام مختلفة هذا الأسبوع.';
+
+  @override
+  String get seasonHabitChallenge => 'موسم الشهر';
+
+  @override
+  String get seasonHabitChallengeHint =>
+      'أكمل عادة في اثني عشر يومًا مختلفًا هذا الشهر.';
+
+  @override
+  String get shareHabitCard => 'شارك بطاقة التقدّم';
+
+  @override
+  String get shareHabitError => 'تعذّرت مشاركة البطاقة على هذا الجهاز.';
+
+  @override
+  String get shareHabitPreviewHint =>
+      'تتضمن هذه البطاقة نتيجة عاداتك ورتبتك. لا تعرض اسمك أو صورك أو قياساتك.';
+
+  @override
+  String get profileCustomize => 'خصّص ملفك الشخصي';
+
+  @override
+  String get profileAvatar => 'اختر صورة رمزية';
+
+  @override
+  String get profileAvatarStar => 'نجمة';
+
+  @override
+  String get profileAvatarMoon => 'قمر';
+
+  @override
+  String get profileAvatarLeaf => 'ورقة نبات';
+
+  @override
+  String get profileAvatarPeak => 'جبل';
+
+  @override
+  String get profileSaveError => 'تعذّر حفظ ملفك الشخصي. حاول مرة أخرى.';
 }

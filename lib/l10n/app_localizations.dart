@@ -2081,6 +2081,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Recent appearance notes'**
   String get skinRecentObservations;
+
+  /// No description provided for @aurenScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Auren Score'**
+  String get aurenScore;
+
+  /// No description provided for @aurenScoreHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on habit completion over the last 28 days.'**
+  String get aurenScoreHint;
+
+  /// No description provided for @habitRankBronze.
+  ///
+  /// In en, this message translates to:
+  /// **'Bronze'**
+  String get habitRankBronze;
+
+  /// No description provided for @habitRankSilver.
+  ///
+  /// In en, this message translates to:
+  /// **'Silver'**
+  String get habitRankSilver;
+
+  /// No description provided for @habitRankGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold'**
+  String get habitRankGold;
+
+  /// No description provided for @habitRankPlatinum.
+  ///
+  /// In en, this message translates to:
+  /// **'Platinum'**
+  String get habitRankPlatinum;
+
+  /// No description provided for @habitRankDiamond.
+  ///
+  /// In en, this message translates to:
+  /// **'Diamond'**
+  String get habitRankDiamond;
+
+  /// No description provided for @habitRankMaster.
+  ///
+  /// In en, this message translates to:
+  /// **'Master'**
+  String get habitRankMaster;
+
+  /// No description provided for @habitRankElite.
+  ///
+  /// In en, this message translates to:
+  /// **'Elite'**
+  String get habitRankElite;
+
+  /// No description provided for @dailyHabitChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily challenge'**
+  String get dailyHabitChallenge;
+
+  /// No description provided for @dailyHabitChallengeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete one habit from today’s plan.'**
+  String get dailyHabitChallengeHint;
+
+  /// No description provided for @weeklyHabitChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly challenge'**
+  String get weeklyHabitChallenge;
+
+  /// No description provided for @weeklyHabitChallengeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete a habit on three different days this week.'**
+  String get weeklyHabitChallengeHint;
+
+  /// No description provided for @seasonHabitChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly season'**
+  String get seasonHabitChallenge;
+
+  /// No description provided for @seasonHabitChallengeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete a habit on twelve different days this month.'**
+  String get seasonHabitChallengeHint;
+
+  /// No description provided for @shareHabitCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Share progress card'**
+  String get shareHabitCard;
+
+  /// No description provided for @shareHabitError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t share the card on this device.'**
+  String get shareHabitError;
+
+  /// No description provided for @shareHabitPreviewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This card includes your habit score and rank. It leaves out your name, photos and measurements.'**
+  String get shareHabitPreviewHint;
+
+  /// No description provided for @profileCustomize.
+  ///
+  /// In en, this message translates to:
+  /// **'Customize profile'**
+  String get profileCustomize;
+
+  /// No description provided for @profileAvatar.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an avatar'**
+  String get profileAvatar;
+
+  /// No description provided for @profileAvatarStar.
+  ///
+  /// In en, this message translates to:
+  /// **'Star'**
+  String get profileAvatarStar;
+
+  /// No description provided for @profileAvatarMoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon'**
+  String get profileAvatarMoon;
+
+  /// No description provided for @profileAvatarLeaf.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaf'**
+  String get profileAvatarLeaf;
+
+  /// No description provided for @profileAvatarPeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Mountain'**
+  String get profileAvatarPeak;
+
+  /// No description provided for @profileSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save your profile. Try again.'**
+  String get profileSaveError;
 }
 
 class _AppLocalizationsDelegate

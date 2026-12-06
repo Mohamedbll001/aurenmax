@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../l10n/app_localizations.dart';
+import '../../gamification/presentation/habit_journey_card.dart';
 import '../../localization/application/localized_numbers.dart';
 import '../application/progress_providers.dart';
 import '../application/progress_routes.dart';
@@ -27,6 +28,8 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 24, 20, 28),
         children: [
+          const HabitJourneyCard(),
+          const SizedBox(height: 16),
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
