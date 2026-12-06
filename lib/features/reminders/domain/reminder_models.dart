@@ -10,7 +10,7 @@ const int maxDeliveryDelayMinutes = 60;
 enum ReminderKind {
   plan(id: 1, key: 'plan', defaultHour: 9, defaultMinute: 30),
   water(id: 2, key: 'water', defaultHour: 15, defaultMinute: 0),
-  sleep(id: 3, key: 'sleep', defaultHour: 21, defaultMinute: 0);
+  sleep(id: 3, key: 'sleep', defaultHour: 20, defaultMinute: 30);
 
   const ReminderKind({
     required this.id,
@@ -80,11 +80,15 @@ class QuietHours {
   }
 
   /// True if a reminder at [t] could be delivered during quiet hours.
+  ///
+  /// An inexact alarm may arrive up to [maxDeliveryDelayMinutes] late, so a
+  /// reminder scheduled exactly that far before quiet hours is rejected too:
+  /// delivering at the first quiet minute would break the promise.
   bool blocks(ClockTime t) {
     if (start == end) return false;
     if (contains(t)) return true;
     final untilStart = (start.minutesOfDay - t.minutesOfDay + 1440) % 1440;
-    return untilStart < maxDeliveryDelayMinutes;
+    return untilStart <= maxDeliveryDelayMinutes;
   }
 }
 

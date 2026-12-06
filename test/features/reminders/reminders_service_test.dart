@@ -88,7 +88,7 @@ void main() {
       _config([
         (ReminderKind.plan, 9, 30),
         (ReminderKind.water, 15, 0),
-        (ReminderKind.sleep, 21, 0),
+        (ReminderKind.sleep, 17, 0),
       ]),
     );
     expect(problems, [isA<TooManyReminders>()]);

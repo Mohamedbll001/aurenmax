@@ -39,7 +39,11 @@ void main() {
 
   test('keeps a delivery margin before quiet hours', () {
     const night = QuietHours.defaults;
-    expect(night.blocks(const ClockTime(21, 0)), isFalse);
+    expect(night.blocks(const ClockTime(20, 0)), isFalse);
+    expect(night.blocks(const ClockTime(20, 59)), isFalse);
+    // Exactly one hour before quiet hours could arrive at the first quiet
+    // minute, so the boundary itself is rejected.
+    expect(night.blocks(const ClockTime(21, 0)), isTrue);
     expect(night.blocks(const ClockTime(21, 1)), isTrue);
     expect(night.blocks(const ClockTime(23, 0)), isTrue);
     expect(night.blocks(const ClockTime(8, 0)), isFalse);
@@ -80,7 +84,7 @@ void main() {
       final three = _with({
         ReminderKind.plan: const ClockTime(9, 30),
         ReminderKind.water: const ClockTime(15, 0),
-        ReminderKind.sleep: const ClockTime(21, 0),
+        ReminderKind.sleep: const ClockTime(17, 0),
       });
       expect(validateReminders(three), [isA<TooManyReminders>()]);
     });
