@@ -876,4 +876,133 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get scanLandmarks =>
       'تعذّر قياس حدود الوجه بشكل موثوق. اكشف وجهك والتقط صورة أخرى.';
+
+  @override
+  String get appearanceReport => 'تقرير المظهر';
+
+  @override
+  String get appearanceShapeEstimate => 'شكل الوجه التقريبي';
+
+  @override
+  String get faceShapeOval => 'بيضاوي';
+
+  @override
+  String get faceShapeRound => 'مستدير';
+
+  @override
+  String get faceShapeSquare => 'مربع';
+
+  @override
+  String get faceShapeOblong => 'مستطيل';
+
+  @override
+  String get faceShapeHeart => 'على شكل قلب';
+
+  @override
+  String get faceShapeDiamond => 'معيّن';
+
+  @override
+  String get faceShapeUncertain => 'لا يوجد تطابق واضح';
+
+  @override
+  String get appearanceUncertainty =>
+      'تصف هذه التقديرات هذه الصورة. قد تتغيّر القياسات حسب وضع الرأس والتعبير والمسافة من الكاميرا. الاختلاف الطبيعي بين جانبي الوجه مألوف.';
+
+  @override
+  String get appearanceGeometry => 'النسب والتماثل';
+
+  @override
+  String get appearanceHeightRatio => 'ارتفاع الوجه ÷ عرضه';
+
+  @override
+  String get appearanceEyeSpacing => 'المسافة بين العينين نسبةً إلى عرض الوجه';
+
+  @override
+  String get appearanceSideDifference => 'اختلاف العرض حول خط منتصف الوجه';
+
+  @override
+  String get appearanceHair => 'تسريحة الشعر';
+
+  @override
+  String get appearanceBeard => 'اللحية';
+
+  @override
+  String get appearanceGlasses => 'النظارات';
+
+  @override
+  String get appearanceGrooming => 'العناية الشخصية';
+
+  @override
+  String get appearanceHairSoft =>
+      'جرّب طبقات خفيفة أو فرقًا جانبيًا. اسأل مصفف الشعر عن الخيار المناسب لطبيعة شعرك.';
+
+  @override
+  String get appearanceHairWidth =>
+      'جرّب إبقاء بعض الكثافة على الجانبين. أحضر صورة مرجعية واطلب تسريحة يسهل ترتيبها صباحًا.';
+
+  @override
+  String get appearanceHairAngles =>
+      'جرّب إضافة ملمس في الأعلى مع تدرّج الجانبين. اختر طولًا يتناسب مع الوقت المتاح لتصفيفه.';
+
+  @override
+  String get appearanceHairGeneral =>
+      'احفظ صورة مرجعية تشبه طبيعة شعرك وطوله. ابدأ بتغيير بسيط يسهل تصفيفه في يوم عادي.';
+
+  @override
+  String get appearanceBeardSoft =>
+      'إذا كنت تترك لحية، جرّب تحديدًا قصيرًا ومستديرًا واختر الطول الذي يريحك.';
+
+  @override
+  String get appearanceBeardWidth =>
+      'إذا كنت تترك لحية، جرّب طولًا قصيرًا ومتساويًا عند الذقن والخدين قبل تغيير التحديد.';
+
+  @override
+  String get appearanceBeardAngles =>
+      'إذا كنت تترك لحية، قارن بين لحية خفيفة مرتبة وتحديد قصير بزوايا ناعمة.';
+
+  @override
+  String get appearanceBeardGeneral =>
+      'إذا كنت تترك لحية، ابدأ بطولك المعتاد ورتّب حدودها عند الرقبة. احتفظ بالشكل إذا سهلت العناية به.';
+
+  @override
+  String get appearanceGlassesSoft =>
+      'جرّب إطارات دائرية أو بيضاوية ناعمة. تأكّد من راحتها عند الابتسام.';
+
+  @override
+  String get appearanceGlassesWidth =>
+      'جرّب إطارًا أعرض قليلًا بعدسات أعلى. تحقّق من ملاءمته عند الأنف والصدغين.';
+
+  @override
+  String get appearanceGlassesAngles =>
+      'قارن بين إطار مستطيل رفيع وآخر مربع بزوايا ناعمة. اختر الأريح على الأنف.';
+
+  @override
+  String get appearanceGlassesGeneral =>
+      'جرّب شكلين من الإطارات شخصيًا. تحقّق من راحتهما على الأنف وثباتهما عند الصدغين.';
+
+  @override
+  String get appearanceGroomingAdvice =>
+      'خصص عشر دقائق للعناية بتفصيل يهمّك، مثل تصفيف شعرك أو تنظيف نظارتك.';
+
+  @override
+  String get appearancePlan => 'خطوتك القادمة';
+
+  @override
+  String get appearancePlanAdvice =>
+      'اختر تغييرًا واحدًا من الاقتراحات. جرّبه أسبوعًا واحتفظ بما تجده مريحًا وعمليًا.';
+
+  @override
+  String get appearanceOpenToday => 'عرض عادات اليوم';
+
+  @override
+  String get appearanceFocusSoft =>
+      'ابدأ بتجربة النظارات. قارن شكلين مستديرين ولاحظ أيهما يبقى مريحًا بعد بضع دقائق.';
+
+  @override
+  String get appearanceFocusWidth =>
+      'في التصفيف القادم، اترك حجمًا أكبر قليلًا على الجانبين. لاحظ سهولة تكرار التسريحة صباح اليوم التالي.';
+
+  @override
+  String get appearanceFocusAngles =>
+      'جرّب طريقة تصفيف جديدة في يوم لديك فيه وقت. احتفظ بها إذا ناسبت روتين العناية المعتاد.';
 }

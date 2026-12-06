@@ -49,7 +49,7 @@ M10.5b, M10.6, M11 and M12 are complete on `sprint/ai-core`. Review the sprint a
 
 ## Latest test results
 - `flutter analyze --no-pub` passed with no issues.
-- `flutter test --no-pub --reporter expanded` passed all 186 tests after the scan and vault milestone.
+- `flutter test --no-pub --reporter expanded` passed all 188 tests after the appearance-report milestone.
 - `flutter build apk --debug --no-pub` produced `build/app/outputs/flutter-apk/app-debug.apk`. Gradle emitted Java native-access and SDK XML version warnings.
 
 ## Questions for ChatGPT
@@ -131,3 +131,4 @@ Verify the cold launch, Today header spacing, tab bar, and TalkBack on a physica
 - Scan opens a two-angle Android capture flow. Quality failures prompt a retake and no results are invented. The camera and face model run on-device. Only the frontal contour contributes to geometry.
 - The user reviews both photos before saving. Schema v7 tracks encrypted photo pairs, estimated geometry and interrupted operations. Confirmed scan deletion removes both photos and measurements. A full vault reset removes the dedicated photo key as well.
 - Physical Android acceptance is pending. Verify permission denial, varied lighting, pose and distance rejection, front-camera rotation, repeatability, reboot, screenshot protection, deletion and recovery. The host's ADB device list was empty. [Blocker](BLOCKERS.md#physical-android-acceptance-and-camera-calibration)
+- The appearance report displays optional geometry and locally generated style recommendations. The narrow Arabic layout and uncertain-shape wording are covered by widget tests.

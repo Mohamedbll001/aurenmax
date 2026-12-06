@@ -1649,6 +1649,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'We couldn’t measure the outline reliably. Uncover your face and take another photo.'**
   String get scanLandmarks;
+
+  /// No description provided for @appearanceReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance report'**
+  String get appearanceReport;
+
+  /// No description provided for @appearanceShapeEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated face shape'**
+  String get appearanceShapeEstimate;
+
+  /// No description provided for @faceShapeOval.
+  ///
+  /// In en, this message translates to:
+  /// **'Oval'**
+  String get faceShapeOval;
+
+  /// No description provided for @faceShapeRound.
+  ///
+  /// In en, this message translates to:
+  /// **'Round'**
+  String get faceShapeRound;
+
+  /// No description provided for @faceShapeSquare.
+  ///
+  /// In en, this message translates to:
+  /// **'Square'**
+  String get faceShapeSquare;
+
+  /// No description provided for @faceShapeOblong.
+  ///
+  /// In en, this message translates to:
+  /// **'Oblong'**
+  String get faceShapeOblong;
+
+  /// No description provided for @faceShapeHeart.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart-shaped'**
+  String get faceShapeHeart;
+
+  /// No description provided for @faceShapeDiamond.
+  ///
+  /// In en, this message translates to:
+  /// **'Diamond-shaped'**
+  String get faceShapeDiamond;
+
+  /// No description provided for @faceShapeUncertain.
+  ///
+  /// In en, this message translates to:
+  /// **'No clear match'**
+  String get faceShapeUncertain;
+
+  /// No description provided for @appearanceUncertainty.
+  ///
+  /// In en, this message translates to:
+  /// **'These estimates describe this photo. Pose, expression and camera distance can change the measurements. Natural differences between sides are common.'**
+  String get appearanceUncertainty;
+
+  /// No description provided for @appearanceGeometry.
+  ///
+  /// In en, this message translates to:
+  /// **'Proportions and symmetry'**
+  String get appearanceGeometry;
+
+  /// No description provided for @appearanceHeightRatio.
+  ///
+  /// In en, this message translates to:
+  /// **'Face height ÷ width'**
+  String get appearanceHeightRatio;
+
+  /// No description provided for @appearanceEyeSpacing.
+  ///
+  /// In en, this message translates to:
+  /// **'Eye spacing as a share of face width'**
+  String get appearanceEyeSpacing;
+
+  /// No description provided for @appearanceSideDifference.
+  ///
+  /// In en, this message translates to:
+  /// **'Width difference across the midline'**
+  String get appearanceSideDifference;
+
+  /// No description provided for @appearanceHair.
+  ///
+  /// In en, this message translates to:
+  /// **'Hairstyle'**
+  String get appearanceHair;
+
+  /// No description provided for @appearanceBeard.
+  ///
+  /// In en, this message translates to:
+  /// **'Beard'**
+  String get appearanceBeard;
+
+  /// No description provided for @appearanceGlasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Glasses'**
+  String get appearanceGlasses;
+
+  /// No description provided for @appearanceGrooming.
+  ///
+  /// In en, this message translates to:
+  /// **'Grooming'**
+  String get appearanceGrooming;
+
+  /// No description provided for @appearanceHairSoft.
+  ///
+  /// In en, this message translates to:
+  /// **'Try soft layers or a side part. Ask your stylist how each option works with your natural texture.'**
+  String get appearanceHairSoft;
+
+  /// No description provided for @appearanceHairWidth.
+  ///
+  /// In en, this message translates to:
+  /// **'Try leaving some volume at the sides. Bring a reference photo and ask for a version you can manage each morning.'**
+  String get appearanceHairWidth;
+
+  /// No description provided for @appearanceHairAngles.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a textured top with a gradual taper. Adjust the length to the time you want to spend styling it.'**
+  String get appearanceHairAngles;
+
+  /// No description provided for @appearanceHairGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a reference that matches your texture and length. Start with a small change you can style on an ordinary day.'**
+  String get appearanceHairGeneral;
+
+  /// No description provided for @appearanceBeardSoft.
+  ///
+  /// In en, this message translates to:
+  /// **'If you wear a beard, try a short rounded outline and keep the length you find comfortable.'**
+  String get appearanceBeardSoft;
+
+  /// No description provided for @appearanceBeardWidth.
+  ///
+  /// In en, this message translates to:
+  /// **'If you wear a beard, try an even short length around the chin and cheeks before changing the outline.'**
+  String get appearanceBeardWidth;
+
+  /// No description provided for @appearanceBeardAngles.
+  ///
+  /// In en, this message translates to:
+  /// **'If you wear a beard, compare neat stubble with a short, softly squared outline.'**
+  String get appearanceBeardAngles;
+
+  /// No description provided for @appearanceBeardGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'If you wear a beard, start with your usual length and tidy the neckline. Keep the style if it feels easy to maintain.'**
+  String get appearanceBeardGeneral;
+
+  /// No description provided for @appearanceGlassesSoft.
+  ///
+  /// In en, this message translates to:
+  /// **'Try rounded or softly oval frames. Check that they sit comfortably when you smile.'**
+  String get appearanceGlassesSoft;
+
+  /// No description provided for @appearanceGlassesWidth.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a slightly wider frame with some lens height. Check the fit at the bridge and temples.'**
+  String get appearanceGlassesWidth;
+
+  /// No description provided for @appearanceGlassesAngles.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare a slim rectangular frame with a soft square frame. Choose the one that rests comfortably at the bridge.'**
+  String get appearanceGlassesAngles;
+
+  /// No description provided for @appearanceGlassesGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'Try two frame shapes in person. Check bridge comfort and whether the temples feel secure.'**
+  String get appearanceGlassesGeneral;
+
+  /// No description provided for @appearanceGroomingAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Set aside ten minutes to tidy one detail you care about, such as styling your hair or cleaning your glasses.'**
+  String get appearanceGroomingAdvice;
+
+  /// No description provided for @appearancePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Your next step'**
+  String get appearancePlan;
+
+  /// No description provided for @appearancePlanAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one change from the suggestions. Try it for a week and keep what feels comfortable and practical.'**
+  String get appearancePlanAdvice;
+
+  /// No description provided for @appearanceOpenToday.
+  ///
+  /// In en, this message translates to:
+  /// **'View today’s habits'**
+  String get appearanceOpenToday;
+
+  /// No description provided for @appearanceFocusSoft.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with a frame fitting. Compare two rounded shapes and note which feels comfortable after a few minutes.'**
+  String get appearanceFocusSoft;
+
+  /// No description provided for @appearanceFocusWidth.
+  ///
+  /// In en, this message translates to:
+  /// **'At your next styling session, keep the sides a little fuller. Check how quickly you can repeat the look the next morning.'**
+  String get appearanceFocusWidth;
+
+  /// No description provided for @appearanceFocusAngles.
+  ///
+  /// In en, this message translates to:
+  /// **'Try one new styling technique on a day without time pressure. Keep it if it fits your usual grooming routine.'**
+  String get appearanceFocusAngles;
 }
 
 class _AppLocalizationsDelegate

@@ -26,8 +26,8 @@
 - [ ] M13: Camera and quality check. Implemented, pending physical Android acceptance and threshold calibration.
 - [ ] M14: Landmarks and metrics. Implemented, pending repeatability checks on Android captures.
 - [ ] M15: Encrypted photo vault. Implemented, pending device Keystore, recovery and deletion checks.
-- [ ] M16: Results and advice
-- [ ] M17: Hair, beard, glasses
+- [x] M16: Offline appearance report with geometry and uncertainty.
+- [x] M17: Shape-informed suggestions for hair, beard, glasses and grooming with links to daily habits.
 
 ## Phase 5: Progress and skin
 - [ ] M18: Progress timeline and compare

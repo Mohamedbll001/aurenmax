@@ -87,3 +87,7 @@
 
 - Added Android camera permission handling, a guided two-angle flow, capture quality feedback, and shape and proportion estimates based on on-device landmarks.
 - Added explicit encrypted photo saving and confirmed deletion. The encrypted scan index migrates to schema v7 and recovers interrupted saves and deletions. Saved scans have a 24-hour cooldown.
+
+## Commercial MVP — M16–M17 appearance report
+
+- Added a localized style report with a shape estimate, optional measurements, uncertainty, shape-informed suggestions and a next step. Profile measurements have no effect on habit rewards.

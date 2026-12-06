@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/scan_providers.dart';
 import '../domain/scan_capture.dart';
+import 'appearance_cards.dart';
 
 class SavedScanScreen extends ConsumerStatefulWidget {
   const SavedScanScreen({super.key, required this.id});
@@ -104,7 +105,7 @@ class _SavedScanScreenState extends ConsumerState<SavedScanScreen> {
         .firstOrNull;
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.scanLatest),
+        title: Text(l10n.appearanceReport),
         actions: [
           if (scan != null)
             IconButton(
@@ -123,30 +124,38 @@ class _SavedScanScreenState extends ConsumerState<SavedScanScreen> {
                   .formatMediumDate(scan.takenAt.toLocal()),
             ),
             const SizedBox(height: 12),
-            FutureBuilder(
-              future: _photos,
-              builder: (context, snapshot) {
-                if (snapshot.hasError) return Text(l10n.scanStorageError);
-                if (!snapshot.hasData) return const LinearProgressIndicator();
-                return Row(
-                  children: [
-                    for (var i = 0; i < snapshot.data!.length; i++)
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.all(4),
-                          child: snapshot.data![i] == null
-                              ? Text(l10n.scanStorageError)
-                              : Image.memory(
-                                  snapshot.data![i]!,
-                                  semanticLabel: i == 0
-                                      ? l10n.scanFrontTitle
-                                      : l10n.scanSideTitle,
-                                ),
-                        ),
-                      ),
-                  ],
-                );
-              },
+            AppearanceCards(scan.geometry),
+            ExpansionTile(
+              title: Text(l10n.scanReview),
+              children: [
+                FutureBuilder(
+                  future: _photos,
+                  builder: (context, snapshot) {
+                    if (snapshot.hasError) return Text(l10n.scanStorageError);
+                    if (!snapshot.hasData) {
+                      return const LinearProgressIndicator();
+                    }
+                    return Row(
+                      children: [
+                        for (var i = 0; i < snapshot.data!.length; i++)
+                          Expanded(
+                            child: Padding(
+                              padding: const EdgeInsets.all(4),
+                              child: snapshot.data![i] == null
+                                  ? Text(l10n.scanStorageError)
+                                  : Image.memory(
+                                      snapshot.data![i]!,
+                                      semanticLabel: i == 0
+                                          ? l10n.scanFrontTitle
+                                          : l10n.scanSideTitle,
+                                    ),
+                            ),
+                          ),
+                      ],
+                    );
+                  },
+                ),
+              ],
             ),
           ] else if (scans.isLoading)
             const LinearProgressIndicator()

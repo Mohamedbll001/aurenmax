@@ -98,3 +98,8 @@ Privacy-first AI coach using a layered, feature-first architecture.
 - Schema v7 records date, deterministic geometry and write status in the encrypted database. The JPEGs use AES-256-GCM with a separate Android Keystore key and are stored under the app's no-backup directory. Only re-encoded pixels are retained. Processing and review use in-memory image data.
 - A pending database row is a journal for each file pair. Files commit before the record becomes visible. Deleting hides the record before erasing the files, and startup retries interrupted operations. Reset erases the photos and their key before resetting the database. A completed scan starts a 24-hour cooldown that survives individual deletion.
 - Android blocks screen capture while private photos are open. The release manifest removes internet permission, including permissions contributed by libraries. Google documents local image processing and separate SDK diagnostics. [ML Kit terms and privacy](https://developers.google.com/ml-kit/terms)
+
+## Appearance report (M16–M17)
+
+- `AppearanceCards` renders a stored scan's shape estimate, optional landmark ratios and localized hair, beard, glasses and grooming ideas. Broad recommendation groups use the available shape estimate. An uncertain estimate uses flexible styling and fit suggestions.
+- The report offers one short experiment with a link to Today. Appearance metrics stay in the scan vault and have no role in XP or streaks. Advice and localization run offline.

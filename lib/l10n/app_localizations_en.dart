@@ -883,4 +883,133 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get scanLandmarks =>
       'We couldn’t measure the outline reliably. Uncover your face and take another photo.';
+
+  @override
+  String get appearanceReport => 'Appearance report';
+
+  @override
+  String get appearanceShapeEstimate => 'Estimated face shape';
+
+  @override
+  String get faceShapeOval => 'Oval';
+
+  @override
+  String get faceShapeRound => 'Round';
+
+  @override
+  String get faceShapeSquare => 'Square';
+
+  @override
+  String get faceShapeOblong => 'Oblong';
+
+  @override
+  String get faceShapeHeart => 'Heart-shaped';
+
+  @override
+  String get faceShapeDiamond => 'Diamond-shaped';
+
+  @override
+  String get faceShapeUncertain => 'No clear match';
+
+  @override
+  String get appearanceUncertainty =>
+      'These estimates describe this photo. Pose, expression and camera distance can change the measurements. Natural differences between sides are common.';
+
+  @override
+  String get appearanceGeometry => 'Proportions and symmetry';
+
+  @override
+  String get appearanceHeightRatio => 'Face height ÷ width';
+
+  @override
+  String get appearanceEyeSpacing => 'Eye spacing as a share of face width';
+
+  @override
+  String get appearanceSideDifference => 'Width difference across the midline';
+
+  @override
+  String get appearanceHair => 'Hairstyle';
+
+  @override
+  String get appearanceBeard => 'Beard';
+
+  @override
+  String get appearanceGlasses => 'Glasses';
+
+  @override
+  String get appearanceGrooming => 'Grooming';
+
+  @override
+  String get appearanceHairSoft =>
+      'Try soft layers or a side part. Ask your stylist how each option works with your natural texture.';
+
+  @override
+  String get appearanceHairWidth =>
+      'Try leaving some volume at the sides. Bring a reference photo and ask for a version you can manage each morning.';
+
+  @override
+  String get appearanceHairAngles =>
+      'Try a textured top with a gradual taper. Adjust the length to the time you want to spend styling it.';
+
+  @override
+  String get appearanceHairGeneral =>
+      'Save a reference that matches your texture and length. Start with a small change you can style on an ordinary day.';
+
+  @override
+  String get appearanceBeardSoft =>
+      'If you wear a beard, try a short rounded outline and keep the length you find comfortable.';
+
+  @override
+  String get appearanceBeardWidth =>
+      'If you wear a beard, try an even short length around the chin and cheeks before changing the outline.';
+
+  @override
+  String get appearanceBeardAngles =>
+      'If you wear a beard, compare neat stubble with a short, softly squared outline.';
+
+  @override
+  String get appearanceBeardGeneral =>
+      'If you wear a beard, start with your usual length and tidy the neckline. Keep the style if it feels easy to maintain.';
+
+  @override
+  String get appearanceGlassesSoft =>
+      'Try rounded or softly oval frames. Check that they sit comfortably when you smile.';
+
+  @override
+  String get appearanceGlassesWidth =>
+      'Try a slightly wider frame with some lens height. Check the fit at the bridge and temples.';
+
+  @override
+  String get appearanceGlassesAngles =>
+      'Compare a slim rectangular frame with a soft square frame. Choose the one that rests comfortably at the bridge.';
+
+  @override
+  String get appearanceGlassesGeneral =>
+      'Try two frame shapes in person. Check bridge comfort and whether the temples feel secure.';
+
+  @override
+  String get appearanceGroomingAdvice =>
+      'Set aside ten minutes to tidy one detail you care about, such as styling your hair or cleaning your glasses.';
+
+  @override
+  String get appearancePlan => 'Your next step';
+
+  @override
+  String get appearancePlanAdvice =>
+      'Pick one change from the suggestions. Try it for a week and keep what feels comfortable and practical.';
+
+  @override
+  String get appearanceOpenToday => 'View today’s habits';
+
+  @override
+  String get appearanceFocusSoft =>
+      'Start with a frame fitting. Compare two rounded shapes and note which feels comfortable after a few minutes.';
+
+  @override
+  String get appearanceFocusWidth =>
+      'At your next styling session, keep the sides a little fuller. Check how quickly you can repeat the look the next morning.';
+
+  @override
+  String get appearanceFocusAngles =>
+      'Try one new styling technique on a day without time pressure. Keep it if it fits your usual grooming routine.';
 }
