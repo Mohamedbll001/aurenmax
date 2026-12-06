@@ -1,0 +1,9 @@
+# Owner-supplied release signing. Copy this file to android/key.properties
+# and fill in values from your own upload keystore. Never commit either file.
+#
+# storeFile is resolved relative to android/app. Adjust if your keystore lives
+# elsewhere, for example ../../keys/upload-keystore.jks.
+storePassword=CHANGE_ME
+keyPassword=CHANGE_ME
+keyAlias=upload
+storeFile=../upload-keystore.jks
