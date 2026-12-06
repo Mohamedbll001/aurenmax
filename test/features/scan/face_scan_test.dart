@@ -153,6 +153,23 @@ void main() {
     expect(await db.wellbeingDao.open(), hasLength(1));
   });
 
+  test('dismissing the pause does not reset the 24-hour cooldown', () async {
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    final repository = ScanRepository(db, _Vault());
+    expect(await repository.save(_front, _side, _now), ScanSaveResult.saved);
+
+    await WellbeingActions(db).dismissScanCheckIn();
+    expect(
+      await repository.canSave(_now.add(const Duration(hours: 23))),
+      isFalse,
+    );
+    expect(
+      await repository.canSave(_now.add(const Duration(hours: 24))),
+      isTrue,
+    );
+  });
+
   test(
     'only one scan is saved per day across concurrent calls and deletion',
     () async {
