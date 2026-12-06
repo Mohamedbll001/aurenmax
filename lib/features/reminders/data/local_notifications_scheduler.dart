@@ -1,12 +1,12 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
-import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../../l10n/app_localizations.dart';
 import '../../../l10n/app_localizations_en.dart';
 import '../application/notification_scheduler.dart';
 import '../domain/reminder_models.dart';
+import 'local_time_zone.dart';
 
 /// The only file that talks to flutter_local_notifications.
 /// Every call is guarded: in tests (no plugin) or on errors it does nothing
@@ -27,13 +27,19 @@ class LocalNotificationsScheduler implements NotificationScheduler {
   Future<void> _ensureInit() => _init ??= _initialize();
 
   Future<void> _initialize() async {
-    tzdata.initializeTimeZones();
+    initializeReminderTimeZones();
+    String? identifier;
     try {
-      final info = await FlutterTimezone.getLocalTimezone();
-      tz.setLocalLocation(tz.getLocation(info.identifier));
+      identifier = (await FlutterTimezone.getLocalTimezone()).identifier;
     } catch (_) {
-      // The timezone package retains its UTC default if the device lookup fails.
+      // Fall back to the device offset instead of the package's UTC default.
     }
+    tz.setLocalLocation(
+      resolveLocalTimeZone(
+        identifier: identifier,
+        offset: DateTime.now().timeZoneOffset,
+      ),
+    );
     await _plugin.initialize(
       settings: const InitializationSettings(
         android: AndroidInitializationSettings('@mipmap/launcher_icon'),
@@ -77,15 +83,10 @@ class LocalNotificationsScheduler implements NotificationScheduler {
   }) => _guard(() async {
     // "Today or tomorrow" follows the phone's own clock. The timezone package
     // ships its own tz database, which can differ from the phone's one.
-    final next = nextDailyInstant(DateTime.now(), ClockTime(hour, minute));
-    // Android turns these wall clock fields into the real instant.
-    final when = tz.TZDateTime(
+    final when = nextZonedInstant(
+      DateTime.now(),
+      ClockTime(hour, minute),
       tz.local,
-      next.year,
-      next.month,
-      next.day,
-      hour,
-      minute,
     );
     final l10n = _messages();
     await _android?.createNotificationChannel(
