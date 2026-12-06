@@ -132,36 +132,4 @@ void main() {
       expect(back.quiet.start, QuietHours.defaults.start);
     });
   });
-
-  group('nextDailyInstant', () {
-    const t = ClockTime(9, 30);
-
-    test('later today', () {
-      expect(
-        nextDailyInstant(DateTime(2026, 11, 28, 8, 0), t),
-        DateTime(2026, 11, 28, 9, 30),
-      );
-    });
-
-    test('exactly now means tomorrow', () {
-      expect(
-        nextDailyInstant(DateTime(2026, 11, 28, 9, 30), t),
-        DateTime(2026, 11, 29, 9, 30),
-      );
-    });
-
-    test('already passed means tomorrow', () {
-      expect(
-        nextDailyInstant(DateTime(2026, 11, 28, 10, 0), t),
-        DateTime(2026, 11, 29, 9, 30),
-      );
-    });
-
-    test('crosses the new year', () {
-      expect(
-        nextDailyInstant(DateTime(2026, 12, 31, 23, 0), t),
-        DateTime(2027, 1, 1, 9, 30),
-      );
-    });
-  });
 }

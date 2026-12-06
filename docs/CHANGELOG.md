@@ -114,3 +114,8 @@
 - Fixed reminder timezone handling: the next local instant is preserved with `TZDateTime.from`, and a failed IANA lookup falls back to the device's whole-hour offset instead of UTC.
 - Added owner-supplied release signing configuration with a debug fallback for internal builds only. No signing credentials were generated or committed.
 - Added migration, DAO, safety, scan-frequency and resources-screen regression tests; updated the README, architecture, decisions and project handoff.
+
+## Sprint 04 — Reminder remediation
+
+- Preserve legacy reminder preferences while cancelling invalid schedules on upgrade and reapplication.
+- Schedule one Android inexact alarm at a time from the requested wall clock. Handle DST gaps and overlaps, fractional offsets and clock changes, and check quiet hours again before posting.

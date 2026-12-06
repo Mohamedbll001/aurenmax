@@ -699,7 +699,7 @@ abstract class AppLocalizations {
   /// No description provided for @reminderTooClose.
   ///
   /// In en, this message translates to:
-  /// **'{name} is inside or too close to your quiet hours. Leave at least 1 hour before they start.'**
+  /// **'{name} is inside or too close to your quiet hours. Leave more than one hour before they start.'**
   String reminderTooClose(String name);
 
   /// No description provided for @notificationPermission.
@@ -741,7 +741,7 @@ abstract class AppLocalizations {
   /// No description provided for @reminderSummary.
   ///
   /// In en, this message translates to:
-  /// **'At most {count} a day, outside quiet hours.'**
+  /// **'At most {count} a day. Android may delay reminders, and the app skips late reminders during quiet hours.'**
   String reminderSummary(String count);
 
   /// No description provided for @quietHours.
@@ -2429,6 +2429,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Thank you for saying that. What you feel matters, and you do not have to carry it alone. If it feels too heavy, talk to someone you trust or a professional. If you think about hurting yourself, contact your local emergency services.'**
   String get coachDistress;
+
+  /// No description provided for @remindersPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Some saved reminders are paused. Change their times or turn them off to clear this message.'**
+  String get remindersPaused;
 }
 
 class _AppLocalizationsDelegate

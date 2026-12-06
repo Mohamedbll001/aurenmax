@@ -359,7 +359,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String reminderTooClose(String name) {
-    return 'Le rappel « $name » est prévu pendant les heures calmes ou trop près de leur début. Laissez au moins une heure d’avance.';
+    return 'Le rappel « $name » est prévu pendant les heures calmes ou trop près de leur début. Laissez plus d’une heure de marge.';
   }
 
   @override
@@ -385,7 +385,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String reminderSummary(String count) {
-    return 'Jusqu’à $count par jour, en dehors des heures calmes.';
+    return 'Au plus $count par jour. Android peut retarder les rappels. L’application ignore ceux qui arrivent pendant les heures calmes.';
   }
 
   @override
@@ -1346,4 +1346,8 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get coachDistress =>
       'Merci de le dire. Ce que vous ressentez compte, et vous n’avez pas à porter cela seul. Si cela devient trop lourd, parlez à une personne de confiance ou à un professionnel. Si vous pensez à vous faire du mal, contactez les services d’urgence locaux.';
+
+  @override
+  String get remindersPaused =>
+      'Certains rappels enregistrés sont suspendus. Modifiez leurs horaires ou désactivez-les pour masquer ce message.';
 }

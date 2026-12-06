@@ -208,7 +208,7 @@
       }
     }
   },
-  "reminderTooClose": "{name} is inside or too close to your quiet hours. Leave at least 1 hour before they start.",
+  "reminderTooClose": "{name} is inside or too close to your quiet hours. Leave more than one hour before they start.",
   "@reminderTooClose": {
     "placeholders": {
       "name": {
@@ -229,7 +229,7 @@
   "allow": "Allow",
   "notificationsOff": "Notifications are off for AurenMax. Turn them on in Android settings, then try again.",
   "reminders": "Reminders",
-  "reminderSummary": "At most {count} a day, outside quiet hours.",
+  "reminderSummary": "At most {count} a day. Android may delay reminders, and the app skips late reminders during quiet hours.",
   "@reminderSummary": {
     "placeholders": {
       "count": {
@@ -545,5 +545,6 @@
   "wellbeingCheckInBody": "You have tried to scan several times today. Another result will not help right now. Take a break and come back tomorrow if you still want to.",
   "wellbeingLearnMore": "Get support",
   "wellbeingImOkay": "I’m okay",
-  "coachDistress": "Thank you for saying that. What you feel matters, and you do not have to carry it alone. If it feels too heavy, talk to someone you trust or a professional. If you think about hurting yourself, contact your local emergency services."
+  "coachDistress": "Thank you for saying that. What you feel matters, and you do not have to carry it alone. If it feels too heavy, talk to someone you trust or a professional. If you think about hurting yourself, contact your local emergency services.",
+  "remindersPaused": "Some saved reminders are paused. Change their times or turn them off to clear this message."
 }

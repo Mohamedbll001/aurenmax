@@ -1,5 +1,6 @@
 package com.aurenmax.ai
 
+import com.aurenmax.ai.reminders.ReminderBridge
 import com.aurenmax.ai.scan.ScanBridge
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -7,11 +8,13 @@ import io.flutter.embedding.engine.FlutterEngine
 class MainActivity : FlutterActivity() {
     private var scanBridge: ScanBridge? = null
     private var progressShareBridge: ProgressShareBridge? = null
+    private var reminderBridge: ReminderBridge? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         scanBridge = ScanBridge(this, flutterEngine)
         progressShareBridge = ProgressShareBridge(this, flutterEngine)
+        reminderBridge = ReminderBridge(this, flutterEngine)
     }
 
     override fun onRequestPermissionsResult(
@@ -26,6 +29,8 @@ class MainActivity : FlutterActivity() {
         scanBridge = null
         progressShareBridge?.dispose()
         progressShareBridge = null
+        reminderBridge?.dispose()
+        reminderBridge = null
         super.cleanUpFlutterEngine(flutterEngine)
     }
 }

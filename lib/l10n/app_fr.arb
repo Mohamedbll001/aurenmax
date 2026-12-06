@@ -99,14 +99,14 @@
   "reminderWater": "Pause hydratation",
   "reminderSleep": "Préparation au sommeil",
   "reminderLimit": "Vous pouvez recevoir au maximum {count} rappels par jour.",
-  "reminderTooClose": "Le rappel « {name} » est prévu pendant les heures calmes ou trop près de leur début. Laissez au moins une heure d’avance.",
+  "reminderTooClose": "Le rappel « {name} » est prévu pendant les heures calmes ou trop près de leur début. Laissez plus d’une heure de marge.",
   "notificationPermission": "Autoriser les notifications ?",
   "notificationPrimer": "AurenMax envoie jusqu’à {count} rappels par jour, en dehors des heures calmes. Vous pouvez les désactiver à tout moment.",
   "notNow": "Plus tard",
   "allow": "Autoriser",
   "notificationsOff": "Les notifications d’AurenMax sont désactivées. Activez-les dans les paramètres Android, puis réessayez.",
   "reminders": "Rappels",
-  "reminderSummary": "Jusqu’à {count} par jour, en dehors des heures calmes.",
+  "reminderSummary": "Au plus {count} par jour. Android peut retarder les rappels. L’application ignore ceux qui arrivent pendant les heures calmes.",
   "quietHours": "Heures calmes",
   "quietFrom": "À partir de {time}",
   "quietTo": "Jusqu’à {time}",
@@ -387,5 +387,6 @@
   "wellbeingCheckInBody": "Vous avez essayé de scanner plusieurs fois aujourd’hui. Un autre résultat ne vous aidera pas maintenant. Reposez-vous et revenez demain si vous le souhaitez.",
   "wellbeingLearnMore": "Obtenir du soutien",
   "wellbeingImOkay": "Je vais bien",
-  "coachDistress": "Merci de le dire. Ce que vous ressentez compte, et vous n’avez pas à porter cela seul. Si cela devient trop lourd, parlez à une personne de confiance ou à un professionnel. Si vous pensez à vous faire du mal, contactez les services d’urgence locaux."
+  "coachDistress": "Merci de le dire. Ce que vous ressentez compte, et vous n’avez pas à porter cela seul. Si cela devient trop lourd, parlez à une personne de confiance ou à un professionnel. Si vous pensez à vous faire du mal, contactez les services d’urgence locaux.",
+  "remindersPaused": "Certains rappels enregistrés sont suspendus. Modifiez leurs horaires ou désactivez-les pour masquer ce message."
 }

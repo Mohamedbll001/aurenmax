@@ -77,7 +77,7 @@ class _RemindersCardState extends ConsumerState<RemindersCard> {
   }
 
   Future<void> _change(ReminderConfig next, {bool enabling = false}) async {
-    final problems = validateReminders(next);
+    final problems = validateReminderChanges(_config ?? next, next);
     if (problems.isNotEmpty) {
       _toast(_describe(AppLocalizations.of(context), problems.first));
       return;
@@ -177,6 +177,8 @@ class _RemindersCardState extends ConsumerState<RemindersCard> {
               child: Center(child: CircularProgressIndicator()),
             )
           else ...[
+            if (validateReminders(config).isNotEmpty)
+              Text(l10n.remindersPaused, style: AppTypography.bodyMedium),
             for (final kind in ReminderKind.values) _row(l10n, config, kind),
             const Divider(height: 24),
             Text(l10n.quietHours, style: AppTypography.bodyLarge),

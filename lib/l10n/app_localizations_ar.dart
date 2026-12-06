@@ -352,7 +352,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String reminderTooClose(String name) {
-    return 'يقع تذكير «$name» داخل ساعات الهدوء أو قريبًا جدًا من بدايتها. اترك ساعةً واحدةً على الأقل قبل أن تبدأ.';
+    return 'يقع تذكير «$name» داخل ساعات الهدوء أو قريبًا جدًا من بدايتها. اترك أكثر من ساعة قبل أن تبدأ.';
   }
 
   @override
@@ -378,7 +378,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String reminderSummary(String count) {
-    return 'حتى $count يوميًا خارج ساعات الهدوء.';
+    return 'الحد الأقصى $count يوميًا. قد يؤخر أندرويد التذكيرات، ويتخطى التطبيق المتأخر منها خلال ساعات الهدوء.';
   }
 
   @override
@@ -1302,4 +1302,8 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get coachDistress =>
       'شكرًا لأنك قلت ذلك. ما تشعر به مهم، ولست مضطرًا لحمل هذا وحدك. إذا أصبح ثقيلًا جدًا، فتحدّث إلى شخص تثق به أو إلى مختص. إذا فكرت في إيذاء نفسك، فاتصل بخدمات الطوارئ المحلية.';
+
+  @override
+  String get remindersPaused =>
+      'بعض التذكيرات المحفوظة متوقفة مؤقتًا. غيّر أوقاتها أو أوقفها لإخفاء هذه الرسالة.';
 }

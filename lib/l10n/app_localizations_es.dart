@@ -355,7 +355,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String reminderTooClose(String name) {
-    return '«$name» cae dentro del horario de silencio o demasiado cerca de su inicio. Deja una hora de margen como mínimo.';
+    return '«$name» cae dentro del horario de silencio o demasiado cerca de su inicio. Deja más de una hora de margen.';
   }
 
   @override
@@ -381,7 +381,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String reminderSummary(String count) {
-    return 'Hasta $count al día, fuera de las horas de silencio.';
+    return 'Hasta $count al día. Android puede retrasar los recordatorios y la app omite los que llegan durante las horas de silencio.';
   }
 
   @override
@@ -1334,4 +1334,8 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get coachDistress =>
       'Gracias por decirlo. Lo que sientes importa y no tienes que cargar con ello solo. Si se vuelve demasiado pesado, habla con alguien de confianza o con un profesional. Si piensas en hacerte daño, contacta con los servicios de emergencia locales.';
+
+  @override
+  String get remindersPaused =>
+      'Algunos recordatorios guardados están en pausa. Cambia sus horarios o desactívalos para quitar este aviso.';
 }

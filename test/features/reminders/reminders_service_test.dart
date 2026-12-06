@@ -27,18 +27,19 @@ class FakeScheduler implements NotificationScheduler {
   }
 
   @override
-  Future<void> scheduleDaily({
-    required int id,
-    required String title,
-    required String body,
-    required int hour,
-    required int minute,
+  Future<void> replace({
+    required QuietHours quiet,
+    required List<ScheduledReminder> reminders,
   }) async {
-    scheduled[id] = (title: title, hour: hour, minute: minute);
+    scheduled.clear();
+    for (final reminder in reminders) {
+      scheduled[reminder.id] = (
+        title: reminder.title,
+        hour: reminder.time.hour,
+        minute: reminder.time.minute,
+      );
+    }
   }
-
-  @override
-  Future<void> cancel(int id) async => scheduled.remove(id);
 }
 
 ReminderConfig _config(List<(ReminderKind, int, int)> on) {
@@ -132,6 +133,30 @@ void main() {
     scheduler.scheduled.clear();
     await service.reapplyFromStorage();
     expect(scheduler.scheduled[ReminderKind.plan.id]!.hour, 8);
+  });
+
+  test('upgrade and repeated reapply cancel invalid old times and preserve preferences', () async {
+    await service.save(_config([(ReminderKind.sleep, 20, 59)]));
+    await db.settingsDao.setValue('reminder.sleep.time', '21:00');
+    await db.settingsDao.setValue('reminder.water.enabled', '1');
+    await db.settingsDao.setValue('reminder.water.time', '21:00');
+    await db.settingsDao.setValue('reminder.plan.enabled', '1');
+    await service.reapplyFromStorage();
+    await service.reapplyFromStorage();
+    expect(scheduler.scheduled.keys, {ReminderKind.plan.id});
+    var config = await service.load();
+    expect(config.settings[ReminderKind.sleep]!.enabled, isTrue);
+    expect(config.settings[ReminderKind.sleep]!.time, const ClockTime(21, 0));
+    expect(config.settings[ReminderKind.water]!.enabled, isTrue);
+    config = config.withSetting(
+      config.settings[ReminderKind.sleep]!.copyWith(enabled: false),
+    );
+    expect(await service.save(config), isEmpty);
+    expect(scheduler.scheduled.keys, {ReminderKind.plan.id});
+    expect(
+      (await service.load()).settings[ReminderKind.water]!.time,
+      const ClockTime(21, 0),
+    );
   });
 
   test(

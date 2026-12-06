@@ -89,9 +89,7 @@ class _DatabaseRecoveryState extends ConsumerState<_DatabaseRecovery> {
     setState(() => _busy = true);
     try {
       final scheduler = ref.read(notificationSchedulerProvider);
-      for (final kind in ReminderKind.values) {
-        await scheduler.cancel(kind.id);
-      }
+      await scheduler.replace(quiet: QuietHours.defaults, reminders: const []);
       if (!mounted) return;
       await ref.read(scanPhotoVaultProvider).reset();
       if (!mounted) return;

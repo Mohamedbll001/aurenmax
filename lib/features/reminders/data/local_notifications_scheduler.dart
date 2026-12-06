@@ -1,18 +1,14 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:flutter_timezone/flutter_timezone.dart';
-import 'package:timezone/timezone.dart' as tz;
 
 import '../../../l10n/app_localizations.dart';
 import '../../../l10n/app_localizations_en.dart';
 import '../application/notification_scheduler.dart';
 import '../domain/reminder_models.dart';
-import 'local_time_zone.dart';
 
-/// The only file that talks to flutter_local_notifications.
-/// Every call is guarded: in tests (no plugin) or on errors it does nothing
-/// and returns "not allowed" instead of crashing the app.
+/// The permission plugin stays separate from Android's wall-clock scheduler.
 class LocalNotificationsScheduler implements NotificationScheduler {
-  static const _channelId = 'reminders';
+  static const _channel = MethodChannel('aurenmax/reminders');
 
   LocalNotificationsScheduler({
     FlutterLocalNotificationsPlugin? plugin,
@@ -22,102 +18,65 @@ class LocalNotificationsScheduler implements NotificationScheduler {
 
   final FlutterLocalNotificationsPlugin _plugin;
   final AppLocalizations Function() _messages;
-  Future<void>? _init;
-
-  Future<void> _ensureInit() => _init ??= _initialize();
-
-  Future<void> _initialize() async {
-    initializeReminderTimeZones();
-    String? identifier;
-    try {
-      identifier = (await FlutterTimezone.getLocalTimezone()).identifier;
-    } catch (_) {
-      // Fall back to the device offset instead of the package's UTC default.
-    }
-    tz.setLocalLocation(
-      resolveLocalTimeZone(
-        identifier: identifier,
-        offset: DateTime.now().timeZoneOffset,
-      ),
-    );
-    await _plugin.initialize(
-      settings: const InitializationSettings(
-        android: AndroidInitializationSettings('@mipmap/launcher_icon'),
-      ),
-    );
-  }
+  Future<bool?>? _init;
 
   AndroidFlutterLocalNotificationsPlugin? get _android => _plugin
       .resolvePlatformSpecificImplementation<
         AndroidFlutterLocalNotificationsPlugin
       >();
 
-  Future<T> _guard<T>(Future<T> Function() body, T fallback) async {
+  @override
+  Future<bool> notificationsAllowed() async {
     try {
-      await _ensureInit();
-      return await body();
-    } catch (_) {
-      return fallback;
+      return await _android?.areNotificationsEnabled() ?? false;
+    } on PlatformException {
+      return false;
+    } on MissingPluginException {
+      return false;
     }
   }
 
   @override
-  Future<bool> notificationsAllowed() => _guard(
-    () async => await _android?.areNotificationsEnabled() ?? false,
-    false,
-  );
-
-  @override
-  Future<bool> requestPermission() => _guard(
-    () async => await _android?.requestNotificationsPermission() ?? false,
-    false,
-  );
-
-  @override
-  Future<void> scheduleDaily({
-    required int id,
-    required String title,
-    required String body,
-    required int hour,
-    required int minute,
-  }) => _guard(() async {
-    // "Today or tomorrow" follows the phone's own clock. The timezone package
-    // ships its own tz database, which can differ from the phone's one.
-    final when = nextZonedInstant(
-      DateTime.now(),
-      ClockTime(hour, minute),
-      tz.local,
-    );
-    final l10n = _messages();
-    await _android?.createNotificationChannel(
-      AndroidNotificationChannel(
-        _channelId,
-        l10n.reminders,
-        description: l10n.reminderChannelDescription,
-        importance: Importance.defaultImportance,
-      ),
-    );
-    await _plugin.zonedSchedule(
-      id: id,
-      title: title,
-      body: body,
-      scheduledDate: when,
-      notificationDetails: NotificationDetails(
-        android: AndroidNotificationDetails(
-          _channelId,
-          l10n.reminders,
-          channelDescription: l10n.reminderChannelDescription,
-          importance: Importance.defaultImportance,
-          priority: Priority.defaultPriority,
-          icon: 'ic_stat_notify',
+  Future<bool> requestPermission() async {
+    try {
+      await (_init ??= _plugin.initialize(
+        settings: const InitializationSettings(
+          android: AndroidInitializationSettings('@mipmap/launcher_icon'),
         ),
-      ),
-      // Inexact: no special "exact alarm" permission is needed.
-      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-      matchDateTimeComponents: DateTimeComponents.time,
-    );
-  }, null);
+      ));
+      return await _android?.requestNotificationsPermission() ?? false;
+    } on PlatformException {
+      _init = null;
+      return false;
+    } on MissingPluginException {
+      return false;
+    }
+  }
 
   @override
-  Future<void> cancel(int id) => _guard(() => _plugin.cancel(id: id), null);
+  Future<void> replace({
+    required QuietHours quiet,
+    required List<ScheduledReminder> reminders,
+  }) async {
+    final l10n = _messages();
+    try {
+      await _channel.invokeMethod<void>('replace', {
+        'quietStart': quiet.start.minutesOfDay,
+        'quietEnd': quiet.end.minutesOfDay,
+        'channelName': l10n.reminders,
+        'channelDescription': l10n.reminderChannelDescription,
+        'reminders': [
+          for (final reminder in reminders)
+            {
+              'id': reminder.id,
+              'title': reminder.title,
+              'body': reminder.body,
+              'minuteOfDay': reminder.time.minutesOfDay,
+            },
+        ],
+      });
+    } on MissingPluginException {
+      // Widget tests and unsupported platforms have no Android scheduler.
+    }
+  }
 }

@@ -124,3 +124,9 @@
 - **Reminder boundary.** Quiet hours reject a reminder exactly 60 minutes before quiet start, because an inexact alarm could arrive at the first quiet minute. The default wind-down time moves from 21:00 to 20:30 to keep the default valid with 22:00 quiet hours.
 - **Timezone fallback.** Reminders convert the phone's local calendar instant with `TZDateTime.from`, so a failed zone lookup cannot shift the instant by the UTC offset. If the IANA identifier is unavailable, a whole-hour fixed-offset zone is used; fractional offsets fall back to UTC and are documented.
 - **Release signing.** Gradle reads owner-supplied `android/key.properties` when present. Without it, release builds keep the debug signing config for internal verification only and are explicitly not publishable. No keystore or password is generated or committed by the sprint.
+
+## D21 — Android reminder wall time and delivery policy
+
+- Drift retains the requested local time and quiet window. Reapplication schedules only valid enabled preferences, up to two per day. Legacy values stay available for editing. The legacy notification receiver is removed so its cached schedule cannot recur after an upgrade.
+- Android calculates one inexact alarm at a time using the device's current zone rules. Skip nonexistent local times. Use only the first occurrence of an overlapping time. Recalculate after reboot, package update, a device clock or timezone change, and when the app resumes.
+- The receiver checks the actual wall time and skips stale, cross-date, quiet-hours and more-than-60-minute-late occurrences. Android controls delivery timing and can delay or omit delivery under power restrictions. User-facing copy describes that limitation. [Android alarm behavior](https://developer.android.com/develop/background-work/services/alarms)

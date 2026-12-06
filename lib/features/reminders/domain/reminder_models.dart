@@ -4,7 +4,8 @@ library;
 /// Blueprint rule: max 2 reminders per day, plus quiet hours.
 const int maxRemindersPerDay = 2;
 
-/// Inexact alarms can arrive about this long after the chosen time.
+/// Buffer before quiet hours. The Android receiver skips reminders over this
+/// limit, since the operating system can delay inexact alarms for longer.
 const int maxDeliveryDelayMinutes = 60;
 
 enum ReminderKind {
@@ -81,9 +82,8 @@ class QuietHours {
 
   /// True if a reminder at [t] could be delivered during quiet hours.
   ///
-  /// An inexact alarm may arrive up to [maxDeliveryDelayMinutes] late, so a
-  /// reminder scheduled exactly that far before quiet hours is rejected too:
-  /// delivering at the first quiet minute would break the promise.
+  /// A reminder exactly [maxDeliveryDelayMinutes] before quiet hours is also
+  /// rejected. A delayed occurrence could otherwise reach the first quiet minute.
   bool blocks(ClockTime t) {
     if (start == end) return false;
     if (contains(t)) return true;
@@ -167,6 +167,24 @@ List<ReminderProblem> validateReminders(ReminderConfig c) {
   return problems;
 }
 
+/// An unchanged invalid legacy reminder stays paused while other settings
+/// are corrected. Changing quiet hours validates the whole new window.
+List<ReminderProblem> validateReminderChanges(
+  ReminderConfig before,
+  ReminderConfig next,
+) => validateReminders(next)
+    .where(
+      (problem) => switch (problem) {
+        InsideQuietHours(:final kind) =>
+          before.quiet.start != next.quiet.start ||
+              before.quiet.end != next.quiet.end ||
+              !before.settings[kind]!.enabled ||
+              before.settings[kind]!.time != next.settings[kind]!.time,
+        TooManyReminders() => true,
+      },
+    )
+    .toList();
+
 // ---- Storage in app_settings (key/value strings) ----
 
 const quietStartKey = 'quiet.start';
@@ -207,12 +225,4 @@ ReminderConfig decodeReminderConfig(String? Function(String key) read) {
       ClockTime.tryParse(read(quietEndKey)) ?? QuietHours.defaults.end,
     ),
   );
-}
-
-/// Next local moment at [t] that is strictly after [now].
-/// Built from calendar fields, so daylight saving changes are handled.
-DateTime nextDailyInstant(DateTime now, ClockTime t) {
-  final today = DateTime(now.year, now.month, now.day, t.hour, t.minute);
-  if (today.isAfter(now)) return today;
-  return DateTime(now.year, now.month, now.day + 1, t.hour, t.minute);
 }

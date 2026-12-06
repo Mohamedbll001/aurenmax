@@ -24,10 +24,10 @@ class RemindersService {
     return decodeReminderConfig((k) => values[k]);
   }
 
-  /// Saves only valid configs. Returns the problems (empty list = saved).
+  /// Saves changes that introduce no new invalid schedule.
   Future<List<ReminderProblem>> save(ReminderConfig config) =>
       _serialize(() async {
-        final problems = validateReminders(config);
+        final problems = validateReminderChanges(await load(), config);
         if (problems.isNotEmpty) return problems;
         await db.transaction(() async {
           for (final e in encodeReminderConfig(config).entries) {
@@ -47,12 +47,13 @@ class RemindersService {
   /// Makes the scheduled notifications match [config].
   /// Without permission nothing is scheduled (the settings stay saved).
   Future<void> _apply(ReminderConfig config) async {
-    for (final kind in ReminderKind.values) {
-      await scheduler.cancel(kind.id);
-    }
-    if (!await scheduler.notificationsAllowed()) return;
+    final allowed = await scheduler.notificationsAllowed();
+    final reminders = <ScheduledReminder>[];
     final l10n = _messages();
-    for (final s in config.enabled) {
+    final eligible = config.enabled
+        .where((reminder) => !config.quiet.blocks(reminder.time))
+        .take(maxRemindersPerDay);
+    for (final s in allowed ? eligible : const <ReminderSetting>[]) {
       final (title, body) = switch (s.kind) {
         ReminderKind.plan => (
           l10n.planNotificationTitle,
@@ -61,14 +62,9 @@ class RemindersService {
         ReminderKind.water => (l10n.reminderWater, l10n.waterNotificationBody),
         ReminderKind.sleep => (l10n.reminderSleep, l10n.sleepNotificationBody),
       };
-      await scheduler.scheduleDaily(
-        id: s.kind.id,
-        title: title,
-        body: body,
-        hour: s.time.hour,
-        minute: s.time.minute,
-      );
+      reminders.add((id: s.kind.id, title: title, body: body, time: s.time));
     }
+    await scheduler.replace(quiet: config.quiet, reminders: reminders);
   }
 
   Future<void> reapplyFromStorage() =>
