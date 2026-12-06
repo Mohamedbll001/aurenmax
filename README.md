@@ -31,7 +31,7 @@ flutter pub get
 flutter gen-l10n
 flutter analyze --no-pub
 flutter test --no-pub
-flutter run --debug
+flutter run --flavor internal --debug
 ```
 
 For the development coach, start Ollama on the computer and make it reachable
@@ -40,7 +40,7 @@ from the device:
 ```bash
 ollama pull qwen3:1.7b
 adb reverse tcp:11434 tcp:11434
-flutter run --debug --dart-define=OLLAMA_URL=http://127.0.0.1:11434
+flutter run --flavor internal --debug --dart-define=OLLAMA_URL=http://127.0.0.1:11434
 ```
 
 Debug builds accept loopback or the emulator host alias only. Release builds
@@ -49,19 +49,29 @@ is available.
 
 ## Release signing
 
-Release signing is owner-supplied and is never committed. The Gradle file reads
-`android/key.properties` when it exists; otherwise the release build falls back
-to debug signing for internal verification only and **must not be published**.
+Internal builds use the distinct application ID `com.aurenmax.ai.internal`. The
+internal release-mode APK uses the development signer and can be installed next
+to an existing production-ID installation. Use a disposable install for tests.
+
+```bash
+flutter build apk --flavor internal --debug --no-pub
+flutter build apk --flavor internal --release --no-pub
+```
+
+The production variant requires an owner-supplied upload key and its expected
+SHA-256 certificate fingerprint. Gradle reads `android/key.properties` by default.
+CI or local tooling can point `AURENMAX_SIGNING_PROPERTIES` at a private file.
 
 ```bash
 cp android/key.properties.example android/key.properties
 # Put the owner-provided upload keystore outside git, then fill in the values.
-flutter build apk --release --no-pub
+flutter build apk --flavor production --release --no-pub
 ```
 
-`android/key.properties`, `*.jks` and `*.keystore` are git-ignored. Do not
-generate or share signing credentials without the owner. See
-[release notes](docs/SPRINT_03_REPORT.md#release-signing).
+`android/key.properties`, `*.jks` and `*.keystore` are git-ignored. Store upload
+keys outside the repository. The CI signing check uses only a temporary test
+key and verifies APK identity and certificate without publishing. Follow the
+[Sprint 04 device checklist](docs/DEVICE_TEST_CHECKLIST.md) for acceptance.
 
 ## Project docs
 

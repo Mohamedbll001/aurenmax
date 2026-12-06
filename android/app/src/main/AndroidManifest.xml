@@ -8,7 +8,7 @@
         android:allowBackup="false"
         android:fullBackupContent="@xml/backup_rules"
         android:dataExtractionRules="@xml/data_extraction_rules"
-        android:label="AurenMax"
+        android:label="${appLabel}"
         android:name="${applicationName}"
         android:icon="@drawable/aurenmax_launcher">
         <provider

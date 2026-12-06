@@ -135,3 +135,8 @@
 
 - Keep crisis and other deterministic responses ahead of every model request. Recognize common Arabic-script and Latin-letter Moroccan Darija variants. Keep flagged user turns, their local replies, ungrounded Darija turns and orphaned replies out of later model context.
 - Apply output-specific rules to harmful advice, appearance ratings and insults. Use distinct input rules so the Coach can still give supportive advice. Phrase checks remain heuristic and require native-speaker and device acceptance.
+
+## D23 — Separate internal and production Android signing
+
+- The internal Android flavor uses the development signer and application ID `com.aurenmax.ai.internal`. Its release mode supports offline acceptance without exposing a production package.
+- Production builds require a usable upload key and a matching SHA-256 certificate fingerprint before the build proceeds. Debug certificates are rejected. CI exercises missing credentials, a mismatched fingerprint, a disposable matching key and APK package/signature verification. It performs no distribution. [Android app signing](https://developer.android.com/studio/publish/app-signing)

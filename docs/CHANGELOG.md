@@ -124,3 +124,8 @@
 
 - Catch the reviewed Moroccan Darija crisis variants and reject harmful directions, appearance ratings and insults in model replies.
 - Omit flagged turns and their local replies from model history. Keep ordinary Spanish activity questions and supportive meal advice available.
+
+## Sprint 04 — Android signing remediation
+
+- Added a separate internal Android build flavor.
+- Made production builds require a matching owner-supplied signing certificate. Added CI and local APK signature checks with a disposable fixture.

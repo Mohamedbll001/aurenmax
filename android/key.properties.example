@@ -7,3 +7,5 @@ storePassword=CHANGE_ME
 keyPassword=CHANGE_ME
 keyAlias=upload
 storeFile=../upload-keystore.jks
+# SHA-256 fingerprint of the public upload certificate, with or without colons.
+certificateSha256=CHANGE_ME
