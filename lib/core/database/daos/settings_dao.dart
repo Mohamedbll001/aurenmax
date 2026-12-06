@@ -22,6 +22,12 @@ class SettingsDao extends DatabaseAccessor<AppDatabase>
           .watchSingleOrNull()
           .map((row) => row?.value);
 
+  Stream<List<AppSetting>> watchRange(String from, String until) =>
+      (select(appSettings)
+            ..where((t) => t.key.isBetweenValues(from, until))
+            ..orderBy([(t) => OrderingTerm.desc(t.key)]))
+          .watch();
+
   Future<void> setValue(String key, String value) => into(
     appSettings,
   ).insertOnConflictUpdate(AppSettingsCompanion.insert(key: key, value: value));

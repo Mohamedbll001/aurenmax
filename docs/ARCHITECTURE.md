@@ -103,3 +103,9 @@ Privacy-first AI coach using a layered, feature-first architecture.
 
 - `AppearanceCards` renders a stored scan's shape estimate, optional landmark ratios and localized hair, beard, glasses and grooming ideas. Broad recommendation groups use the available shape estimate. An uncertain estimate uses flexible styling and fit suggestions.
 - The report offers one short experiment with a link to Today. Appearance metrics stay in the scan vault and have no role in XP or streaks. Advice and localization run offline.
+
+## Progress and skincare (M18–M21)
+
+- Progress provides rolling seven- and thirty-day reports from the original saved task states. The photo timeline lists saved scan dates and decrypts the selected front photos into memory for comparison.
+- The photo slider provides a visual comparison with lighting and pose caveats. It does not align landmarks. Skin appearance notes are manually chosen observations with visible uncertainty. No camera-derived skin condition is inferred.
+- Morning and evening routine steps, completions and appearance notes are namespaced in encrypted app settings. Completing a routine also completes its existing Today task when that task is present. The existing reward ledger handles XP and streaks in the same database transaction.

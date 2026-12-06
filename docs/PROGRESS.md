@@ -30,10 +30,10 @@
 - [x] M17: Shape-informed suggestions for hair, beard, glasses and grooming with links to daily habits.
 
 ## Phase 5: Progress and skin
-- [ ] M18: Progress timeline and compare
-- [ ] M19: Skin check (heuristic)
-- [ ] M20: Routine builder
-- [ ] M21: Reports
+- [x] M18: Encrypted photo timeline and before/after slider. Landmark alignment remains open.
+- [ ] M19: Local, subjective skin observations are available. Photo-derived skin estimates remain deferred pending calibration.
+- [x] M20: Morning and evening routine builder connected to existing tasks.
+- [x] M21: Rolling seven- and thirty-day habit reports.
 
 ## Phase 6: Wellbeing and body tools
 - [ ] M22: Wellbeing guardrails

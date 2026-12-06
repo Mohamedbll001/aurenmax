@@ -49,7 +49,7 @@ M10.5b, M10.6, M11 and M12 are complete on `sprint/ai-core`. Review the sprint a
 
 ## Latest test results
 - `flutter analyze --no-pub` passed with no issues.
-- `flutter test --no-pub --reporter expanded` passed all 188 tests after the appearance-report milestone.
+- `flutter test --no-pub --reporter expanded` passed all 192 tests after the progress and skincare milestone.
 - `flutter build apk --debug --no-pub` produced `build/app/outputs/flutter-apk/app-debug.apk`. Gradle emitted Java native-access and SDK XML version warnings.
 
 ## Questions for ChatGPT
@@ -132,3 +132,4 @@ Verify the cold launch, Today header spacing, tab bar, and TalkBack on a physica
 - The user reviews both photos before saving. Schema v7 tracks encrypted photo pairs, estimated geometry and interrupted operations. Confirmed scan deletion removes both photos and measurements. A full vault reset removes the dedicated photo key as well.
 - Physical Android acceptance is pending. Verify permission denial, varied lighting, pose and distance rejection, front-camera rotation, repeatability, reboot, screenshot protection, deletion and recovery. The host's ADB device list was empty. [Blocker](BLOCKERS.md#physical-android-acceptance-and-camera-calibration)
 - The appearance report displays optional geometry and locally generated style recommendations. The narrow Arabic layout and uncertain-shape wording are covered by widget tests.
+- Progress now offers encrypted photo history, a two-date slider and rolling habit reports. Skin routines reuse existing matching tasks and use subjective, editable notes with lighting guidance. Phone acceptance still needs photo slider, rotation and secure window checks.

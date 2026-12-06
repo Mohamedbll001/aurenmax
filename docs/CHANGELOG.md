@@ -91,3 +91,8 @@
 ## Commercial MVP — M16–M17 appearance report
 
 - Added a localized style report with a shape estimate, optional measurements, uncertainty, shape-informed suggestions and a next step. Profile measurements have no effect on habit rewards.
+
+## Commercial MVP — M18–M21 progress and skincare
+
+- Added encrypted photo history and an interactive comparison of two saved dates.
+- Added rolling habit reports, editable morning and evening routines, and a history of non-diagnostic appearance observations entered by the user. Routine completion reuses matching daily tasks and their existing rewards.

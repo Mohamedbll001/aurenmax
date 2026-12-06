@@ -22,6 +22,10 @@ class DailyTasksDao extends DatabaseAccessor<AppDatabase>
             ..orderBy([(t) => OrderingTerm.asc(t.id)]))
           .watch();
 
+  Stream<List<DailyTask>> watchRange(String from, String until) => (select(
+    dailyTasks,
+  )..where((t) => t.date.isBetweenValues(from, until))).watch();
+
   /// Inserts the plan only if this day has no tasks yet.
   /// Returns true if the plan was created.
   Future<bool> createPlanIfMissing(String date, List<String> taskKeys) {

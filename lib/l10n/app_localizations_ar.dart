@@ -1005,4 +1005,114 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get appearanceFocusAngles =>
       'جرّب طريقة تصفيف جديدة في يوم لديك فيه وقت. احتفظ بها إذا ناسبت روتين العناية المعتاد.';
+
+  @override
+  String get progressWeek => 'آخر 7 أيام';
+
+  @override
+  String get progressMonth => 'آخر 30 يومًا';
+
+  @override
+  String get progressCompleted => 'العادات المكتملة';
+
+  @override
+  String get progressPlanned => 'العادات المخططة';
+
+  @override
+  String get progressActiveDays => 'أيام أكملت فيها عادة';
+
+  @override
+  String get progressNoHabits => 'أكمل عادة في صفحة اليوم لبدء تقرير تقدّمك.';
+
+  @override
+  String get progressNextFocus =>
+      'اختر عادة واحدة وكررها في وقت ثابت هذا الأسبوع.';
+
+  @override
+  String get photoTimeline => 'السجل الزمني للصور الخاصة';
+
+  @override
+  String get photoTimelineIntro =>
+      'افتح مسحًا محفوظًا أو اختر تاريخين لمقارنة الصور الأمامية.';
+
+  @override
+  String get photoTimelineEmpty => 'ستظهر عمليات المسح المحفوظة هنا.';
+
+  @override
+  String get photoOpenScan => 'افتح التقرير';
+
+  @override
+  String get photoCompare => 'قارن الصور';
+
+  @override
+  String get photoSelectPair => 'اختر مسحًا أقدم وآخر أحدث.';
+
+  @override
+  String get photoEarlier => 'المسح الأقدم';
+
+  @override
+  String get photoLater => 'المسح الأحدث';
+
+  @override
+  String get photoCompareHint =>
+      'حرّك شريط التمرير لإظهار كل صورة. قد تغيّر الإضاءة والتعبير والزاوية ما تراه.';
+
+  @override
+  String get routineTitle => 'روتين العناية بالبشرة';
+
+  @override
+  String get routineIntro =>
+      'اختر خطوات قليلة تستطيع تكرارها. اتبع تعليمات المنتجات وتوقف عن استخدام ما يسبب تهيجًا لبشرتك.';
+
+  @override
+  String get routineMorning => 'صباحًا';
+
+  @override
+  String get routineEvening => 'مساءً';
+
+  @override
+  String get routineCleanse => 'تنظيف لطيف';
+
+  @override
+  String get routineMoisturize => 'ترطيب';
+
+  @override
+  String get routineSun => 'ضع واقي الشمس وفق التعليمات';
+
+  @override
+  String get routineFinish => 'حدّد الروتين كمكتمل';
+
+  @override
+  String get routineDoneToday => 'مكتمل اليوم';
+
+  @override
+  String get routineError => 'تعذّر تحديث روتينك. حاول مرة أخرى.';
+
+  @override
+  String get skinObservationTitle => 'ملاحظات عن مظهر البشرة';
+
+  @override
+  String get skinObservationHint =>
+      'سجّل ما تلاحظه في إضاءة متشابهة. هذه ملاحظة شخصية قد تتأثر بالإضاءة والمنتجات.';
+
+  @override
+  String get skinAppearanceSame => 'تبدو كما هي عادةً';
+
+  @override
+  String get skinAppearanceDry => 'تبدو أكثر جفافًا';
+
+  @override
+  String get skinAppearanceShiny => 'تبدو أكثر لمعانًا';
+
+  @override
+  String get skinAppearanceUneven => 'يبدو لونها أقل تجانسًا';
+
+  @override
+  String get skinAppearanceUnsure => 'يصعب التحديد';
+
+  @override
+  String get skinObservationDelete => 'احذف ملاحظة اليوم';
+
+  @override
+  String get skinRecentObservations => 'ملاحظات المظهر الأخيرة';
 }

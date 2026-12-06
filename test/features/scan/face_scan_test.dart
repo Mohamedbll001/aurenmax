@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:aurenmax/core/database/app_database.dart';
 import 'package:aurenmax/core/database/database_providers.dart';
+import 'package:aurenmax/features/progress/presentation/photo_timeline_screen.dart';
 import 'package:aurenmax/features/scan/application/scan_providers.dart';
 import 'package:aurenmax/features/scan/data/android_face_capture.dart';
 import 'package:aurenmax/features/scan/data/scan_repository.dart';
@@ -199,6 +200,43 @@ void main() {
       await disposeApp(tester);
     },
   );
+
+  testWidgets('a comparison only opens real saved dates and secures photos', (
+    tester,
+  ) async {
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(() => tester.runAsync(db.close));
+    final camera = _Camera();
+    final vault = _Vault();
+    await tester.runAsync(() async {
+      final repository = ScanRepository(db, vault);
+      await repository.save(_front, _side, _now);
+      await repository.save(_front, _side, _now.add(const Duration(days: 2)));
+    });
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          appDatabaseProvider.overrideWith((ref) async => db),
+          faceCaptureProvider.overrideWithValue(camera),
+          scanPhotoVaultProvider.overrideWithValue(vault),
+        ],
+        child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: PhotoTimelineScreen(),
+        ),
+      ),
+    );
+    await settle(tester);
+    await tester.tap(find.text('Compare photos'));
+    await settle(tester);
+    await tester.tap(find.widgetWithText(FilledButton, 'Compare photos').last);
+    await settle(tester);
+    expect(find.byType(Slider), findsOneWidget);
+    expect(camera.secure, [true]);
+    await disposeApp(tester);
+    expect(camera.secure, [true, false]);
+  });
 }
 
 Future<void> _mount(WidgetTester tester, _Camera camera, _Vault vault) async {

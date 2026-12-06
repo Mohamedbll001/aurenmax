@@ -1012,4 +1012,115 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get appearanceFocusAngles =>
       'Try one new styling technique on a day without time pressure. Keep it if it fits your usual grooming routine.';
+
+  @override
+  String get progressWeek => 'Last 7 days';
+
+  @override
+  String get progressMonth => 'Last 30 days';
+
+  @override
+  String get progressCompleted => 'Habits completed';
+
+  @override
+  String get progressPlanned => 'Habits planned';
+
+  @override
+  String get progressActiveDays => 'Days you completed a habit';
+
+  @override
+  String get progressNoHabits =>
+      'Complete a habit in Today to start your progress report.';
+
+  @override
+  String get progressNextFocus =>
+      'Pick one habit to repeat at a regular time this week.';
+
+  @override
+  String get photoTimeline => 'Private photo timeline';
+
+  @override
+  String get photoTimelineIntro =>
+      'Open a saved scan or choose two dates to compare the front photos.';
+
+  @override
+  String get photoTimelineEmpty => 'Saved scans will appear here.';
+
+  @override
+  String get photoOpenScan => 'Open report';
+
+  @override
+  String get photoCompare => 'Compare photos';
+
+  @override
+  String get photoSelectPair => 'Choose an earlier and a later scan.';
+
+  @override
+  String get photoEarlier => 'Earlier scan';
+
+  @override
+  String get photoLater => 'Later scan';
+
+  @override
+  String get photoCompareHint =>
+      'Move the slider to reveal each photo. Different lighting, expressions and angles can change what you see.';
+
+  @override
+  String get routineTitle => 'Skin routines';
+
+  @override
+  String get routineIntro =>
+      'Choose a few steps you can repeat. Follow product labels and stop using anything that irritates your skin.';
+
+  @override
+  String get routineMorning => 'Morning';
+
+  @override
+  String get routineEvening => 'Evening';
+
+  @override
+  String get routineCleanse => 'Gentle cleansing';
+
+  @override
+  String get routineMoisturize => 'Moisturize';
+
+  @override
+  String get routineSun => 'Apply sunscreen as directed';
+
+  @override
+  String get routineFinish => 'Mark routine done';
+
+  @override
+  String get routineDoneToday => 'Done for today';
+
+  @override
+  String get routineError => 'We couldn’t update your routine. Try again.';
+
+  @override
+  String get skinObservationTitle => 'Skin appearance notes';
+
+  @override
+  String get skinObservationHint =>
+      'Record what you notice in similar lighting. This personal check-in is subjective and varies with lighting and products.';
+
+  @override
+  String get skinAppearanceSame => 'Looks similar to usual';
+
+  @override
+  String get skinAppearanceDry => 'Looks drier';
+
+  @override
+  String get skinAppearanceShiny => 'Looks shinier';
+
+  @override
+  String get skinAppearanceUneven => 'Tone looks less even';
+
+  @override
+  String get skinAppearanceUnsure => 'Hard to tell';
+
+  @override
+  String get skinObservationDelete => 'Remove today’s note';
+
+  @override
+  String get skinRecentObservations => 'Recent appearance notes';
 }

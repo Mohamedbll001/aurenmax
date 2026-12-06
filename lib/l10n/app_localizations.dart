@@ -1871,6 +1871,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try one new styling technique on a day without time pressure. Keep it if it fits your usual grooming routine.'**
   String get appearanceFocusAngles;
+
+  /// No description provided for @progressWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days'**
+  String get progressWeek;
+
+  /// No description provided for @progressMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 days'**
+  String get progressMonth;
+
+  /// No description provided for @progressCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits completed'**
+  String get progressCompleted;
+
+  /// No description provided for @progressPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits planned'**
+  String get progressPlanned;
+
+  /// No description provided for @progressActiveDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days you completed a habit'**
+  String get progressActiveDays;
+
+  /// No description provided for @progressNoHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete a habit in Today to start your progress report.'**
+  String get progressNoHabits;
+
+  /// No description provided for @progressNextFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one habit to repeat at a regular time this week.'**
+  String get progressNextFocus;
+
+  /// No description provided for @photoTimeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Private photo timeline'**
+  String get photoTimeline;
+
+  /// No description provided for @photoTimelineIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a saved scan or choose two dates to compare the front photos.'**
+  String get photoTimelineIntro;
+
+  /// No description provided for @photoTimelineEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved scans will appear here.'**
+  String get photoTimelineEmpty;
+
+  /// No description provided for @photoOpenScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Open report'**
+  String get photoOpenScan;
+
+  /// No description provided for @photoCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare photos'**
+  String get photoCompare;
+
+  /// No description provided for @photoSelectPair.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an earlier and a later scan.'**
+  String get photoSelectPair;
+
+  /// No description provided for @photoEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier scan'**
+  String get photoEarlier;
+
+  /// No description provided for @photoLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later scan'**
+  String get photoLater;
+
+  /// No description provided for @photoCompareHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the slider to reveal each photo. Different lighting, expressions and angles can change what you see.'**
+  String get photoCompareHint;
+
+  /// No description provided for @routineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Skin routines'**
+  String get routineTitle;
+
+  /// No description provided for @routineIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a few steps you can repeat. Follow product labels and stop using anything that irritates your skin.'**
+  String get routineIntro;
+
+  /// No description provided for @routineMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning'**
+  String get routineMorning;
+
+  /// No description provided for @routineEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening'**
+  String get routineEvening;
+
+  /// No description provided for @routineCleanse.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle cleansing'**
+  String get routineCleanse;
+
+  /// No description provided for @routineMoisturize.
+  ///
+  /// In en, this message translates to:
+  /// **'Moisturize'**
+  String get routineMoisturize;
+
+  /// No description provided for @routineSun.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply sunscreen as directed'**
+  String get routineSun;
+
+  /// No description provided for @routineFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark routine done'**
+  String get routineFinish;
+
+  /// No description provided for @routineDoneToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Done for today'**
+  String get routineDoneToday;
+
+  /// No description provided for @routineError.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn’t update your routine. Try again.'**
+  String get routineError;
+
+  /// No description provided for @skinObservationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Skin appearance notes'**
+  String get skinObservationTitle;
+
+  /// No description provided for @skinObservationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Record what you notice in similar lighting. This personal check-in is subjective and varies with lighting and products.'**
+  String get skinObservationHint;
+
+  /// No description provided for @skinAppearanceSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Looks similar to usual'**
+  String get skinAppearanceSame;
+
+  /// No description provided for @skinAppearanceDry.
+  ///
+  /// In en, this message translates to:
+  /// **'Looks drier'**
+  String get skinAppearanceDry;
+
+  /// No description provided for @skinAppearanceShiny.
+  ///
+  /// In en, this message translates to:
+  /// **'Looks shinier'**
+  String get skinAppearanceShiny;
+
+  /// No description provided for @skinAppearanceUneven.
+  ///
+  /// In en, this message translates to:
+  /// **'Tone looks less even'**
+  String get skinAppearanceUneven;
+
+  /// No description provided for @skinAppearanceUnsure.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard to tell'**
+  String get skinAppearanceUnsure;
+
+  /// No description provided for @skinObservationDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove today’s note'**
+  String get skinObservationDelete;
+
+  /// No description provided for @skinRecentObservations.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent appearance notes'**
+  String get skinRecentObservations;
 }
 
 class _AppLocalizationsDelegate

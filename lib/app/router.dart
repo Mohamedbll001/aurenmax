@@ -8,7 +8,10 @@ import '../features/coach_memory/presentation/coach_memory_screen.dart';
 import '../features/me/presentation/me_screen.dart';
 import '../features/onboarding/application/onboarding_done_provider.dart';
 import '../features/onboarding/presentation/onboarding_screen.dart';
+import '../features/progress/application/progress_routes.dart';
+import '../features/progress/presentation/photo_timeline_screen.dart';
 import '../features/progress/presentation/progress_screen.dart';
+import '../features/progress/presentation/skin_routine_screen.dart';
 import '../features/scan/application/scan_routes.dart';
 import '../features/scan/presentation/saved_scan_screen.dart';
 import '../features/scan/presentation/scan_capture_screen.dart';
@@ -51,6 +54,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: faceCapturePath,
         builder: (context, state) => const ScanCaptureScreen(),
+      ),
+      GoRoute(
+        path: photoTimelinePath,
+        builder: (context, state) => const PhotoTimelineScreen(),
+      ),
+      GoRoute(
+        path: skinRoutinePath,
+        builder: (context, state) => const SkinRoutineScreen(),
       ),
       GoRoute(
         path: faceScanPath,

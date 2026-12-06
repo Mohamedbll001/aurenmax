@@ -17,6 +17,7 @@ internal class ScanBridge(private val activity: MainActivity, engine: FlutterEng
     private val vault = PhotoVault(activity)
     private val vaultWorker = Executors.newSingleThreadExecutor()
     private var permissionResult: MethodChannel.Result? = null
+    private var secureViews = 0
 
     init {
         engine.platformViewsController.registry.registerViewFactory(
@@ -37,8 +38,10 @@ internal class ScanBridge(private val activity: MainActivity, engine: FlutterEng
                     else view.capture(call.argument<String>("angle") == "side", result)
                 }
                 "secureWindow" -> {
+                    secureViews = if (call.arguments == true) secureViews + 1
+                    else (secureViews - 1).coerceAtLeast(0)
                     val flag = WindowManager.LayoutParams.FLAG_SECURE
-                    if (call.arguments == true) activity.window.addFlags(flag)
+                    if (secureViews > 0) activity.window.addFlags(flag)
                     else activity.window.clearFlags(flag)
                     result.success(null)
                 }
@@ -104,6 +107,7 @@ internal class ScanBridge(private val activity: MainActivity, engine: FlutterEng
         permissionResult?.success("denied")
         permissionResult = null
         cameras.values.toList().forEach { it.dispose() }
+        activity.window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
         vaultWorker.shutdown()
     }
 

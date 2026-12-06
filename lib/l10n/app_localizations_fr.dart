@@ -1037,4 +1037,117 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get appearanceFocusAngles =>
       'Essayez une nouvelle technique de coiffage un jour où vous avez le temps. Gardez-la si elle s’intègre à votre routine.';
+
+  @override
+  String get progressWeek => '7 derniers jours';
+
+  @override
+  String get progressMonth => '30 derniers jours';
+
+  @override
+  String get progressCompleted => 'Habitudes terminées';
+
+  @override
+  String get progressPlanned => 'Habitudes prévues';
+
+  @override
+  String get progressActiveDays => 'Jours avec une habitude terminée';
+
+  @override
+  String get progressNoHabits =>
+      'Terminez une habitude dans Aujourd’hui pour commencer votre bilan.';
+
+  @override
+  String get progressNextFocus =>
+      'Choisissez une habitude à répéter à une heure régulière cette semaine.';
+
+  @override
+  String get photoTimeline => 'Chronologie des photos privées';
+
+  @override
+  String get photoTimelineIntro =>
+      'Ouvrez un scan enregistré ou choisissez deux dates pour comparer les photos de face.';
+
+  @override
+  String get photoTimelineEmpty => 'Les scans enregistrés apparaîtront ici.';
+
+  @override
+  String get photoOpenScan => 'Ouvrir le bilan';
+
+  @override
+  String get photoCompare => 'Comparer les photos';
+
+  @override
+  String get photoSelectPair =>
+      'Choisissez un scan ancien et un scan plus récent.';
+
+  @override
+  String get photoEarlier => 'Scan précédent';
+
+  @override
+  String get photoLater => 'Scan plus récent';
+
+  @override
+  String get photoCompareHint =>
+      'Déplacez le curseur pour afficher chaque photo. La lumière, l’expression et l’angle peuvent modifier ce que vous voyez.';
+
+  @override
+  String get routineTitle => 'Routines pour la peau';
+
+  @override
+  String get routineIntro =>
+      'Choisissez quelques étapes faciles à répéter. Suivez les consignes des produits et arrêtez ceux qui irritent votre peau.';
+
+  @override
+  String get routineMorning => 'Matin';
+
+  @override
+  String get routineEvening => 'Soir';
+
+  @override
+  String get routineCleanse => 'Nettoyage doux';
+
+  @override
+  String get routineMoisturize => 'Hydratation';
+
+  @override
+  String get routineSun => 'Appliquer la protection solaire selon la notice';
+
+  @override
+  String get routineFinish => 'Marquer la routine comme faite';
+
+  @override
+  String get routineDoneToday => 'Terminée aujourd’hui';
+
+  @override
+  String get routineError =>
+      'Impossible de mettre à jour votre routine. Réessayez.';
+
+  @override
+  String get skinObservationTitle => 'Notes sur l’aspect de la peau';
+
+  @override
+  String get skinObservationHint =>
+      'Notez ce que vous observez dans un éclairage similaire. Cette observation personnelle est subjective et varie avec la lumière et les produits.';
+
+  @override
+  String get skinAppearanceSame => 'Aspect habituel';
+
+  @override
+  String get skinAppearanceDry => 'Aspect plus sec';
+
+  @override
+  String get skinAppearanceShiny => 'Aspect plus brillant';
+
+  @override
+  String get skinAppearanceUneven => 'Teint moins uniforme';
+
+  @override
+  String get skinAppearanceUnsure => 'Difficile à dire';
+
+  @override
+  String get skinObservationDelete => 'Supprimer la note du jour';
+
+  @override
+  String get skinRecentObservations => 'Notes d’aspect récentes';
 }
