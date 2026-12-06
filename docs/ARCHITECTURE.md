@@ -32,12 +32,6 @@ Privacy-first AI coach using a layered, feature-first architecture.
 - `features/today/application`: `todayKeyProvider`, `profileProvider`, `todayTasksProvider` (creates the day's plan, then streams tasks).
 - `features/today/presentation`: `TodayScreen` (invalidates `todayKeyProvider` on app resume).
 - `core/database/daos/daily_tasks_dao.dart`, `core/date_key.dart`.
-
-## Today (M5)
-- `features/today/domain`: `plan_templates.dart` (templates by goal), `plan_generator.dart` (pure `buildPlan`).
-- `features/today/application`: `todayKeyProvider`, `profileProvider`, `todayTasksProvider` (creates the day's plan, then streams tasks).
-- `features/today/presentation`: `TodayScreen` (invalidates `todayKeyProvider` on app resume).
-- `core/database/daos/daily_tasks_dao.dart`, `core/date_key.dart`.
 - Widget tests: `test/helpers/pump_app.dart`. Call `await disposeApp(tester)` at the end of every `testWidgets` that uses `pumpAurenMax` (flushes drift's cleanup timer). `settle()` pumps a bounded number of frames, never `pumpAndSettle`.
 
 ## Gamification (M6)
@@ -56,7 +50,9 @@ Privacy-first AI coach using a layered, feature-first architecture.
 - `features/reminders/domain`: pure Dart rules and storage keys in `app_settings`.
 - `application`: `NotificationScheduler` interface and `RemindersService` (validate, save, apply).
 - `data/local_notifications_scheduler.dart`: the only file using the plugin.
+- `data/local_time_zone.dart`: resolves the device zone with a fixed-offset fallback and converts the phone's next local instant with `TZDateTime.from`, so a failed lookup cannot move delivery by the UTC offset.
 - `presentation`: `RemindersCard` (Me screen) and `ReminderBoot` (re-applies at start).
+- Quiet hours reject the exact 60-minute boundary before quiet start; the default wind-down time is 20:30 for a 22:00 quiet start.
 
 ## AI provider (M9)
 - `features/ai/domain`: `AiProvider`, messages, failures, local-only rules (pure Dart).
@@ -120,3 +116,14 @@ Privacy-first AI coach using a layered, feature-first architecture.
 
 - `features/commercial/domain/entitlements.dart` defines the entitlement snapshot and `EntitlementService`. The offline implementation always resolves Free. Me opens a localized feature preview before any eventual purchase flow.
 - A future Gemini gateway can implement `AiProvider` behind a transport adapter. Configure separate chat and plan adapters with a server-approved operation and schema. The client stays modular and contains no Gemini key. Authentication, billing verification, consent and moderation are service boundaries for a later sprint. [Commercial preparation](COMMERCIAL_PREPARATION.md)
+
+## Wellbeing guardrails (M22)
+
+- `features/wellbeing/domain/wellbeing_rules.dart` defines stable flag kinds and the bounded scan-attempt rule. `core/database/daos/wellbeing_dao.dart` keeps at most one unresolved flag per kind in schema v8. Flags live in the encrypted database and never influence XP, ranks or any score.
+- `features/scan/data/scan_repository.dart` records attempts blocked by the 24-hour cooldown. Three distinct attempts in 24 hours (deduped by 30 minutes) raise one `scan_frequency` flag. The Scan tab replaces the start action with a pause card until the user dismisses it.
+- `features/coach/domain/coach_safety.dart` runs deterministic multilingual checks before the model and after each streamed chunk. `coach_controller.dart` records local `distress` and `restrictive_language` flags for matched concerns. The static `WellbeingScreen` is reachable from Scan, Me and Coach and works offline.
+- `features/reminders` fixes and release-signing configuration are documented in D20.
+
+## Release signing
+
+- `android/app/build.gradle.kts` reads `android/key.properties` when present and otherwise keeps the debug signing config for internal builds. `android/key.properties.example` contains placeholders only. `android/key.properties`, `*.jks` and `*.keystore` are git-ignored. Production builds require the owner's upload keystore; see the device checklist.

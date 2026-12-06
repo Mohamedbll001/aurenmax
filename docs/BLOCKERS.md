@@ -28,6 +28,22 @@ git push --set-upstream origin sprint/ai-core
 - **Attempted** Added an absolute turn deadline and retry, local replies for two clearly matched intents, and rejection of ungrounded, echoed, or off-topic structured replies. Unit and widget tests cover the app behavior. The app treats host failures as inference failures.
 - **Next step** Ask Claude and a Moroccan Darija speaker to review contextual cases and alternative spellings with a local 1.7B or 4B model over USB. Use synthetic messages unless the test subject consents.
 
+## Production release signing credentials
+
+- **Affected path and operation** `android/app/build.gradle.kts` reads `android/key.properties`; the file and the upload keystore are intentionally absent.
+- **Expected** The owner provides an upload keystore and fills `android/key.properties`, then a release APK is signed with the upload certificate.
+- **Actual** No keystore or password exists in the repository. Without `key.properties`, release builds fall back to the debug signing config for internal verification only. They are not publishable.
+- **Attempted** Added owner-supplied Gradle configuration and `android/key.properties.example` with placeholders. No credentials were generated, read or committed.
+- **Next step** The owner creates or supplies the upload keystore outside git, fills `android/key.properties`, and verifies with `apksigner verify --print-certs`. See the [device checklist](DEVICE_TEST_CHECKLIST.md#8-release-and-signing).
+
+## M22 wellbeing acceptance and native-speaker review
+
+- **Affected code** `lib/features/wellbeing/`, `lib/features/coach/domain/coach_safety.dart`, `lib/features/scan/data/scan_repository.dart`, and the four ARB files.
+- **Expected** The scan check-in, distress/restrictive paths and support screen behave correctly with real users and reviewed translations.
+- **Actual** Logic and widget tests pass, including multilingual phrase tables. The copy was written by the assistant; no native speaker or clinician has reviewed it. No physical-device run has been performed.
+- **Attempted** Added deterministic regression tests for en/fr/ar/es and Latin-letter Darija, encrypted flag storage, scan-attempt thresholds and the offline support screen.
+- **Next step** Run section 4 of the [device checklist](DEVICE_TEST_CHECKLIST.md#4-m22-wellbeing-guardrails), then ask native speakers and a qualified reviewer to check the emergency, food and distress copy before release.
+
 ## Publishing `sprint/commercial-mvp`
 
 - **Affected operation** Push the development branch through the HTTPS `origin` configured in `.git/config`.

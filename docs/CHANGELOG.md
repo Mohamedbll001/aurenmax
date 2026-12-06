@@ -105,3 +105,12 @@
 ## Commercial MVP — Free and Premium preview
 
 - Added the localized plans preview and the offline entitlement interface. Documented the secure Gemini gateway, verified entitlements, account and leaderboard boundaries, and operating-cost assumptions.
+
+## Sprint 03 — Security, safety and stability
+
+- Added M22 wellbeing guardrails: schema v8 `wellbeing_flags`, excessive-scan detection with a gentle check-in, multilingual distress and restrictive-language detection, and an offline Wellbeing support screen reachable from Scan, Me and Coach.
+- Broadened deterministic coach safety for crisis, distress, restrictive eating, appearance distress, rating and medical requests in English, French, Arabic and Spanish, including common Latin-letter Darija. Safety replies never call the model and one local flag is kept per concern kind.
+- Fixed the quiet-hours boundary: a reminder exactly 60 minutes before quiet start is rejected, and the default wind-down time is 20:30.
+- Fixed reminder timezone handling: the next local instant is preserved with `TZDateTime.from`, and a failed IANA lookup falls back to the device's whole-hour offset instead of UTC.
+- Added owner-supplied release signing configuration with a debug fallback for internal builds only. No signing credentials were generated or committed.
+- Added migration, DAO, safety, scan-frequency and resources-screen regression tests; updated the README, architecture, decisions and project handoff.

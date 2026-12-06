@@ -115,3 +115,12 @@
 
 - Start with Free for every installation. The localized Premium preview describes possible features. Billing and cloud integration require their own owner approval and verified entitlements.
 - Compute Auren Score from planned habit completion. Rank also requires distinct active days. Public leaderboards remain opt-in and require an account, server-verified habit activity and a withdrawal path. [Commercial preparation](COMMERCIAL_PREPARATION.md)
+
+## D20 — Wellbeing guardrails and release safety (Sprint 03)
+
+- **Local signals, gentle paths.** Schema v8 adds `wellbeing_flags` (`kind`, `severity`, `created_at`, `resolved`) inside the encrypted database. Kinds are `scan_frequency`, `restrictive_language` and `distress`. One unresolved flag per kind is enough; the user can dismiss the scan check-in. Flags never affect XP, ranks or any score and are never sent off the device.
+- **Scan frequency.** A blocked scan attempt is recorded in encrypted app settings. Three distinct attempts within 24 hours (attempts closer than 30 minutes count once, log capped at ten) create a `scan_frequency` flag. The Scan tab then shows a pause/check-in card with offline support, and the start action returns after dismissal.
+- **Coach safety.** Deterministic checks run before the model and add a `distress` concern for hopelessness, worthlessness and emptiness, plus broader crisis, restrictive, appearance, rating and medical phrases in English, French, Arabic and Spanish, including common Latin-letter Darija. Detected crisis, distress, appearance and restrictive language create one local flag. The coach screen links to a static Wellbeing support screen available offline. Regexes remain a safety net, not a full detector.
+- **Reminder boundary.** Quiet hours reject a reminder exactly 60 minutes before quiet start, because an inexact alarm could arrive at the first quiet minute. The default wind-down time moves from 21:00 to 20:30 to keep the default valid with 22:00 quiet hours.
+- **Timezone fallback.** Reminders convert the phone's local calendar instant with `TZDateTime.from`, so a failed zone lookup cannot shift the instant by the UTC offset. If the IANA identifier is unavailable, a whole-hour fixed-offset zone is used; fractional offsets fall back to UTC and are documented.
+- **Release signing.** Gradle reads owner-supplied `android/key.properties` when present. Without it, release builds keep the debug signing config for internal verification only and are explicitly not publishable. No keystore or password is generated or committed by the sprint.

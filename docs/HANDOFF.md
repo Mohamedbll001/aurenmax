@@ -7,7 +7,7 @@ Last updated: 2026-12-06
 **Hard rule.** Free MVP: $0 until launch. No Firebase, RevenueCat, cloud or servers (M25-M27 skipped). Play account ($25) only at M30-M31.
 
 ## Current milestone
-The commercial sprint on `sprint/commercial-mvp` includes local scan and appearance, progress and skincare, habit gamification, and the plans preview. Physical Android verification and specialist review remain open before release. [Sprint 02 report](SPRINT_02_REPORT.md)
+Sprint 03 on `sprint/commercial-mvp` closes M22 wellbeing guardrails and the reminder timezone/quiet-hours bugs. Physical Android verification, native-speaker review and owner-supplied release signing remain open before release. [Sprint 03 report](SPRINT_03_REPORT.md) · [Device checklist](DEVICE_TEST_CHECKLIST.md)
 
 ## Completed work
 - M0-M7: setup, dark theme, navigation (5 tabs), bundled fonts, encrypted Drift DB, onboarding + 18+ age gate + consent log, Today plan, streaks/XP/levels/achievements, water and sleep trackers (schema v4).
@@ -19,24 +19,26 @@ The commercial sprint on `sprint/commercial-mvp` includes local scan and appeara
 - M10.6: full-date adult gate, legacy age recheck, confirmed vault reset, debug loopback Ollama and deterministic multilingual coach safety.
 - M10.5 and M10.5b: localized UI, consent, reminder notifications and deterministic crisis copy for en, fr, ar and es. Arabic direction, localized year input and locale persistence are covered by tests.
 - Design mockups (Home, Scan, Results, Coach) exist as a Claude artifact.
+- Sprint 03 (M22): encrypted local wellbeing flags, excessive-scan check-in, multilingual distress and restrictive-language detection, offline Wellbeing support screen, quiet-hours boundary and timezone fixes, and owner-supplied release-signing configuration. Schema v8.
 
 ## Remaining tasks
-1. Physical Android verification for camera, vault recovery, comparison, reminders, share targets and USB Ollama. Validate repeatability and capture conditions on several devices.
-2. Native-speaker review of consent, safety and interface copy. Have Claude and a Moroccan Darija speaker review contextual Latin-letter Darija.
-3. M22 wellbeing guardrails, including the launch posture for optional measurements. M23–M24 nutrition, workouts and body tools are outside this sprint.
-4. Owner review before any billing, accounts, gateway service, or production model. Store review, closed testing and production release follow the launch roadmap.
+1. Physical Android verification for camera, vault recovery, comparison, reminders, wellbeing check-ins, share targets and USB Ollama. Validate repeatability and capture conditions on several devices. Start from the [device checklist](DEVICE_TEST_CHECKLIST.md).
+2. Native-speaker review of consent, safety, wellbeing and interface copy. Have Claude and a Moroccan Darija speaker review contextual Latin-letter Darija.
+3. Owner-supplied production signing credentials. Until `android/key.properties` exists, release builds are debug-signed and not publishable.
+4. Owner review before any billing, accounts, gateway service, or production model. Store review, closed testing and production release follow the launch roadmap. M23–M24 remain outside this sprint.
 
 ## Technical decisions
 - Flutter, Riverpod 2.6, go_router 14 (StatefulShellRoute), Drift 2.35. Feature-first folders, pure Dart logic in domain/ with unit tests.
 - DB encryption: SQLite3MultipleCiphers via build hooks (SQLCipher package is end-of-life). Random 256-bit key in Android Keystore. App refuses an unencrypted DB. allowBackup=false.
 - Fonts bundled (offline-first): Plus Jakarta Sans, Space Grotesk. Dark-first design, violet accent.
-- Reminders: inexact alarms, max 2/day, quiet hours 22:00-08:00, all OFF by default.
+- Reminders: inexact alarms, max 2/day, quiet hours 22:00-08:00, all OFF by default. Wind-down defaults to 20:30; a reminder exactly 60 minutes before quiet start is rejected.
 - compileSdk 37 (needed by flutter_local_notifications 23).
-- Reminders can arrive up to ~1 h late (inexact): times less than 60 min before quiet hours are rejected; wind down defaults to 21:00.
+- Reminders can arrive up to ~1 h late (inexact). The next local instant is converted with `TZDateTime.from`; a failed zone lookup falls back to the device offset instead of UTC.
 - AI: provider interface. Ollama is dev-only (debug builds, USB loopback or emulator host alias only, cloud models refused). Default model `qwen3:1.7b`, thinking off. The production Gemini gateway is a design proposal.
 - Coach chat: history encrypted on the phone. The crisis check does not depend on the model (a safety net, not a full detector).
 - Languages: en, fr, ar (RTL), es. Darija is not a UI language. Unsupported phone language falls back to English. Arabic uses the system font.
-- Full list: `docs/DECISIONS.md` (D1-D13).
+- Full list: `docs/DECISIONS.md` (D1-D20).
+- M22: local encrypted flags (schema v8) drive a gentle scan check-in and coach support. Three blocked scans in 24 h raise one `scan_frequency` flag; crisis, distress, appearance and restrictive language raise `distress` or `restrictive_language`. Flags never affect scores or leave the device.
 
 ## Known bugs
 - Android emulator (Pixel_7, API 35 `sdk gphone16k`) often turns off or loses connection: start with `flutter emulators --launch Pixel_7 --cold`.
@@ -44,13 +46,16 @@ The commercial sprint on `sprint/commercial-mvp` includes local scan and appeara
 - Harmless warning in builds: "SDK XML version 4" (Android tools versions).
 - Latin-letter Darija remains variable on the local models. The coach uses a localized rephrase prompt when it cannot establish the intent or validate a usable reply.
 - gemma4:12b is OOM-killed on the 14 GB dev laptop next to the emulator.
-- `timezone` package data can differ from the phone (seen with Morocco's 2026 GMT change): reminders use the phone clock.
-- Translations (en/fr/ar/es) were written by the assistant and are not reviewed by native speakers.
+- `timezone` data can differ from the phone. Reminders now preserve the local instant and fall back to a whole-hour device offset; fractional-offset zones without an identifier still fall back to UTC for daily recurrence.
+- Translations (en/fr/ar/es) were written by the assistant and are not reviewed by native speakers, including the new wellbeing copy.
+- Release APKs are debug-signed until the owner supplies `android/key.properties` and an upload keystore. This is not publishable.
 
 ## Latest test results
 - `flutter analyze --no-pub` passed with no issues.
-- `flutter test --no-pub --reporter expanded` passed all 197 tests after the commercial preview.
-- Both debug and release-mode APKs built under `build/app/outputs/flutter-apk/`. The release-mode APK uses development signing. Its manifest has no internet permission and includes the backup exclusions. Gradle emitted a Java native-access warning. [Verification and device checklist](SPRINT_02_REPORT.md#final-verification)
+- `flutter test --no-pub` passed all **223 tests** after Sprint 03.
+- `flutter build apk --debug --no-pub` built `build/app/outputs/flutter-apk/app-debug.apk` (231,159,872 bytes).
+- `flutter build apk --release --no-pub` built `build/app/outputs/flutter-apk/app-release.apk` (96,325,050 bytes) in 54.0 s. No `android/key.properties` exists, so Gradle used the debug signing config; `apksigner` reports `CN=Android Debug`. This APK is for internal verification only and is not publishable.
+- ADB listed no connected devices. No physical-device result is claimed. Widget and unit tests use an in-memory database and simulated camera/vault.
 
 ## Questions for ChatGPT
 1. DB encryption design (Keystore key, hex PRAGMA key, no backup): any gaps?
@@ -101,7 +106,7 @@ Memory is manual and encrypted in schema v6. Use Me → Coach memory to add, edi
 
 ## Next sprint milestone
 
-Run the commercial sprint's physical Android checklist and complete M22 wellbeing validation before considering a closed beta.
+Run the [physical device checklist](DEVICE_TEST_CHECKLIST.md), complete M22 validation and native-speaker review, then obtain owner-supplied upload signing before considering a closed beta.
 
 ## UI and coach quality fixes
 
