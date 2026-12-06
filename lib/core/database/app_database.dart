@@ -25,6 +25,7 @@ part 'app_database.g.dart';
     SleepLogs,
     ChatMessages,
     CoachMemories,
+    FaceScans,
   ],
   daos: [
     ProfileDao,
@@ -41,7 +42,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -67,6 +68,9 @@ class AppDatabase extends _$AppDatabase {
       }
       if (from < 6) {
         await m.createTable(coachMemories); // M11: manual coach memory
+      }
+      if (from < 7) {
+        await m.createTable(faceScans); // M15: encrypted scan index
       }
     },
     beforeOpen: (details) async {

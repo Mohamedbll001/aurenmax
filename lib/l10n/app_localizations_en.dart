@@ -668,7 +668,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resetBody =>
-      'This erases your profile, plans, chat, coach memories, trackers and settings on this phone. You will start over. This cannot be undone.';
+      'This erases your profile, plans, chat, coach memories, trackers, scans, photos and settings on this phone. You will start over. This cannot be undone.';
 
   @override
   String get resetFailed => 'The reset could not finish. Try again.';
@@ -779,4 +779,108 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get memoryLoadFailed => 'Coach memory could not be loaded.';
+
+  @override
+  String get scanStart => 'Start a face scan';
+
+  @override
+  String get scanIntro =>
+      'Take a front photo and one turned to the side. We check each photo before estimating facial proportions.';
+
+  @override
+  String get scanLocalOnly =>
+      'AurenMax processes photos on this device. If you save them, they stay here, encrypted, until you delete them.';
+
+  @override
+  String get scanCooldown =>
+      'One saved scan every 24 hours. You can revisit your last scan in the meantime.';
+
+  @override
+  String get scanOpenCamera => 'Open camera';
+
+  @override
+  String get scanPermissionDenied =>
+      'Allow camera access in Android settings to take a scan.';
+
+  @override
+  String get scanUnsupported =>
+      'The front camera or face analysis is unavailable on this device.';
+
+  @override
+  String get scanFrontTitle => 'Front photo';
+
+  @override
+  String get scanFrontHint =>
+      'Look straight at the camera. Keep your head level and your face inside the guide.';
+
+  @override
+  String get scanSideTitle => 'Side-angle photo';
+
+  @override
+  String get scanSideHint =>
+      'Turn your head partway to either side. Keep your chin level and your face inside the guide.';
+
+  @override
+  String get scanTakePhoto => 'Take photo';
+
+  @override
+  String get scanReview => 'Review both photos';
+
+  @override
+  String get scanSave => 'Save encrypted photos';
+
+  @override
+  String get scanRetake => 'Retake both photos';
+
+  @override
+  String get scanLatest => 'Latest face scan';
+
+  @override
+  String get scanDelete => 'Delete scan';
+
+  @override
+  String get scanDeleteBody =>
+      'Permanently delete both photos and the measurements from this scan?';
+
+  @override
+  String get scanStorageError =>
+      'We couldn’t access the encrypted scan. Please try again.';
+
+  @override
+  String get scanNotReady => 'Wait for the camera preview, then try again.';
+
+  @override
+  String get scanCaptureError => 'We couldn’t check this photo. Try again.';
+
+  @override
+  String get scanNoFace =>
+      'Move into the guide so the camera can see your face.';
+
+  @override
+  String get scanManyFaces => 'Keep only your face in the frame.';
+
+  @override
+  String get scanTooFar => 'Move the camera a little closer.';
+
+  @override
+  String get scanTooNear => 'Move the camera a little farther away.';
+
+  @override
+  String get scanCenter => 'Center your whole face inside the guide.';
+
+  @override
+  String get scanPose => 'Adjust your head position as shown above.';
+
+  @override
+  String get scanDark => 'Face a brighter, even light.';
+
+  @override
+  String get scanBright => 'Move away from glare or use softer light.';
+
+  @override
+  String get scanBlur => 'Hold still, let the camera focus, and try again.';
+
+  @override
+  String get scanLandmarks =>
+      'We couldn’t measure the outline reliably. Uncover your face and take another photo.';
 }

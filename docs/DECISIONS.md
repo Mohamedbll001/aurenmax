@@ -105,3 +105,8 @@
 
 - Use the app's keyboard insets to make room for the Coach composer and dismiss focus before changing tabs. Share one brand glyph across the Flutter surfaces and the native vector launcher.
 - Prefer a smaller Ollama development model on constrained hosts. Preserve the provider interface, release network boundaries and deterministic daily-plan fallback. Bound coach turns even if the provider maintains an open stream.
+
+## D18 — Private face capture and reproducible geometry
+
+- Bundle the native ML Kit model and use CameraX on Android. Reject insufficient captures and withhold an estimated shape for ambiguous ratios. The front contour provides the geometry and the side-angle image provides an alternate view.
+- Encrypt bounded, re-encoded photo files with Android Keystore AES-GCM. Keep immutable measurements and the write status in Drift. Recover interrupted operations using the pending row and preserve the cooldown after deletion.

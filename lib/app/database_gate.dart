@@ -5,6 +5,7 @@ import '../core/database/database_providers.dart';
 import '../features/localization/application/locale_resolution.dart';
 import '../features/reminders/application/reminders_providers.dart';
 import '../features/reminders/domain/reminder_models.dart';
+import '../features/scan/application/scan_providers.dart';
 import '../l10n/app_localizations.dart';
 import 'app_brand.dart';
 import 'theme/app_theme.dart';
@@ -91,6 +92,8 @@ class _DatabaseRecoveryState extends ConsumerState<_DatabaseRecovery> {
       for (final kind in ReminderKind.values) {
         await scheduler.cancel(kind.id);
       }
+      if (!mounted) return;
+      await ref.read(scanPhotoVaultProvider).reset();
       if (!mounted) return;
       await ref.read(encryptedDatabaseStoreProvider).reset();
       if (mounted) _retry();

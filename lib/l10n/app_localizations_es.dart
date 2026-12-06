@@ -675,7 +675,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get resetBody =>
-      'Se borrarán tu perfil, planes, chats, memorias del coach, registros y ajustes de este teléfono. Empezarás de nuevo. Esta acción no se puede deshacer.';
+      'Se borrarán tu perfil, planes, chats, memorias del coach, registros, escaneos, fotos y ajustes de este teléfono. Empezarás de nuevo. Esta acción no se puede deshacer.';
 
   @override
   String get resetFailed =>
@@ -787,4 +787,113 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get memoryLoadFailed => 'No se pudo cargar la memoria del coach.';
+
+  @override
+  String get scanStart => 'Iniciar un escaneo facial';
+
+  @override
+  String get scanIntro =>
+      'Toma una foto de frente y otra con el rostro girado. Revisamos cada foto antes de estimar las proporciones faciales.';
+
+  @override
+  String get scanLocalOnly =>
+      'AurenMax analiza las fotos en este dispositivo. Si las guardas, quedan cifradas aquí hasta que las elimines.';
+
+  @override
+  String get scanCooldown =>
+      'Puedes guardar un escaneo cada 24 horas. Mientras tanto, puedes consultar el último.';
+
+  @override
+  String get scanOpenCamera => 'Abrir la cámara';
+
+  @override
+  String get scanPermissionDenied =>
+      'Permite el acceso a la cámara en los ajustes de Android para escanear.';
+
+  @override
+  String get scanUnsupported =>
+      'La cámara frontal o el análisis facial no está disponible en este dispositivo.';
+
+  @override
+  String get scanFrontTitle => 'Foto de frente';
+
+  @override
+  String get scanFrontHint =>
+      'Mira de frente a la cámara. Mantén la cabeza recta y el rostro dentro de la guía.';
+
+  @override
+  String get scanSideTitle => 'Foto en ángulo lateral';
+
+  @override
+  String get scanSideHint =>
+      'Gira la cabeza parcialmente hacia cualquier lado. Mantén la barbilla recta y el rostro dentro de la guía.';
+
+  @override
+  String get scanTakePhoto => 'Tomar foto';
+
+  @override
+  String get scanReview => 'Revisar ambas fotos';
+
+  @override
+  String get scanSave => 'Guardar fotos cifradas';
+
+  @override
+  String get scanRetake => 'Volver a tomar ambas fotos';
+
+  @override
+  String get scanLatest => 'Último escaneo facial';
+
+  @override
+  String get scanDelete => 'Eliminar escaneo';
+
+  @override
+  String get scanDeleteBody =>
+      '¿Eliminar permanentemente las dos fotos y las mediciones de este escaneo?';
+
+  @override
+  String get scanStorageError =>
+      'No se pudo acceder al escaneo cifrado. Inténtalo de nuevo.';
+
+  @override
+  String get scanNotReady =>
+      'Espera a que se vea la vista previa de la cámara y vuelve a intentarlo.';
+
+  @override
+  String get scanCaptureError =>
+      'No pudimos revisar esta foto. Inténtalo de nuevo.';
+
+  @override
+  String get scanNoFace =>
+      'Coloca tu rostro dentro de la guía para que la cámara pueda verlo.';
+
+  @override
+  String get scanManyFaces => 'Deja solo tu rostro dentro del encuadre.';
+
+  @override
+  String get scanTooFar => 'Acerca un poco la cámara.';
+
+  @override
+  String get scanTooNear => 'Aleja un poco la cámara.';
+
+  @override
+  String get scanCenter => 'Centra todo tu rostro dentro de la guía.';
+
+  @override
+  String get scanPose =>
+      'Ajusta la posición de la cabeza como se indica arriba.';
+
+  @override
+  String get scanDark => 'Ponte frente a una luz más intensa y uniforme.';
+
+  @override
+  String get scanBright =>
+      'Aléjate del deslumbramiento o usa una luz más suave.';
+
+  @override
+  String get scanBlur =>
+      'Quédate quieto, deja que la cámara enfoque y vuelve a intentarlo.';
+
+  @override
+  String get scanLandmarks =>
+      'No pudimos medir el contorno de forma fiable. Despeja el rostro y toma otra foto.';
 }

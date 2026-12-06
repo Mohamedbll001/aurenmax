@@ -682,7 +682,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get resetBody =>
-      'Votre profil, vos programmes, vos conversations, la mémoire du coach, vos suivis et vos réglages seront effacés de ce téléphone. Vous repartirez de zéro. Cette action est irréversible.';
+      'Votre profil, vos programmes, vos conversations, la mémoire du coach, vos suivis, vos scans, vos photos et vos réglages seront effacés de ce téléphone. Vous repartirez de zéro. Cette action est irréversible.';
 
   @override
   String get resetFailed =>
@@ -795,4 +795,115 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get memoryLoadFailed => 'Impossible de charger la mémoire du coach.';
+
+  @override
+  String get scanStart => 'Commencer un scan du visage';
+
+  @override
+  String get scanIntro =>
+      'Prenez une photo de face puis une avec le visage tourné. Chaque photo est vérifiée avant l’estimation des proportions.';
+
+  @override
+  String get scanLocalOnly =>
+      'AurenMax analyse les photos sur cet appareil. Si vous les enregistrez, elles y restent chiffrées jusqu’à leur suppression.';
+
+  @override
+  String get scanCooldown =>
+      'Vous pouvez enregistrer un scan toutes les 24 heures. En attendant, consultez le dernier.';
+
+  @override
+  String get scanOpenCamera => 'Ouvrir l’appareil photo';
+
+  @override
+  String get scanPermissionDenied =>
+      'Autorisez l’accès à l’appareil photo dans les paramètres Android pour effectuer un scan.';
+
+  @override
+  String get scanUnsupported =>
+      'L’appareil photo avant ou l’analyse du visage est indisponible sur cet appareil.';
+
+  @override
+  String get scanFrontTitle => 'Photo de face';
+
+  @override
+  String get scanFrontHint =>
+      'Regardez l’appareil photo de face. Gardez la tête droite et le visage à l’intérieur du cadre.';
+
+  @override
+  String get scanSideTitle => 'Photo de trois quarts';
+
+  @override
+  String get scanSideHint =>
+      'Tournez la tête de trois quarts du côté de votre choix. Gardez le menton droit et le visage dans le cadre.';
+
+  @override
+  String get scanTakePhoto => 'Prendre la photo';
+
+  @override
+  String get scanReview => 'Vérifier les deux photos';
+
+  @override
+  String get scanSave => 'Enregistrer les photos chiffrées';
+
+  @override
+  String get scanRetake => 'Reprendre les deux photos';
+
+  @override
+  String get scanLatest => 'Dernier scan du visage';
+
+  @override
+  String get scanDelete => 'Supprimer le scan';
+
+  @override
+  String get scanDeleteBody =>
+      'Supprimer définitivement les deux photos et les mesures de ce scan ?';
+
+  @override
+  String get scanStorageError =>
+      'Impossible d’accéder au scan chiffré. Réessayez.';
+
+  @override
+  String get scanNotReady =>
+      'Attendez l’aperçu de l’appareil photo, puis réessayez.';
+
+  @override
+  String get scanCaptureError =>
+      'Impossible de vérifier cette photo. Réessayez.';
+
+  @override
+  String get scanNoFace =>
+      'Placez votre visage dans le cadre pour que l’appareil photo puisse le détecter.';
+
+  @override
+  String get scanManyFaces =>
+      'Veillez à ce que votre visage soit le seul dans le cadre.';
+
+  @override
+  String get scanTooFar => 'Rapprochez un peu l’appareil photo.';
+
+  @override
+  String get scanTooNear => 'Éloignez un peu l’appareil photo.';
+
+  @override
+  String get scanCenter => 'Centrez tout votre visage à l’intérieur du cadre.';
+
+  @override
+  String get scanPose =>
+      'Ajustez la position de votre tête comme indiqué ci-dessus.';
+
+  @override
+  String get scanDark =>
+      'Placez-vous face à une lumière plus vive et uniforme.';
+
+  @override
+  String get scanBright =>
+      'Éloignez-vous des reflets ou utilisez une lumière plus douce.';
+
+  @override
+  String get scanBlur =>
+      'Restez immobile, laissez l’appareil faire la mise au point et réessayez.';
+
+  @override
+  String get scanLandmarks =>
+      'Le contour n’a pas pu être mesuré de façon fiable. Dégagez votre visage et reprenez la photo.';
 }

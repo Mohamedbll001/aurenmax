@@ -1269,7 +1269,7 @@ abstract class AppLocalizations {
   /// No description provided for @resetBody.
   ///
   /// In en, this message translates to:
-  /// **'This erases your profile, plans, chat, coach memories, trackers and settings on this phone. You will start over. This cannot be undone.'**
+  /// **'This erases your profile, plans, chat, coach memories, trackers, scans, photos and settings on this phone. You will start over. This cannot be undone.'**
   String get resetBody;
 
   /// No description provided for @resetFailed.
@@ -1463,6 +1463,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Coach memory could not be loaded.'**
   String get memoryLoadFailed;
+
+  /// No description provided for @scanStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a face scan'**
+  String get scanStart;
+
+  /// No description provided for @scanIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a front photo and one turned to the side. We check each photo before estimating facial proportions.'**
+  String get scanIntro;
+
+  /// No description provided for @scanLocalOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'AurenMax processes photos on this device. If you save them, they stay here, encrypted, until you delete them.'**
+  String get scanLocalOnly;
+
+  /// No description provided for @scanCooldown.
+  ///
+  /// In en, this message translates to:
+  /// **'One saved scan every 24 hours. You can revisit your last scan in the meantime.'**
+  String get scanCooldown;
+
+  /// No description provided for @scanOpenCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Open camera'**
+  String get scanOpenCamera;
+
+  /// No description provided for @scanPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow camera access in Android settings to take a scan.'**
+  String get scanPermissionDenied;
+
+  /// No description provided for @scanUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'The front camera or face analysis is unavailable on this device.'**
+  String get scanUnsupported;
+
+  /// No description provided for @scanFrontTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Front photo'**
+  String get scanFrontTitle;
+
+  /// No description provided for @scanFrontHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Look straight at the camera. Keep your head level and your face inside the guide.'**
+  String get scanFrontHint;
+
+  /// No description provided for @scanSideTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Side-angle photo'**
+  String get scanSideTitle;
+
+  /// No description provided for @scanSideHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn your head partway to either side. Keep your chin level and your face inside the guide.'**
+  String get scanSideHint;
+
+  /// No description provided for @scanTakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get scanTakePhoto;
+
+  /// No description provided for @scanReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review both photos'**
+  String get scanReview;
+
+  /// No description provided for @scanSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save encrypted photos'**
+  String get scanSave;
+
+  /// No description provided for @scanRetake.
+  ///
+  /// In en, this message translates to:
+  /// **'Retake both photos'**
+  String get scanRetake;
+
+  /// No description provided for @scanLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest face scan'**
+  String get scanLatest;
+
+  /// No description provided for @scanDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete scan'**
+  String get scanDelete;
+
+  /// No description provided for @scanDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently delete both photos and the measurements from this scan?'**
+  String get scanDeleteBody;
+
+  /// No description provided for @scanStorageError.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn’t access the encrypted scan. Please try again.'**
+  String get scanStorageError;
+
+  /// No description provided for @scanNotReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait for the camera preview, then try again.'**
+  String get scanNotReady;
+
+  /// No description provided for @scanCaptureError.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn’t check this photo. Try again.'**
+  String get scanCaptureError;
+
+  /// No description provided for @scanNoFace.
+  ///
+  /// In en, this message translates to:
+  /// **'Move into the guide so the camera can see your face.'**
+  String get scanNoFace;
+
+  /// No description provided for @scanManyFaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep only your face in the frame.'**
+  String get scanManyFaces;
+
+  /// No description provided for @scanTooFar.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the camera a little closer.'**
+  String get scanTooFar;
+
+  /// No description provided for @scanTooNear.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the camera a little farther away.'**
+  String get scanTooNear;
+
+  /// No description provided for @scanCenter.
+  ///
+  /// In en, this message translates to:
+  /// **'Center your whole face inside the guide.'**
+  String get scanCenter;
+
+  /// No description provided for @scanPose.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust your head position as shown above.'**
+  String get scanPose;
+
+  /// No description provided for @scanDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Face a brighter, even light.'**
+  String get scanDark;
+
+  /// No description provided for @scanBright.
+  ///
+  /// In en, this message translates to:
+  /// **'Move away from glare or use softer light.'**
+  String get scanBright;
+
+  /// No description provided for @scanBlur.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold still, let the camera focus, and try again.'**
+  String get scanBlur;
+
+  /// No description provided for @scanLandmarks.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn’t measure the outline reliably. Uncover your face and take another photo.'**
+  String get scanLandmarks;
 }
 
 class _AppLocalizationsDelegate

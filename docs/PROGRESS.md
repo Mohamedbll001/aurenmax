@@ -23,9 +23,9 @@
 - Commercial sprint: UI, branding and Coach reliability on `sprint/commercial-mvp`.
 
 ## Phase 4: Face scan
-- [ ] M13: Camera and quality check
-- [ ] M14: Landmarks and metrics
-- [ ] M15: Encrypted photo vault
+- [ ] M13: Camera and quality check. Implemented, pending physical Android acceptance and threshold calibration.
+- [ ] M14: Landmarks and metrics. Implemented, pending repeatability checks on Android captures.
+- [ ] M15: Encrypted photo vault. Implemented, pending device Keystore, recovery and deletion checks.
 - [ ] M16: Results and advice
 - [ ] M17: Hair, beard, glasses
 

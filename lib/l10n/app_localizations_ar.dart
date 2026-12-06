@@ -663,7 +663,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get resetBody =>
-      'سيُمسح ملفك وخططك ومحادثاتك وذاكرة المدرّب وسجلاتك وإعداداتك من هذا الهاتف. ستبدأ من جديد، ولا يمكن التراجع عن ذلك.';
+      'سيُمسح ملفك وخططك ومحادثاتك وذاكرة المدرّب وسجلاتك وعمليات مسح الوجه وصورك وإعداداتك من هذا الهاتف. ستبدأ من جديد، ولا يمكن التراجع عن ذلك.';
 
   @override
   String get resetFailed => 'تعذّر إكمال المسح. حاول مرة أخرى.';
@@ -773,4 +773,107 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get memoryLoadFailed => 'تعذّر تحميل ذاكرة المدرّب.';
+
+  @override
+  String get scanStart => 'ابدأ مسح الوجه';
+
+  @override
+  String get scanIntro =>
+      'التقط صورة أمامية وأخرى والوجه ملتفت إلى الجانب. نتحقق من كل صورة قبل تقدير نسب الوجه.';
+
+  @override
+  String get scanLocalOnly =>
+      'يحلل AurenMax الصور على هذا الجهاز. إذا حفظتها، فستبقى عليه مشفّرة حتى تحذفها.';
+
+  @override
+  String get scanCooldown =>
+      'يمكنك حفظ مسح واحد كل 24 ساعة. ويمكنك مراجعة آخر مسح في هذه الأثناء.';
+
+  @override
+  String get scanOpenCamera => 'افتح الكاميرا';
+
+  @override
+  String get scanPermissionDenied =>
+      'اسمح بالوصول إلى الكاميرا من إعدادات Android لإجراء المسح.';
+
+  @override
+  String get scanUnsupported =>
+      'الكاميرا الأمامية أو تحليل الوجه غير متاح على هذا الجهاز.';
+
+  @override
+  String get scanFrontTitle => 'صورة أمامية';
+
+  @override
+  String get scanFrontHint =>
+      'انظر مباشرة إلى الكاميرا وأبقِ رأسك مستويًا ووجهك داخل الإطار.';
+
+  @override
+  String get scanSideTitle => 'صورة بزاوية جانبية';
+
+  @override
+  String get scanSideHint =>
+      'أدر رأسك جزئيًا إلى أي جانب، وأبقِ ذقنك مستويًا ووجهك داخل الإطار.';
+
+  @override
+  String get scanTakePhoto => 'التقط الصورة';
+
+  @override
+  String get scanReview => 'راجع الصورتين';
+
+  @override
+  String get scanSave => 'احفظ الصور مشفّرة';
+
+  @override
+  String get scanRetake => 'أعد التقاط الصورتين';
+
+  @override
+  String get scanLatest => 'آخر مسح للوجه';
+
+  @override
+  String get scanDelete => 'احذف المسح';
+
+  @override
+  String get scanDeleteBody =>
+      'هل تريد حذف الصورتين والقياسات من هذا المسح نهائيًا؟';
+
+  @override
+  String get scanStorageError =>
+      'تعذّر الوصول إلى المسح المشفّر. حاول مرة أخرى.';
+
+  @override
+  String get scanNotReady => 'انتظر ظهور معاينة الكاميرا، ثم حاول مرة أخرى.';
+
+  @override
+  String get scanCaptureError => 'تعذّر التحقق من هذه الصورة. حاول مرة أخرى.';
+
+  @override
+  String get scanNoFace => 'ضع وجهك داخل الإطار حتى تتمكن الكاميرا من رؤيته.';
+
+  @override
+  String get scanManyFaces => 'أبقِ وجهك وحده داخل الإطار.';
+
+  @override
+  String get scanTooFar => 'قرّب الكاميرا قليلًا.';
+
+  @override
+  String get scanTooNear => 'أبعد الكاميرا قليلًا.';
+
+  @override
+  String get scanCenter => 'وسّط وجهك بالكامل داخل الإطار.';
+
+  @override
+  String get scanPose => 'اضبط وضع رأسك وفق التعليمات أعلاه.';
+
+  @override
+  String get scanDark => 'واجه ضوءًا أقوى ومتجانسًا.';
+
+  @override
+  String get scanBright => 'ابتعد عن الوهج أو استخدم ضوءًا ألطف.';
+
+  @override
+  String get scanBlur => 'اثبت قليلًا ودع الكاميرا تركّز ثم حاول مرة أخرى.';
+
+  @override
+  String get scanLandmarks =>
+      'تعذّر قياس حدود الوجه بشكل موثوق. اكشف وجهك والتقط صورة أخرى.';
 }

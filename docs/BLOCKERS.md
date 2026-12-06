@@ -11,3 +11,19 @@
 ```bash
 git push --set-upstream origin sprint/ai-core
 ```
+
+## Physical Android acceptance and camera calibration
+
+- **Affected code** `android/app/src/main/kotlin/com/aurenmax/ai/scan/FaceCaptureView.kt` (`capture`), `FaceCaptureQuality.kt` (`photoQuality`, `frontGeometry`), and `PhotoVault.kt` (`store`, `read`, `erase`). Flutter coverage uses a simulated camera and photo vault in `test/features/scan/face_scan_test.dart`.
+- **Expected** An authorized Android phone appears in `adb devices -l` and can complete the scan and vault checklist under real lighting, camera optics and Android Keystore behavior.
+- **Actual** `adb devices -l` printed `List of devices attached` with no entries. The host has no `/dev/kvm`. There was no on-device result to report.
+- **Attempted** Compiled CameraX and bundled ML Kit with `:app:compileDebugKotlin`. Exercised rejected and accepted input through Dart and widget tests. Host verification cannot establish camera accuracy, consistency across skin tones, or real Keystore behavior.
+- **Next step** Connect authorized Android phones and follow the scan checklist in `SPRINT_02_REPORT.md`. Ask Claude to help calibrate device- and lighting-dependent thresholds against consented test captures if the checklist reveals systematic rejections or unstable geometry.
+
+## Contextual Latin-letter Darija and local inference performance
+
+- **Affected code** `lib/features/coach/domain/darija_reply.dart` (`hasRomanizedDarijaIntent`, `readRomanizedDarijaReply`) and `lib/features/coach/application/coach_controller.dart` (`_reply`).
+- **Expected** A practical grounded response or an explicit localized rephrase prompt, with cancellation available throughout.
+- **Actual** A previous synthetic contextual sample on `qwen3:8b` hit `TimeoutException after 0:01:05.000000: Future not completed` in the smoke script. The owner confirmed a separate Linux OOM kill of `llama-server`. The smaller model has yet to receive native-speaker evaluation.
+- **Attempted** Added an absolute turn deadline and retry, local replies for two clearly matched intents, and rejection of ungrounded, echoed, or off-topic structured replies. Unit and widget tests cover the app behavior. The app treats host failures as inference failures.
+- **Next step** Ask Claude and a Moroccan Darija speaker to review contextual cases and alternative spellings with a local 1.7B or 4B model over USB. Use synthetic messages unless the test subject consents.

@@ -82,3 +82,8 @@
 - Improved bottom tab targets, selected states, keyboard behavior and Android system insets. The Today greeting and trackers remain visible while the plan loads.
 - Added a shared AurenMax mark for Flutter startup, onboarding, Today, and the Android adaptive launcher and splash.
 - Coach turns have a bounded deadline, Stop, and retry without duplicate user messages. Local safety decisions and Latin-letter Darija validation run before a reply is saved. Debug Ollama supports a smaller default and a configurable timeout.
+
+## Commercial MVP — M13–M15 face capture and vault
+
+- Added Android camera permission handling, a guided two-angle flow, capture quality feedback, and shape and proportion estimates based on on-device landmarks.
+- Added explicit encrypted photo saving and confirmed deletion. The encrypted scan index migrates to schema v7 and recovers interrupted saves and deletions. Saved scans have a 24-hour cooldown.

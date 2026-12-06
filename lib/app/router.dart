@@ -9,6 +9,9 @@ import '../features/me/presentation/me_screen.dart';
 import '../features/onboarding/application/onboarding_done_provider.dart';
 import '../features/onboarding/presentation/onboarding_screen.dart';
 import '../features/progress/presentation/progress_screen.dart';
+import '../features/scan/application/scan_routes.dart';
+import '../features/scan/presentation/saved_scan_screen.dart';
+import '../features/scan/presentation/scan_capture_screen.dart';
 import '../features/scan/presentation/scan_screen.dart';
 import '../features/today/presentation/today_screen.dart';
 import '../l10n/app_localizations.dart';
@@ -44,6 +47,16 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: onboardingPath,
         builder: (context, state) => const OnboardingScreen(),
+      ),
+      GoRoute(
+        path: faceCapturePath,
+        builder: (context, state) => const ScanCaptureScreen(),
+      ),
+      GoRoute(
+        path: faceScanPath,
+        name: faceScanRouteName,
+        builder: (context, state) =>
+            SavedScanScreen(id: state.pathParameters[faceScanIdParameter]!),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {

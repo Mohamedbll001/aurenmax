@@ -173,3 +173,13 @@ class CoachMemories extends Table {
     "CHECK (category IN ('goal', 'routine', 'preference'))",
   ];
 }
+
+class FaceScans extends Table {
+  TextColumn get id => text()();
+  DateTimeColumn get takenAt => dateTime()();
+  TextColumn get geometry => text()();
+  BoolColumn get ready => boolean().withDefault(const Constant(false))();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}

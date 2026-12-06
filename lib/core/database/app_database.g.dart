@@ -3716,6 +3716,315 @@ class CoachMemoriesCompanion extends UpdateCompanion<CoachMemory> {
   }
 }
 
+class $FaceScansTable extends FaceScans
+    with TableInfo<$FaceScansTable, FaceScan> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $FaceScansTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _takenAtMeta = const VerificationMeta(
+    'takenAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> takenAt = GeneratedColumn<DateTime>(
+    'taken_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _geometryMeta = const VerificationMeta(
+    'geometry',
+  );
+  @override
+  late final GeneratedColumn<String> geometry = GeneratedColumn<String>(
+    'geometry',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _readyMeta = const VerificationMeta('ready');
+  @override
+  late final GeneratedColumn<bool> ready = GeneratedColumn<bool>(
+    'ready',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("ready" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, takenAt, geometry, ready];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'face_scans';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<FaceScan> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('taken_at')) {
+      context.handle(
+        _takenAtMeta,
+        takenAt.isAcceptableOrUnknown(data['taken_at']!, _takenAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_takenAtMeta);
+    }
+    if (data.containsKey('geometry')) {
+      context.handle(
+        _geometryMeta,
+        geometry.isAcceptableOrUnknown(data['geometry']!, _geometryMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_geometryMeta);
+    }
+    if (data.containsKey('ready')) {
+      context.handle(
+        _readyMeta,
+        ready.isAcceptableOrUnknown(data['ready']!, _readyMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  FaceScan map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return FaceScan(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      takenAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}taken_at'],
+      )!,
+      geometry: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}geometry'],
+      )!,
+      ready: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}ready'],
+      )!,
+    );
+  }
+
+  @override
+  $FaceScansTable createAlias(String alias) {
+    return $FaceScansTable(attachedDatabase, alias);
+  }
+}
+
+class FaceScan extends DataClass implements Insertable<FaceScan> {
+  final String id;
+  final DateTime takenAt;
+  final String geometry;
+  final bool ready;
+  const FaceScan({
+    required this.id,
+    required this.takenAt,
+    required this.geometry,
+    required this.ready,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['taken_at'] = Variable<DateTime>(takenAt);
+    map['geometry'] = Variable<String>(geometry);
+    map['ready'] = Variable<bool>(ready);
+    return map;
+  }
+
+  FaceScansCompanion toCompanion(bool nullToAbsent) {
+    return FaceScansCompanion(
+      id: Value(id),
+      takenAt: Value(takenAt),
+      geometry: Value(geometry),
+      ready: Value(ready),
+    );
+  }
+
+  factory FaceScan.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return FaceScan(
+      id: serializer.fromJson<String>(json['id']),
+      takenAt: serializer.fromJson<DateTime>(json['takenAt']),
+      geometry: serializer.fromJson<String>(json['geometry']),
+      ready: serializer.fromJson<bool>(json['ready']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'takenAt': serializer.toJson<DateTime>(takenAt),
+      'geometry': serializer.toJson<String>(geometry),
+      'ready': serializer.toJson<bool>(ready),
+    };
+  }
+
+  FaceScan copyWith({
+    String? id,
+    DateTime? takenAt,
+    String? geometry,
+    bool? ready,
+  }) => FaceScan(
+    id: id ?? this.id,
+    takenAt: takenAt ?? this.takenAt,
+    geometry: geometry ?? this.geometry,
+    ready: ready ?? this.ready,
+  );
+  FaceScan copyWithCompanion(FaceScansCompanion data) {
+    return FaceScan(
+      id: data.id.present ? data.id.value : this.id,
+      takenAt: data.takenAt.present ? data.takenAt.value : this.takenAt,
+      geometry: data.geometry.present ? data.geometry.value : this.geometry,
+      ready: data.ready.present ? data.ready.value : this.ready,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FaceScan(')
+          ..write('id: $id, ')
+          ..write('takenAt: $takenAt, ')
+          ..write('geometry: $geometry, ')
+          ..write('ready: $ready')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, takenAt, geometry, ready);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is FaceScan &&
+          other.id == this.id &&
+          other.takenAt == this.takenAt &&
+          other.geometry == this.geometry &&
+          other.ready == this.ready);
+}
+
+class FaceScansCompanion extends UpdateCompanion<FaceScan> {
+  final Value<String> id;
+  final Value<DateTime> takenAt;
+  final Value<String> geometry;
+  final Value<bool> ready;
+  final Value<int> rowid;
+  const FaceScansCompanion({
+    this.id = const Value.absent(),
+    this.takenAt = const Value.absent(),
+    this.geometry = const Value.absent(),
+    this.ready = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  FaceScansCompanion.insert({
+    required String id,
+    required DateTime takenAt,
+    required String geometry,
+    this.ready = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       takenAt = Value(takenAt),
+       geometry = Value(geometry);
+  static Insertable<FaceScan> custom({
+    Expression<String>? id,
+    Expression<DateTime>? takenAt,
+    Expression<String>? geometry,
+    Expression<bool>? ready,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (takenAt != null) 'taken_at': takenAt,
+      if (geometry != null) 'geometry': geometry,
+      if (ready != null) 'ready': ready,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  FaceScansCompanion copyWith({
+    Value<String>? id,
+    Value<DateTime>? takenAt,
+    Value<String>? geometry,
+    Value<bool>? ready,
+    Value<int>? rowid,
+  }) {
+    return FaceScansCompanion(
+      id: id ?? this.id,
+      takenAt: takenAt ?? this.takenAt,
+      geometry: geometry ?? this.geometry,
+      ready: ready ?? this.ready,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (takenAt.present) {
+      map['taken_at'] = Variable<DateTime>(takenAt.value);
+    }
+    if (geometry.present) {
+      map['geometry'] = Variable<String>(geometry.value);
+    }
+    if (ready.present) {
+      map['ready'] = Variable<bool>(ready.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FaceScansCompanion(')
+          ..write('id: $id, ')
+          ..write('takenAt: $takenAt, ')
+          ..write('geometry: $geometry, ')
+          ..write('ready: $ready, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -3732,6 +4041,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $SleepLogsTable sleepLogs = $SleepLogsTable(this);
   late final $ChatMessagesTable chatMessages = $ChatMessagesTable(this);
   late final $CoachMemoriesTable coachMemories = $CoachMemoriesTable(this);
+  late final $FaceScansTable faceScans = $FaceScansTable(this);
   late final ProfileDao profileDao = ProfileDao(this as AppDatabase);
   late final SettingsDao settingsDao = SettingsDao(this as AppDatabase);
   late final ConsentDao consentDao = ConsentDao(this as AppDatabase);
@@ -3760,6 +4070,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     sleepLogs,
     chatMessages,
     coachMemories,
+    faceScans,
   ];
 }
 
@@ -5917,6 +6228,188 @@ typedef $$CoachMemoriesTableProcessedTableManager =
       CoachMemory,
       PrefetchHooks Function()
     >;
+typedef $$FaceScansTableCreateCompanionBuilder = FaceScansCompanion Function({
+  required String id,
+  required DateTime takenAt,
+  required String geometry,
+  Value<bool> ready,
+  Value<int> rowid,
+});
+typedef $$FaceScansTableUpdateCompanionBuilder = FaceScansCompanion Function({
+  Value<String> id,
+  Value<DateTime> takenAt,
+  Value<String> geometry,
+  Value<bool> ready,
+  Value<int> rowid,
+});
+
+class $$FaceScansTableFilterComposer
+    extends Composer<_$AppDatabase, $FaceScansTable> {
+  $$FaceScansTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get takenAt => $composableBuilder(
+    column: $table.takenAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get geometry => $composableBuilder(
+    column: $table.geometry,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get ready => $composableBuilder(
+    column: $table.ready,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$FaceScansTableOrderingComposer
+    extends Composer<_$AppDatabase, $FaceScansTable> {
+  $$FaceScansTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get takenAt => $composableBuilder(
+    column: $table.takenAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get geometry => $composableBuilder(
+    column: $table.geometry,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get ready => $composableBuilder(
+    column: $table.ready,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$FaceScansTableAnnotationComposer
+    extends Composer<_$AppDatabase, $FaceScansTable> {
+  $$FaceScansTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get takenAt =>
+      $composableBuilder(column: $table.takenAt, builder: (column) => column);
+
+  GeneratedColumn<String> get geometry =>
+      $composableBuilder(column: $table.geometry, builder: (column) => column);
+
+  GeneratedColumn<bool> get ready =>
+      $composableBuilder(column: $table.ready, builder: (column) => column);
+}
+
+class $$FaceScansTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $FaceScansTable,
+          FaceScan,
+          $$FaceScansTableFilterComposer,
+          $$FaceScansTableOrderingComposer,
+          $$FaceScansTableAnnotationComposer,
+          $$FaceScansTableCreateCompanionBuilder,
+          $$FaceScansTableUpdateCompanionBuilder,
+          (FaceScan, BaseReferences<_$AppDatabase, $FaceScansTable, FaceScan>),
+          FaceScan,
+          PrefetchHooks Function()
+        > {
+  $$FaceScansTableTableManager(_$AppDatabase db, $FaceScansTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$FaceScansTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$FaceScansTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$FaceScansTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<DateTime> takenAt = const Value.absent(),
+                Value<String> geometry = const Value.absent(),
+                Value<bool> ready = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => FaceScansCompanion(
+                id: id,
+                takenAt: takenAt,
+                geometry: geometry,
+                ready: ready,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required DateTime takenAt,
+                required String geometry,
+                Value<bool> ready = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => FaceScansCompanion.insert(
+                id: id,
+                takenAt: takenAt,
+                geometry: geometry,
+                ready: ready,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$FaceScansTable, FaceScan>(table),
+                  BaseReferences<_$AppDatabase, $FaceScansTable, FaceScan>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$FaceScansTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $FaceScansTable,
+      FaceScan,
+      $$FaceScansTableFilterComposer,
+      $$FaceScansTableOrderingComposer,
+      $$FaceScansTableAnnotationComposer,
+      $$FaceScansTableCreateCompanionBuilder,
+      $$FaceScansTableUpdateCompanionBuilder,
+      (FaceScan, BaseReferences<_$AppDatabase, $FaceScansTable, FaceScan>),
+      FaceScan,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -5943,4 +6436,6 @@ class $AppDatabaseManager {
       $$ChatMessagesTableTableManager(_db, _db.chatMessages);
   $$CoachMemoriesTableTableManager get coachMemories =>
       $$CoachMemoriesTableTableManager(_db, _db.coachMemories);
+  $$FaceScansTableTableManager get faceScans =>
+      $$FaceScansTableTableManager(_db, _db.faceScans);
 }

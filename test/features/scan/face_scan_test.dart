@@ -1,0 +1,298 @@
+import 'dart:convert';
+import 'dart:math';
+import 'dart:typed_data';
+
+import 'package:aurenmax/core/database/app_database.dart';
+import 'package:aurenmax/core/database/database_providers.dart';
+import 'package:aurenmax/features/scan/application/scan_providers.dart';
+import 'package:aurenmax/features/scan/data/android_face_capture.dart';
+import 'package:aurenmax/features/scan/data/scan_repository.dart';
+import 'package:aurenmax/features/scan/domain/face_geometry.dart';
+import 'package:aurenmax/features/scan/domain/scan_capture.dart';
+import 'package:aurenmax/features/scan/presentation/scan_capture_screen.dart';
+import 'package:aurenmax/l10n/app_localizations.dart';
+import 'package:drift/native.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/pump_app.dart';
+
+final _now = DateTime.utc(2026, 12, 6, 12);
+const _geometry = FaceGeometry(
+  lengthToWidth: 1.4,
+  eyeSpacing: .42,
+  sideDifference: .02,
+  shape: FaceShape.oval,
+);
+final _photo = base64Decode(
+  'iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAFElEQVR4nGPUl3RjgAEmBiSAmwMAHKkAlkdUaggAAAAASUVORK5CYII=',
+);
+final _front = AcceptedCapture(_photo, geometry: _geometry);
+final _side = AcceptedCapture(_photo);
+
+void main() {
+  test(
+    'geometry uses supplied landmarks and is invariant to image scale and roll',
+    () {
+      final outline = [
+        for (var i = 0; i < 36; i++)
+          Point(200 + 104 * cos(i * pi / 18), 250 + 140 * sin(i * pi / 18)),
+      ];
+      const eyes = [Point(159.0, 226.0), Point(241.0, 226.0)];
+      final one = measureFace(outline, eyes)!;
+      Point<double> rotate(Point<double> point) => Point(
+        1.6 * (point.x * cos(.1) - point.y * sin(.1)) + 23,
+        1.6 * (point.x * sin(.1) + point.y * cos(.1)) - 29,
+      );
+      final two = measureFace(
+        outline.map(rotate).toList(),
+        eyes.map(rotate).toList(),
+      )!;
+      expect(two.lengthToWidth, closeTo(one.lengthToWidth, 1e-9));
+      expect(two.eyeSpacing, closeTo(one.eyeSpacing, 1e-9));
+      expect(two.sideDifference, closeTo(0, 1e-9));
+      expect(two.shape, one.shape);
+      expect(measureFace(outline.take(20).toList(), eyes), isNull);
+      expect(FaceGeometry.fromJson({'version': 2}), isNull);
+    },
+  );
+
+  test(
+    'adapter rejects missing landmarks and never invents front measurements',
+    () {
+      final jpeg = Uint8List.fromList([0xff, 0xd8, 0xff, 0xd9]);
+      expect(
+        decodeCapture({'photo': jpeg}, CaptureAngle.front),
+        isA<RejectedCapture>().having(
+          (value) => value.issue,
+          'issue',
+          ScanIssue.landmarks,
+        ),
+      );
+      expect(
+        decodeCapture({'photo': jpeg}, CaptureAngle.side),
+        isA<AcceptedCapture>(),
+      );
+      expect(
+        decodeCapture({'issue': 'dark', 'photo': jpeg}, CaptureAngle.side),
+        isA<RejectedCapture>().having(
+          (value) => value.issue,
+          'issue',
+          ScanIssue.dark,
+        ),
+      );
+    },
+  );
+
+  test(
+    'only one scan is saved per day across concurrent calls and deletion',
+    () async {
+      final db = AppDatabase(NativeDatabase.memory());
+      addTearDown(db.close);
+      final vault = _Vault();
+      final repository = ScanRepository(db, vault);
+      final outcomes = await Future.wait([
+        repository.save(_front, _side, _now),
+        repository.save(_front, _side, _now),
+      ]);
+      expect(outcomes, [ScanSaveResult.saved, ScanSaveResult.cooldown]);
+      final saved = (await repository.watch().first).single;
+      expect(saved.geometry.shape, FaceShape.oval);
+      expect(vault.entries[saved.id], hasLength(2));
+
+      await repository.delete(saved.id);
+      expect(await repository.watch().first, isEmpty);
+      expect(vault.entries, isEmpty);
+      expect(
+        await repository.canSave(_now.add(const Duration(hours: 23))),
+        isFalse,
+      );
+      expect(
+        await repository.canSave(_now.add(const Duration(hours: 24))),
+        isTrue,
+      );
+    },
+  );
+
+  test('v6 upgrades without changing existing data and recovers an interrupted save', () async {
+    final writer = NativeDatabase.memory(
+      setup: (raw) {
+        raw.execute(
+          'CREATE TABLE app_settings (key TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL)',
+        );
+        raw.execute("INSERT INTO app_settings VALUES ('language', 'ar')");
+        raw.execute('PRAGMA user_version = 6');
+      },
+    );
+    final db = AppDatabase(writer);
+    addTearDown(db.close);
+    expect(await db.settingsDao.getValue('language'), 'ar');
+    final vault = _Vault();
+    await db
+        .into(db.faceScans)
+        .insert(
+          FaceScansCompanion.insert(
+            id: 'interrupted',
+            takenAt: _now,
+            geometry: jsonEncode(_geometry.toJson()),
+          ),
+        );
+    await vault.store('interrupted', _photo, _photo);
+    final recovered = ScanRepository(db, vault);
+    await recovered.recover();
+    expect(await db.select(db.faceScans).get(), isEmpty);
+    expect(vault.entries, isEmpty);
+  });
+
+  testWidgets('camera denial remains recoverable without creating a preview', (
+    tester,
+  ) async {
+    final camera = _Camera(access: CameraAccess.denied);
+    await _mount(tester, camera, _Vault());
+    await tester.tap(find.byKey(const ValueKey('scan-permission')));
+    await settle(tester);
+    expect(
+      find.text('Allow camera access in Android settings to take a scan.'),
+      findsOneWidget,
+    );
+    expect(find.byKey(const ValueKey('scan-capture')), findsNothing);
+    await disposeApp(tester);
+  });
+
+  testWidgets(
+    'rejects poor quality, then reviews and saves both accepted photos',
+    (tester) async {
+      final camera = _Camera(
+        replies: [const RejectedCapture(ScanIssue.dark), _front, _side],
+      );
+      final vault = _Vault();
+      await _mount(tester, camera, vault);
+      await tester.tap(find.byKey(const ValueKey('scan-permission')));
+      await settle(tester);
+      final shutter = find.byKey(const ValueKey('scan-capture'));
+      await tester.ensureVisible(shutter);
+      await tester.tap(shutter);
+      await settle(tester);
+      expect(find.text('Face a brighter, even light.'), findsOneWidget);
+      await tester.ensureVisible(shutter);
+      await tester.tap(shutter);
+      await settle(tester);
+      expect(find.text('Side-angle photo'), findsOneWidget);
+      await tester.ensureVisible(shutter);
+      await tester.tap(shutter);
+      await settle(tester);
+      expect(find.text('Review both photos'), findsOneWidget);
+      expect(camera.angles, [
+        CaptureAngle.front,
+        CaptureAngle.front,
+        CaptureAngle.side,
+      ]);
+      expect(vault.entries, isEmpty);
+      final save = find.byKey(const ValueKey('scan-save'));
+      await tester.ensureVisible(save);
+      await tester.tap(save);
+      await settle(tester);
+      expect(vault.entries.values.single, hasLength(2));
+      expect(find.text('Saved'), findsOneWidget);
+      expect(camera.secure, [true, false]);
+      await disposeApp(tester);
+    },
+  );
+}
+
+Future<void> _mount(WidgetTester tester, _Camera camera, _Vault vault) async {
+  final db = AppDatabase(NativeDatabase.memory());
+  addTearDown(() => tester.runAsync(db.close));
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        appDatabaseProvider.overrideWith((ref) async => db),
+        faceCaptureProvider.overrideWithValue(camera),
+        scanPhotoVaultProvider.overrideWithValue(vault),
+        cameraPreviewProvider.overrideWithValue(
+          (created) => _PreviewStub(created),
+        ),
+      ],
+      child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Builder(
+          builder: (context) => Scaffold(
+            body: TextButton(
+              onPressed: () async {
+                final saved = await Navigator.of(context).push<bool>(
+                  MaterialPageRoute(builder: (_) => const ScanCaptureScreen()),
+                );
+                if (saved != true || !context.mounted) return;
+                ScaffoldMessenger.of(context)
+                    .showSnackBar(const SnackBar(content: Text('Saved')));
+              },
+              child: const Text('Start'),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+  await tester.tap(find.text('Start'));
+  await settle(tester);
+}
+
+class _PreviewStub extends StatefulWidget {
+  const _PreviewStub(this.created);
+  final ValueChanged<int> created;
+
+  @override
+  State<_PreviewStub> createState() => _PreviewStubState();
+}
+
+class _PreviewStubState extends State<_PreviewStub> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => widget.created(7));
+  }
+
+  @override
+  Widget build(BuildContext context) => const SizedBox.expand();
+}
+
+class _Camera implements FaceCapture {
+  _Camera({this.access = CameraAccess.granted, this.replies = const []});
+  final CameraAccess access;
+  final List<CaptureResult> replies;
+  final angles = <CaptureAngle>[];
+  final secure = <bool>[];
+
+  @override
+  Future<CaptureResult> capture(int view, CaptureAngle angle) async {
+    angles.add(angle);
+    return replies[angles.length - 1];
+  }
+
+  @override
+  Future<CameraAccess> requestCamera() async => access;
+
+  @override
+  Future<void> secureWindow(bool value) async => secure.add(value);
+}
+
+class _Vault implements ScanPhotoVault {
+  final entries = <String, List<Uint8List>>{};
+
+  @override
+  Future<void> store(String id, Uint8List front, Uint8List side) async {
+    entries[id] = [front, side];
+  }
+
+  @override
+  Future<Uint8List?> read(String id, CaptureAngle angle) async =>
+      entries[id]?[angle.index];
+
+  @override
+  Future<void> erase(String id) async => entries.remove(id);
+
+  @override
+  Future<void> reset() async => entries.clear();
+}
