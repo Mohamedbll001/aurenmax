@@ -4394,6 +4394,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $CoachMemoriesTable coachMemories = $CoachMemoriesTable(this);
   late final $FaceScansTable faceScans = $FaceScansTable(this);
   late final $WellbeingFlagsTable wellbeingFlags = $WellbeingFlagsTable(this);
+  late final Index wellbeingFlagsOpenKind = Index(
+    'wellbeing_flags_open_kind',
+    'CREATE UNIQUE INDEX wellbeing_flags_open_kind ON wellbeing_flags (kind) WHERE resolved = 0',
+  );
   late final ProfileDao profileDao = ProfileDao(this as AppDatabase);
   late final SettingsDao settingsDao = SettingsDao(this as AppDatabase);
   late final ConsentDao consentDao = ConsentDao(this as AppDatabase);
@@ -4425,6 +4429,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     coachMemories,
     faceScans,
     wellbeingFlags,
+    wellbeingFlagsOpenKind,
   ];
 }
 

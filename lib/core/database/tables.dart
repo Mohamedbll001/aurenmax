@@ -185,7 +185,14 @@ class FaceScans extends Table {
 }
 
 /// Wellbeing signals stay local and only drive gentle safeguards.
+///
+/// The partial index makes "at most one open flag per kind" a database
+/// invariant, not only a DAO convention.
 @DataClassName('WellbeingFlag')
+@TableIndex.sql(
+  'CREATE UNIQUE INDEX wellbeing_flags_open_kind '
+  'ON wellbeing_flags (kind) WHERE resolved = 0',
+)
 class WellbeingFlags extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get kind => text()();

@@ -45,7 +45,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 8;
+  int get schemaVersion => 9;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -77,6 +77,38 @@ class AppDatabase extends _$AppDatabase {
       }
       if (from < 8) {
         await m.createTable(wellbeingFlags); // M22: local wellbeing signals
+      }
+      if (from < 9) {
+        // Keep the highest severity for each kind and resolve any duplicates
+        // created by older builds before enforcing the partial unique index.
+        await customStatement('''
+          UPDATE wellbeing_flags
+          SET resolved = 1
+          WHERE resolved = 0
+            AND id NOT IN (
+              SELECT kept.id
+              FROM wellbeing_flags AS kept
+              WHERE kept.resolved = 0
+                AND NOT EXISTS (
+                  SELECT 1
+                  FROM wellbeing_flags AS better
+                  WHERE better.resolved = 0
+                    AND better.kind = kept.kind
+                    AND (
+                      better.severity > kept.severity
+                      OR (better.severity = kept.severity
+                          AND better.created_at < kept.created_at)
+                      OR (better.severity = kept.severity
+                          AND better.created_at = kept.created_at
+                          AND better.id < kept.id)
+                    )
+                )
+            )
+        ''');
+        await customStatement(
+          'CREATE UNIQUE INDEX IF NOT EXISTS wellbeing_flags_open_kind '
+          'ON wellbeing_flags (kind) WHERE resolved = 0',
+        );
       }
     },
     beforeOpen: (details) async {

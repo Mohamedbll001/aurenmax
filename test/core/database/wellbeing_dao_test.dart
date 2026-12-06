@@ -1,5 +1,6 @@
 import 'package:aurenmax/core/database/app_database.dart';
 import 'package:aurenmax/features/wellbeing/domain/wellbeing_rules.dart';
+import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -26,6 +27,26 @@ void main() {
         at: now.add(const Duration(minutes: 1)),
       ),
       isFalse,
+    );
+    expect(await db.wellbeingDao.open(), hasLength(1));
+  });
+
+  test('SQLite rejects a second open flag for the same kind', () async {
+    final kind = WellbeingFlagKind.distress.storageKey;
+    final now = DateTime.utc(2026, 12, 6, 12);
+    await db.wellbeingDao.ensureOpen(kind: kind, severity: 1, at: now);
+
+    await expectLater(
+      db
+          .into(db.wellbeingFlags)
+          .insert(
+            WellbeingFlagsCompanion.insert(
+              kind: kind,
+              severity: 2,
+              createdAt: Value(now.add(const Duration(minutes: 1))),
+            ),
+          ),
+      throwsA(anything),
     );
     expect(await db.wellbeingDao.open(), hasLength(1));
   });
