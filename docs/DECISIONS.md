@@ -110,3 +110,8 @@
 
 - Bundle the native ML Kit model and use CameraX on Android. Reject insufficient captures and withhold an estimated shape for ambiguous ratios. The front contour provides the geometry and the side-angle image provides an alternate view.
 - Encrypt bounded, re-encoded photo files with Android Keystore AES-GCM. Keep immutable measurements and the write status in Drift. Recover interrupted operations using the pending row and preserve the cooldown after deletion.
+
+## D19 — Offline entitlements and habit-only rankings
+
+- Start with Free for every installation. The localized Premium preview describes possible features. Billing and cloud integration require their own owner approval and verified entitlements.
+- Compute Auren Score from planned habit completion. Rank also requires distinct active days. Public leaderboards remain opt-in and require an account, server-verified habit activity and a withdrawal path. [Commercial preparation](COMMERCIAL_PREPARATION.md)

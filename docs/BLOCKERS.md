@@ -27,3 +27,15 @@ git push --set-upstream origin sprint/ai-core
 - **Actual** A previous synthetic contextual sample on `qwen3:8b` hit `TimeoutException after 0:01:05.000000: Future not completed` in the smoke script. The owner confirmed a separate Linux OOM kill of `llama-server`. The smaller model has yet to receive native-speaker evaluation.
 - **Attempted** Added an absolute turn deadline and retry, local replies for two clearly matched intents, and rejection of ungrounded, echoed, or off-topic structured replies. Unit and widget tests cover the app behavior. The app treats host failures as inference failures.
 - **Next step** Ask Claude and a Moroccan Darija speaker to review contextual cases and alternative spellings with a local 1.7B or 4B model over USB. Use synthetic messages unless the test subject consents.
+
+## Publishing `sprint/commercial-mvp`
+
+- **Affected operation** Push the development branch through the HTTPS `origin` configured in `.git/config`.
+- **Expected** An authorized Git session can publish the branch and set upstream tracking.
+- **Actual** The authenticated push probe exited 128 with `fatal: could not read Username for 'https://github.com': terminal prompts disabled`.
+- **Attempted** Ran a noninteractive `git push --dry-run origin HEAD:refs/heads/sprint/commercial-mvp`. The local milestone commits remain available.
+- **Next step** Run the command below from an authenticated terminal.
+
+```bash
+git push --set-upstream origin sprint/commercial-mvp
+```

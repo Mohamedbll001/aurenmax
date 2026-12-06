@@ -115,3 +115,8 @@ Privacy-first AI coach using a layered, feature-first architecture.
 - Auren Score averages the fraction of planned habits checked off each day over up to 28 calendar days since the first plan. Missed days count as zero. Rank requires both a score threshold and sufficient distinct active days.
 - Daily, Monday-start weekly and monthly season challenges credit at most one active day per calendar date. They read existing task state and preserve the XP ledger and achievement keys. Avatar selection is a local preset in encrypted settings.
 - Share sheets render only the score, rank and brand. Android shares a bounded PNG via a FileProvider restricted to a cache subdirectory and prunes recent exports. The app has no leaderboard backend. The `LeaderboardGateway` interface reserves enrollment, reads and withdrawal for a future verified service.
+
+## Commercial preview
+
+- `features/commercial/domain/entitlements.dart` defines the entitlement snapshot and `EntitlementService`. The offline implementation always resolves Free. Me opens a localized feature preview before any eventual purchase flow.
+- A future Gemini gateway can implement `AiProvider` behind a transport adapter. Configure separate chat and plan adapters with a server-approved operation and schema. The client stays modular and contains no Gemini key. Authentication, billing verification, consent and moderation are service boundaries for a later sprint. [Commercial preparation](COMMERCIAL_PREPARATION.md)

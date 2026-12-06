@@ -42,9 +42,9 @@
 - [ ] M24: Body tools (opt-in)
 
 ## Phase 7: Business and backend
-- [ ] M25: Paywall and RevenueCat
-- [ ] M26: Firebase: Crashlytics, Analytics, Auth, FCM
-- [ ] M27: AI Gateway
+- [ ] M25: Local Free/Premium preview and entitlement interface are implemented. Play Billing remains deferred.
+- [ ] M26: Optional account and leaderboard architecture is documented. Services remain deferred.
+- [ ] M27: Secure Gemini gateway architecture is documented. Production requests remain disabled.
 - [ ] M28: Optional on-device LLM
 
 ## Phase 8: Launch

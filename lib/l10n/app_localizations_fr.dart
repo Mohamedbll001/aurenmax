@@ -1232,4 +1232,51 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get profileSaveError =>
       'Impossible d’enregistrer votre profil. Réessayez.';
+
+  @override
+  String get premiumTitle => 'AurenMax Premium';
+
+  @override
+  String get premiumPreview => 'Aperçu des offres';
+
+  @override
+  String get premiumPreviewNote =>
+      'Ceci est un aperçu. Les achats et abonnements ne sont pas disponibles ici.';
+
+  @override
+  String get premiumCurrent => 'Votre offre actuelle';
+
+  @override
+  String get premiumFree => 'Gratuit';
+
+  @override
+  String get premiumTier => 'Premium';
+
+  @override
+  String get premiumFreeHabits => 'Habitudes, routines et défis au quotidien';
+
+  @override
+  String get premiumFreePhotos =>
+      'Scans privés, conseils de style et comparaison des photos';
+
+  @override
+  String get premiumFreeControl => 'Stockage local et suppression des photos';
+
+  @override
+  String get premiumPlanned => 'Fonctions Premium prévues';
+
+  @override
+  String get premiumMoreStyle =>
+      'Plus d’idées de style et des bilans exportables';
+
+  @override
+  String get premiumDeepCoach =>
+      'Coaching approfondi en option, avec votre accord';
+
+  @override
+  String get premiumNoAccount =>
+      'L’application actuelle fonctionne sans compte.';
+
+  @override
+  String get premiumBack => 'Retour à AurenMax';
 }

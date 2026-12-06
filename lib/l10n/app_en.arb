@@ -512,5 +512,19 @@
   "profileAvatarMoon": "Moon",
   "profileAvatarLeaf": "Leaf",
   "profileAvatarPeak": "Mountain",
-  "profileSaveError": "Couldn’t save your profile. Try again."
+  "profileSaveError": "Couldn’t save your profile. Try again.",
+  "premiumTitle": "AurenMax Premium",
+  "premiumPreview": "Preview plans",
+  "premiumPreviewNote": "This is a preview. Purchases and subscriptions are unavailable here.",
+  "premiumCurrent": "Your current plan",
+  "premiumFree": "Free",
+  "premiumTier": "Premium",
+  "premiumFreeHabits": "Daily habits, routines and challenges",
+  "premiumFreePhotos": "Private face scans, style advice and photo comparison",
+  "premiumFreeControl": "Local storage and photo deletion",
+  "premiumPlanned": "Planned Premium features",
+  "premiumMoreStyle": "More styling options and exportable reports",
+  "premiumDeepCoach": "Optional extended coaching with your consent",
+  "premiumNoAccount": "The current app works without an account.",
+  "premiumBack": "Back to AurenMax"
 }

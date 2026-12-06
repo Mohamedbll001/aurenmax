@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import 'navigation_bar.dart';
 import '../features/coach/presentation/coach_screen.dart';
 import '../features/coach_memory/presentation/coach_memory_screen.dart';
+import '../features/commercial/application/commercial_routes.dart';
+import '../features/commercial/presentation/premium_preview_screen.dart';
 import '../features/me/presentation/me_screen.dart';
 import '../features/onboarding/application/onboarding_done_provider.dart';
 import '../features/onboarding/presentation/onboarding_screen.dart';
@@ -54,6 +56,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: faceCapturePath,
         builder: (context, state) => const ScanCaptureScreen(),
+      ),
+      GoRoute(
+        path: premiumPreviewPath,
+        builder: (context, state) => const PremiumPreviewScreen(),
       ),
       GoRoute(
         path: photoTimelinePath,

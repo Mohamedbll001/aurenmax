@@ -7,6 +7,14 @@
 > - Free-MVP rule: budget is $0 until launch. Postpone Phase 7 cloud work (M25 RevenueCat, M26 Firebase, M27 AI Gateway) until there are real users. Ollama on the dev PC is the AI provider. M28 is optional.
 > - The Google Play account ($25) is only needed at M30-M31.
 
+## Commercial MVP scope (sprint 02)
+
+The offline beta includes Android face capture and shape estimates, private photo history, a visual comparison slider, styling suggestions, habit progression, skincare routines, subjective skin appearance notes and a Premium preview. Camera thresholds and measurement repeatability still need physical-device validation. The app compares saved photos visually and allows the user to record their own skin observations.
+
+Auren Score and the Bronze-to-Elite ranks come from saved habit completion only. The app counts at most one qualifying day toward daily, weekly and seasonal challenges. Photo capture, face measurements and skin notes have no effect on ranks or rewards.
+
+The Free experience stays account-free. The preview proposes additional styling, report export and optional extended coaching as Premium features. Entitlements and the leaderboard have interfaces. Paid services, account infrastructure and the Gemini gateway remain proposals. See the commercial plan for privacy controls, pricing assumptions and release gates. [Commercial preparation](COMMERCIAL_PREPARATION.md) · [Sprint 02 report](SPRINT_02_REPORT.md)
+
 # AurenMax — Complete Project Blueprint
 
 *Product spec, architecture, AI design, data model, roadmap, Play Store

@@ -101,3 +101,7 @@
 
 - Added Auren Score, seven habit ranks, reduced-motion-aware rank transitions, daily and weekly challenges, local monthly seasons and the existing achievements as badges.
 - Added private profile customization and shareable PNG cards with only habit score, rank and app branding. Prepared a future opt-in leaderboard interface.
+
+## Commercial MVP — Free and Premium preview
+
+- Added the localized plans preview and the offline entitlement interface. Documented the secure Gemini gateway, verified entitlements, account and leaderboard boundaries, and operating-cost assumptions.

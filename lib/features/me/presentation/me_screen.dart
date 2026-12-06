@@ -3,9 +3,11 @@ import 'package:aurenmax/features/localization/application/localized_numbers.dar
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_typography.dart';
+import '../../commercial/application/commercial_routes.dart';
 import '../../trackers/application/trackers_providers.dart';
 import '../../trackers/domain/water_logic.dart';
 import '../../trackers/presentation/weekly_bars.dart';
@@ -85,6 +87,14 @@ class _MeScreenState extends ConsumerState<MeScreen> {
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 120),
         children: [
           const ProfileCustomizationCard(),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.workspace_premium_outlined),
+              title: Text(l10n.premiumPreview),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push(premiumPreviewPath),
+            ),
+          ),
           const SizedBox(height: 12),
           _card([
             Text(l10n.water, style: AppTypography.h2),

@@ -1193,4 +1193,47 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get profileSaveError => 'تعذّر حفظ ملفك الشخصي. حاول مرة أخرى.';
+
+  @override
+  String get premiumTitle => 'AurenMax بريميوم';
+
+  @override
+  String get premiumPreview => 'معاينة الخطط';
+
+  @override
+  String get premiumPreviewNote =>
+      'هذه معاينة فقط. لا تتوفر فيها عمليات شراء أو اشتراكات.';
+
+  @override
+  String get premiumCurrent => 'خطتك الحالية';
+
+  @override
+  String get premiumFree => 'مجاني';
+
+  @override
+  String get premiumTier => 'بريميوم';
+
+  @override
+  String get premiumFreeHabits => 'العادات والروتين والتحديات اليومية';
+
+  @override
+  String get premiumFreePhotos => 'مسح خاص للوجه ونصائح للمظهر ومقارنة الصور';
+
+  @override
+  String get premiumFreeControl => 'تخزين محلي وحذف الصور';
+
+  @override
+  String get premiumPlanned => 'ميزات بريميوم المخطط لها';
+
+  @override
+  String get premiumMoreStyle => 'خيارات إضافية للمظهر وتقارير قابلة للتصدير';
+
+  @override
+  String get premiumDeepCoach => 'إرشاد موسّع اختياري بعد موافقتك';
+
+  @override
+  String get premiumNoAccount => 'يعمل التطبيق الحالي من دون حساب.';
+
+  @override
+  String get premiumBack => 'العودة إلى AurenMax';
 }

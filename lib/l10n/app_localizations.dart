@@ -2231,6 +2231,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn’t save your profile. Try again.'**
   String get profileSaveError;
+
+  /// No description provided for @premiumTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AurenMax Premium'**
+  String get premiumTitle;
+
+  /// No description provided for @premiumPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview plans'**
+  String get premiumPreview;
+
+  /// No description provided for @premiumPreviewNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a preview. Purchases and subscriptions are unavailable here.'**
+  String get premiumPreviewNote;
+
+  /// No description provided for @premiumCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Your current plan'**
+  String get premiumCurrent;
+
+  /// No description provided for @premiumFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get premiumFree;
+
+  /// No description provided for @premiumTier.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium'**
+  String get premiumTier;
+
+  /// No description provided for @premiumFreeHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily habits, routines and challenges'**
+  String get premiumFreeHabits;
+
+  /// No description provided for @premiumFreePhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Private face scans, style advice and photo comparison'**
+  String get premiumFreePhotos;
+
+  /// No description provided for @premiumFreeControl.
+  ///
+  /// In en, this message translates to:
+  /// **'Local storage and photo deletion'**
+  String get premiumFreeControl;
+
+  /// No description provided for @premiumPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned Premium features'**
+  String get premiumPlanned;
+
+  /// No description provided for @premiumMoreStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'More styling options and exportable reports'**
+  String get premiumMoreStyle;
+
+  /// No description provided for @premiumDeepCoach.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional extended coaching with your consent'**
+  String get premiumDeepCoach;
+
+  /// No description provided for @premiumNoAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'The current app works without an account.'**
+  String get premiumNoAccount;
+
+  /// No description provided for @premiumBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to AurenMax'**
+  String get premiumBack;
 }
 
 class _AppLocalizationsDelegate

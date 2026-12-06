@@ -354,5 +354,19 @@
   "profileAvatarMoon": "قمر",
   "profileAvatarLeaf": "ورقة نبات",
   "profileAvatarPeak": "جبل",
-  "profileSaveError": "تعذّر حفظ ملفك الشخصي. حاول مرة أخرى."
+  "profileSaveError": "تعذّر حفظ ملفك الشخصي. حاول مرة أخرى.",
+  "premiumTitle": "AurenMax بريميوم",
+  "premiumPreview": "معاينة الخطط",
+  "premiumPreviewNote": "هذه معاينة فقط. لا تتوفر فيها عمليات شراء أو اشتراكات.",
+  "premiumCurrent": "خطتك الحالية",
+  "premiumFree": "مجاني",
+  "premiumTier": "بريميوم",
+  "premiumFreeHabits": "العادات والروتين والتحديات اليومية",
+  "premiumFreePhotos": "مسح خاص للوجه ونصائح للمظهر ومقارنة الصور",
+  "premiumFreeControl": "تخزين محلي وحذف الصور",
+  "premiumPlanned": "ميزات بريميوم المخطط لها",
+  "premiumMoreStyle": "خيارات إضافية للمظهر وتقارير قابلة للتصدير",
+  "premiumDeepCoach": "إرشاد موسّع اختياري بعد موافقتك",
+  "premiumNoAccount": "يعمل التطبيق الحالي من دون حساب.",
+  "premiumBack": "العودة إلى AurenMax"
 }

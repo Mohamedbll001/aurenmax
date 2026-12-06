@@ -7,7 +7,7 @@ Last updated: 2026-12-06
 **Hard rule.** Free MVP: $0 until launch. No Firebase, RevenueCat, cloud or servers (M25-M27 skipped). Play account ($25) only at M30-M31.
 
 ## Current milestone
-M10.5b, M10.6, M11 and M12 are complete on `sprint/ai-core`. Review the sprint and device checklist before authorizing M13. [Sprint report](SPRINT_REPORT.md)
+The commercial sprint on `sprint/commercial-mvp` includes local scan and appearance, progress and skincare, habit gamification, and the plans preview. Physical Android verification and specialist review remain open before release. [Sprint 02 report](SPRINT_02_REPORT.md)
 
 ## Completed work
 - M0-M7: setup, dark theme, navigation (5 tabs), bundled fonts, encrypted Drift DB, onboarding + 18+ age gate + consent log, Today plan, streaks/XP/levels/achievements, water and sleep trackers (schema v4).
@@ -21,10 +21,10 @@ M10.5b, M10.6, M11 and M12 are complete on `sprint/ai-core`. Review the sprint a
 - Design mockups (Home, Scan, Results, Coach) exist as a Claude artifact.
 
 ## Remaining tasks
-1. Sprint review and physical Android tests for vault recovery, reminders and USB Ollama.
-2. Face scan (M13-M17), progress and skin (M18-M21), wellbeing guardrails (M22), nutrition/workouts/body (M23-M24).
-3. Before launch: native-speaker review of translations (consents and safety texts first); decide the production AI path after real-phone tests.
-4. M29 polish and accessibility, M30 store assets and legal, M31 closed testing, M32 production.
+1. Physical Android verification for camera, vault recovery, comparison, reminders, share targets and USB Ollama. Validate repeatability and capture conditions on several devices.
+2. Native-speaker review of consent, safety and interface copy. Have Claude and a Moroccan Darija speaker review contextual Latin-letter Darija.
+3. M22 wellbeing guardrails, including the launch posture for optional measurements. M23–M24 nutrition, workouts and body tools are outside this sprint.
+4. Owner review before any billing, accounts, gateway service, or production model. Store review, closed testing and production release follow the launch roadmap.
 
 ## Technical decisions
 - Flutter, Riverpod 2.6, go_router 14 (StatefulShellRoute), Drift 2.35. Feature-first folders, pure Dart logic in domain/ with unit tests.
@@ -33,7 +33,7 @@ M10.5b, M10.6, M11 and M12 are complete on `sprint/ai-core`. Review the sprint a
 - Reminders: inexact alarms, max 2/day, quiet hours 22:00-08:00, all OFF by default.
 - compileSdk 37 (needed by flutter_local_notifications 23).
 - Reminders can arrive up to ~1 h late (inexact): times less than 60 min before quiet hours are rejected; wind down defaults to 21:00.
-- AI: provider interface. Ollama is dev-only (debug builds, USB loopback or emulator host alias only, cloud models refused). Default model `qwen3:8b`, thinking off. Production AI is undecided.
+- AI: provider interface. Ollama is dev-only (debug builds, USB loopback or emulator host alias only, cloud models refused). Default model `qwen3:1.7b`, thinking off. The production Gemini gateway is a design proposal.
 - Coach chat: history encrypted on the phone. The crisis check does not depend on the model (a safety net, not a full detector).
 - Languages: en, fr, ar (RTL), es. Darija is not a UI language. Unsupported phone language falls back to English. Arabic uses the system font.
 - Full list: `docs/DECISIONS.md` (D1-D13).
@@ -49,8 +49,8 @@ M10.5b, M10.6, M11 and M12 are complete on `sprint/ai-core`. Review the sprint a
 
 ## Latest test results
 - `flutter analyze --no-pub` passed with no issues.
-- `flutter test --no-pub --reporter expanded` passed all 195 tests after the habit ranks and sharing milestone.
-- `flutter build apk --debug --no-pub` produced `build/app/outputs/flutter-apk/app-debug.apk`. Gradle emitted Java native-access and SDK XML version warnings.
+- `flutter test --no-pub --reporter expanded` passed all 197 tests after the commercial preview.
+- Both debug and release-mode APKs built under `build/app/outputs/flutter-apk/`. The release-mode APK uses development signing. Its manifest has no internet permission and includes the backup exclusions. Gradle emitted a Java native-access warning. [Verification and device checklist](SPRINT_02_REPORT.md#final-verification)
 
 ## Questions for ChatGPT
 1. DB encryption design (Keystore key, hex PRAGMA key, no backup): any gaps?
@@ -101,7 +101,7 @@ Memory is manual and encrypted in schema v6. Use Me → Coach memory to add, edi
 
 ## Next sprint milestone
 
-The owner authorized the commercial MVP sprint on `sprint/commercial-mvp`. Stability and interface changes come before M13 guided camera capture.
+Run the commercial sprint's physical Android checklist and complete M22 wellbeing validation before considering a closed beta.
 
 ## UI and coach quality fixes
 
@@ -134,3 +134,4 @@ Verify the cold launch, Today header spacing, tab bar, and TalkBack on a physica
 - The appearance report displays optional geometry and locally generated style recommendations. The narrow Arabic layout and uncertain-shape wording are covered by widget tests.
 - Progress now offers encrypted photo history, a two-date slider and rolling habit reports. Skin routines reuse existing matching tasks and use subjective, editable notes with lighting guidance. Phone acceptance still needs photo slider, rotation and secure window checks.
 - Habit ranks, day-based challenges and monthly seasons are local. Progress can export a habit-only PNG. Me has avatar and nickname controls. Verify the Android chooser and image receipt on a phone.
+- Me offers a Free/Premium preview with offline entitlement resolution. No purchase flow or cloud account is active. [Commercial preparation](COMMERCIAL_PREPARATION.md)

@@ -354,5 +354,19 @@
   "profileAvatarMoon": "Lune",
   "profileAvatarLeaf": "Feuille",
   "profileAvatarPeak": "Montagne",
-  "profileSaveError": "Impossible d’enregistrer votre profil. Réessayez."
+  "profileSaveError": "Impossible d’enregistrer votre profil. Réessayez.",
+  "premiumTitle": "AurenMax Premium",
+  "premiumPreview": "Aperçu des offres",
+  "premiumPreviewNote": "Ceci est un aperçu. Les achats et abonnements ne sont pas disponibles ici.",
+  "premiumCurrent": "Votre offre actuelle",
+  "premiumFree": "Gratuit",
+  "premiumTier": "Premium",
+  "premiumFreeHabits": "Habitudes, routines et défis au quotidien",
+  "premiumFreePhotos": "Scans privés, conseils de style et comparaison des photos",
+  "premiumFreeControl": "Stockage local et suppression des photos",
+  "premiumPlanned": "Fonctions Premium prévues",
+  "premiumMoreStyle": "Plus d’idées de style et des bilans exportables",
+  "premiumDeepCoach": "Coaching approfondi en option, avec votre accord",
+  "premiumNoAccount": "L’application actuelle fonctionne sans compte.",
+  "premiumBack": "Retour à AurenMax"
 }
