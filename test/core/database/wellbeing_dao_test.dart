@@ -51,6 +51,49 @@ void main() {
     expect(await db.wellbeingDao.open(), hasLength(1));
   });
 
+  test('a more urgent signal escalates severity and never lowers it', () async {
+    final kind = WellbeingFlagKind.distress.storageKey;
+    final now = DateTime.utc(2026, 12, 6, 12);
+    await db.wellbeingDao.ensureOpen(kind: kind, severity: 1, at: now);
+    await db.wellbeingDao.ensureOpen(
+      kind: kind,
+      severity: 3,
+      at: now.add(const Duration(minutes: 1)),
+    );
+    await db.wellbeingDao.ensureOpen(
+      kind: kind,
+      severity: 2,
+      at: now.add(const Duration(minutes: 2)),
+    );
+
+    final open = await db.wellbeingDao.open();
+    expect(open, hasLength(1));
+    expect(open.single.severity, 3);
+    expect(open.single.createdAt.isAtSameMomentAs(now), isTrue);
+  });
+
+  test('concurrent signals keep one row at the highest severity', () async {
+    final kind = WellbeingFlagKind.distress.storageKey;
+    final now = DateTime.utc(2026, 12, 6, 12);
+    await Future.wait([
+      db.wellbeingDao.ensureOpen(kind: kind, severity: 1, at: now),
+      db.wellbeingDao.ensureOpen(
+        kind: kind,
+        severity: 3,
+        at: now.add(const Duration(seconds: 1)),
+      ),
+      db.wellbeingDao.ensureOpen(
+        kind: kind,
+        severity: 2,
+        at: now.add(const Duration(seconds: 2)),
+      ),
+    ]);
+
+    final open = await db.wellbeingDao.open();
+    expect(open, hasLength(1));
+    expect(open.single.severity, 3);
+  });
+
   test('resolving one kind keeps other flags open', () async {
     await db.wellbeingDao.ensureOpen(
       kind: WellbeingFlagKind.scanFrequency.storageKey,
