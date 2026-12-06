@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_typography.dart';
 import '../../commercial/application/commercial_routes.dart';
+import '../../wellbeing/application/wellbeing_routes.dart';
 import '../../trackers/application/trackers_providers.dart';
 import '../../trackers/domain/water_logic.dart';
 import '../../trackers/presentation/weekly_bars.dart';
@@ -173,6 +174,16 @@ class _MeScreenState extends ConsumerState<MeScreen> {
           ]),
           const RemindersCard(),
           const LanguageCard(),
+          Card(
+            margin: const EdgeInsets.only(bottom: 12),
+            child: ListTile(
+              leading: const Icon(Icons.favorite_border),
+              title: Text(l10n.wellbeingResources),
+              subtitle: Text(l10n.wellbeingResourcesHint),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push(wellbeingPath),
+            ),
+          ),
           Card(
             margin: const EdgeInsets.only(bottom: 12),
             child: ListTile(

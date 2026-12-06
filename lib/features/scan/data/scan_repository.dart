@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:drift/drift.dart';
 
 import '../../../core/database/app_database.dart';
+import '../../wellbeing/domain/wellbeing_rules.dart';
 import '../domain/face_geometry.dart';
 import '../domain/scan_capture.dart';
 
@@ -35,7 +36,9 @@ class ScanRepository {
 
   Future<bool> canSave(DateTime now) => _serial(() async {
     await recover();
-    return _eligible(now);
+    final eligible = await _eligible(now);
+    if (!eligible) await _recordBlockedAttempt(now);
+    return eligible;
   });
 
   Future<void> recover() {
@@ -92,7 +95,10 @@ class ScanRepository {
           );
       return true;
     });
-    if (!reserved) return ScanSaveResult.cooldown;
+    if (!reserved) {
+      await _recordBlockedAttempt(now);
+      return ScanSaveResult.cooldown;
+    }
     try {
       await vault.store(id, front.photo, side.photo);
       await db.transaction(() async {
@@ -123,6 +129,27 @@ class ScanRepository {
     final result = _writes.then((_) => action());
     _writes = result.then<void>((_) {}, onError: (Object _, StackTrace _) {});
     return result;
+  }
+
+  /// Records an attempt blocked by the cooldown. Three distinct attempts in a
+  /// day create one local check-in flag; failures never block the scan flow.
+  Future<void> _recordBlockedAttempt(DateTime now) async {
+    try {
+      final stored = await db.settingsDao.getValue(scanAttemptsSettingKey);
+      final decision = recordScanAttempt(decodeScanAttempts(stored), now);
+      await db.settingsDao.setValue(
+        scanAttemptsSettingKey,
+        encodeScanAttempts(decision.attempts),
+      );
+      if (!decision.exceeded) return;
+      await db.wellbeingDao.ensureOpen(
+        kind: WellbeingFlagKind.scanFrequency.storageKey,
+        severity: 1,
+        at: now,
+      );
+    } catch (_) {
+      // A failed check-in must never block the scan screen itself.
+    }
   }
 
   Future<void> _recoverPending() async {

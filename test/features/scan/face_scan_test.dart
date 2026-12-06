@@ -11,6 +11,8 @@ import 'package:aurenmax/features/scan/data/scan_repository.dart';
 import 'package:aurenmax/features/scan/domain/face_geometry.dart';
 import 'package:aurenmax/features/scan/domain/scan_capture.dart';
 import 'package:aurenmax/features/scan/presentation/scan_capture_screen.dart';
+import 'package:aurenmax/features/scan/presentation/scan_screen.dart';
+import 'package:aurenmax/features/wellbeing/domain/wellbeing_rules.dart';
 import 'package:aurenmax/l10n/app_localizations.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
@@ -85,6 +87,35 @@ void main() {
       );
     },
   );
+
+  test('three blocked scans in a day create one local check-in flag', () async {
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    final repository = ScanRepository(db, _Vault());
+    expect(await repository.save(_front, _side, _now), ScanSaveResult.saved);
+
+    expect(
+      await repository.canSave(_now.add(const Duration(hours: 1))),
+      isFalse,
+    );
+    expect(
+      await repository.canSave(_now.add(const Duration(hours: 2))),
+      isFalse,
+    );
+    expect(await db.wellbeingDao.open(), isEmpty);
+    expect(
+      await repository.canSave(_now.add(const Duration(hours: 3))),
+      isFalse,
+    );
+
+    final flags = await db.wellbeingDao.open();
+    expect(flags, hasLength(1));
+    expect(flags.single.kind, WellbeingFlagKind.scanFrequency.storageKey);
+    expect(
+      decodeScanAttempts(await db.settingsDao.getValue(scanAttemptsSettingKey)),
+      hasLength(scanAttemptThreshold),
+    );
+  });
 
   test(
     'only one scan is saved per day across concurrent calls and deletion',
@@ -200,6 +231,45 @@ void main() {
       await disposeApp(tester);
     },
   );
+
+  testWidgets('repeated scans show a check-in instead of the scan action', (
+    tester,
+  ) async {
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(() => tester.runAsync(db.close));
+    await tester.runAsync(
+      () => db.wellbeingDao.ensureOpen(
+        kind: WellbeingFlagKind.scanFrequency.storageKey,
+        severity: 1,
+        at: _now,
+      ),
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          appDatabaseProvider.overrideWith((ref) async => db),
+          scanPhotoVaultProvider.overrideWithValue(_Vault()),
+        ],
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const ScanScreen(),
+        ),
+      ),
+    );
+    await settle(tester);
+
+    expect(find.text('Let’s pause for a moment'), findsOneWidget);
+    expect(find.text('Start a face scan'), findsNothing);
+
+    await tester.tap(find.text('I’m okay'));
+    await settle(tester);
+    expect(find.text('Start a face scan'), findsWidgets);
+    await tester.runAsync(() async {
+      expect(await db.wellbeingDao.open(), isEmpty);
+    });
+    await disposeApp(tester);
+  });
 
   testWidgets('a comparison only opens real saved dates and secures photos', (
     tester,

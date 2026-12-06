@@ -1279,4 +1279,71 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get premiumBack => 'Retour à AurenMax';
+
+  @override
+  String get wellbeingResources => 'Soutien et bien-être';
+
+  @override
+  String get wellbeingResourcesHint =>
+      'Des ressources locales pour les moments difficiles.';
+
+  @override
+  String get wellbeingIntro =>
+      'Tout le monde traverse des périodes difficiles. Vous méritez du soutien, sans jugement.';
+
+  @override
+  String get wellbeingEmergencyTitle => 'En cas d’urgence';
+
+  @override
+  String get wellbeingEmergencyBody =>
+      'Si vous risquez de vous faire du mal ou de blesser quelqu’un, appelez maintenant les services d’urgence locaux ou rendez-vous au service d’urgences le plus proche. Restez avec une personne de confiance.';
+
+  @override
+  String get wellbeingTrustedTitle => 'Une personne de confiance';
+
+  @override
+  String get wellbeingTrustedBody =>
+      'Dire les choses à voix haute peut alléger la charge. Vous pouvez en parler à un ami, un proche ou une personne de confiance.';
+
+  @override
+  String get wellbeingProfessionalTitle => 'Un soutien professionnel';
+
+  @override
+  String get wellbeingProfessionalBody =>
+      'Un médecin, un psychologue ou un conseiller qualifié peut vous aider. AurenMax ne remplace pas les soins médicaux ou psychologiques.';
+
+  @override
+  String get wellbeingFoodTitle => 'Alimentation et image du corps';
+
+  @override
+  String get wellbeingFoodBody =>
+      'Si les pensées sur la nourriture, le poids ou l’apparence occupent une grande partie de votre journée, un professionnel qualifié peut vous accompagner. Évitez les régimes extrêmes et ne vous blâmez pas.';
+
+  @override
+  String get wellbeingEverydayTitle => 'De petits pas aujourd’hui';
+
+  @override
+  String get wellbeingEverydayBody =>
+      'Essayez de dormir, de manger régulièrement et de bouger un peu. Une pause vaut mieux qu’un autre scan ou une autre mesure.';
+
+  @override
+  String get wellbeingResourcesNote =>
+      'Cet écran propose un soutien général, pas un diagnostic ni un traitement. L’application n’envoie aucune de ces informations.';
+
+  @override
+  String get wellbeingCheckInTitle => 'Faisons une pause';
+
+  @override
+  String get wellbeingCheckInBody =>
+      'Vous avez essayé de scanner plusieurs fois aujourd’hui. Un autre résultat ne vous aidera pas maintenant. Reposez-vous et revenez demain si vous le souhaitez.';
+
+  @override
+  String get wellbeingLearnMore => 'Obtenir du soutien';
+
+  @override
+  String get wellbeingImOkay => 'Je vais bien';
+
+  @override
+  String get coachDistress =>
+      'Merci de le dire. Ce que vous ressentez compte, et vous n’avez pas à porter cela seul. Si cela devient trop lourd, parlez à une personne de confiance ou à un professionnel. Si vous pensez à vous faire du mal, contactez les services d’urgence locaux.';
 }

@@ -19,6 +19,8 @@ import '../features/scan/presentation/saved_scan_screen.dart';
 import '../features/scan/presentation/scan_capture_screen.dart';
 import '../features/scan/presentation/scan_screen.dart';
 import '../features/today/presentation/today_screen.dart';
+import '../features/wellbeing/application/wellbeing_routes.dart';
+import '../features/wellbeing/presentation/wellbeing_screen.dart';
 import '../l10n/app_localizations.dart';
 
 const String onboardingPath = '/onboarding';
@@ -68,6 +70,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: skinRoutinePath,
         builder: (context, state) => const SkinRoutineScreen(),
+      ),
+      GoRoute(
+        path: wellbeingPath,
+        builder: (context, state) => const WellbeingScreen(),
       ),
       GoRoute(
         path: faceScanPath,

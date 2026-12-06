@@ -8,6 +8,7 @@ import 'daos/gamification_dao.dart';
 import 'daos/profile_dao.dart';
 import 'daos/settings_dao.dart';
 import 'daos/trackers_dao.dart';
+import 'daos/wellbeing_dao.dart';
 import 'tables.dart';
 
 part 'app_database.g.dart';
@@ -26,6 +27,7 @@ part 'app_database.g.dart';
     ChatMessages,
     CoachMemories,
     FaceScans,
+    WellbeingFlags,
   ],
   daos: [
     ProfileDao,
@@ -36,13 +38,14 @@ part 'app_database.g.dart';
     TrackersDao,
     ChatDao,
     CoachMemoriesDao,
+    WellbeingDao,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -71,6 +74,9 @@ class AppDatabase extends _$AppDatabase {
       }
       if (from < 7) {
         await m.createTable(faceScans); // M15: encrypted scan index
+      }
+      if (from < 8) {
+        await m.createTable(wellbeingFlags); // M22: local wellbeing signals
       }
     },
     beforeOpen: (details) async {

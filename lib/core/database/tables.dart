@@ -183,3 +183,21 @@ class FaceScans extends Table {
   @override
   Set<Column<Object>> get primaryKey => {id};
 }
+
+/// Wellbeing signals stay local and only drive gentle safeguards.
+@DataClassName('WellbeingFlag')
+class WellbeingFlags extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get kind => text()();
+
+  /// 1 (gentle) to 3 (urgent). Never shown as a score.
+  IntColumn get severity => integer()();
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+  BoolColumn get resolved => boolean().withDefault(const Constant(false))();
+
+  @override
+  List<String> get customConstraints => [
+    "CHECK (kind IN ('scan_frequency', 'restrictive_language', 'distress'))",
+    'CHECK (severity BETWEEN 1 AND 3)',
+  ];
+}

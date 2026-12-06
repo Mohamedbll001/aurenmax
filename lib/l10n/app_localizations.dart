@@ -2315,6 +2315,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back to AurenMax'**
   String get premiumBack;
+
+  /// No description provided for @wellbeingResources.
+  ///
+  /// In en, this message translates to:
+  /// **'Wellbeing support'**
+  String get wellbeingResources;
+
+  /// No description provided for @wellbeingResourcesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Local support for difficult moments.'**
+  String get wellbeingResourcesHint;
+
+  /// No description provided for @wellbeingIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone goes through hard times. You deserve support without judgement.'**
+  String get wellbeingIntro;
+
+  /// No description provided for @wellbeingEmergencyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'If it is an emergency'**
+  String get wellbeingEmergencyTitle;
+
+  /// No description provided for @wellbeingEmergencyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If you might hurt yourself or someone else, call your local emergency number now or go to the nearest emergency department. Stay with someone you trust.'**
+  String get wellbeingEmergencyBody;
+
+  /// No description provided for @wellbeingTrustedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone you trust'**
+  String get wellbeingTrustedTitle;
+
+  /// No description provided for @wellbeingTrustedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Saying it out loud can make the load lighter. Consider talking to a friend, family member or someone you trust.'**
+  String get wellbeingTrustedBody;
+
+  /// No description provided for @wellbeingProfessionalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Professional support'**
+  String get wellbeingProfessionalTitle;
+
+  /// No description provided for @wellbeingProfessionalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A doctor, psychologist or qualified counsellor can help. AurenMax does not replace medical or mental-health care.'**
+  String get wellbeingProfessionalBody;
+
+  /// No description provided for @wellbeingFoodTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Food and body image'**
+  String get wellbeingFoodTitle;
+
+  /// No description provided for @wellbeingFoodBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If thoughts about food, weight or appearance take up a lot of your day, a qualified professional can support you. Avoid extreme diets and do not blame yourself.'**
+  String get wellbeingFoodBody;
+
+  /// No description provided for @wellbeingEverydayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Small steps today'**
+  String get wellbeingEverydayTitle;
+
+  /// No description provided for @wellbeingEverydayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try to sleep, eat regularly and move a little. A pause now is better than another scan or measurement.'**
+  String get wellbeingEverydayBody;
+
+  /// No description provided for @wellbeingResourcesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This screen offers general support, not a diagnosis or treatment. The app does not send this information anywhere.'**
+  String get wellbeingResourcesNote;
+
+  /// No description provided for @wellbeingCheckInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Let’s pause for a moment'**
+  String get wellbeingCheckInTitle;
+
+  /// No description provided for @wellbeingCheckInBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You have tried to scan several times today. Another result will not help right now. Take a break and come back tomorrow if you still want to.'**
+  String get wellbeingCheckInBody;
+
+  /// No description provided for @wellbeingLearnMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Get support'**
+  String get wellbeingLearnMore;
+
+  /// No description provided for @wellbeingImOkay.
+  ///
+  /// In en, this message translates to:
+  /// **'I’m okay'**
+  String get wellbeingImOkay;
+
+  /// No description provided for @coachDistress.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for saying that. What you feel matters, and you do not have to carry it alone. If it feels too heavy, talk to someone you trust or a professional. If you think about hurting yourself, contact your local emergency services.'**
+  String get coachDistress;
 }
 
 class _AppLocalizationsDelegate

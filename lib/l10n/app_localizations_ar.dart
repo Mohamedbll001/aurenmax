@@ -1236,4 +1236,70 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get premiumBack => 'العودة إلى AurenMax';
+
+  @override
+  String get wellbeingResources => 'الدعم والرفاهية';
+
+  @override
+  String get wellbeingResourcesHint => 'مصادر محلية للحظات الصعبة.';
+
+  @override
+  String get wellbeingIntro =>
+      'يمرّ الجميع بأوقات صعبة. أنت تستحق دعمًا دون حكم.';
+
+  @override
+  String get wellbeingEmergencyTitle => 'في حالة الطوارئ';
+
+  @override
+  String get wellbeingEmergencyBody =>
+      'إذا كنت تخشى أن تؤذي نفسك أو شخصًا آخر، فاتصل الآن برقم الطوارئ المحلي أو توجّه إلى أقرب قسم للطوارئ. ابقَ مع شخص تثق به.';
+
+  @override
+  String get wellbeingTrustedTitle => 'شخص تثق به';
+
+  @override
+  String get wellbeingTrustedBody =>
+      'قد يخفّف قول ما تشعر به الحمل عنك. فكّر في التحدّث إلى صديق أو فرد من العائلة أو شخص تثق به.';
+
+  @override
+  String get wellbeingProfessionalTitle => 'دعم مختص';
+
+  @override
+  String get wellbeingProfessionalBody =>
+      'يمكن لطبيب أو أخصائي نفسي أو مستشار مؤهل مساعدتك. لا يغني AurenMax عن الرعاية الطبية أو النفسية.';
+
+  @override
+  String get wellbeingFoodTitle => 'الطعام وصورة الجسد';
+
+  @override
+  String get wellbeingFoodBody =>
+      'إذا كانت أفكارك عن الطعام أو الوزن أو المظهر تستهلك جزءًا كبيرًا من يومك، فيمكن لمختص مؤهل دعمك. تجنّب الحميات القاسية ولا تلُم نفسك.';
+
+  @override
+  String get wellbeingEverydayTitle => 'خطوات صغيرة اليوم';
+
+  @override
+  String get wellbeingEverydayBody =>
+      'حاول أن تنام وتأكل بانتظام وتتحرّك قليلًا. الاستراحة الآن أفضل من مسح أو قياس آخر.';
+
+  @override
+  String get wellbeingResourcesNote =>
+      'تقدّم هذه الشاشة دعمًا عامًا، وليست تشخيصًا أو علاجًا. لا يرسل التطبيق هذه المعلومات إلى أي مكان.';
+
+  @override
+  String get wellbeingCheckInTitle => 'لنتوقف لحظة';
+
+  @override
+  String get wellbeingCheckInBody =>
+      'حاولت المسح عدة مرات اليوم. نتيجة أخرى لن تفيدك الآن. خذ استراحة وعُد غدًا إن أردت.';
+
+  @override
+  String get wellbeingLearnMore => 'احصل على دعم';
+
+  @override
+  String get wellbeingImOkay => 'أنا بخير';
+
+  @override
+  String get coachDistress =>
+      'شكرًا لأنك قلت ذلك. ما تشعر به مهم، ولست مضطرًا لحمل هذا وحدك. إذا أصبح ثقيلًا جدًا، فتحدّث إلى شخص تثق به أو إلى مختص. إذا فكرت في إيذاء نفسك، فاتصل بخدمات الطوارئ المحلية.';
 }

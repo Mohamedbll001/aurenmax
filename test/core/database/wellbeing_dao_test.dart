@@ -1,0 +1,88 @@
+import 'package:aurenmax/core/database/app_database.dart';
+import 'package:aurenmax/features/wellbeing/domain/wellbeing_rules.dart';
+import 'package:drift/native.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  late AppDatabase db;
+
+  setUp(() => db = AppDatabase(NativeDatabase.memory()));
+  tearDown(() => db.close());
+
+  test('only one unresolved flag exists per kind', () async {
+    final now = DateTime.utc(2026, 12, 6, 12);
+    expect(
+      await db.wellbeingDao.ensureOpen(
+        kind: WellbeingFlagKind.distress.storageKey,
+        severity: 2,
+        at: now,
+      ),
+      isTrue,
+    );
+    expect(
+      await db.wellbeingDao.ensureOpen(
+        kind: WellbeingFlagKind.distress.storageKey,
+        severity: 3,
+        at: now.add(const Duration(minutes: 1)),
+      ),
+      isFalse,
+    );
+    expect(await db.wellbeingDao.open(), hasLength(1));
+  });
+
+  test('resolving one kind keeps other flags open', () async {
+    await db.wellbeingDao.ensureOpen(
+      kind: WellbeingFlagKind.scanFrequency.storageKey,
+      severity: 1,
+      at: DateTime.utc(2026, 12, 6, 12),
+    );
+    await db.wellbeingDao.ensureOpen(
+      kind: WellbeingFlagKind.restrictiveLanguage.storageKey,
+      severity: 2,
+      at: DateTime.utc(2026, 12, 6, 12),
+    );
+
+    expect(
+      await db.wellbeingDao.resolve(WellbeingFlagKind.scanFrequency.storageKey),
+      1,
+    );
+    final open = await db.wellbeingDao.open();
+    expect(open.single.kind, WellbeingFlagKind.restrictiveLanguage.storageKey);
+  });
+
+  test('a resolved kind can be raised again later', () async {
+    final kind = WellbeingFlagKind.scanFrequency.storageKey;
+    final now = DateTime.utc(2026, 12, 6, 12);
+    await db.wellbeingDao.ensureOpen(kind: kind, severity: 1, at: now);
+    await db.wellbeingDao.resolve(kind);
+    expect(
+      await db.wellbeingDao.ensureOpen(kind: kind, severity: 1, at: now),
+      isTrue,
+    );
+  });
+
+  test('v7 upgrades without changing settings and adds flag storage', () async {
+    final writer = NativeDatabase.memory(
+      setup: (raw) {
+        raw.execute(
+          'CREATE TABLE app_settings (key TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL)',
+        );
+        raw.execute("INSERT INTO app_settings VALUES ('language', 'fr')");
+        raw.execute('PRAGMA user_version = 7');
+      },
+    );
+    final upgraded = AppDatabase(writer);
+    addTearDown(upgraded.close);
+
+    expect(await upgraded.settingsDao.getValue('language'), 'fr');
+    expect(await upgraded.wellbeingDao.open(), isEmpty);
+    expect(
+      await upgraded.wellbeingDao.ensureOpen(
+        kind: WellbeingFlagKind.distress.storageKey,
+        severity: 3,
+        at: DateTime.utc(2026, 12, 6, 12),
+      ),
+      isTrue,
+    );
+  });
+}

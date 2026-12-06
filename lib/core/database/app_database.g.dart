@@ -4025,6 +4025,357 @@ class FaceScansCompanion extends UpdateCompanion<FaceScan> {
   }
 }
 
+class $WellbeingFlagsTable extends WellbeingFlags
+    with TableInfo<$WellbeingFlagsTable, WellbeingFlag> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $WellbeingFlagsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _severityMeta = const VerificationMeta(
+    'severity',
+  );
+  @override
+  late final GeneratedColumn<int> severity = GeneratedColumn<int>(
+    'severity',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _resolvedMeta = const VerificationMeta(
+    'resolved',
+  );
+  @override
+  late final GeneratedColumn<bool> resolved = GeneratedColumn<bool>(
+    'resolved',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("resolved" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    kind,
+    severity,
+    createdAt,
+    resolved,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'wellbeing_flags';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<WellbeingFlag> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('severity')) {
+      context.handle(
+        _severityMeta,
+        severity.isAcceptableOrUnknown(data['severity']!, _severityMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_severityMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('resolved')) {
+      context.handle(
+        _resolvedMeta,
+        resolved.isAcceptableOrUnknown(data['resolved']!, _resolvedMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  WellbeingFlag map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return WellbeingFlag(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      severity: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}severity'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      resolved: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}resolved'],
+      )!,
+    );
+  }
+
+  @override
+  $WellbeingFlagsTable createAlias(String alias) {
+    return $WellbeingFlagsTable(attachedDatabase, alias);
+  }
+}
+
+class WellbeingFlag extends DataClass implements Insertable<WellbeingFlag> {
+  final int id;
+  final String kind;
+
+  /// 1 (gentle) to 3 (urgent). Never shown as a score.
+  final int severity;
+  final DateTime createdAt;
+  final bool resolved;
+  const WellbeingFlag({
+    required this.id,
+    required this.kind,
+    required this.severity,
+    required this.createdAt,
+    required this.resolved,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['kind'] = Variable<String>(kind);
+    map['severity'] = Variable<int>(severity);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['resolved'] = Variable<bool>(resolved);
+    return map;
+  }
+
+  WellbeingFlagsCompanion toCompanion(bool nullToAbsent) {
+    return WellbeingFlagsCompanion(
+      id: Value(id),
+      kind: Value(kind),
+      severity: Value(severity),
+      createdAt: Value(createdAt),
+      resolved: Value(resolved),
+    );
+  }
+
+  factory WellbeingFlag.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return WellbeingFlag(
+      id: serializer.fromJson<int>(json['id']),
+      kind: serializer.fromJson<String>(json['kind']),
+      severity: serializer.fromJson<int>(json['severity']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      resolved: serializer.fromJson<bool>(json['resolved']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'kind': serializer.toJson<String>(kind),
+      'severity': serializer.toJson<int>(severity),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'resolved': serializer.toJson<bool>(resolved),
+    };
+  }
+
+  WellbeingFlag copyWith({
+    int? id,
+    String? kind,
+    int? severity,
+    DateTime? createdAt,
+    bool? resolved,
+  }) => WellbeingFlag(
+    id: id ?? this.id,
+    kind: kind ?? this.kind,
+    severity: severity ?? this.severity,
+    createdAt: createdAt ?? this.createdAt,
+    resolved: resolved ?? this.resolved,
+  );
+  WellbeingFlag copyWithCompanion(WellbeingFlagsCompanion data) {
+    return WellbeingFlag(
+      id: data.id.present ? data.id.value : this.id,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      severity: data.severity.present ? data.severity.value : this.severity,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      resolved: data.resolved.present ? data.resolved.value : this.resolved,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WellbeingFlag(')
+          ..write('id: $id, ')
+          ..write('kind: $kind, ')
+          ..write('severity: $severity, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('resolved: $resolved')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, kind, severity, createdAt, resolved);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is WellbeingFlag &&
+          other.id == this.id &&
+          other.kind == this.kind &&
+          other.severity == this.severity &&
+          other.createdAt == this.createdAt &&
+          other.resolved == this.resolved);
+}
+
+class WellbeingFlagsCompanion extends UpdateCompanion<WellbeingFlag> {
+  final Value<int> id;
+  final Value<String> kind;
+  final Value<int> severity;
+  final Value<DateTime> createdAt;
+  final Value<bool> resolved;
+  const WellbeingFlagsCompanion({
+    this.id = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.severity = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.resolved = const Value.absent(),
+  });
+  WellbeingFlagsCompanion.insert({
+    this.id = const Value.absent(),
+    required String kind,
+    required int severity,
+    this.createdAt = const Value.absent(),
+    this.resolved = const Value.absent(),
+  }) : kind = Value(kind),
+       severity = Value(severity);
+  static Insertable<WellbeingFlag> custom({
+    Expression<int>? id,
+    Expression<String>? kind,
+    Expression<int>? severity,
+    Expression<DateTime>? createdAt,
+    Expression<bool>? resolved,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (severity != null) 'severity': severity,
+      if (createdAt != null) 'created_at': createdAt,
+      if (resolved != null) 'resolved': resolved,
+    });
+  }
+
+  WellbeingFlagsCompanion copyWith({
+    Value<int>? id,
+    Value<String>? kind,
+    Value<int>? severity,
+    Value<DateTime>? createdAt,
+    Value<bool>? resolved,
+  }) {
+    return WellbeingFlagsCompanion(
+      id: id ?? this.id,
+      kind: kind ?? this.kind,
+      severity: severity ?? this.severity,
+      createdAt: createdAt ?? this.createdAt,
+      resolved: resolved ?? this.resolved,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (severity.present) {
+      map['severity'] = Variable<int>(severity.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (resolved.present) {
+      map['resolved'] = Variable<bool>(resolved.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WellbeingFlagsCompanion(')
+          ..write('id: $id, ')
+          ..write('kind: $kind, ')
+          ..write('severity: $severity, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('resolved: $resolved')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -4042,6 +4393,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $ChatMessagesTable chatMessages = $ChatMessagesTable(this);
   late final $CoachMemoriesTable coachMemories = $CoachMemoriesTable(this);
   late final $FaceScansTable faceScans = $FaceScansTable(this);
+  late final $WellbeingFlagsTable wellbeingFlags = $WellbeingFlagsTable(this);
   late final ProfileDao profileDao = ProfileDao(this as AppDatabase);
   late final SettingsDao settingsDao = SettingsDao(this as AppDatabase);
   late final ConsentDao consentDao = ConsentDao(this as AppDatabase);
@@ -4054,6 +4406,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final CoachMemoriesDao coachMemoriesDao = CoachMemoriesDao(
     this as AppDatabase,
   );
+  late final WellbeingDao wellbeingDao = WellbeingDao(this as AppDatabase);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -4071,6 +4424,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     chatMessages,
     coachMemories,
     faceScans,
+    wellbeingFlags,
   ];
 }
 
@@ -6410,6 +6764,211 @@ typedef $$FaceScansTableProcessedTableManager =
       FaceScan,
       PrefetchHooks Function()
     >;
+typedef $$WellbeingFlagsTableCreateCompanionBuilder =
+    WellbeingFlagsCompanion Function({
+      Value<int> id,
+      required String kind,
+      required int severity,
+      Value<DateTime> createdAt,
+      Value<bool> resolved,
+    });
+typedef $$WellbeingFlagsTableUpdateCompanionBuilder =
+    WellbeingFlagsCompanion Function({
+      Value<int> id,
+      Value<String> kind,
+      Value<int> severity,
+      Value<DateTime> createdAt,
+      Value<bool> resolved,
+    });
+
+class $$WellbeingFlagsTableFilterComposer
+    extends Composer<_$AppDatabase, $WellbeingFlagsTable> {
+  $$WellbeingFlagsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get severity => $composableBuilder(
+    column: $table.severity,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get resolved => $composableBuilder(
+    column: $table.resolved,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$WellbeingFlagsTableOrderingComposer
+    extends Composer<_$AppDatabase, $WellbeingFlagsTable> {
+  $$WellbeingFlagsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get severity => $composableBuilder(
+    column: $table.severity,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get resolved => $composableBuilder(
+    column: $table.resolved,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$WellbeingFlagsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $WellbeingFlagsTable> {
+  $$WellbeingFlagsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<int> get severity =>
+      $composableBuilder(column: $table.severity, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<bool> get resolved =>
+      $composableBuilder(column: $table.resolved, builder: (column) => column);
+}
+
+class $$WellbeingFlagsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $WellbeingFlagsTable,
+          WellbeingFlag,
+          $$WellbeingFlagsTableFilterComposer,
+          $$WellbeingFlagsTableOrderingComposer,
+          $$WellbeingFlagsTableAnnotationComposer,
+          $$WellbeingFlagsTableCreateCompanionBuilder,
+          $$WellbeingFlagsTableUpdateCompanionBuilder,
+          (
+            WellbeingFlag,
+            BaseReferences<_$AppDatabase, $WellbeingFlagsTable, WellbeingFlag>,
+          ),
+          WellbeingFlag,
+          PrefetchHooks Function()
+        > {
+  $$WellbeingFlagsTableTableManager(
+    _$AppDatabase db,
+    $WellbeingFlagsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$WellbeingFlagsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$WellbeingFlagsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$WellbeingFlagsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<int> severity = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<bool> resolved = const Value.absent(),
+              }) => WellbeingFlagsCompanion(
+                id: id,
+                kind: kind,
+                severity: severity,
+                createdAt: createdAt,
+                resolved: resolved,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String kind,
+                required int severity,
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<bool> resolved = const Value.absent(),
+              }) => WellbeingFlagsCompanion.insert(
+                id: id,
+                kind: kind,
+                severity: severity,
+                createdAt: createdAt,
+                resolved: resolved,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$WellbeingFlagsTable, WellbeingFlag>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $WellbeingFlagsTable,
+                    WellbeingFlag
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$WellbeingFlagsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $WellbeingFlagsTable,
+      WellbeingFlag,
+      $$WellbeingFlagsTableFilterComposer,
+      $$WellbeingFlagsTableOrderingComposer,
+      $$WellbeingFlagsTableAnnotationComposer,
+      $$WellbeingFlagsTableCreateCompanionBuilder,
+      $$WellbeingFlagsTableUpdateCompanionBuilder,
+      (
+        WellbeingFlag,
+        BaseReferences<_$AppDatabase, $WellbeingFlagsTable, WellbeingFlag>,
+      ),
+      WellbeingFlag,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -6438,4 +6997,6 @@ class $AppDatabaseManager {
       $$CoachMemoriesTableTableManager(_db, _db.coachMemories);
   $$FaceScansTableTableManager get faceScans =>
       $$FaceScansTableTableManager(_db, _db.faceScans);
+  $$WellbeingFlagsTableTableManager get wellbeingFlags =>
+      $$WellbeingFlagsTableTableManager(_db, _db.wellbeingFlags);
 }
