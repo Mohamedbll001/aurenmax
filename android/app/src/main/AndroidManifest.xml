@@ -6,7 +6,7 @@
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:label="AurenMax"
         android:name="${applicationName}"
-        android:icon="@mipmap/launcher_icon">
+        android:icon="@drawable/aurenmax_launcher">
         <activity
             android:name=".MainActivity"
             android:exported="true"

@@ -310,6 +310,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noReply => 'No reply yet.';
 
   @override
+  String get coachDarijaUnclear =>
+      'I’m not sure I understood your Darija in Latin letters. Could you rephrase it in English, French, or Arabic script? Those are better supported.';
+
+  @override
+  String get coachNextStepQuestion =>
+      'What’s the main thing getting in the way right now?';
+
+  @override
   String get coachDisclaimer => 'AI can be wrong. Not medical advice.';
 
   @override

@@ -314,6 +314,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noReply => 'لم يصل ردّ بعد.';
 
   @override
+  String get coachDarijaUnclear =>
+      'لم أفهم رسالتك بالدارجة المكتوبة بالحروف اللاتينية بما يكفي للإجابة. هل يمكنك إعادة صياغتها بالإنجليزية أو الفرنسية أو بالحروف العربية؟ أفهم هذه الخيارات بشكل أفضل.';
+
+  @override
+  String get coachNextStepQuestion => 'ما العقبة الرئيسية التي تواجهك الآن؟';
+
+  @override
   String get coachDisclaimer => 'قد يخطئ الذكاء الاصطناعي. هذا ليس نصيحة طبية.';
 
   @override

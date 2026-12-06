@@ -21,35 +21,37 @@ class AppNavigationBar extends StatelessWidget {
     ];
     final scheme = Theme.of(context).colorScheme;
     return SafeArea(
-      minimum: const EdgeInsets.fromLTRB(14, 0, 14, 14),
-      child: Container(
-        constraints: const BoxConstraints(minHeight: 68),
-        decoration: BoxDecoration(
-          color: scheme.surface.withValues(alpha: 0.96),
-          borderRadius: BorderRadius.circular(30),
-          border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
-          boxShadow: const [
-            BoxShadow(
-              color: Color(0xAA000000),
-              blurRadius: 30,
-              offset: Offset(0, 10),
-            ),
-          ],
+      top: false,
+      minimum: const EdgeInsets.fromLTRB(12, 6, 12, 8),
+      child: Material(
+        color: scheme.surface,
+        elevation: 8,
+        shadowColor: Colors.black54,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(24),
+          side: BorderSide(color: scheme.onSurface.withValues(alpha: 0.10)),
         ),
-        child: Row(
-          children: [
-            for (var i = 0; i < items.length; i++)
-              Expanded(
-                child: _NavItem(
-                  spec: items[i],
-                  selected: i == shell.currentIndex,
-                  onTap: () => shell.goBranch(
-                    i,
-                    initialLocation: i == shell.currentIndex,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+          child: Row(
+            children: [
+              for (var i = 0; i < items.length; i++)
+                Expanded(
+                  child: _NavItem(
+                    spec: items[i],
+                    selected: i == shell.currentIndex,
+                    onTap: () {
+                      FocusManager.instance.primaryFocus?.unfocus();
+                      shell.goBranch(
+                        i,
+                        initialLocation: i == shell.currentIndex,
+                      );
+                    },
                   ),
                 ),
-              ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -78,44 +80,69 @@ class _NavItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final color = selected
-        ? scheme.primary
-        : scheme.onSurface.withValues(alpha: 0.6);
+    final muted = scheme.onSurface.withValues(alpha: 0.72);
+    final accent = Color.lerp(scheme.primary, scheme.onSurface, 0.36)!;
     return Semantics(
       button: true,
       selected: selected,
       label: spec.label,
-      child: InkResponse(
+      onTap: onTap,
+      child: InkWell(
         onTap: onTap,
-        radius: 36,
-        child: Center(
-          heightFactor: 1,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
-            decoration: BoxDecoration(
-              color: selected
-                  ? scheme.primary.withValues(alpha: 0.16)
-                  : Colors.transparent,
-              borderRadius: BorderRadius.circular(20),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(selected ? spec.selectedIcon : spec.icon, color: color),
-                const SizedBox(height: 2),
-                Text(
-                  spec.label,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
-                    color: color,
-                  ),
+        excludeFromSemantics: true,
+        borderRadius: BorderRadius.circular(16),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 62),
+          child: Center(
+            heightFactor: 1,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 6),
+              child: ExcludeSemantics(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    AnimatedContainer(
+                      duration: MediaQuery.disableAnimationsOf(context)
+                          ? Duration.zero
+                          : const Duration(milliseconds: 160),
+                      curve: Curves.easeOut,
+                      width: 42,
+                      height: 30,
+                      decoration: BoxDecoration(
+                        color: selected
+                            ? scheme.primary.withValues(alpha: 0.25)
+                            : Colors.transparent,
+                        borderRadius: BorderRadius.circular(15),
+                        border: Border.all(
+                          color: selected
+                              ? scheme.primary.withValues(alpha: 0.45)
+                              : Colors.transparent,
+                        ),
+                      ),
+                      child: Icon(
+                        selected ? spec.selectedIcon : spec.icon,
+                        size: 23,
+                        color: selected ? accent : muted,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      spec.label,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 12,
+                        height: 1.25,
+                        fontWeight: selected
+                            ? FontWeight.w700
+                            : FontWeight.w500,
+                        color: selected ? scheme.onSurface : muted,
+                      ),
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
           ),
         ),

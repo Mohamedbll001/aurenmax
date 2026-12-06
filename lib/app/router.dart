@@ -49,7 +49,9 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state, navigationShell) {
           return Scaffold(
             body: navigationShell,
-            bottomNavigationBar: AppNavigationBar(shell: navigationShell),
+            bottomNavigationBar: MediaQuery.viewInsetsOf(context).bottom == 0
+                ? AppNavigationBar(shell: navigationShell)
+                : null,
           );
         },
         branches: [

@@ -76,3 +76,9 @@
 
 - The development AI can choose a missing day's tasks from the existing catalog using goals and enabled memories. Plans use schema-constrained output with local validation, one retry for invalid output and deterministic offline fallback.
 - Added deadlines and transport cancellation. Existing plans, localization and task rewards continue to use the stable stored task keys.
+
+## Commercial MVP — Stability and interface
+
+- Improved bottom tab targets, selected states, keyboard behavior and Android system insets. The Today greeting and trackers remain visible while the plan loads.
+- Added a shared AurenMax mark for Flutter startup, onboarding, Today, and the Android adaptive launcher and splash.
+- Coach turns have a bounded deadline, Stop, and retry without duplicate user messages. Local safety decisions and Latin-letter Darija validation run before a reply is saved. Debug Ollama supports a smaller default and a configurable timeout.

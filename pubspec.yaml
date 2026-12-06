@@ -75,9 +75,6 @@ flutter:
   uses-material-design: true
   generate: true
 
-  assets:
-    - assets/logo/logo_white.png
-
   fonts:
     - family: PlusJakartaSans
       fonts:

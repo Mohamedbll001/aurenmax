@@ -36,7 +36,8 @@ class _CoachScreenState extends ConsumerState<CoachScreen> {
   }
 
   void _send([String? suggestion]) {
-    if (ref.read(coachControllerProvider).replying) return;
+    final state = ref.read(coachControllerProvider);
+    if (state.replying || state.clearing) return;
     final text = suggestion ?? _input.text;
     if (text.trim().isEmpty) return;
     if (suggestion == null) _input.clear();
@@ -110,6 +111,7 @@ class _CoachScreenState extends ConsumerState<CoachScreen> {
     final failure = state.failure;
     final unanswered =
         !state.replying &&
+        !state.clearing &&
         messages.isNotEmpty &&
         messages.last.role == AiRole.user.name;
 
@@ -127,7 +129,7 @@ class _CoachScreenState extends ConsumerState<CoachScreen> {
       appBar: AppBar(
         title: Text(l10n.coach),
         actions: [
-          if (messages.isNotEmpty)
+          if (messages.isNotEmpty && !state.clearing)
             IconButton(
               key: const ValueKey('coach-clear'),
               tooltip: l10n.deleteChat,
@@ -183,7 +185,7 @@ class _CoachScreenState extends ConsumerState<CoachScreen> {
                     child: TextField(
                       key: const ValueKey('coach-input'),
                       controller: _input,
-                      enabled: available,
+                      enabled: available && !state.clearing,
                       minLines: 1,
                       maxLines: 4,
                       textCapitalization: TextCapitalization.sentences,
@@ -212,7 +214,7 @@ class _CoachScreenState extends ConsumerState<CoachScreen> {
                     IconButton.filled(
                       key: const ValueKey('coach-send'),
                       tooltip: l10n.send,
-                      onPressed: available ? _send : null,
+                      onPressed: available && !state.clearing ? _send : null,
                       icon: const Icon(Icons.arrow_upward),
                     ),
                 ],

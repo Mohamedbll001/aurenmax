@@ -5,6 +5,7 @@ import '../features/localization/application/language_providers.dart';
 import '../features/localization/application/locale_resolution.dart';
 import '../features/onboarding/application/onboarding_done_provider.dart';
 import '../l10n/app_localizations.dart';
+import 'app_brand.dart';
 import 'router.dart';
 import 'theme/app_theme.dart';
 
@@ -32,11 +33,7 @@ class AurenMaxApp extends ConsumerWidget {
             body: Center(
               child: done.hasError
                   ? Text(AppLocalizations.of(context).startupError)
-                  : const Image(
-                      image: AssetImage('assets/logo/logo_white.png'),
-                      width: 96,
-                      semanticLabel: 'AurenMax',
-                    ),
+                  : const AppBrandLockup(),
             ),
           ),
         ),

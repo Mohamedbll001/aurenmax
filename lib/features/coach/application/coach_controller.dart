@@ -13,6 +13,7 @@ import '../../onboarding/application/onboarding_controller.dart'
     show clockProvider;
 import '../domain/coach_rules.dart';
 import '../domain/coach_safety.dart';
+import '../domain/darija_reply.dart';
 
 final chatMessagesProvider = StreamProvider<List<ChatMessage>>((ref) async* {
   final db = await ref.watch(appDatabaseProvider.future);
@@ -21,12 +22,18 @@ final chatMessagesProvider = StreamProvider<List<ChatMessage>>((ref) async* {
 
 class CoachState {
   final bool replying;
+  final bool clearing;
 
   /// The reply received so far.
   final String partial;
   final AiFailure? failure;
 
-  const CoachState({this.replying = false, this.partial = '', this.failure});
+  const CoachState({
+    this.replying = false,
+    this.clearing = false,
+    this.partial = '',
+    this.failure,
+  });
 }
 
 final coachControllerProvider = NotifierProvider<CoachController, CoachState>(
@@ -36,19 +43,24 @@ final coachControllerProvider = NotifierProvider<CoachController, CoachState>(
 class CoachController extends Notifier<CoachState> {
   StreamSubscription<String>? _sub;
   StringBuffer? _pending;
+  Timer? _replyDeadline;
 
   /// Changes on every new action, so older async work knows it must stop.
   int _turn = 0;
 
   @override
   CoachState build() {
-    ref.onDispose(_cancel);
+    ref.onDispose(() {
+      _turn++;
+      _pending = null;
+      _cancel();
+    });
     return const CoachState();
   }
 
   Future<void> send(String text) async {
     final clean = limitInput(text);
-    if (state.replying || clean.isEmpty) return;
+    if (state.replying || state.clearing || clean.isEmpty) return;
     final turn = ++_turn;
     state = const CoachState(replying: true);
     try {
@@ -63,7 +75,7 @@ class CoachController extends Notifier<CoachState> {
 
   /// Answers the last user message again.
   Future<void> retry() async {
-    if (state.replying) return;
+    if (state.replying || state.clearing) return;
     final turn = ++_turn;
     state = const CoachState(replying: true);
     try {
@@ -76,21 +88,34 @@ class CoachController extends Notifier<CoachState> {
   /// Stops the reply and keeps what already arrived.
   Future<void> stop() async {
     if (!state.replying) return;
-    _turn++;
+    final partial = _pending == null ? '' : state.partial.trim();
+    final turn = ++_turn;
+    _pending = null;
     _cancel();
-    final partial = _take();
-    if (partial.isNotEmpty) {
-      await _save(await _dao(), AiRole.assistant, partial);
+    try {
+      if (partial.isNotEmpty) {
+        final dao = await _dao();
+        if (turn != _turn) return;
+        await _save(dao, AiRole.assistant, partial);
+      }
+      if (turn == _turn) state = const CoachState();
+    } catch (_) {
+      _fail(turn, AiFailure.badResponse);
     }
-    state = const CoachState();
   }
 
   Future<void> clear() async {
-    _turn++;
+    if (state.clearing) return;
+    final turn = ++_turn;
     _cancel();
     _pending = null;
-    await (await _dao()).clear();
-    state = const CoachState();
+    state = const CoachState(clearing: true);
+    try {
+      await (await _dao()).clear();
+      if (turn == _turn) state = const CoachState();
+    } catch (_) {
+      _fail(turn, AiFailure.badResponse);
+    }
   }
 
   Future<void> _reply(int turn, ChatDao dao) async {
@@ -101,7 +126,8 @@ class CoachController extends Notifier<CoachState> {
       return;
     }
     final l10n = ref.read(appMessagesProvider);
-    final concern = coachConcern(history.last.content);
+    final latest = history.last.content;
+    final concern = coachConcern(latest);
     if (concern != null) {
       final text = switch (concern) {
         CoachConcern.crisis => l10n.crisisReply,
@@ -115,6 +141,33 @@ class CoachController extends Notifier<CoachState> {
       return;
     }
 
+    final conversation = [
+      for (final m in history)
+        if (m.role == AiRole.user.name && coachConcern(m.content) == null ||
+            m.role == AiRole.assistant.name && !unsafeCoachOutput(m.content))
+          AiMessage(AiRole.values.byName(m.role), m.content),
+    ];
+    final previous = conversation.reversed
+        .where((message) => message.role == AiRole.assistant)
+        .firstOrNull;
+    final previousKey = coachReplyFingerprint(previous?.content ?? '');
+    final previousAdvice = previousKey.split(' ').length >= 5
+        ? previousKey
+        : null;
+    final darija = looksLikeRomanizedDarija(latest);
+    if (darija && history.length == 1) {
+      final directReply = directRomanizedDarijaReply(latest);
+      if (directReply != null) {
+        await _saveReply(turn, dao, directReply);
+        return;
+      }
+    }
+    if (darija &&
+        !hasRomanizedDarijaIntent(latest, hasConversation: previous != null)) {
+      await _saveReply(turn, dao, l10n.coachDarijaUnclear);
+      return;
+    }
+
     final ai = ref.read(aiProvider);
     final memoryContext = ai is UnavailableAiProvider
         ? null
@@ -123,48 +176,98 @@ class CoachController extends Notifier<CoachState> {
           );
     if (turn != _turn) return;
 
+    final messages = buildCoachPrompt(
+      conversation,
+      memoryContext: memoryContext,
+      romanizedDarija: darija,
+    );
     final buffer = _pending = StringBuffer();
-    final messages = buildCoachPrompt([
-      for (final m in history)
-        if (m.role == AiRole.user.name && coachConcern(m.content) == null ||
-            m.role == AiRole.assistant.name && !unsafeCoachOutput(m.content))
-          AiMessage(AiRole.values.byName(m.role), m.content),
-    ], memoryContext: memoryContext);
+    _replyDeadline = Timer(ref.read(coachReplyTimeoutProvider), () {
+      if (turn == _turn && identical(_pending, buffer)) {
+        _fail(turn, AiFailure.timeout);
+      }
+    });
     _sub = ai
-        .chat(messages)
+        .chat(messages, jsonSchema: darija ? romanizedDarijaSchema : null)
         .listen(
           (piece) {
             if (turn != _turn || !identical(_pending, buffer)) return;
             buffer.write(piece);
             final received = buffer.toString();
-            if (buffer.length > 3000 || unsafeCoachOutput(received)) {
+            if (buffer.length > 3000 ||
+                (!darija && unsafeCoachOutput(received))) {
               _pending = null;
               _cancel();
               state = const CoachState(replying: true);
-              unawaited(_saveReply(turn, dao, l10n.coachSafetyFallback));
-            } else {
+              unawaited(
+                _saveReply(
+                  turn,
+                  dao,
+                  darija ? l10n.coachDarijaUnclear : l10n.coachSafetyFallback,
+                ),
+              );
+            } else if (!darija &&
+                !(previousAdvice?.startsWith(coachReplyFingerprint(received)) ??
+                    false)) {
               state = CoachState(replying: true, partial: received);
             }
           },
           onError: (Object e) {
             if (!identical(_pending, buffer)) return;
-            _fail(turn, e is AiException ? e.failure : AiFailure.badResponse);
+            final failure = e is AiException
+                ? e.failure
+                : AiFailure.badResponse;
+            if (darija && failure == AiFailure.badResponse) {
+              _pending = null;
+              _cancel();
+              unawaited(_saveReply(turn, dao, l10n.coachDarijaUnclear));
+            } else {
+              _fail(turn, failure);
+            }
           },
           onDone: () {
-            if (identical(_pending, buffer)) unawaited(_finish(turn, dao));
+            if (identical(_pending, buffer)) {
+              unawaited(
+                _finish(
+                  turn,
+                  dao,
+                  darijaInput: darija ? latest : null,
+                  previousAdvice: previousAdvice,
+                ),
+              );
+            }
           },
           cancelOnError: true,
         );
   }
 
-  Future<void> _finish(int turn, ChatDao dao) async {
+  Future<void> _finish(
+    int turn,
+    ChatDao dao, {
+    required String? darijaInput,
+    required String? previousAdvice,
+  }) async {
     if (turn != _turn) return;
-    final reply = _take();
-    if (reply.isEmpty) {
+    final raw = _pending?.toString().trim() ?? '';
+    _pending = null;
+    _cancel();
+    if (darijaInput == null && raw.isEmpty) {
       state = const CoachState(failure: AiFailure.badResponse);
       return;
     }
-    await _saveReply(turn, dao, reply);
+
+    final l10n = ref.read(appMessagesProvider);
+    final reply = darijaInput == null
+        ? raw
+        : readRomanizedDarijaReply(raw, input: darijaInput);
+    final answer = switch (reply) {
+      null => l10n.coachDarijaUnclear,
+      final text when unsafeCoachOutput(text) => l10n.coachSafetyFallback,
+      final text when coachReplyFingerprint(text) == previousAdvice =>
+        l10n.coachNextStepQuestion,
+      final text => text,
+    };
+    await _saveReply(turn, dao, answer);
   }
 
   Future<void> _saveReply(int turn, ChatDao dao, String reply) async {
@@ -184,13 +287,9 @@ class CoachController extends Notifier<CoachState> {
     state = CoachState(failure: failure);
   }
 
-  String _take() {
-    final text = _pending?.toString().trim() ?? '';
-    _pending = null;
-    return text;
-  }
-
   void _cancel() {
+    _replyDeadline?.cancel();
+    _replyDeadline = null;
     final sub = _sub;
     _sub = null;
     if (sub == null) return;

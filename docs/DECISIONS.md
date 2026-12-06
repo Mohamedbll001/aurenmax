@@ -100,3 +100,8 @@
 - The model selects existing catalog keys for a missing day. The app validates count, uniqueness, water, and eligibility. Display strings come from the ARBs, and reward identity uses the existing date and key.
 - The request contains the date, goal keys and enabled memories within the existing bound. A silent request has a 12-second deadline. Invalid structured output gets one retry. An unavailable provider, timeout, or exhausted retry uses the deterministic plan.
 - In-flight work is cancelled when the Today provider is disposed. Ollama receives transport cancellation. A completed daily plan stays fixed for the day.
+
+## D17 — Commercial MVP application stability
+
+- Use the app's keyboard insets to make room for the Coach composer and dismiss focus before changing tabs. Share one brand glyph across the Flutter surfaces and the native vector launcher.
+- Prefer a smaller Ollama development model on constrained hosts. Preserve the provider interface, release network boundaries and deterministic daily-plan fallback. Bound coach turns even if the provider maintains an open stream.

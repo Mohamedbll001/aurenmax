@@ -1,6 +1,6 @@
 # AurenMax — AI Collaboration
 
-Last updated: 2026-12-05
+Last updated: 2026-12-06
 
 **Roles.** Codex implements the sprint. ChatGPT is the architect and final technical reviewer. Claude handles unresolved specialist issues.
 **Project.** Privacy-first AI self-improvement coach, Android only, Flutter. applicationId `com.aurenmax.ai`, v1.0.0+1. Spec: `docs/BLUEPRINT.md`. Rules: `CLAUDE.md`.
@@ -42,15 +42,15 @@ M10.5b, M10.6, M11 and M12 are complete on `sprint/ai-core`. Review the sprint a
 - Android emulator (Pixel_7, API 35 `sdk gphone16k`) often turns off or loses connection: start with `flutter emulators --launch Pixel_7 --cold`.
 - Notifications and USB Ollama remain to be tested on a physical phone.
 - Harmless warning in builds: "SDK XML version 4" (Android tools versions).
-- Darija in Latin letters is unreliable with the local models (qwen3:8b, gemma4:12b).
+- Latin-letter Darija remains variable on the local models. The coach uses a localized rephrase prompt when it cannot establish the intent or validate a usable reply.
 - gemma4:12b is OOM-killed on the 14 GB dev laptop next to the emulator.
 - `timezone` package data can differ from the phone (seen with Morocco's 2026 GMT change): reminders use the phone clock.
 - Translations (en/fr/ar/es) were written by the assistant and are not reviewed by native speakers.
 
 ## Latest test results
 - `flutter analyze --no-pub` passed with no issues.
-- `flutter test --no-pub --reporter expanded` passed 167 tests at the end of M12.
-- `flutter build apk --debug --no-pub` produced `build/app/outputs/flutter-apk/app-debug.apk`. The packaged manifest and backup rules were inspected.
+- `flutter test --no-pub --reporter expanded` passed all 180 tests after commercial sprint Task 1.
+- `flutter build apk --debug --no-pub` produced `build/app/outputs/flutter-apk/app-debug.apk`. Gradle emitted Java native-access and SDK XML version warnings.
 
 ## Questions for ChatGPT
 1. DB encryption design (Keystore key, hex PRAGMA key, no backup): any gaps?
@@ -101,4 +101,27 @@ Memory is manual and encrypted in schema v6. Use Me → Coach memory to add, edi
 
 ## Next sprint milestone
 
-M13 camera guidance and quality checks are proposed after owner approval and sprint review.
+The owner authorized the commercial MVP sprint on `sprint/commercial-mvp`. Stability and interface changes come before M13 guided camera capture.
+
+## UI and coach quality fixes
+
+Branch `fix/ui-coach-quality`, based on `sprint/ai-core` at `5f64b58`.
+
+| Area | Changed files and behavior |
+| --- | --- |
+| Bottom tabs | `lib/app/navigation_bar.dart` uses a dark Material surface, larger labels and icon targets, and a separate violet indicator for the selected tab. The bar respects bottom and side insets and grows with text scaling. |
+| Today | `lib/features/today/presentation/today_screen.dart` adds header branding and a 24 px gap below the AppBar. The greeting and trackers stay visible during plan loading. The shell reserves navigation space, so the list now uses a 24 px end inset. |
+| Branding | `lib/app/app_brand.dart` supplies a shared mark and startup wordmark. `app.dart`, `database_gate.dart`, and `onboarding_screen.dart` use it. Android's `drawable` and `drawable-v21` launch backgrounds and `values` and `values-night` styles use the color in `values/brand_colors.xml`. |
+| Coach | `lib/features/coach/domain/coach_rules.dart` asks for a short, practical response that adapts to advice the user has tried. `lib/features/coach/domain/darija_reply.dart` detects Latin-letter Darija, supplies two local replies for clear first-turn requests about sleep timing or water reminders, and validates structured model replies for other recognized requests. `lib/features/coach/application/coach_controller.dart` preserves safety checks, asks the user to rephrase uncertain Darija, and substitutes one follow-up question when the model repeats its previous answer. `lib/l10n/app_{en,fr,ar,es}.arb` and the generated `app_localizations*.dart` contain the new copy. |
+| Tests | `test/features/today/today_screen_test.dart`, `test/database_gate_test.dart`, `test/features/coach/coach_controller_test.dart`, and `test/features/coach/darija_reply_test.dart` cover layout, startup branding, Darija fallbacks, repeated replies, and the safety check order. `test/helpers/fake_ai.dart` records the requested schema. |
+
+The current mark is a hand-drawn double punctuation symbol with limited recognition at toolbar size. For a later artwork pass, replace `assets/logo/logo_white.png` with a clearly recognizable mark on a transparent canvas, sized for the shared Flutter mark on startup, onboarding and Today. Update `assets/logo/logo_black.png` as its dark counterpart if that variant will be used. Replace `assets/logo/app_icon.png`, `assets/logo/icon_foreground.png` and `assets/logo/icon_background.png` together for a consistent Android launcher and system splash. Regenerate the legacy `mipmap-*` icons and the adaptive layers referenced by `mipmap-anydpi-v26/launcher_icon.xml` using the existing `flutter_launcher_icons` configuration in `pubspec.yaml`.
+
+Verify the cold launch, Today header spacing, tab bar, and TalkBack on a physical Android device. Check gesture and three-button navigation, large text, and Arabic. The widget tests simulate insets and selection semantics.
+
+## Commercial MVP stability changes
+
+- The launcher and API 31+ splash use native vector resources named `aurenmax_launcher` and `aurenmax_adaptive_foreground`. Flutter draws the matching mark in `lib/app/app_brand.dart`. The earlier PNG artwork is historical.
+- The shell hides bottom tabs while the keyboard is visible. Coach requests have a total deadline, and retry reuses the saved user message.
+- For USB development, install a model locally in Ollama and run `flutter run --debug --dart-define=OLLAMA_URL=http://127.0.0.1:11434 --dart-define=OLLAMA_MODEL=qwen3:1.7b`. Make the USB reverse connection shown above first. Set `--dart-define=COACH_TIMEOUT_SECONDS=90` when profiling slower hardware. [Ollama model card](https://ollama.com/library/qwen3:1.7b)
+- The owner confirmed Linux killed `llama-server` due to memory exhaustion. That failure concerns the local inference host. Try the smaller model or stop the emulator before testing a larger one over USB. Contextual Latin-letter Darija still needs Claude and a Moroccan Darija speaker to review grounding, spelling, and the rephrase behavior.

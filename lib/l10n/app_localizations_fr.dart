@@ -319,6 +319,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get noReply => 'Pas encore de réponse.';
 
   @override
+  String get coachDarijaUnclear =>
+      'Je ne suis pas sûr d’avoir compris votre message en darija écrit en lettres latines. Pouvez-vous le reformuler en anglais, en français ou en écriture arabe ? Je comprends mieux ces options.';
+
+  @override
+  String get coachNextStepQuestion =>
+      'Quel est le principal obstacle pour vous en ce moment ?';
+
+  @override
   String get coachDisclaimer =>
       'L’IA peut se tromper. Ceci ne constitue pas un avis médical.';
 

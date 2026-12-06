@@ -20,6 +20,7 @@
 - [x] M10.6: Security hardening
 - [x] M11: Coach memory
 - [x] M12: Schema-validated AI daily plans with offline fallback
+- Commercial sprint: UI, branding and Coach reliability on `sprint/commercial-mvp`.
 
 ## Phase 4: Face scan
 - [ ] M13: Camera and quality check

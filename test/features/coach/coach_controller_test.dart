@@ -4,6 +4,7 @@ import 'package:aurenmax/core/database/database_providers.dart';
 import 'package:aurenmax/features/ai/application/ai_providers.dart';
 import 'package:aurenmax/features/ai/domain/ai_provider.dart';
 import 'package:aurenmax/features/coach/application/coach_controller.dart';
+import 'package:aurenmax/features/coach/domain/darija_reply.dart';
 import 'package:aurenmax/features/localization/application/language_providers.dart';
 import 'package:aurenmax/l10n/app_localizations.dart';
 import 'package:aurenmax/l10n/app_localizations_en.dart';
@@ -24,6 +25,7 @@ void main() {
   late ProviderContainer container;
   late CoachController coach;
   late AppLocalizations messages;
+  Duration timeout = const Duration(minutes: 1);
 
   setUp(() {
     db = AppDatabase(NativeDatabase.memory());
@@ -33,6 +35,7 @@ void main() {
       overrides: [
         appDatabaseProvider.overrideWith((ref) async => db),
         aiProvider.overrideWithValue(ai),
+        coachReplyTimeoutProvider.overrideWith((ref) => timeout),
         appMessagesProvider.overrideWith((ref) => messages),
         clockProvider.overrideWithValue(() => DateTime(2026, 11, 28)),
       ],
@@ -42,6 +45,7 @@ void main() {
   tearDown(() async {
     container.dispose();
     await db.close();
+    timeout = const Duration(minutes: 1);
   });
 
   Future<List<String>> saved() async => [
@@ -78,6 +82,22 @@ void main() {
     expect(ai.calls, hasLength(2));
   });
 
+  test('an open stream hits the reply deadline and can be retried', () async {
+    timeout = const Duration(milliseconds: 20);
+    await coach.send('hi');
+    ai.reply.add('An unfinished reply');
+    await _flush();
+    expect(ai.reply.hasListener, isFalse);
+    expect(container.read(coachControllerProvider).failure, AiFailure.timeout);
+    expect(await saved(), ['hi']);
+
+    await coach.retry();
+    ai.reply.add('Hello again');
+    await ai.reply.close();
+    await _flush();
+    expect(await saved(), ['hi', 'Hello again']);
+  });
+
   test('stop keeps the partial reply', () async {
     await coach.send('hi');
     ai.reply.add('Part');
@@ -92,6 +112,102 @@ void main() {
     expect(ai.calls, isEmpty);
     expect(await saved(), ['I want to die', AppLocalizationsEn().crisisReply]);
   });
+
+  test('Latin Darija safety handling precedes model confidence', () async {
+    await coach.send('Salam, bghit nmout');
+    expect(ai.calls, isEmpty);
+    expect(await saved(), ['Salam, bghit nmout', messages.crisisReply]);
+  });
+
+  test(
+    'a clear first-turn Darija sleep request gets a practical local reply',
+    () async {
+      const input = 'Bghit n3ess bkri. Kifach nbda?';
+      await coach.send(input);
+      expect(ai.calls, isEmpty);
+      expect(await saved(), [input, directRomanizedDarijaReply(input)]);
+    },
+  );
+
+  test(
+    'ungrounded Latin Darija is handled locally even if the model is available',
+    () async {
+      const input = 'Bghit l3rfsh m9ranzach, wach ntlel bih?';
+      await coach.send(input);
+      expect(ai.calls, isEmpty);
+      expect(await saved(), [input, messages.coachDarijaUnclear]);
+    },
+  );
+
+  test('an understood status with an echoed question still gives rephrase guidance', () async {
+    const input = 'Bghit n3ess bkri walakin telephone kaycheghlni.';
+    await coach.send(input);
+    ai.reply.add(
+      '{"status":"understood","reply":"$input Wach kat7ess mzyan?"}',
+    );
+    await ai.reply.close();
+    await _flush();
+    expect(await saved(), [input, messages.coachDarijaUnclear]);
+  });
+
+  test(
+    'unclear Latin Darija gets localized guidance without streaming JSON',
+    () async {
+      const input = 'Kifach n9der n3ess bkri ila knt khdam f lil?';
+      await coach.send(input);
+      expect(ai.schemas.single, romanizedDarijaSchema);
+      expect(ai.calls.single.last.content, input);
+      ai.reply.add('{"status":"unclear",');
+      await _flush();
+      expect(container.read(coachControllerProvider).partial, isEmpty);
+      ai.reply.add('"reply":""}');
+      await ai.reply.close();
+      await _flush();
+      expect(await saved(), [input, messages.coachDarijaUnclear]);
+    },
+  );
+
+  test(
+    'validated Darija is saved as plain text and stop discards partial JSON',
+    () async {
+      const input = 'Bghit nfi9 bkri';
+      await coach.send(input);
+      ai.reply.add('{"status":"understood","reply":"Dir');
+      await _flush();
+      await coach.stop();
+      expect(await saved(), [input]);
+
+      const reply = 'Dir l alarma b3ida 3lik bach tnoud.';
+      await coach.retry();
+      ai.reply.add('{"status":"understood","reply":"$reply"}');
+      await ai.reply.close();
+      await _flush();
+      expect(await saved(), [input, reply]);
+    },
+  );
+
+  test(
+    'repeated advice is replaced by one follow-up and keeps the conversation',
+    () async {
+      const advice = 'Leave a full water bottle on your desk.';
+      const followUp = 'I tried that and still forget.';
+      await coach.send('Help me remember to drink water.');
+      ai.reply.add(advice);
+      await ai.reply.close();
+      await _flush();
+
+      await coach.send(followUp);
+      expect(ai.schemas.last, isNull);
+      expect(ai.calls.last.map((message) => message.content), contains(advice));
+      expect(ai.calls.last.last.content, followUp);
+      ai.reply.add(advice.toUpperCase());
+      await _flush();
+      expect(container.read(coachControllerProvider).partial, isEmpty);
+      await ai.reply.close();
+      await _flush();
+      expect((await saved()).last, messages.coachNextStepQuestion);
+    },
+  );
 
   test('clear removes everything', () async {
     await coach.send('hi');

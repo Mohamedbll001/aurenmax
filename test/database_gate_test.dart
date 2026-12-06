@@ -1,3 +1,4 @@
+import 'package:aurenmax/app/app_brand.dart';
 import 'package:aurenmax/app/database_gate.dart';
 import 'package:aurenmax/core/database/app_database.dart';
 import 'package:aurenmax/core/database/database_providers.dart';
@@ -33,6 +34,7 @@ void main() {
       ),
     );
     expect(find.text('ready'), findsNothing);
+    expect(find.byType(AppBrandLockup), findsOneWidget);
 
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 300)),

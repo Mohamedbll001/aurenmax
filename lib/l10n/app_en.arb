@@ -190,6 +190,8 @@
   "thinking": "Thinking...",
   "deleteChat": "Delete chat",
   "noReply": "No reply yet.",
+  "coachDarijaUnclear": "I’m not sure I understood your Darija in Latin letters. Could you rephrase it in English, French, or Arabic script? Those are better supported.",
+  "coachNextStepQuestion": "What’s the main thing getting in the way right now?",
   "coachDisclaimer": "AI can be wrong. Not medical advice.",
   "coachMessage": "Message your coach",
   "stop": "Stop",

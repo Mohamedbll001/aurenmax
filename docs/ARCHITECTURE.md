@@ -62,6 +62,7 @@ Privacy-first AI coach using a layered, feature-first architecture.
 - `features/ai/domain`: `AiProvider`, messages, failures, local-only rules (pure Dart).
 - `features/ai/data/ollama_provider.dart`: `/api/chat` line-delimited streaming.
 - `features/ai/application`: `aiProvider`, configured with `--dart-define`.
+- Development builds default to `qwen3:1.7b`. The injected provider accepts `OLLAMA_MODEL` and `COACH_TIMEOUT_SECONDS` (60 seconds by default). The plan generator keeps its independent 12-second deadline and offline fallback.
 
 ## Coach (M10)
 - `features/coach/domain/coach_rules.dart`: prompt, crisis check, limits (pure Dart).
@@ -69,6 +70,7 @@ Privacy-first AI coach using a layered, feature-first architecture.
 - `presentation/coach_screen.dart`: chat UI. It only depends on `AiProvider`.
 - `core/database/daos/chat_dao.dart`: chat history.
 - M10.6 uses deterministic localized replies for matched safety concerns and examines model output before publishing each accumulated update. Recognized sensitive user turns are omitted from later model context.
+- The coach controller bounds total time for a model turn, closes an old stream on Stop or retry, and retains only the visible, checked text when stopped. A Darija reply is validated as a single structured response before display. Unclear input and invalid replies receive localized guidance.
 
 ## Coach memory (M11)
 

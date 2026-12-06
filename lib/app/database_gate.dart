@@ -6,6 +6,7 @@ import '../features/localization/application/locale_resolution.dart';
 import '../features/reminders/application/reminders_providers.dart';
 import '../features/reminders/domain/reminder_models.dart';
 import '../l10n/app_localizations.dart';
+import 'app_brand.dart';
 import 'theme/app_theme.dart';
 
 /// Shows [child] only after the encrypted database is open.
@@ -21,13 +22,7 @@ class DatabaseGate extends ConsumerWidget {
         .watch(launchCountProvider)
         .when(
           data: (_) => child,
-          loading: () => _GateScreen(
-            builder: (_) => const Image(
-              image: AssetImage('assets/logo/logo_white.png'),
-              width: 96,
-              semanticLabel: 'AurenMax',
-            ),
-          ),
+          loading: () => _GateScreen(builder: (_) => const AppBrandLockup()),
           error: (_, _) =>
               _GateScreen(builder: (_) => const _DatabaseRecovery()),
         );

@@ -17,7 +17,16 @@ const _ollamaUrl = String.fromEnvironment(
 );
 const _ollamaModel = String.fromEnvironment(
   'OLLAMA_MODEL',
-  defaultValue: 'qwen3:8b',
+  defaultValue: 'qwen3:1.7b',
+);
+
+const _replyTimeoutSeconds = int.fromEnvironment(
+  'COACH_TIMEOUT_SECONDS',
+  defaultValue: 60,
+);
+
+final coachReplyTimeoutProvider = Provider<Duration>(
+  (ref) => Duration(seconds: _replyTimeoutSeconds.clamp(10, 180)),
 );
 
 final aiHttpClientProvider = Provider<http.Client>((ref) {
@@ -41,5 +50,6 @@ final aiProvider = Provider<AiProvider>((ref) {
     baseUrl: url,
     model: _ollamaModel,
     client: ref.watch(aiHttpClientProvider),
+    firstResponseTimeout: ref.watch(coachReplyTimeoutProvider),
   );
 });

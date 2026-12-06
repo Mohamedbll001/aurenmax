@@ -630,6 +630,18 @@ abstract class AppLocalizations {
   /// **'No reply yet.'**
   String get noReply;
 
+  /// No description provided for @coachDarijaUnclear.
+  ///
+  /// In en, this message translates to:
+  /// **'I’m not sure I understood your Darija in Latin letters. Could you rephrase it in English, French, or Arabic script? Those are better supported.'**
+  String get coachDarijaUnclear;
+
+  /// No description provided for @coachNextStepQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'What’s the main thing getting in the way right now?'**
+  String get coachNextStepQuestion;
+
   /// No description provided for @coachDisclaimer.
   ///
   /// In en, this message translates to:

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../app/app_brand.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_typography.dart';
 import '../../../l10n/app_localizations.dart';
@@ -101,13 +102,7 @@ class _WelcomePage extends StatelessWidget {
       subtitle: l10n.welcomeBody,
       buttonLabel: l10n.getStarted,
       onPressed: onNext,
-      child: const Center(
-        child: Image(
-          image: AssetImage('assets/logo/logo_white.png'),
-          width: 96,
-          semanticLabel: 'AurenMax',
-        ),
-      ),
+      child: const Center(child: AppBrandMark(size: 84)),
     );
   }
 }

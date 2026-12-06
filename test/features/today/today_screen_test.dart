@@ -1,5 +1,7 @@
+import 'package:aurenmax/app/navigation_bar.dart';
 import 'package:aurenmax/features/today/application/today_providers.dart';
 import 'package:aurenmax/features/today/domain/plan_generator.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/pump_app.dart';
@@ -28,6 +30,62 @@ void main() {
     );
     expect(rows, hasLength(total));
 
+    await disposeApp(tester);
+  });
+
+  testWidgets('Today keeps the greeting and navigation inside system insets', (
+    tester,
+  ) async {
+    await pumpAurenMax(tester, onboarded: true);
+    tester.view.physicalSize = const Size(360, 740);
+    const insets = FakeViewPadding(top: 30, bottom: 26);
+    tester.view.padding = insets;
+    tester.view.viewPadding = insets;
+    await settle(tester);
+
+    final greeting = find.text('Good morning');
+    final toolbar = tester.getRect(find.byType(AppBar));
+    expect(
+      tester.getTopLeft(greeting).dy - toolbar.bottom,
+      greaterThanOrEqualTo(20),
+    );
+
+    final nav = find.byType(AppNavigationBar);
+    final tabs = find.descendant(of: nav, matching: find.byType(InkWell));
+    expect(tabs, findsNWidgets(5));
+    final targets = tabs.evaluate().map(
+      (element) => tester.getRect(find.byWidget(element.widget)),
+    );
+    for (final target in targets) {
+      expect(target.height, greaterThanOrEqualTo(48));
+      expect(target.bottom, lessThanOrEqualTo(740 - 26));
+    }
+
+    Finder selected(String name) => find.descendant(
+      of: nav,
+      matching: find.byWidgetPredicate(
+        (widget) =>
+            widget is Semantics &&
+            widget.properties.selected == true &&
+            widget.properties.label == name,
+      ),
+    );
+
+    expect(selected('Today'), findsOneWidget);
+    await tester.tap(find.descendant(of: nav, matching: find.text('Coach')));
+    await settle(tester);
+    expect(selected('Coach'), findsOneWidget);
+    tester.view.viewInsets = const FakeViewPadding(bottom: 270);
+    await settle(tester);
+    expect(nav, findsNothing);
+    expect(
+      tester.getBottomLeft(find.byKey(const ValueKey('coach-input'))).dy,
+      lessThanOrEqualTo(740 - 270),
+    );
+    tester.view.resetViewInsets();
+    await settle(tester);
+    expect(selected('Coach'), findsOneWidget);
+    expect(tester.takeException(), isNull);
     await disposeApp(tester);
   });
 

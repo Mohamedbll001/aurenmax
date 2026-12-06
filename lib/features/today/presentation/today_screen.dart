@@ -4,6 +4,7 @@ import 'package:aurenmax/features/localization/application/localized_numbers.dar
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../app/app_brand.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_typography.dart';
 import '../../../core/database/app_database.dart';
@@ -120,28 +121,46 @@ class _TodayScreenState extends ConsumerState<TodayScreen>
         : l10n.namedGreeting(_greeting(l10n, hour), name);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.today)),
-      body: tasks.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, _) => Center(child: Text(l10n.planError)),
-        data: (list) {
-          final done = list.where((t) => t.done).length;
-          return ListView(
-            padding: const EdgeInsets.fromLTRB(20, 8, 20, 120),
-            children: [
-              Text(greeting, style: AppTypography.h1),
-              const SizedBox(height: 16),
-              const ProgressCard(),
+      appBar: AppBar(
+        backgroundColor: AppColors.background,
+        scrolledUnderElevation: 0,
+        titleSpacing: 20,
+        title: Row(
+          children: [
+            const AppBrandMark(size: 32),
+            const SizedBox(width: 12),
+            Flexible(child: Text(l10n.today)),
+          ],
+        ),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
+        children: [
+          Text(greeting, style: AppTypography.h1),
+          const SizedBox(height: 20),
+          const ProgressCard(),
+          const SizedBox(height: 12),
+          const WaterCard(),
+          const SizedBox(height: 20),
+          ...tasks.when(
+            loading: () => const [
+              Padding(
+                padding: EdgeInsets.symmetric(vertical: 24),
+                child: Center(child: CircularProgressIndicator()),
+              ),
+            ],
+            error: (_, _) => [Center(child: Text(l10n.planError))],
+            data: (list) => [
+              _SummaryCard(
+                done: list.where((task) => task.done).length,
+                total: list.length,
+              ),
               const SizedBox(height: 12),
-              const WaterCard(),
-              const SizedBox(height: 12),
-              _SummaryCard(done: done, total: list.length),
-              const SizedBox(height: 16),
               for (final task in list)
                 _TaskRow(task: task, onTap: () => _openDetail(task)),
             ],
-          );
-        },
+          ),
+        ],
       ),
     );
   }
