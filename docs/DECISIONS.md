@@ -130,3 +130,8 @@
 - Drift retains the requested local time and quiet window. Reapplication schedules only valid enabled preferences, up to two per day. Legacy values stay available for editing. The legacy notification receiver is removed so its cached schedule cannot recur after an upgrade.
 - Android calculates one inexact alarm at a time using the device's current zone rules. Skip nonexistent local times. Use only the first occurrence of an overlapping time. Recalculate after reboot, package update, a device clock or timezone change, and when the app resumes.
 - The receiver checks the actual wall time and skips stale, cross-date, quiet-hours and more-than-60-minute-late occurrences. Android controls delivery timing and can delay or omit delivery under power restrictions. User-facing copy describes that limitation. [Android alarm behavior](https://developer.android.com/develop/background-work/services/alarms)
+
+## D22 — Multilingual Coach context and output checks
+
+- Keep crisis and other deterministic responses ahead of every model request. Recognize common Arabic-script and Latin-letter Moroccan Darija variants. Keep flagged user turns, their local replies, ungrounded Darija turns and orphaned replies out of later model context.
+- Apply output-specific rules to harmful advice, appearance ratings and insults. Use distinct input rules so the Coach can still give supportive advice. Phrase checks remain heuristic and require native-speaker and device acceptance.

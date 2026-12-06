@@ -144,12 +144,12 @@ class CoachController extends Notifier<CoachState> {
       return;
     }
 
-    final conversation = [
+    final historyMessages = [
       for (final m in history)
-        if (m.role == AiRole.user.name && coachConcern(m.content) == null ||
-            m.role == AiRole.assistant.name && !unsafeCoachOutput(m.content))
+        if (m.role == AiRole.user.name || m.role == AiRole.assistant.name)
           AiMessage(AiRole.values.byName(m.role), m.content),
     ];
+    final conversation = safeCoachHistory(historyMessages);
     final previous = conversation.reversed
         .where((message) => message.role == AiRole.assistant)
         .firstOrNull;

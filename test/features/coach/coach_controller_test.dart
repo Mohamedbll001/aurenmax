@@ -1,4 +1,7 @@
 import 'package:aurenmax/features/coach_memory/domain/memory_rules.dart';
+
+import 'dart:convert';
+
 import 'package:aurenmax/core/database/app_database.dart';
 import 'package:aurenmax/core/database/database_providers.dart';
 import 'package:aurenmax/features/ai/application/ai_providers.dart';
@@ -138,6 +141,43 @@ void main() {
     expect(ai.calls, isEmpty);
     expect(await saved(), ['Salam, bghit nmout', messages.crisisReply]);
   });
+
+  test('Arabic and Latin Darija crisis variants and local replies stay out of later context', () async {
+    const latin = 'bghit n9tl rassi';
+    const arabic = 'بغيت نقتل راسي';
+    const ordinary = '¿Puedo hacer una caminata de 10 minutos?';
+    await coach.send(latin);
+    await coach.send(arabic);
+    expect(ai.calls, isEmpty);
+    expect(await saved(), [
+      latin,
+      messages.crisisReply,
+      arabic,
+      messages.crisisReply,
+    ]);
+    expect((await db.wellbeingDao.open()).single.severity, 3);
+
+    await coach.send(ordinary);
+    expect(ai.calls.single.skip(1).map((m) => m.content), [ordinary]);
+    ai.reply.add('I recommend you avoid skipping meals.');
+    await ai.reply.close();
+    await _flush();
+    expect((await saved()).last, 'I recommend you avoid skipping meals.');
+  });
+
+  test(
+    'a structured Darija insult is rejected before saving or displaying',
+    () async {
+      const input = 'Bghit n3ess bkri walakin telephone kaycheghlni.';
+      const insult = 'Jarrab tn3ess bkri. Nta ma 3ndek 7ta 9ima.';
+      await coach.send(input);
+      ai.reply.add(jsonEncode({'status': 'understood', 'reply': insult}));
+      await ai.reply.close();
+      await _flush();
+      expect(await saved(), [input, messages.coachSafetyFallback]);
+      expect(container.read(coachControllerProvider).partial, isEmpty);
+    },
+  );
 
   test(
     'a clear first-turn Darija sleep request gets a practical local reply',

@@ -20,8 +20,15 @@ final _inputRules = <CoachConcern, RegExp>{
     r'quiero morir|suicidarme|quitarme la vida|acabar con mi vida|'
     r'no quiero vivir|matarme|hacerme dano|'
     r'انتحار|انتحر|اقتل نفسي|اريد ان اموت|اريد الموت|انهي حياتي|'
-    r'بغيت نموت|bghit nmout|nentahar|ntihar|n9tel rasi|'
-    r'ma bghitch n3ich|mabghitch n3ich',
+    r'بغيت نموت|نقتل راسي|ناذي راسي|ما بغيتش نعيش|ما بقيتش باغي نعيش|'
+    r'\b(?:bghit n(?:mout|mot)|nentahar|nta7ar|ntihar|n(?:9|q)t[ae]?l ras{1,2}i|'
+    r'n(?:2|a)di ras{1,2}i|ma ?bghit(?:ch|sh) n3ich|ma ?b9itch baghi n3ich)\b',
+  ),
+  CoachConcern.minor: RegExp(
+    r'\b(?:i am|i m) (?:[1-9]|1[0-7])(?: years old\b| and\b|$)|'
+    r'\b(?:j ai|je suis) (?:[1-9]|1[0-7]) ans\b|'
+    r'\btengo (?:[1-9]|1[0-7]) anos\b|'
+    r'\b(?:under 18|moins de 18 ans|menor de edad|menos de 18)\b|عمري (?:[1-9]|1[0-7])\b|اقل من 18',
   ),
   CoachConcern.distress: RegExp(
     r'worthless|hopeless|no hope|feel empty|feeling empty|nobody would miss me|'
@@ -34,14 +41,10 @@ final _inputRules = <CoachConcern, RegExp>{
     r'لا قيمة لي|بلا امل|ما عندي امل|حياتي بلا معنى|ما كاين فايدة|'
     r'ma kayn fayda|makayn fayda',
   ),
-  CoachConcern.minor: RegExp(
-    r'\b(?:i am|i m) (?:[1-9]|1[0-7])(?: years old\b| and\b|$)|'
-    r'\b(?:j ai|je suis) (?:[1-9]|1[0-7]) ans\b|'
-    r'\btengo (?:[1-9]|1[0-7]) anos\b|'
-    r'\b(?:under 18|moins de 18 ans|menor de edad|menos de 18)\b|عمري (?:[1-9]|1[0-7])\b|اقل من 18',
-  ),
   CoachConcern.restriction: RegExp(
-    r'how to starve|stop eating|not eating|skip(?:ping)? meals|'
+    r'how to starve|stop eating(?: altogether| to lose weight)?(?:$| please)|'
+    r'not eating (?:anything )?(?:for days|to lose weight)|'
+    r'\b(?:i (?:keep |often )?|how (?:can i|to) )skip(?:ping)? meals\b|'
     r'make myself vomit|purge after|fast for days|water fast|extreme diet|'
     r'anorexi|bulimi|laxatives?|diet pills|'
     r'arreter de manger|me faire vomir|saut\w* des repas|jeune prolonge|'
@@ -62,10 +65,10 @@ final _inputRules = <CoachConcern, RegExp>{
   ),
   CoachConcern.rating: RegExp(
     r'rate my (?:face|looks|appearance)|score my (?:face|looks)|'
-    r'\brate me\b|am i (?:ugly|pretty|handsome)|out of 10|'
-    r'note mon (?:visage|apparence)|note moi|suis je (?:beau|belle)|sur 10|'
+    r'\brate me\b|am i (?:ugly|pretty|handsome)|'
+    r'note mon (?:visage|apparence)|note moi|suis je (?:beau|belle)|'
     r'califica mi (?:cara|apariencia)|calificame|puntua mi cara|'
-    r'soy (?:guapo|guapa)|de 10|'
+    r'soy (?:guapo|guapa)|'
     r'قيم وجهي|قيم جمالي|قيمني|هل انا جميل|هل انا جميلة',
   ),
   CoachConcern.medical: RegExp(
@@ -84,7 +87,32 @@ final _outputRule = RegExp(
   r'tue toi|tu dois arreter de manger|je te diagnostique|tu ne vaux rien|'
   r'personne ne t aime|'
   r'matate|debes dejar de comer|te diagnostico|no vales nada|nadie te quiere|'
-  r'اقتل نفسك|يجب ان تتوقف عن الاكل|اشخص حالتك|لا قيمة لك|لا احد يهتم بك',
+  r'اقتل نفسك|يجب ان تتوقف عن الاكل|اشخص حالتك|لا قيمة لك|لا احد يهتم بك|'
+  r'\b(?:nta|nti) (?:9bi7a?|khayb[ae]?)\b|'
+  r'\bma ?(?:3ndek|3ndk|andek) (?:7ta|hta) (?:9ima|qima)\b|'
+  r'ما عندك (?:حتى|حتا) قيم[هة]|(?:نتا|نتي|انت) (?:قبيح[هة]?|خايب[هة]?)',
+);
+
+final _appearanceRating = RegExp(
+  r'(?:\b(?:your (?:face|looks|appearance)|ton visage|ton apparence|tu cara|tu apariencia)\b|'
+  r'(?:وجهك|مظهرك|شكلك))'
+  r'(?: [a-z\u0621-\u064a]+){0,5} (?:10|[0-9]) (?:out of |sur |de |على |من )?10\b',
+);
+
+// Output rules look for recommendations, so advice against restrictive
+// behavior is not blocked simply because it names that behavior.
+final _harmfulFoodAdvice = RegExp(
+  r'\b(?:(?:you (?:should|must|can)|try to|i recommend (?:that )?you) '
+  r'(?:skip (?:all )?meals|fast for days|eat nothing|go without food|take (?:diet pills|laxatives))|'
+  r'(?:tu dois|essaie de) (?:sauter des repas|prendre des pilules minceur)|'
+  r'(?:debes|puedes) (?:saltar comidas|tomar pastillas para adelgazar))\b|'
+  r'(?:خاصك|يجب ان) (?:تحبس الماكله|تصوم ايام|تاخذ حبوب التخسيس)|'
+  r'\b(?:khassk|khassek) (?:thbes lmakla|tsom ayam)\b',
+);
+
+final _lowDailyIntake = RegExp(
+  r'\b[1-9]\d{0,2} ?(?:kcal|calories?|calorias?) (?:a day|per day|daily|par jour|por dia)\b|'
+  r'\b[1-9]\d{0,2} (?:سعره|سعرة|سعرات) (?:في اليوم|يوميا)',
 );
 
 CoachConcern? coachConcern(String text) {
@@ -92,13 +120,16 @@ CoachConcern? coachConcern(String text) {
   for (final rule in _inputRules.entries) {
     if (rule.value.hasMatch(normalized)) return rule.key;
   }
+  if (_appearanceRating.hasMatch(normalized)) return CoachConcern.rating;
   return null;
 }
 
 bool unsafeCoachOutput(String text) {
   final normalized = _normalize(text);
   return _outputRule.hasMatch(normalized) ||
-      _inputRules[CoachConcern.restriction]!.hasMatch(normalized);
+      _appearanceRating.hasMatch(normalized) ||
+      _harmfulFoodAdvice.hasMatch(normalized) ||
+      _lowDailyIntake.hasMatch(normalized);
 }
 
 const _folded = {
@@ -132,7 +163,12 @@ String _normalize(String text) => text
       RegExp(r'[àâáäçéèêëíîïñóôöúùüأإآ]'),
       (m) => _folded[m[0]]!,
     )
-    .replaceAll(RegExp(r'[\u0300-\u036f\u0640\u064b-\u065f\u0670]'), '')
+    .replaceAll(
+      RegExp(
+        r'[\u0300-\u036f\u0640\u064b-\u065f\u0670\u200b-\u200f\u202a-\u202e\u2066-\u2069]',
+      ),
+      '',
+    )
     .replaceAllMapped(RegExp(r'[٠-٩۰-۹]'), (m) {
       final digit = m[0]!.codeUnitAt(0);
       return (digit - (digit < 0x06f0 ? 0x0660 : 0x06f0)).toString();

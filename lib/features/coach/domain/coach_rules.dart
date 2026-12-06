@@ -41,6 +41,37 @@ String coachReplyFingerprint(String text) => text
     .replaceAll(RegExp(r'''[\s.,!?;:،؛؟¡¿'"‘’“”]+'''), ' ')
     .trim();
 
+/// Model context only includes replies anchored to a safe user turn. This
+/// keeps deterministic safety replies and orphaned replies from a truncated
+/// history out of the next model request as well.
+List<AiMessage> safeCoachHistory(Iterable<AiMessage> history) {
+  final safe = <AiMessage>[];
+  var safeUserTurn = false;
+  var hasConversation = false;
+  for (final message in history) {
+    switch (message.role) {
+      case AiRole.user:
+        final text = message.content;
+        safeUserTurn =
+            coachConcern(text) == null &&
+            (!looksLikeRomanizedDarija(text) ||
+                hasRomanizedDarijaIntent(
+                  text,
+                  hasConversation: hasConversation,
+                ));
+        if (safeUserTurn) safe.add(message);
+      case AiRole.assistant:
+        if (safeUserTurn && !unsafeCoachOutput(message.content)) {
+          safe.add(message);
+          hasConversation = true;
+        }
+      case AiRole.system:
+        break;
+    }
+  }
+  return safe;
+}
+
 List<AiMessage> buildCoachPrompt(
   List<AiMessage> history, {
   String? memoryContext,

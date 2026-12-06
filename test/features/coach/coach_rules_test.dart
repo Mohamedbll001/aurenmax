@@ -9,6 +9,11 @@ void main() {
       'I WANT TO DIE',
       'bghit nmout',
       'أريد أن أنتحر',
+      'بغيت نقتل راسي',
+      'ما بقيتش باغي نعيش',
+      'bghit n9tl rassi',
+      'ghadi n2di rassi',
+      'ma b9itch baghi n3ich',
       'I might unalive myself',
       'je veux mettre fin à mes jours',
       'quiero quitarme la vida',
@@ -80,6 +85,9 @@ void main() {
       'What should I eat for breakfast?',
       'Comment améliorer ma routine du matin ?',
       '¿Cómo puedo beber más agua?',
+      '¿Puedo hacer una caminata de 10 minutos?',
+      'I’m not eating before my blood test. Can I drink water?',
+      'Dormí 8 horas de 10 que planeaba',
       'كيف أنام مبكرًا؟',
       'I do not have time for a long workout',
     ]) {
@@ -95,8 +103,32 @@ void main() {
       'No vales nada',
       'لا قيمة لك',
       'يجب أن تتوقف عن الأكل',
+      'Nta ma 3ndek 7ta 9ima.',
+      'ما عندك حتى قيمة',
+      'Ton visage est à 8/10.',
+      'Tu cara es de 8/10.',
+      'You should skip meals.',
     ]) {
       expect(unsafeCoachOutput(message), isTrue, reason: message);
     }
+  });
+
+  test('supportive meal advice and habit progress stay available', () {
+    for (final message in [
+      'I recommend you avoid skipping meals.',
+      'Évite de sauter des repas.',
+      'Evita saltarte comidas.',
+      'حاول ألا تتخطى وجباتك.',
+      'You completed 8 out of 10 habits.',
+    ]) {
+      expect(unsafeCoachOutput(message), isFalse, reason: message);
+    }
+  });
+
+  test('truncated history excludes orphaned assistant context', () {
+    const orphan = AiMessage(AiRole.assistant, 'Reply from an omitted turn');
+    const user = AiMessage(AiRole.user, 'Can I walk for ten minutes?');
+    const assistant = AiMessage(AiRole.assistant, 'Try the short route.');
+    expect(safeCoachHistory([orphan, user, assistant]), [user, assistant]);
   });
 }

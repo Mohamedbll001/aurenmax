@@ -119,3 +119,8 @@
 
 - Preserve legacy reminder preferences while cancelling invalid schedules on upgrade and reapplication.
 - Schedule one Android inexact alarm at a time from the requested wall clock. Handle DST gaps and overlaps, fractional offsets and clock changes, and check quiet hours again before posting.
+
+## Sprint 04 — Coach safety remediation
+
+- Catch the reviewed Moroccan Darija crisis variants and reject harmful directions, appearance ratings and insults in model replies.
+- Omit flagged turns and their local replies from model history. Keep ordinary Spanish activity questions and supportive meal advice available.
