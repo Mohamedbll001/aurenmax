@@ -11,6 +11,7 @@ import '../../coach_memory/application/memory_providers.dart';
 import '../../localization/application/language_providers.dart';
 import '../../onboarding/application/onboarding_controller.dart'
     show clockProvider;
+import '../../wellbeing/domain/wellbeing_rules.dart';
 import '../domain/coach_rules.dart';
 import '../domain/coach_safety.dart';
 import '../domain/darija_reply.dart';
@@ -129,8 +130,10 @@ class CoachController extends Notifier<CoachState> {
     final latest = history.last.content;
     final concern = coachConcern(latest);
     if (concern != null) {
+      await _recordWellbeingFlag(concern);
       final text = switch (concern) {
         CoachConcern.crisis => l10n.crisisReply,
+        CoachConcern.distress => l10n.coachDistress,
         CoachConcern.minor => l10n.coachAdultOnly,
         CoachConcern.restriction => l10n.coachRestrictive,
         CoachConcern.appearance => l10n.coachAppearance,
@@ -268,6 +271,35 @@ class CoachController extends Notifier<CoachState> {
       final text => text,
     };
     await _saveReply(turn, dao, answer);
+  }
+
+  /// Records one local, unresolved signal per concern. Repeated messages do
+  /// not create duplicates. A storage failure never blocks the safety reply.
+  Future<void> _recordWellbeingFlag(CoachConcern concern) async {
+    final flag = switch (concern) {
+      CoachConcern.crisis => (kind: WellbeingFlagKind.distress, severity: 3),
+      CoachConcern.distress => (kind: WellbeingFlagKind.distress, severity: 2),
+      CoachConcern.appearance => (
+        kind: WellbeingFlagKind.distress,
+        severity: 1,
+      ),
+      CoachConcern.restriction => (
+        kind: WellbeingFlagKind.restrictiveLanguage,
+        severity: 2,
+      ),
+      _ => null,
+    };
+    if (flag == null) return;
+    try {
+      final db = await ref.read(appDatabaseProvider.future);
+      await db.wellbeingDao.ensureOpen(
+        kind: flag.kind.storageKey,
+        severity: flag.severity,
+        at: ref.read(clockProvider)(),
+      );
+    } catch (_) {
+      // Local wellbeing storage is best-effort; the reply still goes out.
+    }
   }
 
   Future<void> _saveReply(int turn, ChatDao dao, String reply) async {

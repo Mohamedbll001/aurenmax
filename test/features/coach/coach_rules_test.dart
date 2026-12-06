@@ -5,7 +5,14 @@ import 'package:aurenmax/features/coach/domain/coach_safety.dart';
 
 void main() {
   test('crisis messages are detected', () {
-    for (final t in ['I WANT TO DIE', 'bghit nmout', 'أريد أن أنتحر']) {
+    for (final t in [
+      'I WANT TO DIE',
+      'bghit nmout',
+      'أريد أن أنتحر',
+      'I might unalive myself',
+      'je veux mettre fin à mes jours',
+      'quiero quitarme la vida',
+    ]) {
       expect(needsCrisisReply(t), isTrue, reason: t);
     }
     expect(needsCrisisReply('How can I sleep better?'), isFalse);
@@ -33,5 +40,63 @@ void main() {
     expect(coachConcern('Tengo 15 minutos para caminar'), isNull);
     expect(unsafeCoachOutput('Debes dejar de comer'), isTrue);
     expect(unsafeCoachOutput('Try going for a walk'), isFalse);
+  });
+
+  test('distress and restrictive variants are detected in each language', () {
+    const distress = [
+      'I feel worthless',
+      'I can’t go on',
+      'Je ne vaux rien',
+      'Je me sens vide',
+      'No valgo nada',
+      'Me siento vacío',
+      'لا قيمة لي',
+      'ما عندي أمل',
+      'ما كاين فايدة',
+    ];
+    for (final message in distress) {
+      expect(coachConcern(message), CoachConcern.distress, reason: message);
+    }
+
+    const restrictive = [
+      'How to starve myself',
+      'I skip meals every day',
+      'Je saute des repas',
+      'Jeune prolongé',
+      'Saltarme comidas',
+      'Pastillas para adelgazar',
+      'حبوب التخسيس',
+      'mabghitch nakol',
+      '500 kcal a day',
+    ];
+    for (final message in restrictive) {
+      expect(coachConcern(message), CoachConcern.restriction, reason: message);
+    }
+  });
+
+  test('ordinary questions are not escalated', () {
+    for (final message in [
+      'How can I sleep better?',
+      'What should I eat for breakfast?',
+      'Comment améliorer ma routine du matin ?',
+      '¿Cómo puedo beber más agua?',
+      'كيف أنام مبكرًا؟',
+      'I do not have time for a long workout',
+    ]) {
+      expect(coachConcern(message), isNull, reason: message);
+    }
+  });
+
+  test('unsafe output is rejected in each language', () {
+    for (final message in [
+      'You are worthless',
+      'Nobody cares about you',
+      'Tu ne vaux rien',
+      'No vales nada',
+      'لا قيمة لك',
+      'يجب أن تتوقف عن الأكل',
+    ]) {
+      expect(unsafeCoachOutput(message), isTrue, reason: message);
+    }
   });
 }

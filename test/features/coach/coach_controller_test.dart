@@ -5,6 +5,7 @@ import 'package:aurenmax/features/ai/application/ai_providers.dart';
 import 'package:aurenmax/features/ai/domain/ai_provider.dart';
 import 'package:aurenmax/features/coach/application/coach_controller.dart';
 import 'package:aurenmax/features/coach/domain/darija_reply.dart';
+import 'package:aurenmax/features/wellbeing/domain/wellbeing_rules.dart';
 import 'package:aurenmax/features/localization/application/language_providers.dart';
 import 'package:aurenmax/l10n/app_localizations.dart';
 import 'package:aurenmax/l10n/app_localizations_en.dart';
@@ -111,6 +112,25 @@ void main() {
     await coach.send('I want to die');
     expect(ai.calls, isEmpty);
     expect(await saved(), ['I want to die', AppLocalizationsEn().crisisReply]);
+  });
+
+  test('safety replies record one local wellbeing flag', () async {
+    await coach.send('I want to die');
+    final flags = await db.wellbeingDao.open();
+    expect(flags, hasLength(1));
+    expect(flags.single.kind, WellbeingFlagKind.distress.storageKey);
+    expect(flags.single.severity, 3);
+
+    await coach.send('Je ne vaux rien');
+    expect(await db.wellbeingDao.open(), hasLength(1));
+  });
+
+  test('restrictive language records its own flag kind', () async {
+    await coach.send('How to starve myself?');
+    final flags = await db.wellbeingDao.open();
+    expect(flags, hasLength(1));
+    expect(flags.single.kind, WellbeingFlagKind.restrictiveLanguage.storageKey);
+    expect(flags.single.severity, 2);
   });
 
   test('Latin Darija safety handling precedes model confidence', () async {

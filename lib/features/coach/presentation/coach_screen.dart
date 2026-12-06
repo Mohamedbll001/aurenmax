@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' show Bidi;
 
 import '../../../app/theme/app_colors.dart';
@@ -9,6 +10,7 @@ import '../../../core/database/app_database.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../ai/application/ai_providers.dart';
 import '../../ai/domain/ai_provider.dart';
+import '../../wellbeing/application/wellbeing_routes.dart';
 import '../application/coach_controller.dart';
 import '../domain/coach_rules.dart';
 
@@ -175,7 +177,17 @@ class _CoachScreenState extends ConsumerState<CoachScreen> {
                   ],
                 ),
               ),
-            Text(l10n.coachDisclaimer, style: AppTypography.labelSmall),
+            Wrap(
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text(l10n.coachDisclaimer, style: AppTypography.labelSmall),
+                TextButton(
+                  onPressed: () => context.push(wellbeingPath),
+                  child: Text(l10n.wellbeingResources),
+                ),
+              ],
+            ),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
               child: Row(
