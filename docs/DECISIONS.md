@@ -146,3 +146,7 @@
 - Encrypted schema v9 adds a partial unique index for one open row per kind. The v8 migration keeps the strongest flag active, marks duplicate rows resolved, and retains their data. Subsequent writes escalate severity atomically.
 - A scan check-in consumes three distinct blocked attempts. Dismissal clears the contributing attempts, and a new check-in requires three new attempts. The independently stored last saved scan still controls the 24-hour cooldown.
 - Scan attempts and check-ins expire after 24 hours. Coach-derived signals expire after seven days. Expired data is pruned at startup and on resume, and expired signals are cleared before a fresh write. The app provides explicit local deletion. Clearing chat deletes its derived flags transactionally, and full vault reset removes all wellbeing data.
+
+## D25 — Coach self-disclosure restriction
+
+An explicit age disclosure can disable inference for that chat. The encrypted settings store keeps one local bit, cleared atomically with chat history and excluded from prompts. Crisis guidance takes priority. The onboarding age gate remains the app-wide age check.

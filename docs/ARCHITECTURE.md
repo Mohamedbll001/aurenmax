@@ -126,3 +126,7 @@ Privacy-first AI coach using a layered, feature-first architecture.
 ## Release signing
 
 - `internal` variants use `com.aurenmax.ai.internal` and the development signer. Only the production release variant uses `com.aurenmax.ai`. Its pre-build task validates the owner's private key, rejects debug certificates and checks the configured SHA-256 fingerprint. The CI matrix verifies the generated package and signer without distribution. [Device checklist](DEVICE_TEST_CHECKLIST.md#8-release-and-signing)
+
+## Coach age disclosure
+
+The Coach controller checks explicit user disclosures before calling the model and persists one restriction bit in encrypted settings for the active chat. Clear chat deletes it together with chat history and Coach-derived wellbeing flags. The inference pipeline still filters unsafe history and validates replies.

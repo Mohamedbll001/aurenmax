@@ -23,6 +23,7 @@
 - Commercial sprint: UI, branding and Coach reliability on `sprint/commercial-mvp`.
 - Sprint 03: security, safety and stability on `sprint/commercial-mvp`. See [Sprint 03 report](SPRINT_03_REPORT.md).
 - Sprint 04: review remediation on `sprint/remediation`. See [Sprint 04 report](SPRINT_04_REPORT.md).
+- Sprint 05A: independent security and validation review. M22 remains withheld. See [Sprint 05A report](SPRINT_05A_REPORT.md).
 
 ## Phase 4: Face scan
 - [ ] M13: Camera and quality check. Implemented, pending physical Android acceptance and threshold calibration.

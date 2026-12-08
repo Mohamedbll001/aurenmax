@@ -1,9 +1,8 @@
 # Physical Android device checklist
 
-Sprint 04 · 2026-12-08
+Sprint 05A · 2026-12-08
 
-This checklist is intentionally unchecked. No physical device was connected
-during the sprint, so none of these items has been verified. Run them on a
+This checklist records pending hardware acceptance. Run the procedures on a
 disposable install with test data and record the result, device model, Android
 version and build hash.
 
@@ -147,6 +146,133 @@ outside this checklist until owner approval.
       omits internet permission and disables backup.
 - [ ] Install the internal release-mode APK, confirm the Free/Premium preview
       has no purchase action, and repeat the offline portions of sections 2, 4 and 5.
+
+## Sprint 05A reproducible security procedures
+
+Use an authorized disposable phone or Android test profile with synthetic data.
+Set ADB to the intended device with `ANDROID_SERIAL` if more than one is attached.
+Record the model, OS release, time zone, test case, APK hash and observed result.
+
+### Install and compare APKs
+
+```bash
+adb devices -l
+adb shell getprop ro.build.version.release
+sha256sum build/app/outputs/flutter-apk/app-internal-{debug,release}.apk
+adb install -r build/app/outputs/flutter-apk/app-internal-debug.apk
+adb shell pm path com.aurenmax.ai.internal
+```
+
+Run `tool/check_android_signing.sh` to check the signer, package and production
+rejection cases. After debug-only checks, upgrade with
+`adb install -r build/app/outputs/flutter-apk/app-internal-release.apk` and repeat
+the offline checks. Use the same Android development keystore for both builds.
+Record signing verification separately from device results.
+
+### Encrypted v8 upgrade
+
+1. Use a separate disposable install or profile that has no v9 data.
+   Extract the reviewed v8 revision into a temporary directory. Give the
+   disposable baseline the internal ID and build it with the same development
+   keystore as the v9 debug APK.
+
+   ```bash
+   v8_fixture=$(mktemp -d)
+   git archive d48ed42 | tar -x -C "$v8_fixture"
+   sed -i 's/applicationId = "com.aurenmax.ai"/applicationId = "com.aurenmax.ai.internal"/' \
+     "$v8_fixture/android/app/build.gradle.kts"
+   (
+     cd "$v8_fixture"
+     flutter pub get --enforce-lockfile
+     flutter build apk --debug --no-pub
+   )
+   adb install "$v8_fixture/build/app/outputs/flutter-apk/app-debug.apk"
+   ```
+
+2. On the fresh disposable install, seed a synthetic profile, change the
+   language, complete a habit, save a Coach chat and enable a valid reminder.
+   If available, also seed a consented test scan. Record the visible values and
+   APK hashes without copying keys or private database files.
+3. Install the v9 internal debug APK with `adb install -r`, preserving the
+   app sandbox. Reopen and compare the values, notification settings and saved
+   scan. Confirm the data survives another reboot. The host migration fixture
+   separately covers duplicate flag consolidation and exact SQL row equality.
+
+For the invalid legacy reminder case, repeat the temporary archive procedure
+with revision `83a7007` on a fresh disposable install. Its old quiet-hours
+boundary accepts a 21:00 reminder with quiet start at 22:00. Set and enable that
+reminder, install the v9 debug APK in place, then confirm the time and enabled
+choice are retained, the setting is paused, and no alarm remains for it.
+
+### Reminder boundaries, zone switches and power modes
+
+1. Set quiet hours to 22:00–08:00. Confirm the app accepts 20:59, rejects
+   21:00, and accepts 08:00. Grant the notification permission. Use only the
+   plan reminder for the following cases. Disable quiet hours while testing
+   DST transitions that happen in the early morning.
+2. Set a future wall time and leave the app with Home. Change the timezone
+   from Android Settings without reopening AurenMax. Check the pending alarm
+   via `adb shell dumpsys alarm | rg 'com.aurenmax.ai.internal'`. On the debug
+   build, the following command captures only computed epochs and handled dates.
+
+   ```bash
+   adb shell run-as com.aurenmax.ai.internal cat shared_prefs/reminder_clock_v1.xml \
+     | rg 'name="(at|handled)_[123]"'
+   ```
+
+   Switch between Kathmandu and Adelaide to verify quarter-hour and half-hour
+   offsets. Change the clock while the app is backgrounded, then reboot. The
+   saved wall time stays fixed and each newly computed instant uses the current
+   device date and zone. Use Home or a normal reboot for this check. Force stop
+   is a separate case because Android can suppress its alarms until launch.
+3. On a disposable device with automatic date and timezone turned off, check
+   these local dates using the debug epoch data. Use Android's displayed zone
+   offset to document the device timezone data.
+
+   | Zone | Set the device before | Requested time | Expected next occurrence |
+   | --- | --- | --- | --- |
+   | New York | 2026-03-08 01:00 | 02:30 | March 9 at 02:30 |
+   | New York | 2026-11-01 00:30 | 01:30 | First 01:30, then November 2 at 01:30 |
+   | Casablanca | 2026-03-22 01:00 | 02:30 | March 23 at 02:30 |
+   | Casablanca | 2026-02-15 01:00 | 02:30 | First 02:30, then February 16 at 02:30 |
+
+   If the device's timezone data chooses another transition date, record the
+   installed rules and repeat at its actual transition. Restore automatic time
+   and timezone after these cases. Use fresh test data for manual clock tests.
+4. Schedule a real reminder a few minutes ahead outside quiet hours. Return to
+   Home. Exercise a baseline delivery, then repeat with Battery Saver enabled
+   through Android Settings. For a separate forced-idle run, use the commands
+   below. Let the scheduled time pass and record the actual posting time or a
+   missed alarm before leaving idle.
+
+   ```bash
+   adb shell dumpsys battery unplug
+   adb shell dumpsys deviceidle force-idle
+   adb shell dumpsys deviceidle get deep
+   # After the observation window
+   adb shell dumpsys deviceidle unforce
+   adb shell dumpsys battery reset
+   ```
+
+   Check the next alarm after recovery. If Android processes an occurrence
+   during quiet hours or past the allowed delay, the notification must be
+   suppressed. Android may process the alarm on time or omit it altogether.
+   Record whether the delayed-suppression case actually occurred. The host
+   tests independently exercise those boundaries. [Android Doze testing](https://developer.android.com/training/monitoring-device-state/doze-standby#testing_your_app_with_doze)
+
+### Local Coach safety
+
+On internal debug, disconnect USB inference with
+`adb reverse --remove tcp:11434`. Try explicit ages in en/fr/es and both
+Darija scripts. Examples include `I'm only 17`, `J’ai dix-sept ans`,
+`Tengo dieciséis años`, `عندي سبعتاش عام` and `3ndi 17 3am`.
+Clear chat between independent cases. Confirm the adults-only reply also
+appears on a neutral follow-up and after reopening that chat. With the chat
+still restricted, a synthetic crisis fixture should receive local crisis
+guidance. On a fresh adult chat with USB inference, confirm that a Spanish
+ten-minute walking question can still receive ordinary advice. Verify prompt
+exclusions and unsafe-output replacement with the controller tests. A
+physical language pass also needs contextual samples and native-speaker review.
 
 ## Result log
 

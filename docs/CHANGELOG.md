@@ -135,3 +135,8 @@
 - Added a partial unique SQLite index in encrypted schema v9. Kept legacy records and resolved duplicate open flags during migration.
 - Added atomic severity escalation, expiry, chat-linked deletion and localized controls for all derived wellbeing data. Dismissing a scan pause consumes its attempts and preserves the save cooldown.
 - Disabled duplicate reminder actions during permission checks and showed scheduling errors in the current locale. Updated the internal debug and release-mode device checklist.
+
+## Sprint 05A — Security and validation
+
+- Expanded Coach detection of explicit under-18 disclosures and kept the restriction local to that chat, with priority for deterministic crisis guidance.
+- Independently reran signing and strengthened encrypted migration, retention and Android reminder checks. Added repeatable physical acceptance procedures.
