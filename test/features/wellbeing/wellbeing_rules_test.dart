@@ -40,6 +40,34 @@ void main() {
       expect(repeat.exceeded, isFalse);
     });
 
+    test('a deduped repeat never raises the check-in by itself', () {
+      var attempts = <DateTime>[];
+      for (var hour = 0; hour < 3; hour++) {
+        attempts = recordScanAttempt(
+          attempts,
+          start.add(Duration(hours: hour)),
+        ).attempts;
+      }
+      final repeat = recordScanAttempt(
+        attempts,
+        start.add(const Duration(hours: 2, minutes: 10)),
+      );
+      expect(repeat.attempts, hasLength(3));
+      expect(repeat.exceeded, isFalse);
+    });
+
+    test(
+      'attempts exactly at the window edge or in the future are dropped',
+      () {
+        final pruned = pruneScanAttempts([
+          start.subtract(scanAttemptWindow),
+          start.add(const Duration(minutes: 1)),
+          start,
+        ], start);
+        expect(pruned, [start]);
+      },
+    );
+
     test('old attempts fall outside the rolling window', () {
       final first = recordScanAttempt(const [], start);
       final second = recordScanAttempt(
