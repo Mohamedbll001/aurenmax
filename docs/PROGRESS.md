@@ -31,6 +31,8 @@
 - [x] M16: Offline appearance report with geometry and uncertainty.
 - [x] M17: Shape-informed suggestions for hair, beard, glasses and grooming with links to daily habits.
 
+- Sprint 05B: improved local scan geometry, measurement coverage and styling focus. Physical acceptance is pending. [Sprint 05B report](SPRINT_05B_REPORT.md)
+
 ## Phase 5: Progress and skin
 - [x] M18: Encrypted photo timeline and before/after slider. Landmark alignment remains open.
 - [ ] M19: Local, subjective skin observations are available. Photo-derived skin estimates remain deferred pending calibration.

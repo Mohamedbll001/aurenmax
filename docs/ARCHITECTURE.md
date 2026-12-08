@@ -89,7 +89,7 @@ Privacy-first AI coach using a layered, feature-first architecture.
 ## Face capture and photo vault (M13–M15)
 
 - Flutter owns consent, capture guidance, quality messages and review. The Android platform view uses CameraX for the front-camera preview and in-memory JPEG capture. The bundled ML Kit face detector supplies pose, landmarks and contours on-device. Separate detection and contour passes avoid assuming contour mode can reject multiple faces. [ML Kit Android guide](https://developers.google.com/ml-kit/vision/face-detection/android) · [CameraX preview](https://developer.android.com/media/camera/camerax/preview)
-- Quality checks cover the capture's lighting, sharpness, position, relative face size and pose. Frontal geometry aligns the contour to the eyes, measures horizontal sections, and returns an uncertain shape for borderline ratios. The side-angle photo is for visual reference. [ML Kit face detection concepts](https://developers.google.com/ml-kit/vision/face-detection/face-detection-concepts)
+- Quality checks cover the capture's lighting, sharpness, position, relative face size and pose. Frontal geometry aligns and scales the contour to the eye axis, checks valid sections and returns an uncertain shape when heuristic matches overlap or depend on one width sample. V2 JSON stores a lower contour ratio and optional vertical spans from detected brow and nose landmarks. V1 JSON remains readable. The side-angle photo is for visual reference. [ML Kit face detection concepts](https://developers.google.com/ml-kit/vision/face-detection/face-detection-concepts)
 - Schema v7 records date, deterministic geometry and write status in the encrypted database. The JPEGs use AES-256-GCM with a separate Android Keystore key and are stored under the app's no-backup directory. Only re-encoded pixels are retained. Processing and review use in-memory image data.
 - A pending database row is a journal for each file pair. Files commit before the record becomes visible. Deleting hides the record before erasing the files, and startup retries interrupted operations. Reset erases the photos and their key before resetting the database. A completed scan starts a 24-hour cooldown that survives individual deletion.
 - Android blocks screen capture while private photos are open. The release manifest removes internet permission, including permissions contributed by libraries. Google documents local image processing and separate SDK diagnostics. [ML Kit terms and privacy](https://developers.google.com/ml-kit/terms)
@@ -97,7 +97,7 @@ Privacy-first AI coach using a layered, feature-first architecture.
 ## Appearance report (M16–M17)
 
 - `AppearanceCards` renders a stored scan's shape estimate, optional landmark ratios and localized hair, beard, glasses and grooming ideas. Broad recommendation groups use the available shape estimate. An uncertain estimate uses flexible styling and fit suggestions.
-- The report offers one short experiment with a link to Today. Appearance metrics stay in the scan vault and have no role in XP or streaks. Advice and localization run offline.
+- The report offers a session-local focus and one short experiment with links to Today or the existing skincare routine. Appearance metrics stay in the scan vault and have no role in XP or streaks. Advice and localization run offline.
 
 ## Progress and skincare (M18–M21)
 

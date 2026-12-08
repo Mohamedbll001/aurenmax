@@ -135,3 +135,9 @@
 - Added a partial unique SQLite index in encrypted schema v9. Kept legacy records and resolved duplicate open flags during migration.
 - Added atomic severity escalation, expiry, chat-linked deletion and localized controls for all derived wellbeing data. Dismissing a scan pause consumes its attempts and preserves the save cooldown.
 - Disabled duplicate reminder actions during permission checks and showed scheduling errors in the current locale. Updated the internal debug and release-mode device checklist.
+
+## Sprint 05B — Face analysis and styling focus
+
+- Added scale-independent front-photo geometry, visible landmark coverage and conservative face-shape estimates while preserving legacy reports.
+- Strengthened camera quality validation and capture timeout handling, and added a session-local styling and skincare focus.
+- Added synthetic geometry and native quality tests, a repeatable Android calibration protocol, and a private appearance report proposal.

@@ -52,6 +52,8 @@ outside this checklist until owner approval.
 
 ## 3. Camera and photo vault
 
+Use the [Sprint 05B calibration protocol](SCAN_CALIBRATION_PROTOCOL.md) for repeatable capture, pose, lighting and encrypted-vault checks.
+
 - [ ] Deny camera permission, then grant it from Android settings.
 - [ ] Capture in low light, glare, motion blur, near/far framing, multiple
       faces and incorrect poses; confirm rejection produces no measurements.
