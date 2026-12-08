@@ -33,8 +33,12 @@ expect_rejection "$scratch/absent.properties" 'Production signing requires an up
 export AURENMAX_SIGNING_PROPERTIES="$scratch/absent.properties"
 "$flutter_command" build apk --flavor internal --debug --no-pub
 "$flutter_command" build apk --flavor internal --release --no-pub
-debug_cert=$("$sdk/build-tools/36.0.0/apksigner" verify --print-certs "$apk_dir/app-internal-debug.apk" |
-  sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
+debug_signers=$("$sdk/build-tools/36.0.0/apksigner" verify --print-certs "$apk_dir/app-internal-debug.apk")
+if [[ "$debug_signers" != *"CN=Android Debug"* ]]; then
+  echo 'The internal debug build must use the Android development certificate.' >&2
+  exit 1
+fi
+debug_cert=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' <<< "$debug_signers")
 tool/verify_android_signer.sh "$apk_dir/app-internal-debug.apk" "$debug_cert" com.aurenmax.ai.internal
 tool/verify_android_signer.sh "$apk_dir/app-internal-release.apk" "$debug_cert" com.aurenmax.ai.internal
 
@@ -43,17 +47,26 @@ fixture_password=$(openssl rand -hex 24)
 keytool -genkeypair -alias fixture -keyalg RSA -dname 'CN=AurenMax Signing Fixture' \
   -validity 1 -keystore "$scratch/fixture.p12" -storetype PKCS12 \
   -storepass "$fixture_password" > "$scratch/keytool.log" 2>&1
-fixture_cert=$(keytool -exportcert -alias fixture -keystore "$scratch/fixture.p12" \
-  -storepass "$fixture_password" | openssl dgst -sha256 -r | cut -d' ' -f1)
+keytool -genkeypair -alias debug-fixture -keyalg RSA -dname 'CN=Android Debug' \
+  -validity 1 -keystore "$scratch/fixture.p12" -storetype PKCS12 \
+  -storepass "$fixture_password" >> "$scratch/keytool.log" 2>&1
+fixture_fingerprint() {
+  keytool -exportcert -alias "$1" -keystore "$scratch/fixture.p12" \
+    -storepass "$fixture_password" | openssl dgst -sha256 -r | cut -d' ' -f1
+}
 write_properties() {
   umask 077
-  printf 'storeFile=%s\nstorePassword=%s\nkeyPassword=%s\nkeyAlias=fixture\ncertificateSha256=%s\n' \
-    "$scratch/fixture.p12" "$fixture_password" "$fixture_password" "$1" > "$scratch/fixture.properties"
+  printf 'storeFile=%s\nstorePassword=%s\nkeyPassword=%s\nkeyAlias=%s\ncertificateSha256=%s\n' \
+    "$scratch/fixture.p12" "$fixture_password" "$fixture_password" "$1" "$2" > "$scratch/fixture.properties"
 }
 
-write_properties "$(printf '%064d' 0)"
+write_properties fixture "$(printf '%064d' 0)"
 expect_rejection "$scratch/fixture.properties" 'does not match the expected SHA-256 fingerprint'
-write_properties "$fixture_cert"
+debug_fixture_cert=$(fixture_fingerprint debug-fixture)
+write_properties debug-fixture "$debug_fixture_cert"
+expect_rejection "$scratch/fixture.properties" 'Production signing certificate is debug-signed'
+fixture_cert=$(fixture_fingerprint fixture)
+write_properties fixture "$fixture_cert"
 export AURENMAX_SIGNING_PROPERTIES="$scratch/fixture.properties"
 "$flutter_command" build apk --flavor production --release --no-pub
 tool/verify_android_signer.sh "$apk_dir/app-production-release.apk" "$fixture_cert" com.aurenmax.ai
