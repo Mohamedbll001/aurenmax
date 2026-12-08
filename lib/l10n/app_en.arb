@@ -553,5 +553,6 @@
   "wellbeingDeleteHistoryDone": "Wellbeing history deleted.",
   "wellbeingDeleteHistoryError": "Couldn’t delete wellbeing history. Try again.",
   "coachDistress": "Thank you for saying that. What you feel matters, and you do not have to carry it alone. If it feels too heavy, talk to someone you trust or a professional. If you think about hurting yourself, contact your local emergency services.",
-  "remindersPaused": "Some saved reminders are paused. Change their times or turn them off to clear this message."
+  "remindersPaused": "Some saved reminders are paused. Change their times or turn them off to clear this message.",
+  "reminderScheduleError": "Couldn’t update notifications. Reopen the app or try changing the reminder again."
 }

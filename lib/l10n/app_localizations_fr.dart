@@ -1375,4 +1375,8 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get remindersPaused =>
       'Certains rappels enregistrés sont suspendus. Modifiez leurs horaires ou désactivez-les pour masquer ce message.';
+
+  @override
+  String get reminderScheduleError =>
+      'Impossible de mettre à jour les notifications. Rouvrez l’application ou modifiez de nouveau le rappel.';
 }

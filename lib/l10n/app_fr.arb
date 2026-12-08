@@ -395,5 +395,6 @@
   "wellbeingDeleteHistoryDone": "Historique de bien-être supprimé.",
   "wellbeingDeleteHistoryError": "Impossible de supprimer l’historique de bien-être. Réessayez.",
   "coachDistress": "Merci de le dire. Ce que vous ressentez compte, et vous n’avez pas à porter cela seul. Si cela devient trop lourd, parlez à une personne de confiance ou à un professionnel. Si vous pensez à vous faire du mal, contactez les services d’urgence locaux.",
-  "remindersPaused": "Certains rappels enregistrés sont suspendus. Modifiez leurs horaires ou désactivez-les pour masquer ce message."
+  "remindersPaused": "Certains rappels enregistrés sont suspendus. Modifiez leurs horaires ou désactivez-les pour masquer ce message.",
+  "reminderScheduleError": "Impossible de mettre à jour les notifications. Rouvrez l’application ou modifiez de nouveau le rappel."
 }

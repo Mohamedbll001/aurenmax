@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:aurenmax/l10n/app_localizations.dart';
 import 'package:aurenmax/core/database/app_database.dart';
 import 'package:aurenmax/core/database/database_providers.dart';
@@ -63,4 +65,53 @@ void main() {
     expect(scheduler.scheduled.keys, {ReminderKind.plan.id});
     await disposeApp(tester);
   });
+
+  testWidgets('rapid reminder toggles open one permission prompt', (
+    tester,
+  ) async {
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    final scheduler = _DelayedPermissionScheduler();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          appDatabaseProvider.overrideWith((ref) async => db),
+          notificationSchedulerProvider.overrideWithValue(scheduler),
+        ],
+        child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(body: SingleChildScrollView(child: RemindersCard())),
+        ),
+      ),
+    );
+    await settle(tester);
+    final plan = find.byKey(const ValueKey('switch-plan'));
+    final water = find.byKey(const ValueKey('switch-water'));
+    await tester.tap(plan);
+    await tester.tap(water);
+    await tester.pump();
+    expect(tester.widget<Switch>(plan).onChanged, isNull);
+    expect(tester.widget<Switch>(water).onChanged, isNull);
+    expect(scheduler.permissionChecks, 1);
+    scheduler.systemCheck.complete(false);
+    await tester.pumpAndSettle();
+    expect(find.text('Allow notifications?'), findsOneWidget);
+    await tester.tap(find.text('Not now'));
+    await tester.pumpAndSettle();
+    expect(tester.widget<Switch>(plan).onChanged, isNotNull);
+    expect(scheduler.requests, 0);
+    await disposeApp(tester);
+  });
+}
+
+class _DelayedPermissionScheduler extends FakeScheduler {
+  final systemCheck = Completer<bool>();
+  int permissionChecks = 0;
+
+  @override
+  Future<bool> notificationsAllowed() {
+    permissionChecks++;
+    return systemCheck.future;
+  }
 }

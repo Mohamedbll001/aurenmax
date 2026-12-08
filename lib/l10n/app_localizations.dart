@@ -2477,6 +2477,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Some saved reminders are paused. Change their times or turn them off to clear this message.'**
   String get remindersPaused;
+
+  /// No description provided for @reminderScheduleError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t update notifications. Reopen the app or try changing the reminder again.'**
+  String get reminderScheduleError;
 }
 
 class _AppLocalizationsDelegate

@@ -1332,4 +1332,8 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get remindersPaused =>
       'بعض التذكيرات المحفوظة متوقفة مؤقتًا. غيّر أوقاتها أو أوقفها لإخفاء هذه الرسالة.';
+
+  @override
+  String get reminderScheduleError =>
+      'تعذّر تحديث الإشعارات. أعد فتح التطبيق أو حاول تغيير التذكير مرة أخرى.';
 }

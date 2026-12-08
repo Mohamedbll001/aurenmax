@@ -395,5 +395,6 @@
   "wellbeingDeleteHistoryDone": "Historial de bienestar eliminado.",
   "wellbeingDeleteHistoryError": "No se pudo eliminar el historial de bienestar. Inténtalo de nuevo.",
   "coachDistress": "Gracias por decirlo. Lo que sientes importa y no tienes que cargar con ello solo. Si se vuelve demasiado pesado, habla con alguien de confianza o con un profesional. Si piensas en hacerte daño, contacta con los servicios de emergencia locales.",
-  "remindersPaused": "Algunos recordatorios guardados están en pausa. Cambia sus horarios o desactívalos para quitar este aviso."
+  "remindersPaused": "Algunos recordatorios guardados están en pausa. Cambia sus horarios o desactívalos para quitar este aviso.",
+  "reminderScheduleError": "No se pudieron actualizar las notificaciones. Vuelve a abrir la app o cambia el recordatorio de nuevo."
 }

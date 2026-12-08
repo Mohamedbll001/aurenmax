@@ -1363,4 +1363,8 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get remindersPaused =>
       'Algunos recordatorios guardados están en pausa. Cambia sus horarios o desactívalos para quitar este aviso.';
+
+  @override
+  String get reminderScheduleError =>
+      'No se pudieron actualizar las notificaciones. Vuelve a abrir la app o cambia el recordatorio de nuevo.';
 }

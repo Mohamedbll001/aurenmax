@@ -1342,4 +1342,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get remindersPaused =>
       'Some saved reminders are paused. Change their times or turn them off to clear this message.';
+
+  @override
+  String get reminderScheduleError =>
+      'Couldn’t update notifications. Reopen the app or try changing the reminder again.';
 }
