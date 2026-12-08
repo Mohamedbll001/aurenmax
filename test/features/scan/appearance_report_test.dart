@@ -1,8 +1,10 @@
+import 'package:aurenmax/features/progress/application/progress_routes.dart';
 import 'package:aurenmax/features/scan/domain/face_geometry.dart';
 import 'package:aurenmax/features/scan/presentation/appearance_cards.dart';
 import 'package:aurenmax/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 void main() {
   testWidgets(
@@ -20,6 +22,73 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('available vertical landmarks show two descriptive spans', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _report(FaceShape.oval, lowerWidth: .75, vertical: .4),
+    );
+    await tester.tap(find.text('Proportions and symmetry'));
+    await tester.pumpAndSettle();
+    expect(find.text('Brow line to nose base'), findsOneWidget);
+    expect(find.text('Nose base to chin'), findsOneWidget);
+    expect(find.textContaining('The hairline is outside'), findsOneWidget);
+    expect(find.textContaining('Landmarks available'), findsOneWidget);
+  });
+
+  testWidgets(
+    'missing vertical landmarks are explained without placeholder values',
+    (tester) async {
+      await tester.pumpWidget(_report(FaceShape.uncertain, lowerWidth: .75));
+      await tester.tap(find.text('Proportions and symmetry'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Lower contour width as a share of midface width'),
+        findsOneWidget,
+      );
+      expect(find.text('Brow line to nose base'), findsNothing);
+      expect(
+        find.textContaining('vertical spans could not be measured'),
+        findsOneWidget,
+      );
+    },
+  );
+
+  testWidgets('skincare focus uses the existing routine route', (tester) async {
+    final router = GoRouter(
+      routes: [
+        GoRoute(
+          path: '/',
+          builder: (_, _) => _body(_geometry(FaceShape.uncertain)),
+        ),
+        GoRoute(
+          path: skinRoutinePath,
+          builder: (_, _) => const Scaffold(body: Text('Routine destination')),
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+    await tester.pumpWidget(
+      MaterialApp.router(
+        routerConfig: router,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+      ),
+    );
+    final skin = find.widgetWithText(ChoiceChip, 'Skin');
+    await tester.ensureVisible(skin);
+    await tester.pumpAndSettle();
+    await tester.tap(skin);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('that you already tolerate'), findsOneWidget);
+    final openRoutine = find.text('Open skincare routine');
+    await tester.ensureVisible(openRoutine);
+    await tester.pumpAndSettle();
+    await tester.tap(openRoutine);
+    await tester.pumpAndSettle();
+    expect(find.text('Routine destination'), findsOneWidget);
+  });
 
   testWidgets('an uncertain report remains useful at narrow RTL widths', (
     tester,
@@ -39,17 +108,32 @@ void main() {
   });
 }
 
-Widget _report(FaceShape shape, {Locale locale = const Locale('en')}) {
-  final geometry = FaceGeometry(
-    lengthToWidth: 1.54,
-    eyeSpacing: .4,
-    sideDifference: .04,
-    shape: shape,
-  );
+FaceGeometry _geometry(
+  FaceShape shape, {
+  double? lowerWidth,
+  double? vertical,
+}) => FaceGeometry(
+  lengthToWidth: 1.54,
+  eyeSpacing: .4,
+  sideDifference: .04,
+  shape: shape,
+  lowerContourWidth: lowerWidth,
+  browToNoseShare: vertical,
+);
+
+Widget _report(
+  FaceShape shape, {
+  Locale locale = const Locale('en'),
+  double? lowerWidth,
+  double? vertical,
+}) {
   return MaterialApp(
     locale: locale,
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
-    home: Scaffold(body: ListView(children: [AppearanceCards(geometry)])),
+    home: _body(_geometry(shape, lowerWidth: lowerWidth, vertical: vertical)),
   );
 }
+
+Widget _body(FaceGeometry geometry) =>
+    Scaffold(body: ListView(children: [AppearanceCards(geometry)]));

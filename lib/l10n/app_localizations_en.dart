@@ -929,6 +929,47 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appearanceSideDifference => 'Width difference across the midline';
 
   @override
+  String get appearanceEyeCenters =>
+      'Eye-centre distance as a share of midface width';
+
+  @override
+  String get appearanceLowerContour =>
+      'Lower contour width as a share of midface width';
+
+  @override
+  String get appearanceBrowNoseSpan => 'Brow line to nose base';
+
+  @override
+  String get appearanceNoseChinSpan => 'Nose base to chin';
+
+  @override
+  String get appearanceVerticalBasis =>
+      'These spans divide the brow-to-chin height. The hairline is outside the measurement.';
+
+  @override
+  String get appearanceCoverageFull =>
+      'Landmarks available: contour, eyes, brow line and nose base.';
+
+  @override
+  String get appearanceCoveragePartial =>
+      'The contour and eyes were available. The vertical spans could not be measured.';
+
+  @override
+  String get appearanceLegacyGeometry =>
+      'This saved report uses the original measurement method.';
+
+  @override
+  String get appearanceBeardByGrowth =>
+      'Choose a style that suits your growth and routine. If growth is uneven, try light stubble or a clean shave. If you prefer a fuller beard, start by tidying your usual neckline.';
+
+  @override
+  String get appearanceSkinPlan =>
+      'Choose one step from your morning or evening routine that you already tolerate and can repeat. Use your own observations to decide whether it fits.';
+
+  @override
+  String get appearanceOpenRoutine => 'Open skincare routine';
+
+  @override
   String get appearanceHair => 'Hairstyle';
 
   @override

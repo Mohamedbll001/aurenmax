@@ -1734,6 +1734,72 @@ abstract class AppLocalizations {
   /// **'Width difference across the midline'**
   String get appearanceSideDifference;
 
+  /// No description provided for @appearanceEyeCenters.
+  ///
+  /// In en, this message translates to:
+  /// **'Eye-centre distance as a share of midface width'**
+  String get appearanceEyeCenters;
+
+  /// No description provided for @appearanceLowerContour.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower contour width as a share of midface width'**
+  String get appearanceLowerContour;
+
+  /// No description provided for @appearanceBrowNoseSpan.
+  ///
+  /// In en, this message translates to:
+  /// **'Brow line to nose base'**
+  String get appearanceBrowNoseSpan;
+
+  /// No description provided for @appearanceNoseChinSpan.
+  ///
+  /// In en, this message translates to:
+  /// **'Nose base to chin'**
+  String get appearanceNoseChinSpan;
+
+  /// No description provided for @appearanceVerticalBasis.
+  ///
+  /// In en, this message translates to:
+  /// **'These spans divide the brow-to-chin height. The hairline is outside the measurement.'**
+  String get appearanceVerticalBasis;
+
+  /// No description provided for @appearanceCoverageFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Landmarks available: contour, eyes, brow line and nose base.'**
+  String get appearanceCoverageFull;
+
+  /// No description provided for @appearanceCoveragePartial.
+  ///
+  /// In en, this message translates to:
+  /// **'The contour and eyes were available. The vertical spans could not be measured.'**
+  String get appearanceCoveragePartial;
+
+  /// No description provided for @appearanceLegacyGeometry.
+  ///
+  /// In en, this message translates to:
+  /// **'This saved report uses the original measurement method.'**
+  String get appearanceLegacyGeometry;
+
+  /// No description provided for @appearanceBeardByGrowth.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a style that suits your growth and routine. If growth is uneven, try light stubble or a clean shave. If you prefer a fuller beard, start by tidying your usual neckline.'**
+  String get appearanceBeardByGrowth;
+
+  /// No description provided for @appearanceSkinPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one step from your morning or evening routine that you already tolerate and can repeat. Use your own observations to decide whether it fits.'**
+  String get appearanceSkinPlan;
+
+  /// No description provided for @appearanceOpenRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Open skincare routine'**
+  String get appearanceOpenRoutine;
+
   /// No description provided for @appearanceHair.
   ///
   /// In en, this message translates to:

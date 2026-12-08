@@ -922,6 +922,47 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appearanceSideDifference => 'اختلاف العرض حول خط منتصف الوجه';
 
   @override
+  String get appearanceEyeCenters =>
+      'المسافة بين مركزي العينين نسبة إلى عرض منتصف الوجه';
+
+  @override
+  String get appearanceLowerContour =>
+      'عرض الجزء السفلي من محيط الوجه نسبة إلى عرض منتصف الوجه';
+
+  @override
+  String get appearanceBrowNoseSpan => 'من خط الحاجبين إلى قاعدة الأنف';
+
+  @override
+  String get appearanceNoseChinSpan => 'من قاعدة الأنف إلى الذقن';
+
+  @override
+  String get appearanceVerticalBasis =>
+      'يقسّم هذان الجزءان المسافة من الحاجبين إلى الذقن. لا يشمل القياس خط الشعر.';
+
+  @override
+  String get appearanceCoverageFull =>
+      'المعالم المتاحة: محيط الوجه، والعينان، وخط الحاجبين، وقاعدة الأنف.';
+
+  @override
+  String get appearanceCoveragePartial =>
+      'تم تحديد محيط الوجه والعينين. تعذّر قياس المسافات الرأسية.';
+
+  @override
+  String get appearanceLegacyGeometry =>
+      'يستخدم هذا التقرير المحفوظ طريقة القياس الأصلية.';
+
+  @override
+  String get appearanceBeardByGrowth =>
+      'اختر شكلاً يناسب نمو اللحية وروتينك. إذا كان النمو متفاوتاً فجرّب لحية خفيفة أو حلاقة كاملة. وإذا كنت تفضّل لحية أكثف، فابدأ بتهذيب خط الرقبة المعتاد.';
+
+  @override
+  String get appearanceSkinPlan =>
+      'اختر خطوة صباحية أو مسائية تتحملها بشرتك بالفعل ويمكنك تكرارها. استند إلى ملاحظاتك لتقرر إن كانت تناسبك.';
+
+  @override
+  String get appearanceOpenRoutine => 'فتح روتين العناية بالبشرة';
+
+  @override
   String get appearanceHair => 'تسريحة الشعر';
 
   @override

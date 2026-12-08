@@ -943,6 +943,48 @@ class AppLocalizationsEs extends AppLocalizations {
       'Diferencia de anchura a ambos lados del eje central';
 
   @override
+  String get appearanceEyeCenters =>
+      'Distancia entre los centros de los ojos respecto al ancho medio del rostro';
+
+  @override
+  String get appearanceLowerContour =>
+      'Ancho del contorno inferior respecto al ancho medio del rostro';
+
+  @override
+  String get appearanceBrowNoseSpan =>
+      'De la línea de las cejas a la base de la nariz';
+
+  @override
+  String get appearanceNoseChinSpan => 'De la base de la nariz al mentón';
+
+  @override
+  String get appearanceVerticalBasis =>
+      'Estos tramos dividen la altura desde las cejas hasta el mentón. La línea del cabello queda fuera de la medición.';
+
+  @override
+  String get appearanceCoverageFull =>
+      'Puntos disponibles: contorno, ojos, línea de las cejas y base de la nariz.';
+
+  @override
+  String get appearanceCoveragePartial =>
+      'Se detectaron el contorno y los ojos. No se pudieron medir los tramos verticales.';
+
+  @override
+  String get appearanceLegacyGeometry =>
+      'Este informe guardado usa el método de medición original.';
+
+  @override
+  String get appearanceBeardByGrowth =>
+      'Elige un estilo que encaje con tu crecimiento y tu rutina. Si el crecimiento es irregular, prueba una barba corta o un afeitado al ras. Si prefieres más volumen, empieza por arreglar la línea habitual del cuello.';
+
+  @override
+  String get appearanceSkinPlan =>
+      'Elige un paso de tu rutina de mañana o de noche que tu piel ya tolere y puedas repetir. Usa tus propias observaciones para decidir si te conviene.';
+
+  @override
+  String get appearanceOpenRoutine => 'Abrir la rutina de cuidado de la piel';
+
+  @override
   String get appearanceHair => 'Peinado';
 
   @override

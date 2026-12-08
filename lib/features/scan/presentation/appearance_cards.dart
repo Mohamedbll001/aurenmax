@@ -3,13 +3,23 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../l10n/app_localizations.dart';
+import '../../progress/application/progress_routes.dart';
 import '../application/scan_routes.dart';
 import '../domain/face_geometry.dart';
 
-class AppearanceCards extends StatelessWidget {
+class AppearanceCards extends StatefulWidget {
   const AppearanceCards(this.geometry, {super.key});
 
   final FaceGeometry geometry;
+
+  @override
+  State<AppearanceCards> createState() => _AppearanceCardsState();
+}
+
+enum _AppearanceFocus { hair, beard, glasses, grooming, skincare }
+
+class _AppearanceCardsState extends State<AppearanceCards> {
+  _AppearanceFocus? _focus;
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +28,24 @@ class AppearanceCards extends StatelessWidget {
     final decimal = NumberFormat.decimalPattern(l10n.localeName)
       ..maximumFractionDigits = 2;
     final percent = NumberFormat.percentPattern(l10n.localeName);
+    final geometry = widget.geometry;
     final style = _style(l10n, geometry.shape);
+    final focuses = {
+      _AppearanceFocus.hair: l10n.appearanceHair,
+      _AppearanceFocus.beard: l10n.appearanceBeard,
+      _AppearanceFocus.glasses: l10n.appearanceGlasses,
+      _AppearanceFocus.grooming: l10n.appearanceGrooming,
+      _AppearanceFocus.skincare: l10n.skin,
+    };
+    final advice = switch (_focus) {
+      _AppearanceFocus.hair => style.hair,
+      _AppearanceFocus.beard => l10n.appearanceBeardByGrowth,
+      _AppearanceFocus.glasses => style.glasses,
+      _AppearanceFocus.grooming => l10n.appearanceGroomingAdvice,
+      _AppearanceFocus.skincare => l10n.appearanceSkinPlan,
+      null => style.focus,
+    };
+    final skincare = _focus == _AppearanceFocus.skincare;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -47,12 +74,40 @@ class AppearanceCards extends StatelessWidget {
                 decimal.format(geometry.lengthToWidth),
               ),
               _Measurement(
-                l10n.appearanceEyeSpacing,
+                geometry.coverage == FaceMeasurementCoverage.legacy
+                    ? l10n.appearanceEyeSpacing
+                    : l10n.appearanceEyeCenters,
                 percent.format(geometry.eyeSpacing),
               ),
               _Measurement(
                 l10n.appearanceSideDifference,
                 percent.format(geometry.sideDifference),
+              ),
+              if (geometry.lowerContourWidth case final width?)
+                _Measurement(
+                  l10n.appearanceLowerContour,
+                  percent.format(width),
+                ),
+              if (geometry.browToNoseShare case final share?) ...[
+                _Measurement(
+                  l10n.appearanceBrowNoseSpan,
+                  percent.format(share),
+                ),
+                _Measurement(
+                  l10n.appearanceNoseChinSpan,
+                  percent.format(1 - share),
+                ),
+                ListTile(title: Text(l10n.appearanceVerticalBasis)),
+              ],
+              ListTile(
+                title: Text(switch (geometry.coverage) {
+                  FaceMeasurementCoverage.legacy =>
+                    l10n.appearanceLegacyGeometry,
+                  FaceMeasurementCoverage.contourAndEyes =>
+                    l10n.appearanceCoveragePartial,
+                  FaceMeasurementCoverage.verticalLandmarks =>
+                    l10n.appearanceCoverageFull,
+                }),
               ),
             ],
           ),
@@ -83,11 +138,31 @@ class AppearanceCards extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(style.focus),
+              Wrap(
+                spacing: 8,
+                children: [
+                  for (final entry in focuses.entries)
+                    ChoiceChip(
+                      key: ValueKey(entry.key),
+                      label: Text(entry.value),
+                      selected: _focus == entry.key,
+                      onSelected: (selected) =>
+                          setState(() => _focus = selected ? entry.key : null),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Text(advice),
               const SizedBox(height: 12),
               OutlinedButton(
-                onPressed: () => context.go(appearanceHabitsPath),
-                child: Text(l10n.appearanceOpenToday),
+                onPressed: skincare
+                    ? () => context.push(skinRoutinePath)
+                    : () => context.go(appearanceHabitsPath),
+                child: Text(
+                  skincare
+                      ? l10n.appearanceOpenRoutine
+                      : l10n.appearanceOpenToday,
+                ),
               ),
             ],
           ),
