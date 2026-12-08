@@ -140,3 +140,9 @@
 
 - Expanded Coach detection of explicit under-18 disclosures and kept the restriction local to that chat, with priority for deterministic crisis guidance.
 - Independently reran signing and strengthened encrypted migration, retention and Android reminder checks. Added repeatable physical acceptance procedures.
+
+## Sprint 05B — Face analysis and styling focus
+
+- Added scale-independent front-photo geometry, visible landmark coverage and conservative face-shape estimates while preserving legacy reports.
+- Strengthened camera quality validation and capture timeout handling, and added a session-local styling and skincare focus.
+- Added synthetic geometry and native quality tests, a repeatable Android calibration protocol, and a private appearance report proposal.

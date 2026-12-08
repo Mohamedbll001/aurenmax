@@ -953,6 +953,48 @@ class AppLocalizationsFr extends AppLocalizations {
       'Écart de largeur autour de l’axe central';
 
   @override
+  String get appearanceEyeCenters =>
+      'Distance entre les centres des yeux, rapportée à la largeur du milieu du visage';
+
+  @override
+  String get appearanceLowerContour =>
+      'Largeur du contour inférieur, rapportée à la largeur du milieu du visage';
+
+  @override
+  String get appearanceBrowNoseSpan =>
+      'De la ligne des sourcils à la base du nez';
+
+  @override
+  String get appearanceNoseChinSpan => 'De la base du nez au menton';
+
+  @override
+  String get appearanceVerticalBasis =>
+      'Ces segments divisent la hauteur des sourcils au menton. La ligne des cheveux est hors de la mesure.';
+
+  @override
+  String get appearanceCoverageFull =>
+      'Repères disponibles : contour, yeux, ligne des sourcils et base du nez.';
+
+  @override
+  String get appearanceCoveragePartial =>
+      'Le contour et les yeux étaient visibles. Les segments verticaux n’ont pas pu être mesurés.';
+
+  @override
+  String get appearanceLegacyGeometry =>
+      'Ce rapport enregistré utilise la méthode de mesure initiale.';
+
+  @override
+  String get appearanceBeardByGrowth =>
+      'Choisissez un style adapté à votre pilosité et à votre routine. Si la pousse est irrégulière, essayez une barbe de quelques jours ou un rasage de près. Si vous préférez une barbe plus fournie, commencez par soigner votre ligne de cou habituelle.';
+
+  @override
+  String get appearanceSkinPlan =>
+      'Choisissez une étape du matin ou du soir que votre peau tolère déjà et que vous pouvez répéter. Appuyez-vous sur vos observations pour voir si elle vous convient.';
+
+  @override
+  String get appearanceOpenRoutine => 'Ouvrir la routine de soins';
+
+  @override
   String get appearanceHair => 'Coiffure';
 
   @override

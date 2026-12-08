@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+classes=$(mktemp -d)
+trap 'rm -r -- "$classes"' EXIT
+java_bin=${JAVA_HOME:+$JAVA_HOME/bin/}
+"${java_bin}javac" --release 17 -d "$classes" \
+  android/app/src/main/java/com/aurenmax/ai/scan/CaptureChecks.java \
+  tool/android/CaptureChecksTest.java
+"${java_bin}java" -cp "$classes" com.aurenmax.ai.scan.CaptureChecksTest

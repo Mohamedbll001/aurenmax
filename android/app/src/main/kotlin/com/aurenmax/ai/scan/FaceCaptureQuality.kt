@@ -12,7 +12,7 @@ internal fun photoQuality(image: Bitmap, face: Face, side: Boolean): String? {
     val box = face.boundingBox
     val widthRatio = box.width().toDouble() / image.width
     val heightRatio = box.height().toDouble() / image.height
-    if (box.width() < (if (side) 100 else 200)) return "far"
+    if (!CaptureChecks.supportedFaceSize(box.width(), box.height(), side)) return "far"
     if (widthRatio < (if (side) 0.19 else 0.30) || heightRatio < 0.36) return "far"
     if (widthRatio > 0.76 || heightRatio > 0.80) return "near"
     if (box.left < image.width * .04 || box.right > image.width * .96 ||
@@ -21,14 +21,11 @@ internal fun photoQuality(image: Bitmap, face: Face, side: Boolean): String? {
         abs(box.exactCenterY() / image.height - .5) > .21
     ) return "center"
 
-    val yaw = abs(face.headEulerAngleY)
-    if (abs(face.headEulerAngleX) > 14 || abs(face.headEulerAngleZ) > 12 ||
-        (if (side) yaw !in 28f..55f else yaw > 11)
-    ) return "pose"
+    if (!supportedPose(face, side)) return "pose"
 
     // Sample the middle of the face box on a fixed grid so focus checks use
     // roughly the same spatial scale and do not depend on the background.
-    val count = 32
+    val count = CaptureChecks.GRID
     val light = DoubleArray(count * count)
     for (j in 0 until count) {
         for (i in 0 until count) {
@@ -39,23 +36,16 @@ internal fun photoQuality(image: Bitmap, face: Face, side: Boolean): String? {
                 .2126 * Color.red(color) + .7152 * Color.green(color) + .0722 * Color.blue(color)
         }
     }
-    val mean = light.average()
-    if (mean < 42 || light.count { it < 18 } > light.size * .42) return "dark"
-    if (mean > 225 || light.count { it > 246 } > light.size * .35) return "bright"
-    var edges = 0.0
-    for (j in 1 until count - 1) {
-        for (i in 1 until count - 1) {
-            val p = j * count + i
-            val laplacian = 4 * light[p] -
-                light[p - 1] - light[p + 1] - light[p - count] - light[p + count]
-            edges += laplacian * laplacian
-        }
-    }
-    if (edges / ((count - 2) * (count - 2)) < 85) return "blur"
-    return null
+    return CaptureChecks.lightAndFocus(light)
 }
 
+private fun supportedPose(face: Face, side: Boolean) =
+    CaptureChecks.supportedPose(
+        face.headEulerAngleX, face.headEulerAngleY, face.headEulerAngleZ, side,
+    )
+
 internal fun frontGeometry(face: Face): Map<String, Any>? {
+    if (!supportedPose(face, side = false)) return null
     val outline = face.getContour(FaceContour.FACE)?.points ?: return null
     val eyes = listOfNotNull(
         face.getLandmark(FaceLandmark.LEFT_EYE)?.position,
@@ -63,5 +53,20 @@ internal fun frontGeometry(face: Face): Map<String, Any>? {
     )
     if (outline.size != 36 || eyes.size != 2) return null
     fun PointF.pair() = listOf(x.toDouble(), y.toDouble())
-    return mapOf("outline" to outline.map { it.pair() }, "eyes" to eyes.map { it.pair() })
+    val geometry = mutableMapOf<String, Any>(
+        "outline" to outline.map { it.pair() },
+        "eyes" to eyes.map { it.pair() },
+    )
+    val leftBrow = face.getContour(FaceContour.LEFT_EYEBROW_BOTTOM)?.points.orEmpty()
+    val rightBrow = face.getContour(FaceContour.RIGHT_EYEBROW_BOTTOM)?.points.orEmpty()
+    if (leftBrow.isNotEmpty() && rightBrow.isNotEmpty()) {
+        geometry["browLine"] = listOf(
+            (leftBrow.map { it.x }.average() + rightBrow.map { it.x }.average()) / 2,
+            (leftBrow.map { it.y }.average() + rightBrow.map { it.y }.average()) / 2,
+        )
+    }
+    face.getLandmark(FaceLandmark.NOSE_BASE)?.position?.let {
+        geometry["noseBase"] = it.pair()
+    }
+    return geometry
 }
