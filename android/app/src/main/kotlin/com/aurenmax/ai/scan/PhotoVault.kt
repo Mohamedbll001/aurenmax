@@ -91,7 +91,9 @@ internal class PhotoVault(context: Context) {
     private fun key(create: Boolean): SecretKey {
         val store = keyStore()
         if (store.containsAlias(KEY_ALIAS)) return store.getKey(KEY_ALIAS, null) as SecretKey
-        if (!create || directory.list()?.isNotEmpty() == true) throw IOException("Vault key missing")
+        if (!create) throw IOException("Vault key missing")
+        val existingFiles = directory.list() ?: throw IOException("Vault unavailable")
+        if (existingFiles.isNotEmpty()) throw IOException("Vault key missing")
         return KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore").run {
             init(
                 KeyGenParameterSpec.Builder(

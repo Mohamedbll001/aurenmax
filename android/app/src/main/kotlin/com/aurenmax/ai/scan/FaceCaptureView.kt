@@ -50,21 +50,33 @@ internal class FaceCaptureView(
         )
         .setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY)
         .build()
-    private val detectorOptions = FaceDetectorOptions.Builder()
-        .setPerformanceMode(FaceDetectorOptions.PERFORMANCE_MODE_ACCURATE)
-        .setLandmarkMode(FaceDetectorOptions.LANDMARK_MODE_ALL)
-    private val faces = FaceDetection.getClient(detectorOptions.build())
+    // Contour mode can return only the dominant face. Count faces first
+    // without requesting landmarks that the quality gate does not use.
+    private val faces = FaceDetection.getClient(
+        FaceDetectorOptions.Builder()
+            .setPerformanceMode(FaceDetectorOptions.PERFORMANCE_MODE_ACCURATE)
+            .build(),
+    )
     private val contours = FaceDetection.getClient(
-        detectorOptions.setContourMode(FaceDetectorOptions.CONTOUR_MODE_ALL).build(),
+        FaceDetectorOptions.Builder()
+            .setPerformanceMode(FaceDetectorOptions.PERFORMANCE_MODE_ACCURATE)
+            .setLandmarkMode(FaceDetectorOptions.LANDMARK_MODE_ALL)
+            .setContourMode(FaceDetectorOptions.CONTOUR_MODE_ALL)
+            .build(),
     )
     private val main = ContextCompat.getMainExecutor(activity)
     private val worker = Executors.newSingleThreadExecutor()
     private val handler = Handler(Looper.getMainLooper())
     private var camera: ProcessCameraProvider? = null
     private var pending: MethodChannel.Result? = null
+    private var inFlight = false
     private var disposed = false
     private var unsupported = false
-    private val captureTimeout = Runnable { pending?.let { finish(it, issue("timeout")) } }
+    private val captureTimeout = Runnable {
+        val result = pending
+        pending = null
+        result?.success(issue("timeout"))
+    }
 
     init {
         val provider = ProcessCameraProvider.getInstance(activity)
@@ -94,11 +106,12 @@ internal class FaceCaptureView(
             result.success(issue("unsupported"))
             return
         }
-        if (camera == null || pending != null) {
+        if (camera == null || inFlight) {
             result.success(issue("notReady"))
             return
         }
 
+        inFlight = true
         pending = result
         handler.postDelayed(captureTimeout, 12_000)
         previewView.display?.rotation?.let { cameraPhoto.targetRotation = it }
@@ -110,6 +123,7 @@ internal class FaceCaptureView(
                 main.execute {
                     if (disposed || pending !== result) {
                         bitmap?.recycle()
+                        finish(result, issue("timeout"))
                     } else if (bitmap == null) {
                         finish(result, issue("capture"))
                     } else {
@@ -130,6 +144,7 @@ internal class FaceCaptureView(
             .addOnSuccessListener { found ->
                 if (pending !== result || disposed) {
                     bitmap.recycle()
+                    finish(result, issue("timeout"))
                     return@addOnSuccessListener
                 }
                 val face = found.singleOrNull()
@@ -143,7 +158,10 @@ internal class FaceCaptureView(
                         .getOrElse { "capture" }
                     main.execute {
                         when {
-                            disposed || pending !== result -> bitmap.recycle()
+                            disposed || pending !== result -> {
+                                bitmap.recycle()
+                                finish(result, issue("timeout"))
+                            }
                             quality != null -> {
                                 bitmap.recycle()
                                 finish(result, issue(quality))
@@ -195,6 +213,7 @@ internal class FaceCaptureView(
     }
 
     private fun finish(result: MethodChannel.Result, data: Map<String, Any>) {
+        inFlight = false
         if (pending !== result) return
         pending = null
         handler.removeCallbacks(captureTimeout)
