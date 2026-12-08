@@ -93,7 +93,12 @@ CaptureResult decodeCapture(Map<String, Object?>? raw, CaptureAngle angle) {
   final eyes = _points(raw?['eyes']);
   final geometry = outline == null || eyes == null
       ? null
-      : measureFace(outline, eyes);
+      : measureFace(
+          outline,
+          eyes,
+          browLine: _point(raw?['browLine']),
+          noseBase: _point(raw?['noseBase']),
+        );
   if (geometry == null) return const RejectedCapture(ScanIssue.landmarks);
   return AcceptedCapture(bytes, geometry: geometry);
 }
@@ -102,11 +107,17 @@ List<Point<double>>? _points(Object? raw) {
   if (raw is! List || raw.length > 36) return null;
   final points = <Point<double>>[];
   for (final pair in raw) {
-    if (pair is! List || pair.length != 2) return null;
-    final x = pair[0];
-    final y = pair[1];
-    if (x is! num || y is! num) return null;
-    points.add(Point(x.toDouble(), y.toDouble()));
+    final point = _point(pair);
+    if (point == null) return null;
+    points.add(point);
   }
   return points;
+}
+
+Point<double>? _point(Object? raw) {
+  if (raw is! List || raw.length != 2) return null;
+  final x = raw[0];
+  final y = raw[1];
+  if (x is! num || y is! num || !x.isFinite || !y.isFinite) return null;
+  return Point(x.toDouble(), y.toDouble());
 }
