@@ -28,13 +28,22 @@ git push --set-upstream origin sprint/ai-core
 - **Attempted** Added an absolute turn deadline and retry, local replies for two clearly matched intents, and rejection of ungrounded, echoed, or off-topic structured replies. Unit and widget tests cover the app behavior. The app treats host failures as inference failures.
 - **Next step** Ask Claude and a Moroccan Darija speaker to review contextual cases and alternative spellings with a local 1.7B or 4B model over USB. Use synthetic messages unless the test subject consents.
 
-## Production release signing credentials
+## Production release signing credentials (Sprint 04)
 
-- **Affected path and operation** `android/app/build.gradle.kts` reads `android/key.properties`; the file and the upload keystore are intentionally absent.
-- **Expected** The owner provides an upload keystore and fills `android/key.properties`, then a release APK is signed with the upload certificate.
-- **Actual** No keystore or password exists in the repository. Without `key.properties`, release builds fall back to the debug signing config for internal verification only. They are not publishable.
-- **Attempted** Added owner-supplied Gradle configuration and `android/key.properties.example` with placeholders. No credentials were generated, read or committed.
-- **Next step** The owner creates or supplies the upload keystore outside git, fills `android/key.properties`, and verifies with `apksigner verify --print-certs`. See the [device checklist](DEVICE_TEST_CHECKLIST.md#8-release-and-signing).
+- **Affected path and operation** `android/app/build.gradle.kts`, task `verifyProductionSigning`, command `flutter build apk --flavor production --release --no-pub`.
+- **Expected** A production build requires the owner's upload keystore and its expected SHA-256 fingerprint. The internal flavor remains available for device tests.
+- **Actual** The missing-key case fails with `Production signing requires an upload keystore, credentials and SHA-256 certificate fingerprint.` A mismatched fingerprint and a matching debug certificate both fail with `Production signing certificate is debug-signed or does not match the expected SHA-256 fingerprint.` Owner credentials are unavailable in this session.
+- **Attempted** The local signing matrix used a disposable test key for the positive case and verified the APK certificate and package. Both separately identified internal builds use the development signer.
+- **Next step** When the owner authorizes production work, supply the upload key outside Git and verify the intended signing fingerprint. [Device checklist](DEVICE_TEST_CHECKLIST.md#8-release-and-signing)
+
+## Physical reminder acceptance (Sprint 04)
+
+- **Affected code** `ReminderReceiver.kt` (`onReceive`, `DeviceReminders.deliver`) and `ReminderClock.java` (`next`, `canDeliver`).
+- **Reproduction** Run `/home/goblin/Android/Sdk/platform-tools/adb devices -l`, then follow section 5 of the device checklist on an authorized phone.
+- **Expected** Reboot, time or timezone changes, DST, and delayed alarms follow the documented wall-time and suppression policy on a device.
+- **Actual** ADB printed `List of devices attached` with no devices. Notification delivery under Doze, battery saver or OEM scheduling policies remains unverified on hardware.
+- **Attempted** Ran host-JVM clock cases and Flutter tests for legacy settings, native payload and the permission flow. Built Android APKs and inspected their signing and manifest.
+- **Next step** Repeat the specified cases on a disposable internal installation and record missed, delayed and suppressed occurrences. [Device checklist](DEVICE_TEST_CHECKLIST.md#5-reminders-and-timezone)
 
 ## M22 wellbeing acceptance and native-speaker review
 
@@ -54,4 +63,17 @@ git push --set-upstream origin sprint/ai-core
 
 ```bash
 git push --set-upstream origin sprint/commercial-mvp
+```
+
+## Publishing `sprint/remediation`
+
+- **Affected operation** HTTPS push to the repository's `origin`.
+- **Reproduction** `GIT_TERMINAL_PROMPT=0 git push --dry-run origin HEAD:refs/heads/sprint/remediation`.
+- **Expected** An authenticated terminal can publish the remediation branch and set upstream tracking.
+- **Actual** Exit 128 with `fatal: could not read Username for 'https://github.com': terminal prompts disabled`.
+- **Attempted** Noninteractive dry-run. The remediation commits remain local.
+- **Next step** Publish from an authenticated terminal with the command below.
+
+```bash
+git push --set-upstream origin sprint/remediation
 ```

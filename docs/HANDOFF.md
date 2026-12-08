@@ -1,13 +1,13 @@
 # AurenMax — AI Collaboration
 
-Last updated: 2026-12-06
+Last updated: 2026-12-08
 
 **Roles.** Codex implements the sprint. ChatGPT is the architect and final technical reviewer. Claude handles unresolved specialist issues.
 **Project.** Privacy-first AI self-improvement coach, Android only, Flutter. applicationId `com.aurenmax.ai`, v1.0.0+1. Spec: `docs/BLUEPRINT.md`. Rules: `CLAUDE.md`.
 **Hard rule.** Free MVP: $0 until launch. No Firebase, RevenueCat, cloud or servers (M25-M27 skipped). Play account ($25) only at M30-M31.
 
 ## Current milestone
-Sprint 03 on `sprint/commercial-mvp` closes M22 wellbeing guardrails and the reminder timezone/quiet-hours bugs. Physical Android verification, native-speaker review and owner-supplied release signing remain open before release. [Sprint 03 report](SPRINT_03_REPORT.md) · [Device checklist](DEVICE_TEST_CHECKLIST.md)
+Sprint 04 on `sprint/remediation` addresses the independent review through `d48ed42`. M22 approval remains withheld. Physical Android acceptance, native-speaker review and owner-supplied production signing remain open. [Sprint 04 report](SPRINT_04_REPORT.md) · [Device checklist](DEVICE_TEST_CHECKLIST.md)
 
 ## Completed work
 - M0-M7: setup, dark theme, navigation (5 tabs), bundled fonts, encrypted Drift DB, onboarding + 18+ age gate + consent log, Today plan, streaks/XP/levels/achievements, water and sleep trackers (schema v4).
@@ -20,11 +20,12 @@ Sprint 03 on `sprint/commercial-mvp` closes M22 wellbeing guardrails and the rem
 - M10.5 and M10.5b: localized UI, consent, reminder notifications and deterministic crisis copy for en, fr, ar and es. Arabic direction, localized year input and locale persistence are covered by tests.
 - Design mockups (Home, Scan, Results, Coach) exist as a Claude artifact.
 - Sprint 03 (M22): encrypted local wellbeing flags, excessive-scan check-in, multilingual distress and restrictive-language detection, offline Wellbeing support screen, quiet-hours boundary and timezone fixes, and owner-supplied release-signing configuration. Schema v8.
+- Sprint 04: Android wall-clock reminders and delivery-time checks, Coach regression fixes, separate internal Android builds, and encrypted schema v9 with atomic flags and local data deletion.
 
 ## Remaining tasks
 1. Physical Android verification for camera, vault recovery, comparison, reminders, wellbeing check-ins, share targets and USB Ollama. Validate repeatability and capture conditions on several devices. Start from the [device checklist](DEVICE_TEST_CHECKLIST.md).
 2. Native-speaker review of consent, safety, wellbeing and interface copy. Have Claude and a Moroccan Darija speaker review contextual Latin-letter Darija.
-3. Owner-supplied production signing credentials. Until `android/key.properties` exists, release builds are debug-signed and not publishable.
+3. Owner-supplied production signing credentials and expected certificate fingerprint. Production builds fail without a validated configuration. Use the internal flavor for device testing.
 4. Owner review before any billing, accounts, gateway service, or production model. Store review, closed testing and production release follow the launch roadmap. M23–M24 remain outside this sprint.
 
 ## Technical decisions
@@ -33,12 +34,12 @@ Sprint 03 on `sprint/commercial-mvp` closes M22 wellbeing guardrails and the rem
 - Fonts bundled (offline-first): Plus Jakarta Sans, Space Grotesk. Dark-first design, violet accent.
 - Reminders: inexact alarms, max 2/day, quiet hours 22:00-08:00, all OFF by default. Wind-down defaults to 20:30; a reminder exactly 60 minutes before quiet start is rejected.
 - compileSdk 37 (needed by flutter_local_notifications 23).
-- Reminders can arrive up to ~1 h late (inexact). The next local instant is converted with `TZDateTime.from`; a failed zone lookup falls back to the device offset instead of UTC.
+- Android recomputes the next occurrence from the requested wall time. The receiver skips nonexistent times, uses the first repeated time and suppresses stale, very late and quiet-hours posts. Android may delay or omit delivery.
 - AI: provider interface. Ollama is dev-only (debug builds, USB loopback or emulator host alias only, cloud models refused). Default model `qwen3:1.7b`, thinking off. The production Gemini gateway is a design proposal.
 - Coach chat: history encrypted on the phone. The crisis check does not depend on the model (a safety net, not a full detector).
 - Languages: en, fr, ar (RTL), es. Darija is not a UI language. Unsupported phone language falls back to English. Arabic uses the system font.
-- Full list: `docs/DECISIONS.md` (D1-D20).
-- M22: local encrypted flags (schema v8) drive a gentle scan check-in and coach support. Three blocked scans in 24 h raise one `scan_frequency` flag; crisis, distress, appearance and restrictive language raise `distress` or `restrictive_language`. Flags never affect scores or leave the device.
+- Full list: `docs/DECISIONS.md` (D1–D24).
+- M22: one open flag per kind in encrypted schema v9. Scan signals expire after 24 hours and Coach signals after seven days. Clearing chat removes its derived flags. Wellbeing support has a separate control for all derived data.
 
 ## Known bugs
 - Android emulator (Pixel_7, API 35 `sdk gphone16k`) often turns off or loses connection: start with `flutter emulators --launch Pixel_7 --cold`.
@@ -46,16 +47,16 @@ Sprint 03 on `sprint/commercial-mvp` closes M22 wellbeing guardrails and the rem
 - Harmless warning in builds: "SDK XML version 4" (Android tools versions).
 - Latin-letter Darija remains variable on the local models. The coach uses a localized rephrase prompt when it cannot establish the intent or validate a usable reply.
 - gemma4:12b is OOM-killed on the 14 GB dev laptop next to the emulator.
-- `timezone` data can differ from the phone. Reminders now preserve the local instant and fall back to a whole-hour device offset; fractional-offset zones without an identifier still fall back to UTC for daily recurrence.
+- Android runtime behavior for reminder delivery under power restrictions and timezone updates still requires a device pass.
 - Translations (en/fr/ar/es) were written by the assistant and are not reviewed by native speakers, including the new wellbeing copy.
-- Release APKs are debug-signed until the owner supplies `android/key.properties` and an upload keystore. This is not publishable.
 
 ## Latest test results
 - `flutter analyze --no-pub` passed with no issues.
-- `flutter test --no-pub` passed all **223 tests** after Sprint 03.
-- `flutter build apk --debug --no-pub` built `build/app/outputs/flutter-apk/app-debug.apk` (231,159,872 bytes).
-- `flutter build apk --release --no-pub` built `build/app/outputs/flutter-apk/app-release.apk` (96,325,050 bytes) in 54.0 s. No `android/key.properties` exists, so Gradle used the debug signing config; `apksigner` reports `CN=Android Debug`. This APK is for internal verification only and is not publishable.
-- ADB listed no connected devices. No physical-device result is claimed. Widget and unit tests use an in-memory database and simulated camera/vault.
+- `flutter test --no-pub --reporter expanded` passed all **239 tests**. `tool/test_reminder_clock.sh` passed **23 host JVM assertions**.
+- The encrypted v8-to-v9 fixture preserved all 12 seeded non-wellbeing tables. It retained all wellbeing rows and resolved duplicate open flags.
+- `flutter build apk --flavor internal --debug --no-pub` built `app-internal-debug.apk` (229,310,614 bytes). `--release` built `app-internal-release.apk` (95,063,226 bytes). Both use `com.aurenmax.ai.internal` and the development certificate.
+- The signing matrix rejected missing credentials, a wrong fingerprint and a debug certificate with a matching fingerprint. A disposable production signing fixture passed certificate and package verification. Owner signing and hosted CI remain pending.
+- ADB listed no connected devices. Physical acceptance and native-speaker review remain open. [Sprint 04 report](SPRINT_04_REPORT.md) · [Blockers](BLOCKERS.md)
 
 ## Questions for ChatGPT
 1. DB encryption design (Keystore key, hex PRAGMA key, no backup): any gaps?
@@ -83,7 +84,7 @@ Keep Ollama listening on the development computer's loopback address. Use a loca
 
 ```bash
 adb reverse tcp:11434 tcp:11434
-flutter run --debug --dart-define=OLLAMA_URL=http://127.0.0.1:11434
+flutter run --flavor internal --debug --dart-define=OLLAMA_URL=http://127.0.0.1:11434
 ```
 
 On the emulator use the default host alias. On a disposable install, verify recovery confirmation and the age recheck, then verify reminder delivery in each locale. Use the device's backup and transfer test workflow to verify nothing is restored.
@@ -106,7 +107,7 @@ Memory is manual and encrypted in schema v6. Use Me → Coach memory to add, edi
 
 ## Next sprint milestone
 
-Run the [physical device checklist](DEVICE_TEST_CHECKLIST.md), complete M22 validation and native-speaker review, then obtain owner-supplied upload signing before considering a closed beta.
+Request an independent M22 re-review of the remediation evidence. Complete the [physical device checklist](DEVICE_TEST_CHECKLIST.md) and language review before considering closed testing.
 
 ## UI and coach quality fixes
 
@@ -128,7 +129,7 @@ Verify the cold launch, Today header spacing, tab bar, and TalkBack on a physica
 
 - The launcher and API 31+ splash use native vector resources named `aurenmax_launcher` and `aurenmax_adaptive_foreground`. Flutter draws the matching mark in `lib/app/app_brand.dart`. The earlier PNG artwork is historical.
 - The shell hides bottom tabs while the keyboard is visible. Coach requests have a total deadline, and retry reuses the saved user message.
-- For USB development, install a model locally in Ollama and run `flutter run --debug --dart-define=OLLAMA_URL=http://127.0.0.1:11434 --dart-define=OLLAMA_MODEL=qwen3:1.7b`. Make the USB reverse connection shown above first. Set `--dart-define=COACH_TIMEOUT_SECONDS=90` when profiling slower hardware. [Ollama model card](https://ollama.com/library/qwen3:1.7b)
+- For USB development, install a model locally in Ollama and run `flutter run --flavor internal --debug --dart-define=OLLAMA_URL=http://127.0.0.1:11434 --dart-define=OLLAMA_MODEL=qwen3:1.7b`. Make the USB reverse connection shown above first. Set `--dart-define=COACH_TIMEOUT_SECONDS=90` when profiling slower hardware. [Ollama model card](https://ollama.com/library/qwen3:1.7b)
 - The owner confirmed Linux killed `llama-server` due to memory exhaustion. That failure concerns the local inference host. Try the smaller model or stop the emulator before testing a larger one over USB. Contextual Latin-letter Darija still needs Claude and a Moroccan Darija speaker to review grounding, spelling, and the rephrase behavior.
 
 ## Commercial MVP face capture

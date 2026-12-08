@@ -13,10 +13,9 @@ on-device face-shape estimate and an offline-capable coach.
 - **No paid services.** Billing, accounts, cloud AI and leaderboards are not
   implemented. The Free/Premium screen is a local preview only.
 
-Status: Sprint 03 (security, safety and stability) is complete in the source
-tree. Physical Android acceptance, native-speaker review and production
-signing credentials remain open before release. See
-[the sprint report](docs/SPRINT_03_REPORT.md) and [blockers](docs/BLOCKERS.md).
+Sprint 04 addresses the M22 review findings. M22 approval, physical Android
+acceptance, native-speaker review and production signing remain open. See
+[the sprint report](docs/SPRINT_04_REPORT.md) and [blockers](docs/BLOCKERS.md).
 
 ## Stack
 

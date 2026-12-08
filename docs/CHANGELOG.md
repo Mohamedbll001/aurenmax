@@ -129,3 +129,9 @@
 
 - Added a separate internal Android build flavor.
 - Made production builds require a matching owner-supplied signing certificate. Added CI and local APK signature checks with a disposable fixture.
+
+## Sprint 04 — Wellbeing data lifecycle and acceptance
+
+- Added a partial unique SQLite index in encrypted schema v9. Kept legacy records and resolved duplicate open flags during migration.
+- Added atomic severity escalation, expiry, chat-linked deletion and localized controls for all derived wellbeing data. Dismissing a scan pause consumes its attempts and preserves the save cooldown.
+- Disabled duplicate reminder actions during permission checks and showed scheduling errors in the current locale. Updated the internal debug and release-mode device checklist.

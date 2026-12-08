@@ -22,6 +22,7 @@
 - [x] M12: Schema-validated AI daily plans with offline fallback
 - Commercial sprint: UI, branding and Coach reliability on `sprint/commercial-mvp`.
 - Sprint 03: security, safety and stability on `sprint/commercial-mvp`. See [Sprint 03 report](SPRINT_03_REPORT.md).
+- Sprint 04: review remediation on `sprint/remediation`. See [Sprint 04 report](SPRINT_04_REPORT.md).
 
 ## Phase 4: Face scan
 - [ ] M13: Camera and quality check. Implemented, pending physical Android acceptance and threshold calibration.
@@ -38,7 +39,7 @@
 - [x] Commercial sprint: habit score, ranks, local challenges, badges, profile customization and share cards. Native share-target acceptance is pending.
 
 ## Phase 6: Wellbeing and body tools
-- [x] M22: Wellbeing guardrails. Encrypted local flags, scan-frequency check-in, multilingual distress/restrictive-language detection, offline support screen. Physical-device and native-speaker acceptance pending.
+- [ ] M22: Wellbeing remediation implemented. Approval remains withheld pending independent re-review, physical Android checks and native-speaker acceptance.
 - [ ] M23: Nutrition and workouts
 - [ ] M24: Body tools (opt-in)
 

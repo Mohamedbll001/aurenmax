@@ -140,3 +140,9 @@
 
 - The internal Android flavor uses the development signer and application ID `com.aurenmax.ai.internal`. Its release mode supports offline acceptance without exposing a production package.
 - Production builds require a usable upload key and a matching SHA-256 certificate fingerprint before the build proceeds. Debug certificates are rejected. CI exercises missing credentials, a mismatched fingerprint, a disposable matching key and APK package/signature verification. It performs no distribution. [Android app signing](https://developer.android.com/studio/publish/app-signing)
+
+## D24 — Wellbeing data lifecycle
+
+- Encrypted schema v9 adds a partial unique index for one open row per kind. The v8 migration keeps the strongest flag active, marks duplicate rows resolved, and retains their data. Subsequent writes escalate severity atomically.
+- A scan check-in consumes three distinct blocked attempts. Dismissal clears the contributing attempts, and a new check-in requires three new attempts. The independently stored last saved scan still controls the 24-hour cooldown.
+- Scan attempts and check-ins expire after 24 hours. Coach-derived signals expire after seven days. Expired data is pruned at startup and on resume, and expired signals are cleared before a fresh write. The app provides explicit local deletion. Clearing chat deletes its derived flags transactionally, and full vault reset removes all wellbeing data.

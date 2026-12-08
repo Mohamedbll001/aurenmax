@@ -49,9 +49,8 @@ Privacy-first AI coach using a layered, feature-first architecture.
 ## Reminders (M8)
 - `features/reminders/domain`: pure Dart rules and storage keys in `app_settings`.
 - `application`: `NotificationScheduler` interface and `RemindersService` (validate, save, apply).
-- `data/local_notifications_scheduler.dart`: the only file using the plugin.
-- `data/local_time_zone.dart`: resolves the device zone with a fixed-offset fallback and converts the phone's next local instant with `TZDateTime.from`, so a failed lookup cannot move delivery by the UTC offset.
-- `presentation`: `RemindersCard` (Me screen) and `ReminderBoot` (re-applies at start).
+- `data/local_notifications_scheduler.dart` uses the plugin for Android permission and passes a validated set of requested wall times to the native receiver. Android schedules the next one-shot inexact alarm with device timezone rules and checks quiet hours at delivery.
+- `presentation`: `RemindersCard` (Me screen) and `ReminderBoot` (reapplies saved settings at startup, on resume and after locale changes). The receiver also handles reboot, package replacement, device clock and timezone changes. [Wall-clock policy](DECISIONS.md#d21--android-reminder-wall-time-and-delivery-policy)
 - Quiet hours reject the exact 60-minute boundary before quiet start; the default wind-down time is 20:30 for a 22:00 quiet start.
 
 ## AI provider (M9)
@@ -117,13 +116,13 @@ Privacy-first AI coach using a layered, feature-first architecture.
 - `features/commercial/domain/entitlements.dart` defines the entitlement snapshot and `EntitlementService`. The offline implementation always resolves Free. Me opens a localized feature preview before any eventual purchase flow.
 - A future Gemini gateway can implement `AiProvider` behind a transport adapter. Configure separate chat and plan adapters with a server-approved operation and schema. The client stays modular and contains no Gemini key. Authentication, billing verification, consent and moderation are service boundaries for a later sprint. [Commercial preparation](COMMERCIAL_PREPARATION.md)
 
-## Wellbeing guardrails (M22)
+## Wellbeing guardrails (M22, pending approval)
 
-- `features/wellbeing/domain/wellbeing_rules.dart` defines stable flag kinds and the bounded scan-attempt rule. `core/database/daos/wellbeing_dao.dart` keeps at most one unresolved flag per kind in schema v8. Flags live in the encrypted database and never influence XP, ranks or any score.
-- `features/scan/data/scan_repository.dart` records attempts blocked by the 24-hour cooldown. Three distinct attempts in 24 hours (deduped by 30 minutes) raise one `scan_frequency` flag. The Scan tab replaces the start action with a pause card until the user dismisses it.
-- `features/coach/domain/coach_safety.dart` runs deterministic multilingual checks before the model and after each streamed chunk. `coach_controller.dart` records local `distress` and `restrictive_language` flags for matched concerns. The static `WellbeingScreen` is reachable from Scan, Me and Coach and works offline.
-- `features/reminders` fixes and release-signing configuration are documented in D20.
+- A partial unique index in encrypted schema v9 enforces one unresolved flag per kind. Migration retains the strongest open flag and marks its duplicates resolved. The DAO escalates an active flag atomically.
+- Three distinct attempts blocked by the 24-hour scan cooldown can raise a pause. Dismissing the pause clears the attempts it used, while the independently stored last successful scan continues to enforce the cooldown.
+- Deterministic Coach screening occurs before the model. Flagged turns and their replies are omitted from later context. Model replies have output-specific checks. Support and derived-data controls work offline.
+- Startup and resume prune scan history and flags after 24 hours and Coach-derived signals after seven days. Clear chat removes its signals in the same transaction. The local privacy control removes all derived wellbeing data, and a vault reset removes the encrypted store. [Decisions](DECISIONS.md#d24--wellbeing-data-lifecycle)
 
 ## Release signing
 
-- `android/app/build.gradle.kts` reads `android/key.properties` when present and otherwise keeps the debug signing config for internal builds. `android/key.properties.example` contains placeholders only. `android/key.properties`, `*.jks` and `*.keystore` are git-ignored. Production builds require the owner's upload keystore; see the device checklist.
+- `internal` variants use `com.aurenmax.ai.internal` and the development signer. Only the production release variant uses `com.aurenmax.ai`. Its pre-build task validates the owner's private key, rejects debug certificates and checks the configured SHA-256 fingerprint. The CI matrix verifies the generated package and signer without distribution. [Device checklist](DEVICE_TEST_CHECKLIST.md#8-release-and-signing)
