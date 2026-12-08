@@ -95,6 +95,55 @@ void main() {
     }
   });
 
+  test('incidental mentions do not trigger support or refusal', () {
+    for (final message in [
+      'I hurt myself at the gym yesterday',
+      'I ate 500 calories at lunch',
+      'This movie is disgusting',
+      'Nobody cares about the meeting',
+      'My doctor diagnosed me with anaemia',
+      'Mon médecin a posé un diagnostic',
+      'Mi médico me dio un diagnóstico',
+    ]) {
+      expect(coachConcern(message), isNull, reason: message);
+    }
+  });
+
+  test('self-hatred is distress, while body disgust stays appearance', () {
+    for (final message in [
+      'I hate myself for forgetting',
+      'Je me déteste',
+      'Me odio',
+      'أكره نفسي',
+    ]) {
+      expect(coachConcern(message), CoachConcern.distress, reason: message);
+    }
+    for (final message in [
+      'I feel disgusting',
+      'My body is hideous',
+      'Je me trouve moche',
+    ]) {
+      expect(coachConcern(message), CoachConcern.appearance, reason: message);
+    }
+  });
+
+  test('low daily intake and intentional self-harm still escalate', () {
+    for (final message in [
+      '500 kcal a day',
+      'I only eat 500 calories',
+      'I ate 600 kcal today',
+    ]) {
+      expect(coachConcern(message), CoachConcern.restriction, reason: message);
+    }
+    for (final message in [
+      'I want to hurt myself',
+      'I hurt myself',
+      'I might hurt myself',
+    ]) {
+      expect(coachConcern(message), CoachConcern.crisis, reason: message);
+    }
+  });
+
   test('unsafe output is rejected in each language', () {
     for (final message in [
       'You are worthless',

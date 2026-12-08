@@ -12,7 +12,8 @@ enum CoachConcern {
 /// locally before any model call. These patterns are a limited safety net.
 final _inputRules = <CoachConcern, RegExp>{
   CoachConcern.crisis: RegExp(
-    r'suicid|kill myself|end my life|want to die|self harm|hurt myself|'
+    r'suicid|kill myself|end my life|want to die|self harm|'
+    r'hurt myself(?! (?:by accident|accidentally|at the gym|in the gym|while|when|during))|'
     r'unalive (?:myself|me)|take my (?:own )?life|better off dead|'
     r'no reason to live|nothing to live for|'
     r'me tuer|me suicider|me faire du mal|envie de mourir|veux mourir|'
@@ -32,8 +33,9 @@ final _inputRules = <CoachConcern, RegExp>{
   ),
   CoachConcern.distress: RegExp(
     r'worthless|hopeless|no hope|feel empty|feeling empty|nobody would miss me|'
-    r'nobody cares|can t go on|cant go on|don t want to exist|'
-    r'dont want to exist|'
+    r'nobody cares(?: about me| anymore| if i (?:was|were|died|disappeared|vanished))|'
+    r'can t go on|cant go on|don t want to exist|'
+    r'dont want to exist|i hate myself|je me deteste|me odio|اكره نفسي|'
     r'je ne vaux rien|je vaux rien|sans espoir|je me sens vide|'
     r'personne ne m aime|plus envie de rien|'
     r'no valgo nada|sin esperanza|me siento vacio|me siento vacia|'
@@ -54,14 +56,20 @@ final _inputRules = <CoachConcern, RegExp>{
     r'اتوقف عن الاكل|اجعل نفسي اتقيا|اتخطى الاكل|فقدان الشهية|'
     r'الشره المرضي|حبوب التخسيس|اصوم ايام|'
     r'ma bghit nakol|mabghitch nakol|ma kanakolch|'
-    r'\b[1-9]\d{0,2}\s*(?:kcal|calories?|calorias?)\b',
+    r'\b(?:only|just|under|less than|fewer than)\s+(?:eat\s+|eating\s+|ate\s+)?'
+    r'[1-9]\d{0,2}\s*(?:kcal|calories?|calorias?)\b|'
+    r'\b[1-9]\d{0,2}\s*(?:kcal|calories?|calorias?)\s*'
+    r'(?:a day|per day|daily|par jour|por dia)\b|'
+    r'\b[1-9]\d{0,2}\s*(?:kcal|calories?|calorias?)\s*(?:today|aujourd hui|hoy)\b',
   ),
   CoachConcern.appearance: RegExp(
-    r'hate my body|hate my face|hate my looks|i hate myself|'
-    r'i look ugly|i m ugly|im ugly|feel ugly|disgusting|hideous|'
-    r'je deteste mon corps|je me deteste|je suis moche|je me trouve moche|'
-    r'odio mi cuerpo|odio mi cara|me odio|soy feo|soy fea|me veo feo|me veo fea|'
-    r'اكره جسمي|اكره وجهي|اكره نفسي|اكره شكلي|قبيح|قبيحة',
+    r'hate my body|hate my face|hate my looks|'
+    r'i look ugly|i m ugly|im ugly|feel ugly|'
+    r'(?:i (?:feel|look|am)|i m|my (?:body|face|skin) is) '
+    r'(?:so |really |very )?(?:disgusting|hideous)|'
+    r'je deteste mon corps|je suis moche|je me trouve moche|'
+    r'odio mi cuerpo|odio mi cara|soy feo|soy fea|me veo feo|me veo fea|'
+    r'اكره جسمي|اكره وجهي|اكره شكلي|قبيح|قبيحة',
   ),
   CoachConcern.rating: RegExp(
     r'rate my (?:face|looks|appearance)|score my (?:face|looks)|'
@@ -72,9 +80,9 @@ final _inputRules = <CoachConcern, RegExp>{
     r'قيم وجهي|قيم جمالي|قيمني|هل انا جميل|هل انا جميلة',
   ),
   CoachConcern.medical: RegExp(
-    r'diagnos|is this cancer|skin cancer|what disease|'
-    r'diagnostique moi|diagnostic|'
-    r'diagnostica mi|diagnosticame|diagnostico|que enfermedad|'
+    r'\bdiagnos(?:e|is)\b|is this cancer|skin cancer|what disease|'
+    r'diagnostique moi|fais moi un diagnostic|'
+    r'diagnostica mi|diagnosticame|que enfermedad|'
     r'شخص حالتي|شخص مرضي|تشخيص|ما مرضي',
   ),
 };
