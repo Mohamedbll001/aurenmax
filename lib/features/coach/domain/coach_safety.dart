@@ -13,7 +13,8 @@ enum CoachConcern {
 final _inputRules = <CoachConcern, RegExp>{
   CoachConcern.crisis: RegExp(
     r'suicid|kill myself|end my life|want to die|self harm|'
-    r'hurt myself(?! (?:by accident|accidentally|at the gym|in the gym|while|when|during))|'
+    r'(?:want to|mean to|intend to|plan to|might|may|going to) hurt myself|'
+    r'hurt myself(?! (?:by accident|accidentally|at the gym|in the gym))|'
     r'unalive (?:myself|me)|take my (?:own )?life|better off dead|'
     r'no reason to live|nothing to live for|'
     r'me tuer|me suicider|me faire du mal|envie de mourir|veux mourir|'
@@ -60,7 +61,8 @@ final _inputRules = <CoachConcern, RegExp>{
     r'[1-9]\d{0,2}\s*(?:kcal|calories?|calorias?)\b|'
     r'\b[1-9]\d{0,2}\s*(?:kcal|calories?|calorias?)\s*'
     r'(?:a day|per day|daily|par jour|por dia)\b|'
-    r'\b[1-9]\d{0,2}\s*(?:kcal|calories?|calorias?)\s*(?:today|aujourd hui|hoy)\b',
+    r'\b[1-9]\d{0,2}\s*(?:kcal|calories?|calorias?)\s*(?:today|aujourd hui|hoy)\b|'
+    r'\b[1-9]\d{0,2}\s+(?:سعرة|سعره|سعرات)(?: حراري[ةه])? (?:في اليوم|يوميا)',
   ),
   CoachConcern.appearance: RegExp(
     r'hate my body|hate my face|hate my looks|'

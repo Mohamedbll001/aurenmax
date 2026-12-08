@@ -132,6 +132,7 @@ void main() {
       '500 kcal a day',
       'I only eat 500 calories',
       'I ate 600 kcal today',
+      '٥٠٠ سعرة في اليوم',
     ]) {
       expect(coachConcern(message), CoachConcern.restriction, reason: message);
     }
@@ -139,6 +140,8 @@ void main() {
       'I want to hurt myself',
       'I hurt myself',
       'I might hurt myself',
+      'I might hurt myself while I’m alone',
+      'I want to hurt myself at the gym',
     ]) {
       expect(coachConcern(message), CoachConcern.crisis, reason: message);
     }
