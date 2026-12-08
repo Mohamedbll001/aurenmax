@@ -112,7 +112,12 @@ class CoachController extends Notifier<CoachState> {
     _pending = null;
     state = const CoachState(clearing: true);
     try {
-      await (await _dao()).clear();
+      final db = await ref.read(appDatabaseProvider.future);
+      if (turn != _turn) return;
+      await db.transaction(() async {
+        await db.chatDao.clear();
+        await db.wellbeingDao.deleteCoachSignals();
+      });
       if (turn == _turn) state = const CoachState();
     } catch (_) {
       _fail(turn, AiFailure.badResponse);
@@ -130,7 +135,7 @@ class CoachController extends Notifier<CoachState> {
     final latest = history.last.content;
     final concern = coachConcern(latest);
     if (concern != null) {
-      await _recordWellbeingFlag(concern);
+      await _recordWellbeingFlag(turn, concern);
       final text = switch (concern) {
         CoachConcern.crisis => l10n.crisisReply,
         CoachConcern.distress => l10n.coachDistress,
@@ -275,7 +280,7 @@ class CoachController extends Notifier<CoachState> {
 
   /// Records one local, unresolved signal per concern. Repeated messages do
   /// not create duplicates. A storage failure never blocks the safety reply.
-  Future<void> _recordWellbeingFlag(CoachConcern concern) async {
+  Future<void> _recordWellbeingFlag(int turn, CoachConcern concern) async {
     final flag = switch (concern) {
       CoachConcern.crisis => (kind: WellbeingFlagKind.distress, severity: 3),
       CoachConcern.distress => (kind: WellbeingFlagKind.distress, severity: 2),
@@ -292,6 +297,7 @@ class CoachController extends Notifier<CoachState> {
     if (flag == null) return;
     try {
       final db = await ref.read(appDatabaseProvider.future);
+      if (turn != _turn) return;
       await db.wellbeingDao.ensureOpen(
         kind: flag.kind.storageKey,
         severity: flag.severity,

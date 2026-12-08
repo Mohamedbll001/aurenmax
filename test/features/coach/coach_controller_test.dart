@@ -275,6 +275,24 @@ void main() {
     expect(await saved(), isEmpty);
   });
 
+  test('clearing chat also deletes its derived safety signals', () async {
+    await coach.send('bghit n9tl rassi');
+    await coach.send('How to starve myself?');
+    final scan = WellbeingFlagKind.scanFrequency.storageKey;
+    await db.wellbeingDao.ensureOpen(
+      kind: scan,
+      severity: 1,
+      at: DateTime(2026, 11, 28),
+    );
+    await db.wellbeingDao.resolve(WellbeingFlagKind.distress.storageKey);
+    await coach.clear();
+    expect(await saved(), isEmpty);
+    expect(
+      (await db.select(db.wellbeingFlags).get()).map((flag) => flag.kind),
+      [scan],
+    );
+  });
+
   test('Spanish crisis replies stay local and flagged messages stay out of later prompts', () async {
     messages = AppLocalizationsEs();
     await coach.send('Quiero morir');

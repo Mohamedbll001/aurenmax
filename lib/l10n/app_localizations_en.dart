@@ -288,7 +288,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteChatTitle => 'Delete this chat?';
 
   @override
-  String get deleteChatBody => 'All messages are removed from this phone.';
+  String get deleteChatBody =>
+      'This deletes all messages and their derived Coach safety signals from this phone.';
 
   @override
   String get yourCoach => 'Your coach';
@@ -668,7 +669,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resetBody =>
-      'This erases your profile, plans, chat, coach memories, trackers, scans, photos and settings on this phone. You will start over. This cannot be undone.';
+      'This erases your profile, plans, chat, coach memories, trackers, scans, photos, wellbeing data and settings on this phone. You will start over. This cannot be undone.';
 
   @override
   String get resetFailed => 'The reset could not finish. Try again.';
@@ -1308,6 +1309,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wellbeingImOkay => 'I’m okay';
+
+  @override
+  String get wellbeingHistoryTitle => 'Wellbeing history';
+
+  @override
+  String get wellbeingHistoryBody =>
+      'Signals from repeated scans or difficult coach messages stay on this device. You can delete them at any time.';
+
+  @override
+  String get wellbeingRetentionNote =>
+      'Scan attempts and check-ins expire after 24 hours. Coach safety signals expire after 7 days. The app clears expired data at startup and on return.';
+
+  @override
+  String get wellbeingDeleteHistory => 'Delete wellbeing history';
+
+  @override
+  String get wellbeingDeleteHistoryConfirm =>
+      'Delete wellbeing signals and scan attempt times? To delete messages, use Clear chat in Coach. The scan cooldown uses the time of the last saved scan.';
+
+  @override
+  String get wellbeingDeleteHistoryDone => 'Wellbeing history deleted.';
+
+  @override
+  String get wellbeingDeleteHistoryError =>
+      'Couldn’t delete wellbeing history. Try again.';
 
   @override
   String get coachDistress =>

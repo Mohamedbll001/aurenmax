@@ -293,7 +293,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get deleteChatTitle => 'حذف هذه المحادثة؟';
 
   @override
-  String get deleteChatBody => 'ستُحذف جميع الرسائل من هذا الهاتف.';
+  String get deleteChatBody =>
+      'ستُحذف جميع الرسائل وإشارات السلامة المستخلصة منها من هذا الهاتف.';
 
   @override
   String get yourCoach => 'مدرّبك';
@@ -663,7 +664,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get resetBody =>
-      'سيُمسح ملفك وخططك ومحادثاتك وذاكرة المدرّب وسجلاتك وعمليات مسح الوجه وصورك وإعداداتك من هذا الهاتف. ستبدأ من جديد، ولا يمكن التراجع عن ذلك.';
+      'سيُمسح ملفك وخططك ومحادثاتك وذاكرة المدرّب وسجلاتك وعمليات مسح الوجه وصورك وبيانات الرفاهية وإعداداتك من هذا الهاتف. ستبدأ من جديد، ولا يمكن التراجع عن ذلك.';
 
   @override
   String get resetFailed => 'تعذّر إكمال المسح. حاول مرة أخرى.';
@@ -1298,6 +1299,31 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wellbeingImOkay => 'أنا بخير';
+
+  @override
+  String get wellbeingHistoryTitle => 'سجل الرفاهية';
+
+  @override
+  String get wellbeingHistoryBody =>
+      'تبقى الإشارات الناتجة عن المسح المتكرر أو رسائل الإرشاد الصعبة على هذا الجهاز. يمكنك حذفها في أي وقت.';
+
+  @override
+  String get wellbeingRetentionNote =>
+      'تنتهي صلاحية محاولات المسح وتنبيهات الاستراحة بعد 24 ساعة. وتنتهي صلاحية إشارات السلامة الخاصة بالمدرّب بعد 7 أيام. يحذف التطبيق البيانات المنتهية عند تشغيله أو العودة إليه.';
+
+  @override
+  String get wellbeingDeleteHistory => 'حذف سجل الرفاهية';
+
+  @override
+  String get wellbeingDeleteHistoryConfirm =>
+      'هل تريد حذف إشارات الرفاهية وأوقات محاولات المسح؟ لحذف الرسائل، استخدم خيار حذف المحادثة في المدرّب. تُحسب فترة الانتظار من وقت آخر مسح محفوظ.';
+
+  @override
+  String get wellbeingDeleteHistoryDone => 'تم حذف سجل الرفاهية.';
+
+  @override
+  String get wellbeingDeleteHistoryError =>
+      'تعذّر حذف سجل الرفاهية. حاول مرة أخرى.';
 
   @override
   String get coachDistress =>

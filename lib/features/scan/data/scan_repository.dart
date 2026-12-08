@@ -96,7 +96,7 @@ class ScanRepository {
       return true;
     });
     if (!reserved) {
-      await _recordBlockedAttempt(now);
+      if (!await _eligible(now)) await _recordBlockedAttempt(now);
       return ScanSaveResult.cooldown;
     }
     try {
@@ -135,18 +135,20 @@ class ScanRepository {
   /// day create one local check-in flag; failures never block the scan flow.
   Future<void> _recordBlockedAttempt(DateTime now) async {
     try {
-      final stored = await db.settingsDao.getValue(scanAttemptsSettingKey);
-      final decision = recordScanAttempt(decodeScanAttempts(stored), now);
-      await db.settingsDao.setValue(
-        scanAttemptsSettingKey,
-        encodeScanAttempts(decision.attempts),
-      );
-      if (!decision.exceeded) return;
-      await db.wellbeingDao.ensureOpen(
-        kind: WellbeingFlagKind.scanFrequency.storageKey,
-        severity: 1,
-        at: now,
-      );
+      await db.transaction(() async {
+        final stored = await db.settingsDao.getValue(scanAttemptsSettingKey);
+        final decision = recordScanAttempt(decodeScanAttempts(stored), now);
+        final encoded = encodeScanAttempts(decision.attempts);
+        if (encoded != stored) {
+          await db.settingsDao.setValue(scanAttemptsSettingKey, encoded);
+        }
+        if (!decision.exceeded) return;
+        await db.wellbeingDao.ensureOpen(
+          kind: WellbeingFlagKind.scanFrequency.storageKey,
+          severity: 1,
+          at: now,
+        );
+      });
     } catch (_) {
       // A failed check-in must never block the scan screen itself.
     }

@@ -4,6 +4,8 @@ import 'dart:typed_data';
 
 import 'package:aurenmax/core/database/app_database.dart';
 import 'package:aurenmax/core/database/database_providers.dart';
+import 'package:aurenmax/features/onboarding/application/onboarding_controller.dart'
+    show clockProvider;
 import 'package:aurenmax/features/progress/presentation/photo_timeline_screen.dart';
 import 'package:aurenmax/features/scan/application/scan_providers.dart';
 import 'package:aurenmax/features/scan/data/android_face_capture.dart';
@@ -137,7 +139,7 @@ void main() {
     expect(await db.settingsDao.getValue(scanAttemptsSettingKey), isNull);
 
     expect(
-      await repository.canSave(_now.add(const Duration(hours: 4))),
+      await repository.canSave(_now.add(const Duration(hours: 3, minutes: 1))),
       isFalse,
     );
     expect(await db.wellbeingDao.open(), isEmpty);
@@ -302,6 +304,7 @@ void main() {
         overrides: [
           appDatabaseProvider.overrideWith((ref) async => db),
           scanPhotoVaultProvider.overrideWithValue(_Vault()),
+          clockProvider.overrideWithValue(() => _now),
         ],
         child: MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,

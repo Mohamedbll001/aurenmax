@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 
+import '../../../features/wellbeing/domain/wellbeing_rules.dart';
 import '../app_database.dart';
 import '../tables.dart';
 
@@ -21,6 +22,17 @@ class WellbeingDao extends DatabaseAccessor<AppDatabase>
     required DateTime at,
   }) async {
     return db.transaction(() async {
+      final retention = kind == WellbeingFlagKind.scanFrequency.storageKey
+          ? scanAttemptWindow
+          : coachSignalRetention;
+      await (delete(wellbeingFlags)..where(
+            (flag) =>
+                flag.kind.equals(kind) &
+                flag.createdAt.isSmallerOrEqualValue(
+                  at.toUtc().subtract(retention),
+                ),
+          ))
+          .go();
       final existing =
           await (select(wellbeingFlags)
                 ..where((flag) => flag.kind.equals(kind) & flag.resolved.not())
@@ -59,8 +71,33 @@ class WellbeingDao extends DatabaseAccessor<AppDatabase>
             ..where((flag) => flag.kind.equals(kind) & flag.resolved.not()))
           .write(const WellbeingFlagsCompanion(resolved: Value(true)));
 
-  Future<int> resolveAll() =>
-      (update(wellbeingFlags)..where((flag) => flag.resolved.not())).write(
-        const WellbeingFlagsCompanion(resolved: Value(true)),
-      );
+  /// Deletes derived signals after their local retention window.
+  Future<int> purgeExpired(DateTime now) {
+    final scanKind = WellbeingFlagKind.scanFrequency.storageKey;
+    final utc = now.toUtc();
+    return (delete(wellbeingFlags)..where(
+          (flag) =>
+              (flag.kind.equals(scanKind) &
+                  flag.createdAt.isSmallerOrEqualValue(
+                    utc.subtract(scanAttemptWindow),
+                  )) |
+              (flag.kind.equals(scanKind).not() &
+                  flag.createdAt.isSmallerOrEqualValue(
+                    utc.subtract(coachSignalRetention),
+                  )),
+        ))
+        .go();
+  }
+
+  Future<int> deleteCoachSignals() =>
+      (delete(wellbeingFlags)..where(
+            (flag) => flag.kind.isIn([
+              WellbeingFlagKind.distress.storageKey,
+              WellbeingFlagKind.restrictiveLanguage.storageKey,
+            ]),
+          ))
+          .go();
+
+  /// User-initiated deletion of every wellbeing signal.
+  Future<int> deleteAll() => delete(wellbeingFlags).go();
 }

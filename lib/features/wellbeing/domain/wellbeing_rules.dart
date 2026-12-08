@@ -29,11 +29,23 @@ const scanAttemptWindow = Duration(hours: 24);
 const scanAttemptDedupe = Duration(minutes: 30);
 const maxStoredScanAttempts = 10;
 
+/// Local derived signals are intentionally short-lived.
+const coachSignalRetention = Duration(days: 7);
+
 class ScanAttemptDecision {
   const ScanAttemptDecision({required this.attempts, required this.exceeded});
 
   final List<DateTime> attempts;
   final bool exceeded;
+}
+
+/// Returns the attempts that are still inside the rolling 24-hour window.
+List<DateTime> pruneScanAttempts(Iterable<DateTime> previous, DateTime now) {
+  final cutoff = now.subtract(scanAttemptWindow);
+  return [
+    for (final attempt in previous)
+      if (attempt.isAfter(cutoff) && !attempt.isAfter(now)) attempt,
+  ]..sort();
 }
 
 /// Records one blocked scan attempt and decides whether the threshold is met.
@@ -45,17 +57,10 @@ ScanAttemptDecision recordScanAttempt(
   Iterable<DateTime> previous,
   DateTime now,
 ) {
-  final cutoff = now.subtract(scanAttemptWindow);
-  final recent = [
-    for (final attempt in previous)
-      if (!attempt.isBefore(cutoff) && !attempt.isAfter(now)) attempt,
-  ]..sort();
+  final recent = pruneScanAttempts(previous, now);
 
   if (recent.isNotEmpty && now.difference(recent.last) < scanAttemptDedupe) {
-    return ScanAttemptDecision(
-      attempts: recent,
-      exceeded: recent.length >= scanAttemptThreshold,
-    );
+    return ScanAttemptDecision(attempts: recent, exceeded: false);
   }
 
   recent.add(now);

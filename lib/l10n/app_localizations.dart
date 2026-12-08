@@ -591,7 +591,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteChatBody.
   ///
   /// In en, this message translates to:
-  /// **'All messages are removed from this phone.'**
+  /// **'This deletes all messages and their derived Coach safety signals from this phone.'**
   String get deleteChatBody;
 
   /// No description provided for @yourCoach.
@@ -1269,7 +1269,7 @@ abstract class AppLocalizations {
   /// No description provided for @resetBody.
   ///
   /// In en, this message translates to:
-  /// **'This erases your profile, plans, chat, coach memories, trackers, scans, photos and settings on this phone. You will start over. This cannot be undone.'**
+  /// **'This erases your profile, plans, chat, coach memories, trackers, scans, photos, wellbeing data and settings on this phone. You will start over. This cannot be undone.'**
   String get resetBody;
 
   /// No description provided for @resetFailed.
@@ -2423,6 +2423,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I’m okay'**
   String get wellbeingImOkay;
+
+  /// No description provided for @wellbeingHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wellbeing history'**
+  String get wellbeingHistoryTitle;
+
+  /// No description provided for @wellbeingHistoryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Signals from repeated scans or difficult coach messages stay on this device. You can delete them at any time.'**
+  String get wellbeingHistoryBody;
+
+  /// No description provided for @wellbeingRetentionNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan attempts and check-ins expire after 24 hours. Coach safety signals expire after 7 days. The app clears expired data at startup and on return.'**
+  String get wellbeingRetentionNote;
+
+  /// No description provided for @wellbeingDeleteHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete wellbeing history'**
+  String get wellbeingDeleteHistory;
+
+  /// No description provided for @wellbeingDeleteHistoryConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete wellbeing signals and scan attempt times? To delete messages, use Clear chat in Coach. The scan cooldown uses the time of the last saved scan.'**
+  String get wellbeingDeleteHistoryConfirm;
+
+  /// No description provided for @wellbeingDeleteHistoryDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Wellbeing history deleted.'**
+  String get wellbeingDeleteHistoryDone;
+
+  /// No description provided for @wellbeingDeleteHistoryError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t delete wellbeing history. Try again.'**
+  String get wellbeingDeleteHistoryError;
 
   /// No description provided for @coachDistress.
   ///

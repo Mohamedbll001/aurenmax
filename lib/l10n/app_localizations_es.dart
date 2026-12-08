@@ -293,7 +293,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get deleteChatBody =>
-      'Se eliminarán todos los mensajes de este teléfono.';
+      'Se eliminarán todos los mensajes y las señales de seguridad del coach derivadas de ellos de este teléfono.';
 
   @override
   String get yourCoach => 'Tu coach';
@@ -675,7 +675,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get resetBody =>
-      'Se borrarán tu perfil, planes, chats, memorias del coach, registros, escaneos, fotos y ajustes de este teléfono. Empezarás de nuevo. Esta acción no se puede deshacer.';
+      'Se borrarán tu perfil, planes, chats, memorias del coach, registros, escaneos, fotos, datos de bienestar y ajustes de este teléfono. Empezarás de nuevo. Esta acción no se puede deshacer.';
 
   @override
   String get resetFailed =>
@@ -1330,6 +1330,31 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get wellbeingImOkay => 'Estoy bien';
+
+  @override
+  String get wellbeingHistoryTitle => 'Historial de bienestar';
+
+  @override
+  String get wellbeingHistoryBody =>
+      'Las señales de escaneos repetidos o de mensajes difíciles del coach permanecen en este dispositivo. Puedes eliminarlas en cualquier momento.';
+
+  @override
+  String get wellbeingRetentionNote =>
+      'Los intentos de escaneo y los avisos para hacer una pausa caducan a las 24 horas. Las señales de seguridad del coach caducan a los 7 días. La app elimina los datos caducados al abrirse y al volver a ella.';
+
+  @override
+  String get wellbeingDeleteHistory => 'Eliminar historial de bienestar';
+
+  @override
+  String get wellbeingDeleteHistoryConfirm =>
+      '¿Eliminar las señales de bienestar y las horas de los intentos de escaneo? Para borrar los mensajes, usa la opción de eliminar el chat en el coach. El tiempo de espera se calcula desde el último escaneo guardado.';
+
+  @override
+  String get wellbeingDeleteHistoryDone => 'Historial de bienestar eliminado.';
+
+  @override
+  String get wellbeingDeleteHistoryError =>
+      'No se pudo eliminar el historial de bienestar. Inténtalo de nuevo.';
 
   @override
   String get coachDistress =>

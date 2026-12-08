@@ -1,4 +1,5 @@
 import 'package:aurenmax/core/database/app_database.dart';
+import 'package:aurenmax/features/wellbeing/application/wellbeing_providers.dart';
 import 'package:aurenmax/features/wellbeing/domain/wellbeing_rules.dart';
 import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
@@ -123,6 +124,109 @@ void main() {
       await db.wellbeingDao.ensureOpen(kind: kind, severity: 1, at: now),
       isTrue,
     );
+  });
+
+  test('retention deletes old derived signals and keeps recent ones', () async {
+    final now = DateTime.utc(2026, 12, 6, 12);
+    Future<void> seed(String kind, int severity, DateTime at, bool resolved) =>
+        db
+            .into(db.wellbeingFlags)
+            .insert(
+              WellbeingFlagsCompanion.insert(
+                kind: kind,
+                severity: severity,
+                createdAt: Value(at),
+                resolved: Value(resolved),
+              ),
+            );
+
+    await seed(
+      WellbeingFlagKind.scanFrequency.storageKey,
+      1,
+      now.subtract(scanAttemptWindow + const Duration(hours: 1)),
+      true,
+    );
+    await seed(
+      WellbeingFlagKind.distress.storageKey,
+      2,
+      now.subtract(coachSignalRetention + const Duration(days: 1)),
+      true,
+    );
+    await seed(
+      WellbeingFlagKind.restrictiveLanguage.storageKey,
+      2,
+      now.subtract(coachSignalRetention - const Duration(days: 1)),
+      true,
+    );
+    await seed(
+      WellbeingFlagKind.distress.storageKey,
+      3,
+      now.subtract(scanAttemptWindow - const Duration(hours: 1)),
+      false,
+    );
+
+    expect(await db.wellbeingDao.purgeExpired(now), 2);
+    final remaining = await db.select(db.wellbeingFlags).get();
+    expect(remaining, hasLength(2));
+    expect(remaining.map((flag) => flag.severity).toSet(), {2, 3});
+  });
+
+  test('deleting coach signals keeps the scan check-in', () async {
+    final now = DateTime.utc(2026, 12, 6, 12);
+    await db.wellbeingDao.ensureOpen(
+      kind: WellbeingFlagKind.distress.storageKey,
+      severity: 3,
+      at: now,
+    );
+    await db.wellbeingDao.ensureOpen(
+      kind: WellbeingFlagKind.scanFrequency.storageKey,
+      severity: 1,
+      at: now,
+    );
+
+    await db.wellbeingDao.deleteCoachSignals();
+
+    final open = await db.wellbeingDao.open();
+    expect(open.single.kind, WellbeingFlagKind.scanFrequency.storageKey);
+  });
+
+  test('retention prunes stale scan attempts and keeps recent ones', () async {
+    final now = DateTime.utc(2026, 12, 6, 12);
+    final old = now.subtract(scanAttemptWindow + const Duration(hours: 1));
+    final recent = now.subtract(const Duration(hours: 2));
+    await db.settingsDao.setValue(
+      scanAttemptsSettingKey,
+      encodeScanAttempts([old, recent]),
+    );
+    await db.settingsDao.setValue('last_saved_face_scan', '$old');
+
+    await WellbeingActions(db).pruneExpired(now);
+
+    expect(
+      decodeScanAttempts(await db.settingsDao.getValue(scanAttemptsSettingKey)),
+      [recent],
+    );
+    expect(await db.settingsDao.getValue('last_saved_face_scan'), '$old');
+  });
+
+  test('user deletion clears every signal but not the scan cooldown', () async {
+    final now = DateTime.utc(2026, 12, 6, 12);
+    await db.wellbeingDao.ensureOpen(
+      kind: WellbeingFlagKind.distress.storageKey,
+      severity: 3,
+      at: now,
+    );
+    await db.settingsDao.setValue(
+      scanAttemptsSettingKey,
+      encodeScanAttempts([now]),
+    );
+    await db.settingsDao.setValue('last_saved_face_scan', '$now');
+
+    await WellbeingActions(db).deleteAll();
+
+    expect(await db.select(db.wellbeingFlags).get(), isEmpty);
+    expect(await db.settingsDao.getValue(scanAttemptsSettingKey), isNull);
+    expect(await db.settingsDao.getValue('last_saved_face_scan'), '$now');
   });
 
   test('v7 upgrades without changing settings and adds flag storage', () async {
