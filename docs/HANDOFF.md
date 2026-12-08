@@ -6,8 +6,9 @@ Last updated: 2026-12-08
 **Project.** Privacy-first AI self-improvement coach, Android only, Flutter. applicationId `com.aurenmax.ai`, v1.0.0+1. Spec: `docs/BLUEPRINT.md`. Rules: `CLAUDE.md`.
 **Hard rule.** Free MVP: $0 until launch. No Firebase, RevenueCat, cloud or servers (M25-M27 skipped). Play account ($25) only at M30-M31.
 
-## Current milestone
-Sprint 04 on `sprint/remediation` addresses the independent review through `d48ed42`. M22 approval remains withheld. Physical Android acceptance, native-speaker review and owner-supplied production signing remain open. [Sprint 04 report](SPRINT_04_REPORT.md) · [Device checklist](DEVICE_TEST_CHECKLIST.md)
+## Current sprint
+
+Sprint 06 on `sprint/integration-06` combines the three Sprint 05 reviews. M22 approval remains withheld. Physical Android acceptance, native-speaker review and owner-supplied production signing remain open. [Integration handoff](INTEGRATION_HANDOFF.md) · [Sprint 06 report](SPRINT_06_REPORT.md) · [Device checklist](DEVICE_TEST_CHECKLIST.md)
 
 ## Completed work
 - M0-M7: setup, dark theme, navigation (5 tabs), bundled fonts, encrypted Drift DB, onboarding + 18+ age gate + consent log, Today plan, streaks/XP/levels/achievements, water and sleep trackers (schema v4).
@@ -38,7 +39,7 @@ Sprint 04 on `sprint/remediation` addresses the independent review through `d48e
 - AI: provider interface. Ollama is dev-only (debug builds, USB loopback or emulator host alias only, cloud models refused). Default model `qwen3:1.7b`, thinking off. The production Gemini gateway is a design proposal.
 - Coach chat: history encrypted on the phone. The crisis check does not depend on the model (a safety net, not a full detector).
 - Languages: en, fr, ar (RTL), es. Darija is not a UI language. Unsupported phone language falls back to English. Arabic uses the system font.
-- Full list: `docs/DECISIONS.md` (D1–D24).
+- Full list: `docs/DECISIONS.md` (D1–D26).
 - M22: one open flag per kind in encrypted schema v9. Scan signals expire after 24 hours and Coach signals after seven days. Clearing chat removes its derived flags. Wellbeing support has a separate control for all derived data.
 
 ## Known bugs
@@ -50,7 +51,7 @@ Sprint 04 on `sprint/remediation` addresses the independent review through `d48e
 - Android runtime behavior for reminder delivery under power restrictions and timezone updates still requires a device pass.
 - Translations (en/fr/ar/es) were written by the assistant and are not reviewed by native speakers, including the new wellbeing copy.
 
-## Latest test results
+## Sprint 04 verification history
 - `flutter analyze --no-pub` passed with no issues.
 - `flutter test --no-pub --reporter expanded` passed all **239 tests**. `tool/test_reminder_clock.sh` passed **23 host JVM assertions**.
 - The encrypted v8-to-v9 fixture preserved all 12 seeded non-wellbeing tables. It retained all wellbeing rows and resolved duplicate open flags.

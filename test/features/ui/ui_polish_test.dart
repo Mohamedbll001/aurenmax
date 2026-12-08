@@ -1,5 +1,7 @@
 import 'dart:typed_data';
+import 'dart:ui' show SemanticsAction;
 
+import 'package:aurenmax/app/theme/app_colors.dart';
 import 'package:aurenmax/app/theme/app_theme.dart';
 import 'package:aurenmax/app/ui/app_components.dart';
 import 'package:aurenmax/features/commercial/presentation/premium_preview_screen.dart';
@@ -8,6 +10,7 @@ import 'package:aurenmax/features/scan/data/scan_repository.dart';
 import 'package:aurenmax/features/scan/domain/face_geometry.dart';
 import 'package:aurenmax/features/scan/domain/scan_capture.dart';
 import 'package:aurenmax/features/scan/presentation/saved_scan_screen.dart';
+import 'package:aurenmax/features/today/presentation/today_cards.dart';
 import 'package:aurenmax/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -58,7 +61,44 @@ void main() {
     expect(find.text('Daily plan'), findsOneWidget);
     expect(tester.takeException(), isNull);
 
+    final semantics = tester.ensureSemantics();
+    try {
+      final taskLabel = find.text('Drink water through the day');
+      await tester.scrollUntilVisible(taskLabel, 220);
+      final task = find.ancestor(
+        of: taskLabel,
+        matching: find.byType(TodayTaskRow),
+      );
+      final node = tester.getSemantics(task);
+      expect(node.getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
+      node.owner!.performAction(node.id, SemanticsAction.tap);
+      await settle(tester);
+      expect(find.text('Mark done'), findsOneWidget);
+    } finally {
+      semantics.dispose();
+    }
+
     await disposeApp(tester);
+  });
+
+  test('primary button labels and tertiary text meet 4.5 contrast', () {
+    final theme = AppTheme.darkTheme;
+    for (final style in [
+      theme.filledButtonTheme.style!,
+      theme.elevatedButtonTheme.style!,
+    ]) {
+      expect(
+        _contrast(
+          style.foregroundColor!.resolve({})!,
+          style.backgroundColor!.resolve({})!,
+        ),
+        greaterThanOrEqualTo(4.5),
+      );
+    }
+    expect(
+      _contrast(AppColors.textTertiary, AppColors.surfaceElevated),
+      greaterThanOrEqualTo(4.5),
+    );
   });
 
   testWidgets('Progress shows score, rank and challenge progress', (
@@ -165,4 +205,12 @@ void main() {
     expect(find.text(l10n.appearanceHeightRatio), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+}
+
+double _contrast(Color foreground, Color background) {
+  final luminances = [
+    foreground.computeLuminance(),
+    background.computeLuminance(),
+  ]..sort();
+  return (luminances.last + .05) / (luminances.first + .05);
 }

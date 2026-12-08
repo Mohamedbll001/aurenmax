@@ -1,6 +1,6 @@
 # Physical Android device checklist
 
-Sprint 05A · 2026-12-08
+Sprint 06 · 2026-12-08
 
 This checklist records pending hardware acceptance. Run the procedures on a
 disposable install with test data and record the result, device model, Android
@@ -29,8 +29,9 @@ outside this checklist until owner approval.
 - [ ] Upgrade a disposable v8 install using the same test ID and signer.
       Confirm profile, plan, XP, chat, language, settings and saved scan remain
       available. Confirm legacy duplicate flags leave one strongest open flag.
-- [ ] Cold launch in day and night modes; verify icons, splash and Today
-      spacing.
+- [ ] Cold launch with Android set to light and dark appearance. Verify the
+      launcher and splash on Android 11 and Android 12 or newer. Record time
+      to an actionable screen on a low-end and a mid-range phone.
 - [ ] Gesture and three-button navigation; keyboard show/hide; tab switching
       does not lose the coach draft.
 
@@ -57,6 +58,9 @@ Use the [Sprint 05B calibration protocol](SCAN_CALIBRATION_PROTOCOL.md) for repe
 - [ ] Capture in low light, glare, motion blur, near/far framing, multiple
       faces and incorrect poses; confirm rejection produces no measurements.
 - [ ] Verify front-camera rotation and both saved angles.
+- [ ] Open both legacy and v2 reports. Expand proportions at 200% text size
+      in Arabic. Check that optional spans appear only when available and the
+      skincare focus opens the routine.
 - [ ] Compare two saved dates; confirm the slider, secure-window flag and
       cleanup after closing.
 - [ ] Repeat consented captures on several skin tones and devices; check
@@ -134,6 +138,10 @@ Use the [Sprint 05B calibration protocol](SCAN_CALIBRATION_PROTOCOL.md) for repe
 - [ ] Complete a task with and without a Today match; check XP once, streak,
       badges, ranks and challenge date boundaries.
 - [ ] Open the photo timeline and compare screens at large text and in RTL.
+- [ ] Use TalkBack to open a Today task, mark it complete, and confirm its
+      completion state is announced. Verify tab labels and touch targets.
+- [ ] Profile a populated photo timeline, slider interaction and scan to
+      report transition. Record frame timing, peak memory and scan latency.
 - [ ] Share a habit card; confirm the PNG has no nickname, photos or
       measurements.
 

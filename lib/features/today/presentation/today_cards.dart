@@ -125,6 +125,7 @@ class TodayTaskRow extends StatelessWidget {
         button: true,
         checked: task.done,
         label: title,
+        onTap: onTap,
         child: ExcludeSemantics(
           child: AppSurface(
             radius: 18,

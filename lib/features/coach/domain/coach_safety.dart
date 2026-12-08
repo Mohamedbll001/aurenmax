@@ -108,7 +108,7 @@ final _minorDisclosure = RegExp(
   '$_englishMinorAge'
   r'\b|'
   r'\b(?:i am|i m|im) (?:a minor|under ?age|not yet 18|not 18 yet|'
-  r'under 18\b(?! (?:minutes?|hours?|days?|weeks?|months?)\b))\b|'
+  r'under 18\b(?! (?:seconds?|minutes?|hours?|days?|weeks?|months?)\b))\b|'
   r'^(?:under 18|moins de 18 ans|menor de edad|اقل من 18)$|'
   r'\b(?:j ai|jai) (?:seulement |tout juste )?'
   '$_frenchTeenAge'

@@ -23,7 +23,7 @@ class AppColors {
   // Text
   static const Color textPrimary = Color(0xFFFBF9FF);
   static const Color textSecondary = Color(0xFFB9B2C9);
-  static const Color textTertiary = Color(0xFF817A93);
+  static const Color textTertiary = Color(0xFFA099B0);
 
   // Lines and tints
   static const Color border = Color(0x1FFFFFFF);

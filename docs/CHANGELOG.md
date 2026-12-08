@@ -152,3 +152,9 @@
 - Added a shared visual system: refreshed violet palette, typography additions, themed Material components and reusable surfaces, section headers, pills, icon badges, progress bars, metrics and state panels.
 - Redesigned the floating navigation, brand mark, dark splash and launcher colors, plus Today, gamification, Progress, Scan results, photo comparison, Premium preview, Me, onboarding and supporting settings screens.
 - Added 320 px, RTL and large-text widget coverage for the polished screens.
+
+## Sprint 06 — Integration and product validation
+
+- Integrated the security, scan and UI branches on `sprint/integration-06`. The polished report includes localized legacy and v2 geometry coverage and styling focus actions.
+- Restored the Today task accessibility action and pre-Android-12 splash mark, improved shared text contrast, and reduced a Coach age-matching false positive.
+- Added unified verification, a commercial readiness audit and physical acceptance instructions. [Sprint 06 report](SPRINT_06_REPORT.md)

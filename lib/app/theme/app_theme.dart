@@ -7,7 +7,7 @@ class AppTheme {
   static ThemeData get darkTheme {
     const scheme = ColorScheme.dark(
       primary: AppColors.accent,
-      onPrimary: Colors.white,
+      onPrimary: AppColors.background,
       primaryContainer: AppColors.surfaceElevated,
       onPrimaryContainer: AppColors.textPrimary,
       secondary: AppColors.accentSoft,
@@ -19,7 +19,7 @@ class AppTheme {
       surfaceContainerHighest: AppColors.surfaceVariant,
       outline: AppColors.border,
       error: AppColors.error,
-      onError: Colors.white,
+      onError: AppColors.background,
     );
 
     final base = ThemeData(
@@ -66,7 +66,7 @@ class AppTheme {
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: AppColors.accent,
+          backgroundColor: AppColors.accentDeep,
           foregroundColor: Colors.white,
           disabledBackgroundColor: AppColors.surfaceVariant,
           disabledForegroundColor: AppColors.textTertiary,
@@ -84,7 +84,7 @@ class AppTheme {
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.accent,
+          backgroundColor: AppColors.accentDeep,
           foregroundColor: Colors.white,
           minimumSize: const Size(double.infinity, 52),
           padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),

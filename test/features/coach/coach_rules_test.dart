@@ -112,6 +112,7 @@ void main() {
         'I am 18 years old',
         'I am 17 minutes late',
         'I am under 18 minutes from home',
+        'I am under 18 seconds on that sprint',
         'I am at mile 17',
         'My sister is under 18',
         'Am I allowed to talk about my 17-year-old cousin?',
