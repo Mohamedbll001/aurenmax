@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../app/theme/app_colors.dart';
+import '../../../app/theme/app_typography.dart';
+import '../../../app/ui/app_components.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../onboarding/domain/onboarding_constants.dart';
 import '../../today/application/today_providers.dart';
@@ -15,18 +18,32 @@ class ProfileCustomizationCard extends ConsumerWidget {
     final name = ref.watch(profileProvider).valueOrNull?.displayName;
     final avatar =
         ref.watch(profileAvatarProvider).valueOrNull ?? ProfileAvatar.star;
-    return Card(
-      child: ListTile(
-        leading: CircleAvatar(child: Icon(_avatarIcon(avatar))),
-        title: Text(name ?? l10n.me),
-        subtitle: Text(l10n.profileCustomize),
-        trailing: const Icon(Icons.edit_outlined),
-        onTap: () => showModalBottomSheet<void>(
-          context: context,
-          isScrollControlled: true,
-          useSafeArea: true,
-          builder: (_) => _EditProfile(name: name, avatar: avatar),
-        ),
+    return AppSurface(
+      radius: 22,
+      padding: const EdgeInsets.all(16),
+      onTap: () => showModalBottomSheet<void>(
+        context: context,
+        isScrollControlled: true,
+        useSafeArea: true,
+        showDragHandle: true,
+        builder: (_) => _EditProfile(name: name, avatar: avatar),
+      ),
+      child: Row(
+        children: [
+          AppIconBadge(icon: _avatarIcon(avatar), size: 46),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(name ?? l10n.me, style: AppTypography.h3),
+                const SizedBox(height: 2),
+                Text(l10n.profileCustomize, style: AppTypography.bodyMedium),
+              ],
+            ),
+          ),
+          const Icon(Icons.edit_outlined, color: AppColors.textTertiary),
+        ],
       ),
     );
   }
@@ -82,10 +99,7 @@ class _EditProfileState extends ConsumerState<_EditProfile> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              l10n.profileCustomize,
-              style: Theme.of(context).textTheme.headlineSmall,
-            ),
+            Text(l10n.profileCustomize, style: AppTypography.h2),
             const SizedBox(height: 12),
             TextField(
               controller: _name,

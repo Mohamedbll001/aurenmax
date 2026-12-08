@@ -3,7 +3,11 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart' show DateFormat;
 
+import '../../../app/theme/app_colors.dart';
+import '../../../app/theme/app_typography.dart';
+import '../../../app/ui/app_components.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/scan_providers.dart';
 import '../domain/scan_capture.dart';
@@ -111,57 +115,111 @@ class _SavedScanScreenState extends ConsumerState<SavedScanScreen> {
             IconButton(
               onPressed: _deleting ? null : _delete,
               tooltip: l10n.scanDelete,
-              icon: const Icon(Icons.delete_outline),
+              icon: const Icon(Icons.delete_outline_rounded),
             ),
         ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(20),
-        children: [
-          if (scan != null) ...[
-            Text(
-              MaterialLocalizations.of(context)
-                  .formatMediumDate(scan.takenAt.toLocal()),
-            ),
-            const SizedBox(height: 12),
-            AppearanceCards(scan.geometry),
-            ExpansionTile(
-              title: Text(l10n.scanReview),
-              children: [
-                FutureBuilder(
-                  future: _photos,
-                  builder: (context, snapshot) {
-                    if (snapshot.hasError) return Text(l10n.scanStorageError);
-                    if (!snapshot.hasData) {
-                      return const LinearProgressIndicator();
-                    }
-                    return Row(
-                      children: [
-                        for (var i = 0; i < snapshot.data!.length; i++)
-                          Expanded(
-                            child: Padding(
-                              padding: const EdgeInsets.all(4),
-                              child: snapshot.data![i] == null
-                                  ? Text(l10n.scanStorageError)
-                                  : Image.memory(
-                                      snapshot.data![i]!,
-                                      semanticLabel: i == 0
-                                          ? l10n.scanFrontTitle
-                                          : l10n.scanSideTitle,
-                                    ),
-                            ),
-                          ),
-                      ],
-                    );
-                  },
+      body: AppBackdrop(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
+          children: [
+            if (scan != null) ...[
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Flexible(
+                    child: AppPill(
+                      label: DateFormat.yMMMMd(l10n.localeName)
+                          .format(scan.takenAt.toLocal()),
+                      icon: Icons.calendar_today_rounded,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Semantics(
+                    label: l10n.scanLocalOnly,
+                    child: const ExcludeSemantics(
+                      child: AppIconBadge(
+                        icon: Icons.lock_outline_rounded,
+                        color: AppColors.success,
+                        size: 36,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              AppearanceCards(scan.geometry),
+              const SizedBox(height: 4),
+              AppSurface(
+                padding: EdgeInsets.zero,
+                radius: 22,
+                child: ExpansionTile(
+                  leading: const AppIconBadge(
+                    icon: Icons.photo_library_outlined,
+                    size: 38,
+                  ),
+                  title: Text(l10n.scanReview, style: AppTypography.h3),
+                  shape: const Border(),
+                  collapsedShape: const Border(),
+                  childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                  children: [
+                    FutureBuilder(
+                      future: _photos,
+                      builder: (context, snapshot) {
+                        if (snapshot.hasError) {
+                          return AppStatePanel(
+                            title: l10n.scanStorageError,
+                            icon: Icons.lock_outline_rounded,
+                          );
+                        }
+                        if (!snapshot.hasData) {
+                          return const Padding(
+                            padding: EdgeInsets.all(24),
+                            child: Center(child: CircularProgressIndicator()),
+                          );
+                        }
+                        return Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            for (var i = 0; i < snapshot.data!.length; i++)
+                              Expanded(
+                                child: Padding(
+                                  padding: const EdgeInsets.all(4),
+                                  child: snapshot.data![i] == null
+                                      ? Text(l10n.scanStorageError)
+                                      : ClipRRect(
+                                          borderRadius: BorderRadius.circular(
+                                            16,
+                                          ),
+                                          child: AspectRatio(
+                                            aspectRatio: 3 / 4,
+                                            child: Image.memory(
+                                              snapshot.data![i]!,
+                                              fit: BoxFit.cover,
+                                              semanticLabel: i == 0
+                                                  ? l10n.scanFrontTitle
+                                                  : l10n.scanSideTitle,
+                                            ),
+                                          ),
+                                        ),
+                                ),
+                              ),
+                          ],
+                        );
+                      },
+                    ),
+                  ],
                 ),
-              ],
-            ),
-          ] else if (scans.isLoading)
-            const LinearProgressIndicator()
-          else
-            Text(l10n.scanStorageError),
-        ],
+              ),
+            ] else if (scans.isLoading)
+              AppStatePanel(title: l10n.appearanceReport, loading: true)
+            else
+              AppStatePanel(
+                title: l10n.scanStorageError,
+                icon: Icons.lock_outline_rounded,
+              ),
+          ],
+        ),
       ),
     );
   }

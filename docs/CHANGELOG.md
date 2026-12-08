@@ -146,3 +146,9 @@
 - Added scale-independent front-photo geometry, visible landmark coverage and conservative face-shape estimates while preserving legacy reports.
 - Strengthened camera quality validation and capture timeout handling, and added a session-local styling and skincare focus.
 - Added synthetic geometry and native quality tests, a repeatable Android calibration protocol, and a private appearance report proposal.
+
+## Sprint 05C — Premium dark-violet UI polish
+
+- Added a shared visual system: refreshed violet palette, typography additions, themed Material components and reusable surfaces, section headers, pills, icon badges, progress bars, metrics and state panels.
+- Redesigned the floating navigation, brand mark, dark splash and launcher colors, plus Today, gamification, Progress, Scan results, photo comparison, Premium preview, Me, onboarding and supporting settings screens.
+- Added 320 px, RTL and large-text widget coverage for the polished screens.

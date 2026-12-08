@@ -8,6 +8,7 @@ import '../l10n/app_localizations.dart';
 import 'app_brand.dart';
 import 'router.dart';
 import 'theme/app_theme.dart';
+import 'ui/app_components.dart';
 
 class AurenMaxApp extends ConsumerWidget {
   const AurenMaxApp({super.key});
@@ -30,10 +31,18 @@ class AurenMaxApp extends ConsumerWidget {
         localeResolutionCallback: resolveAppLocale,
         home: Builder(
           builder: (context) => Scaffold(
-            body: Center(
-              child: done.hasError
-                  ? Text(AppLocalizations.of(context).startupError)
-                  : const AppBrandLockup(),
+            body: AppBackdrop(
+              child: Center(
+                child: done.hasError
+                    ? Padding(
+                        padding: const EdgeInsets.all(24),
+                        child: AppStatePanel(
+                          title: AppLocalizations.of(context).startupError,
+                          icon: Icons.lock_outline_rounded,
+                        ),
+                      )
+                    : const AppBrandLockup(),
+              ),
             ),
           ),
         ),

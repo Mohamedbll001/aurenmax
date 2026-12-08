@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_typography.dart';
+import '../../../app/ui/app_components.dart';
 import '../application/gamification_providers.dart';
 import '../domain/achievement_rules.dart';
 
@@ -21,61 +22,54 @@ class ProgressCard extends ConsumerWidget {
     final streak = ref.watch(streakDaysProvider).valueOrNull ?? 0;
     final p = ref.watch(levelProgressProvider);
 
-    return Material(
-      color: AppColors.surface,
-      borderRadius: BorderRadius.circular(20),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(20),
-        onTap: () => showAchievementsSheet(context),
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+    return AppSurface(
+      gradient: AppGradients.hero,
+      borderColor: AppColors.accent.withValues(alpha: .3),
+      padding: const EdgeInsets.all(20),
+      elevated: true,
+      onTap: () => showAchievementsSheet(context),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
             children: [
-              Row(
-                children: [
-                  Icon(
-                    Icons.local_fire_department,
-                    color: streak > 0
-                        ? AppColors.warning
-                        : AppColors.textTertiary,
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      l10n.streakDays(streak, localizedNumber(l10n, streak)),
-                      style: AppTypography.h2,
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  const Icon(
-                    Icons.emoji_events_outlined,
-                    color: AppColors.textSecondary,
-                  ),
-                ],
+              AppIconBadge(
+                icon: Icons.local_fire_department_rounded,
+                color: streak > 0 ? AppColors.warning : AppColors.textTertiary,
+                size: 46,
               ),
-              const SizedBox(height: 16),
-              Text(
-                l10n.xpProgress(
-                  localizedNumber(l10n, p.totalXp),
-                  localizedNumber(l10n, p.nextLevelXp),
-                  localizedNumber(l10n, p.level),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  l10n.streakDays(streak, localizedNumber(l10n, streak)),
+                  style: AppTypography.h2,
                 ),
-                style: AppTypography.bodyMedium,
               ),
-              const SizedBox(height: 8),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(4),
-                child: LinearProgressIndicator(
-                  value: p.fraction,
-                  minHeight: 8,
-                  backgroundColor: AppColors.surfaceVariant,
-                  color: AppColors.accent,
+              const SizedBox(width: 8),
+              Semantics(
+                button: true,
+                label: l10n.achievements,
+                child: const ExcludeSemantics(
+                  child: AppIconBadge(
+                    icon: Icons.emoji_events_outlined,
+                    size: 38,
+                  ),
                 ),
               ),
             ],
           ),
-        ),
+          const SizedBox(height: 18),
+          Text(
+            l10n.xpProgress(
+              localizedNumber(l10n, p.totalXp),
+              localizedNumber(l10n, p.nextLevelXp),
+              localizedNumber(l10n, p.level),
+            ),
+            style: AppTypography.bodyMedium,
+          ),
+          const SizedBox(height: 9),
+          AppProgressBar(value: p.fraction, height: 9),
+        ],
       ),
     );
   }
@@ -86,6 +80,7 @@ void showAchievementsSheet(BuildContext context) {
     context: context,
     backgroundColor: AppColors.surface,
     isScrollControlled: true,
+    showDragHandle: true,
     builder: (_) => const _AchievementsSheet(),
   );
 }
@@ -98,39 +93,72 @@ class _AchievementsSheet extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final unlocked = ref.watch(unlockedAchievementsProvider).valueOrNull ?? {};
     return SafeArea(
+      top: false,
       child: Padding(
-        padding: const EdgeInsets.all(24),
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(l10n.achievements, style: AppTypography.h2),
-            const SizedBox(height: 12),
+            Row(
+              children: [
+                const AppIconBadge(
+                  icon: Icons.emoji_events_outlined,
+                  color: AppColors.premium,
+                  size: 44,
+                ),
+                const SizedBox(width: 12),
+                Text(l10n.achievements, style: AppTypography.h2),
+              ],
+            ),
+            const SizedBox(height: 16),
             Flexible(
-              child: ListView(
+              child: ListView.separated(
                 shrinkWrap: true,
-                children: [
-                  for (final a in achievementCatalog)
-                    ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      leading: Icon(
-                        unlocked.contains(a.key)
-                            ? Icons.emoji_events
-                            : Icons.lock_outline,
-                        color: unlocked.contains(a.key)
-                            ? AppColors.accent
-                            : AppColors.textTertiary,
-                      ),
-                      title: Text(
-                        achievementCopy(l10n, a.key).$1,
-                        style: AppTypography.bodyLarge,
-                      ),
-                      subtitle: Text(
-                        achievementCopy(l10n, a.key).$2,
-                        style: AppTypography.bodyMedium,
-                      ),
+                itemCount: achievementCatalog.length,
+                separatorBuilder: (_, _) => const SizedBox(height: 8),
+                itemBuilder: (context, index) {
+                  final a = achievementCatalog[index];
+                  final isUnlocked = unlocked.contains(a.key);
+                  final copy = achievementCopy(l10n, a.key);
+                  return AppSurface(
+                    radius: 18,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 12,
                     ),
-                ],
+                    borderColor: isUnlocked
+                        ? AppColors.accent.withValues(alpha: .3)
+                        : AppColors.border,
+                    color: isUnlocked
+                        ? AppColors.accentLowOpacity
+                        : AppColors.surface,
+                    child: Row(
+                      children: [
+                        AppIconBadge(
+                          icon: isUnlocked
+                              ? Icons.emoji_events_rounded
+                              : Icons.lock_outline_rounded,
+                          color: isUnlocked
+                              ? AppColors.premium
+                              : AppColors.textTertiary,
+                          size: 40,
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(copy.$1, style: AppTypography.h3),
+                              const SizedBox(height: 2),
+                              Text(copy.$2, style: AppTypography.bodyMedium),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                },
               ),
             ),
           ],

@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_typography.dart';
+import '../../../app/ui/app_components.dart';
 import '../../commercial/application/commercial_routes.dart';
 import '../../wellbeing/application/wellbeing_routes.dart';
 import '../../trackers/application/trackers_providers.dart';
@@ -60,16 +61,15 @@ class _MeScreenState extends ConsumerState<MeScreen> {
     await a.setWaterGoal(goal + delta);
   }
 
-  Widget _card(List<Widget> children) => Container(
-    padding: const EdgeInsets.all(20),
-    margin: const EdgeInsets.only(bottom: 12),
-    decoration: BoxDecoration(
-      color: AppColors.surface,
-      borderRadius: BorderRadius.circular(20),
-    ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: children,
+  Widget _card(List<Widget> children) => Padding(
+    padding: const EdgeInsets.only(bottom: 12),
+    child: AppSurface(
+      radius: 22,
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: children,
+      ),
     ),
   );
 
@@ -84,115 +84,164 @@ class _MeScreenState extends ConsumerState<MeScreen> {
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.me)),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 120),
-        children: [
-          const ProfileCustomizationCard(),
-          Card(
-            child: ListTile(
-              leading: const Icon(Icons.workspace_premium_outlined),
-              title: Text(l10n.premiumPreview),
-              trailing: const Icon(Icons.chevron_right),
+      body: AppBackdrop(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 120),
+          children: [
+            const ProfileCustomizationCard(),
+            AppSurface(
+              radius: 20,
+              padding: const EdgeInsets.all(14),
               onTap: () => context.push(premiumPreviewPath),
-            ),
-          ),
-          const SizedBox(height: 12),
-          _card([
-            Text(l10n.water, style: AppTypography.h2),
-            const SizedBox(height: 4),
-            Text(l10n.week, style: AppTypography.bodyMedium),
-            const SizedBox(height: 12),
-            WeeklyBars(data: water, goal: goal),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    l10n.waterGoal(localizedNumber(l10n, goal)),
-                    style: AppTypography.bodyLarge,
+              child: Row(
+                children: [
+                  const AppIconBadge(
+                    icon: Icons.workspace_premium_outlined,
+                    color: AppColors.premium,
                   ),
-                ),
-                IconButton(
-                  tooltip: l10n.lowerGoal,
-                  onPressed: () => _changeGoal(goal, -glassMl),
-                  icon: const Icon(Icons.remove_circle_outline),
-                ),
-                IconButton(
-                  tooltip: l10n.raiseGoal,
-                  onPressed: () => _changeGoal(goal, glassMl),
-                  icon: const Icon(Icons.add_circle_outline),
-                ),
-              ],
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(l10n.premiumPreview, style: AppTypography.h3),
+                  ),
+                  const Icon(
+                    Icons.chevron_right_rounded,
+                    color: AppColors.textTertiary,
+                  ),
+                ],
+              ),
             ),
-          ]),
-          _card([
-            Text(l10n.sleep, style: AppTypography.h2),
-            const SizedBox(height: 4),
-            Text(l10n.week, style: AppTypography.bodyMedium),
             const SizedBox(height: 12),
-            WeeklyBars(data: sleep, goal: 8 * 60),
-            const SizedBox(height: 16),
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed: () => _pick(true),
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(l10n.bedtime(bedLabel)),
+            _card([
+              Text(l10n.water, style: AppTypography.h2),
+              const SizedBox(height: 4),
+              Text(l10n.week, style: AppTypography.bodyMedium),
+              const SizedBox(height: 12),
+              WeeklyBars(data: water, goal: goal),
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      l10n.waterGoal(localizedNumber(l10n, goal)),
+                      style: AppTypography.bodyLarge,
                     ),
                   ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed: () => _pick(false),
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(l10n.wake(wakeLabel)),
+                  IconButton(
+                    tooltip: l10n.lowerGoal,
+                    onPressed: () => _changeGoal(goal, -glassMl),
+                    icon: const Icon(Icons.remove_circle_outline),
+                  ),
+                  IconButton(
+                    tooltip: l10n.raiseGoal,
+                    onPressed: () => _changeGoal(goal, glassMl),
+                    icon: const Icon(Icons.add_circle_outline),
+                  ),
+                ],
+              ),
+            ]),
+            _card([
+              Text(l10n.sleep, style: AppTypography.h2),
+              const SizedBox(height: 4),
+              Text(l10n.week, style: AppTypography.bodyMedium),
+              const SizedBox(height: 12),
+              WeeklyBars(data: sleep, goal: 8 * 60),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: () => _pick(true),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(l10n.bedtime(bedLabel)),
+                      ),
                     ),
                   ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            Wrap(
-              spacing: 8,
-              children: [
-                for (var q = 1; q <= 5; q++)
-                  ChoiceChip(
-                    label: Text(localizedNumber(l10n, q)),
-                    selected: _quality == q,
-                    onSelected: (s) => setState(() => _quality = s ? q : null),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: () => _pick(false),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(l10n.wake(wakeLabel)),
+                      ),
+                    ),
                   ),
-              ],
-            ),
-            const SizedBox(height: 4),
-            Text(l10n.sleepQuality, style: AppTypography.labelSmall),
-            const SizedBox(height: 12),
-            ElevatedButton(onPressed: _save, child: Text(l10n.saveSleep)),
-          ]),
-          const RemindersCard(),
-          const LanguageCard(),
-          Card(
-            margin: const EdgeInsets.only(bottom: 12),
-            child: ListTile(
-              leading: const Icon(Icons.favorite_border),
-              title: Text(l10n.wellbeingResources),
-              subtitle: Text(l10n.wellbeingResourcesHint),
-              trailing: const Icon(Icons.chevron_right),
+                ],
+              ),
+              const SizedBox(height: 14),
+              Text(l10n.sleepQuality, style: AppTypography.labelSmall),
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                children: [
+                  for (var q = 1; q <= 5; q++)
+                    ChoiceChip(
+                      label: Text(localizedNumber(l10n, q)),
+                      selected: _quality == q,
+                      onSelected: (s) =>
+                          setState(() => _quality = s ? q : null),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              ElevatedButton(onPressed: _save, child: Text(l10n.saveSleep)),
+            ]),
+            const RemindersCard(),
+            const LanguageCard(),
+            AppSurface(
+              radius: 20,
+              padding: const EdgeInsets.all(14),
               onTap: () => context.push(wellbeingPath),
+              child: Row(
+                children: [
+                  const AppIconBadge(
+                    icon: Icons.favorite_border_rounded,
+                    color: AppColors.warning,
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(l10n.wellbeingResources, style: AppTypography.h3),
+                        const SizedBox(height: 2),
+                        Text(
+                          l10n.wellbeingResourcesHint,
+                          style: AppTypography.bodyMedium,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Icon(
+                    Icons.chevron_right_rounded,
+                    color: AppColors.textTertiary,
+                  ),
+                ],
+              ),
             ),
-          ),
-          Card(
-            margin: const EdgeInsets.only(bottom: 12),
-            child: ListTile(
-              leading: const Icon(Icons.bookmark_border),
-              title: Text(l10n.coachMemory),
+            const SizedBox(height: 12),
+            AppSurface(
+              radius: 20,
+              padding: const EdgeInsets.all(14),
               onTap: widget.onOpenMemories,
+              child: Row(
+                children: [
+                  const AppIconBadge(icon: Icons.bookmark_border_rounded),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(l10n.coachMemory, style: AppTypography.h3),
+                  ),
+                  const Icon(
+                    Icons.chevron_right_rounded,
+                    color: AppColors.textTertiary,
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

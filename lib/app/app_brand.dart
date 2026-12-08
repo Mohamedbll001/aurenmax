@@ -14,12 +14,25 @@ class AppBrandMark extends StatelessWidget {
       dimension: size,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: Color.lerp(AppColors.surface, AppColors.accent, 0.15),
-          border: Border.all(color: AppColors.accent.withValues(alpha: 0.35)),
-          borderRadius: BorderRadius.circular(size * 0.28),
+          gradient: const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [AppColors.surfaceElevated, AppColors.accentDeep],
+          ),
+          border: Border.all(
+            color: AppColors.accentSoft.withValues(alpha: .42),
+          ),
+          borderRadius: BorderRadius.circular(size * .3),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.accent.withValues(alpha: .28),
+              blurRadius: size * .34,
+              offset: Offset(0, size * .12),
+            ),
+          ],
         ),
         child: Padding(
-          padding: EdgeInsets.all(size * 0.24),
+          padding: EdgeInsets.all(size * .22),
           child: const CustomPaint(painter: _BrandGlyph()),
         ),
       ),
@@ -35,7 +48,7 @@ class _BrandGlyph extends CustomPainter {
     canvas.save();
     canvas.scale(size.width / 48, size.height / 48);
     final stroke = Paint()
-      ..color = const Color(0xfff5efff)
+      ..color = const Color(0xfffbf9ff)
       ..strokeWidth = 4.5
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round
@@ -50,7 +63,7 @@ class _BrandGlyph extends CustomPainter {
     canvas.drawLine(
       const Offset(14, 30),
       const Offset(33, 30),
-      stroke..color = const Color(0xffb59aff),
+      stroke..color = const Color(0xffd8cbff),
     );
     canvas.restore();
   }
@@ -68,10 +81,13 @@ class AppBrandLockup extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         const AppBrandMark(size: 84),
-        const SizedBox(height: 16),
+        const SizedBox(height: 18),
         Text(
           'AurenMax',
-          style: AppTypography.h1.copyWith(letterSpacing: -0.8),
+          style: AppTypography.h1.copyWith(
+            letterSpacing: -.9,
+            fontWeight: FontWeight.w700,
+          ),
           textAlign: TextAlign.center,
           textDirection: TextDirection.ltr,
         ),

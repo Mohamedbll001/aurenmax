@@ -1,3 +1,4 @@
+import 'package:aurenmax/app/theme/app_theme.dart';
 import 'package:aurenmax/features/progress/application/progress_routes.dart';
 import 'package:aurenmax/features/scan/domain/face_geometry.dart';
 import 'package:aurenmax/features/scan/presentation/appearance_cards.dart';
@@ -18,6 +19,10 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Face height ÷ width'), findsOneWidget);
       expect(find.text('Width difference across the midline'), findsOneWidget);
+      final l10n = lookupAppLocalizations(const Locale('en'));
+      expect(find.text(l10n.appearanceLegacyGeometry), findsOneWidget);
+      expect(find.text(l10n.appearanceEyeSpacing), findsOneWidget);
+      expect(find.text(l10n.appearanceEyeCenters), findsNothing);
       expect(find.textContaining('volume at the sides'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
@@ -71,6 +76,7 @@ void main() {
     addTearDown(router.dispose);
     await tester.pumpWidget(
       MaterialApp.router(
+        theme: AppTheme.darkTheme,
         routerConfig: router,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -106,6 +112,37 @@ void main() {
     expect(find.text('خطوتك القادمة'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('v2 measurements and focus fit at 320 RTL with 200% text', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 680);
+    tester.view.devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    final l10n = lookupAppLocalizations(const Locale('ar'));
+
+    await tester.pumpWidget(
+      _report(
+        FaceShape.oblong,
+        locale: const Locale('ar'),
+        lowerWidth: .75,
+        vertical: .4,
+      ),
+    );
+    await tester.ensureVisible(find.text(l10n.appearanceGeometry));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(l10n.appearanceGeometry));
+    await tester.pumpAndSettle();
+    expect(find.text(l10n.appearanceHeightRatio), findsOneWidget);
+    expect(find.text(l10n.appearanceEyeCenters), findsOneWidget);
+    expect(find.text(l10n.appearanceCoverageFull), findsOneWidget);
+    expect(find.text(l10n.appearanceBrowNoseSpan), findsOneWidget);
+    await tester.scrollUntilVisible(find.text(l10n.appearancePlan), 250);
+    expect(find.text(l10n.appearancePlan), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }
 
 FaceGeometry _geometry(
@@ -128,6 +165,7 @@ Widget _report(
   double? vertical,
 }) {
   return MaterialApp(
+    theme: AppTheme.darkTheme,
     locale: locale,
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,

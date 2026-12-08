@@ -130,3 +130,9 @@ Privacy-first AI coach using a layered, feature-first architecture.
 ## Coach age disclosure
 
 The Coach controller checks explicit user disclosures before calling the model and persists one restriction bit in encrypted settings for the active chat. Clear chat deletes it together with chat history and Coach-derived wellbeing flags. The inference pipeline still filters unsafe history and validates replies.
+
+## UI composition (Sprint 05C)
+
+- Feature screens compose shared primitives from `lib/app/ui/app_components.dart` (`AppBackdrop`, `AppSurface`, `AppSectionHeader`, `AppPill`, `AppIconBadge`, `AppProgressBar`, `AppStatePanel`, `AppMetric`) instead of styling cards and states locally.
+- The palette, gradients and typography live in `lib/app/theme/`. The ambient backdrop uses static gradients rather than blur or looping animation; progress and transitions honor the platform reduce-motion setting.
+- Widgets continue to depend on providers and use cases. The integrated appearance report combines shared surfaces with localized measurement coverage and styling actions.

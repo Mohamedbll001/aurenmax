@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/app_brand.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_typography.dart';
+import '../../../app/ui/app_components.dart';
 import '../../../core/database/app_database.dart';
 import '../../gamification/application/gamification_providers.dart';
 import '../../gamification/presentation/achievement_copy.dart';
@@ -15,6 +16,7 @@ import '../../onboarding/application/onboarding_controller.dart';
 import '../../trackers/presentation/water_card.dart';
 import '../application/today_providers.dart';
 import 'task_copy.dart';
+import 'today_cards.dart';
 
 class TodayScreen extends ConsumerStatefulWidget {
   const TodayScreen({super.key});
@@ -76,9 +78,11 @@ class _TodayScreenState extends ConsumerState<TodayScreen>
       context: context,
       backgroundColor: AppColors.surface,
       isScrollControlled: true,
+      showDragHandle: true,
       builder: (sheetContext) => SafeArea(
+        top: false,
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
+          padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -122,150 +126,57 @@ class _TodayScreenState extends ConsumerState<TodayScreen>
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: AppColors.background,
-        scrolledUnderElevation: 0,
         titleSpacing: 20,
         title: Row(
           children: [
-            const AppBrandMark(size: 32),
+            const AppBrandMark(size: 34),
             const SizedBox(width: 12),
             Flexible(child: Text(l10n.today)),
           ],
         ),
       ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
-        children: [
-          Text(greeting, style: AppTypography.h1),
-          const SizedBox(height: 20),
-          const ProgressCard(),
-          const SizedBox(height: 12),
-          const WaterCard(),
-          const SizedBox(height: 20),
-          ...tasks.when(
-            loading: () => const [
-              Padding(
-                padding: EdgeInsets.symmetric(vertical: 24),
-                child: Center(child: CircularProgressIndicator()),
-              ),
-            ],
-            error: (_, _) => [Center(child: Text(l10n.planError))],
-            data: (list) => [
-              _SummaryCard(
-                done: list.where((task) => task.done).length,
-                total: list.length,
-              ),
-              const SizedBox(height: 12),
-              for (final task in list)
-                _TaskRow(task: task, onTap: () => _openDetail(task)),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _SummaryCard extends StatelessWidget {
-  final int done;
-  final int total;
-
-  const _SummaryCard({required this.done, required this.total});
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final value = total == 0 ? 0.0 : done / total;
-    final finished = total > 0 && done == total;
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Row(
-        children: [
-          SizedBox(
-            width: 72,
-            height: 72,
-            child: TweenAnimationBuilder<double>(
-              tween: Tween(begin: 0, end: value),
-              duration: const Duration(milliseconds: 400),
-              builder: (context, v, _) => CircularProgressIndicator(
-                value: v,
-                strokeWidth: 8,
-                backgroundColor: AppColors.surfaceVariant,
-                color: AppColors.accent,
-              ),
-            ),
-          ),
-          const SizedBox(width: 20),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.planCounts(
-                    localizedNumber(l10n, done),
-                    localizedNumber(l10n, total),
-                  ),
-                  style: AppTypography.h2,
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  finished ? l10n.planComplete : l10n.taskDetailsHint,
-                  style: AppTypography.bodyMedium,
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _TaskRow extends StatelessWidget {
-  final DailyTask task;
-  final VoidCallback onTap;
-
-  const _TaskRow({required this.task, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final title = taskCopy(l10n, task.taskKey).$1;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: Material(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(16),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(16),
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-            child: Row(
-              children: [
-                Icon(
-                  task.done ? Icons.check_circle : Icons.radio_button_unchecked,
-                  color: task.done ? AppColors.accent : AppColors.textTertiary,
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(
-                    title,
-                    style: AppTypography.bodyLarge.copyWith(
-                      color: task.done
-                          ? AppColors.textTertiary
-                          : AppColors.textPrimary,
-                      decoration: task.done ? TextDecoration.lineThrough : null,
+      body: AppBackdrop(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
+          children: [
+            Text(greeting, style: AppTypography.h1),
+            const SizedBox(height: 20),
+            const ProgressCard(),
+            const SizedBox(height: 12),
+            const WaterCard(),
+            const SizedBox(height: 24),
+            AppSectionHeader(overline: l10n.today, title: l10n.dailyPlan),
+            const SizedBox(height: 12),
+            ...tasks.when(
+              loading: () => [
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 28),
+                  child: Center(
+                    child: CircularProgressIndicator(
+                      semanticsLabel: l10n.dailyPlan,
                     ),
                   ),
                 ),
               ],
+              error: (_, _) => [
+                AppStatePanel(
+                  title: l10n.planError,
+                  icon: Icons.wifi_off_rounded,
+                  actionLabel: l10n.retry,
+                  onAction: () => ref.invalidate(todayTasksProvider),
+                ),
+              ],
+              data: (list) => [
+                TodayPlanSummary(
+                  done: list.where((task) => task.done).length,
+                  total: list.length,
+                ),
+                const SizedBox(height: 12),
+                for (final task in list)
+                  TodayTaskRow(task: task, onTap: () => _openDetail(task)),
+              ],
             ),
-          ),
+          ],
         ),
       ),
     );
