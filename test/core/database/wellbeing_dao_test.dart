@@ -171,6 +171,47 @@ void main() {
     expect(remaining.map((flag) => flag.severity).toSet(), {2, 3});
   });
 
+  test('retention prunes both kinds at their exact cutoff', () async {
+    final now = DateTime.utc(2026, 12, 8, 12);
+    final scan = WellbeingFlagKind.scanFrequency.storageKey;
+    final coach = WellbeingFlagKind.distress.storageKey;
+    await db.wellbeingDao.ensureOpen(
+      kind: scan,
+      severity: 1,
+      at: now.subtract(scanAttemptWindow),
+    );
+    await db.wellbeingDao.ensureOpen(
+      kind: coach,
+      severity: 3,
+      at: now.subtract(coachSignalRetention),
+    );
+    final justBeforeCutoff = now.subtract(const Duration(seconds: 1));
+    expect(await db.wellbeingDao.purgeExpired(justBeforeCutoff), 0);
+    expect(await db.wellbeingDao.purgeExpired(now), 2);
+    expect(await db.wellbeingDao.open(), isEmpty);
+  });
+
+  test('concurrent writes after expiry escalate one fresh signal', () async {
+    final now = DateTime.utc(2026, 12, 8, 12);
+    final kind = WellbeingFlagKind.distress.storageKey;
+    await db.wellbeingDao.ensureOpen(
+      kind: kind,
+      severity: 3,
+      at: now.subtract(coachSignalRetention),
+    );
+
+    final results = await Future.wait([
+      db.wellbeingDao.ensureOpen(kind: kind, severity: 1, at: now),
+      db.wellbeingDao.ensureOpen(kind: kind, severity: 2, at: now),
+      db.wellbeingDao.ensureOpen(kind: kind, severity: 1, at: now),
+    ]);
+
+    expect(results.where((created) => created), hasLength(1));
+    final flags = await db.select(db.wellbeingFlags).get();
+    expect(flags.single.severity, 2);
+    expect(flags.single.createdAt.isAtSameMomentAs(now), isTrue);
+  });
+
   test('deleting coach signals keeps the scan check-in', () async {
     final now = DateTime.utc(2026, 12, 6, 12);
     await db.wellbeingDao.ensureOpen(

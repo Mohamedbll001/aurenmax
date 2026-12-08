@@ -1,9 +1,9 @@
 import 'dart:io';
 
 import 'package:aurenmax/core/database/app_database.dart';
+import 'package:aurenmax/core/database/open_database.dart';
 import 'package:aurenmax/features/wellbeing/domain/wellbeing_rules.dart';
 import 'package:drift/drift.dart' show MigrationStrategy, QueryExecutor, Value;
-import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Builds the schema as it existed before the wellbeing uniqueness index.
@@ -50,12 +50,9 @@ void main() {
     final dir = await Directory.systemTemp.createTemp('aurenmax_v8_');
     addTearDown(() => dir.delete(recursive: true));
     final file = File('${dir.path}/aurenmax.sqlite');
-    const key = 'correct-key';
-
-    QueryExecutor open() => NativeDatabase(
-      file,
-      setup: (raw) => raw.execute("PRAGMA key = '$key';"),
-    );
+    final key = '5a' * 32;
+    QueryExecutor open() =>
+        openEncryptedExecutor(key, file, tempPath: dir.path);
 
     final now = DateTime.utc(2026, 12, 6, 12);
     final old = _V8Database(open());
@@ -78,12 +75,16 @@ void main() {
         table: await _snapshot(old, table),
     };
     final kind = WellbeingFlagKind.distress.storageKey;
+    final tiedAt = now.subtract(const Duration(minutes: 1));
+    int? firstTie;
     for (final (severity, at) in [
       (1, now),
       (3, now.add(const Duration(hours: 1))),
       (2, now.add(const Duration(hours: 2))),
+      (3, tiedAt),
+      (3, tiedAt),
     ]) {
-      await old
+      final id = await old
           .into(old.wellbeingFlags)
           .insert(
             WellbeingFlagsCompanion.insert(
@@ -92,6 +93,7 @@ void main() {
               createdAt: Value(at),
             ),
           );
+      if (at == tiedAt) firstTie ??= id;
     }
     await old.close();
 
@@ -118,9 +120,10 @@ void main() {
     expect(await upgraded.settingsDao.getValue('language'), 'fr');
 
     final flags = await upgraded.select(upgraded.wellbeingFlags).get();
-    expect(flags, hasLength(3));
-    expect(flags.where((flag) => !flag.resolved), hasLength(1));
-    expect(flags.singleWhere((flag) => !flag.resolved).severity, 3);
+    expect(flags, hasLength(5));
+    final openFlag = flags.singleWhere((flag) => !flag.resolved);
+    expect(openFlag.severity, 3);
+    expect(openFlag.id, firstTie);
 
     await expectLater(
       upgraded

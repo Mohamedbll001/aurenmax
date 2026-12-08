@@ -80,6 +80,19 @@ public final class ReminderClockTest {
             1259, ZoneOffset.UTC, 1280, 1350), "delivery checks current quiet hours");
         check(!ReminderClock.canDeliver(instant("2026-12-06T21:30:00Z"), planned,
             1259, ZoneOffset.ofHours(1), 1320, 480), "stale timezone alarm is suppressed");
+        check(ReminderClock.quietAt(720, 720, 780), "daytime quiet start is inclusive");
+        check(!ReminderClock.quietAt(780, 720, 780), "daytime quiet end is exclusive");
+        check(!ReminderClock.blocks(720, 720, 720), "equal quiet endpoints disable quiet hours");
+        check(ReminderClock.canDeliver(instant("2026-12-06T21:59:00Z"), planned,
+            1259, ZoneOffset.UTC, 0, 0), "exactly 60 minutes late is allowed outside quiet");
+        check(!ReminderClock.canDeliver(instant("2026-12-06T21:59:01Z"), planned,
+            1259, ZoneOffset.UTC, 0, 0), "over 60 minutes late is suppressed with quiet disabled");
+        check(!ReminderClock.canDeliver(instant("2026-12-07T00:00:00Z"),
+            instant("2026-12-06T23:59:00Z"), 1439, ZoneOffset.UTC, 0, 0),
+            "delivery is suppressed after the planned local day ends");
+        check(!ReminderClock.canDeliver(instant("2026-11-01T06:30:00Z"),
+            instant("2026-11-01T06:30:00Z"), 90, NEW_YORK, 0, 0),
+            "a stale OS alarm for the second overlap occurrence is suppressed");
         System.out.println(assertions + " Android reminder clock assertions passed");
     }
 }
