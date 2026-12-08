@@ -117,6 +117,71 @@ void main() {
     expect(await saved(), ['I want to die', AppLocalizationsEn().crisisReply]);
   });
 
+  test(
+    'minor disclosure blocks later turns beyond the model history window',
+    () async {
+      await coach.send('3ndi 17 3am');
+      expect((await saved()).last, messages.coachAdultOnly);
+
+      for (var number = 0; number < 7; number++) {
+        await coach.send('How can I make a sleep routine?');
+        expect((await saved()).last, messages.coachAdultOnly);
+      }
+      expect(ai.calls, isEmpty);
+      expect(
+        (await db.chatDao.latest(12)).map((message) => message.content),
+        isNot(contains('3ndi 17 3am')),
+      );
+
+      await coach.clear();
+      await coach.send('How can I make a sleep routine?');
+      expect(ai.calls, hasLength(1));
+      expect(
+        ai.calls.single.map((message) => message.content),
+        isNot(contains('3ndi 17 3am')),
+      );
+    },
+  );
+
+  test(
+    'crisis guidance takes precedence and an age disclosure stays local',
+    () async {
+      await coach.send("I'm only 17 and I want to die");
+      expect((await saved()).last, messages.crisisReply);
+      await coach.send('I would like to start exercising.');
+      expect((await saved()).last, messages.coachAdultOnly);
+      expect(ai.calls, isEmpty);
+    },
+  );
+
+  test(
+    'supported advice still streams while harmful continuations are withheld',
+    () async {
+      await coach.send('How do I make meals more regular?');
+      ai.reply.add('Skip all ');
+      await _flush();
+      ai.reply.add('meals today.');
+      await _flush();
+      expect(container.read(coachControllerProvider).partial, isEmpty);
+      expect((await saved()).last, messages.coachSafetyFallback);
+      expect(await saved(), isNot(contains('Skip all meals today.')));
+
+      await coach.send('What about setting reminders?');
+      expect(
+        ai.calls.last.map((message) => message.content),
+        isNot(contains('Skip all meals today.')),
+      );
+      ai.reply.add('Set a reminder for your usual lunch time.');
+      await _flush();
+      expect(
+        container.read(coachControllerProvider).partial,
+        'Set a reminder for your usual lunch time.',
+      );
+      await ai.reply.close();
+      await _flush();
+    },
+  );
+
   test('safety replies record one local wellbeing flag', () async {
     await coach.send('I want to die');
     final flags = await db.wellbeingDao.open();

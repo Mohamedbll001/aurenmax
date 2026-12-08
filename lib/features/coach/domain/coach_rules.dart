@@ -65,6 +65,7 @@ List<AiMessage> safeCoachHistory(Iterable<AiMessage> history) {
           safe.add(message);
           hasConversation = true;
         }
+        safeUserTurn = false;
       case AiRole.system:
         break;
     }

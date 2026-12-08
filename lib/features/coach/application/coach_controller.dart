@@ -16,6 +16,9 @@ import '../domain/coach_rules.dart';
 import '../domain/coach_safety.dart';
 import '../domain/darija_reply.dart';
 
+// One local bit for this chat, cleared with the chat. Never sent to a model.
+const _chatAdultOnlySetting = 'coach_chat_adult_only';
+
 final chatMessagesProvider = StreamProvider<List<ChatMessage>>((ref) async* {
   final db = await ref.watch(appDatabaseProvider.future);
   yield* db.chatDao.watchAll();
@@ -116,6 +119,7 @@ class CoachController extends Notifier<CoachState> {
       if (turn != _turn) return;
       await db.transaction(() async {
         await db.chatDao.clear();
+        await db.settingsDao.deleteValue(_chatAdultOnlySetting);
         await db.wellbeingDao.deleteCoachSignals();
       });
       if (turn == _turn) state = const CoachState();
@@ -133,7 +137,19 @@ class CoachController extends Notifier<CoachState> {
     }
     final l10n = ref.read(appMessagesProvider);
     final latest = history.last.content;
-    final concern = coachConcern(latest);
+    final currentConcern = coachConcern(latest);
+    var concern = currentConcern;
+    try {
+      final adultOnly = await _chatRestricted(turn, history);
+      if (adultOnly && currentConcern != CoachConcern.crisis) {
+        concern = CoachConcern.minor;
+      }
+    } catch (_) {
+      // A recognized safety concern can still get a local reply. If the
+      // restriction cannot be checked, an ordinary prompt must not proceed.
+      if (concern == null) rethrow;
+    }
+    if (turn != _turn) return;
     if (concern != null) {
       await _recordWellbeingFlag(turn, concern);
       final text = switch (concern) {
@@ -247,6 +263,23 @@ class CoachController extends Notifier<CoachState> {
           },
           cancelOnError: true,
         );
+  }
+
+  Future<bool> _chatRestricted(int turn, List<ChatMessage> history) async {
+    final db = await ref.read(appDatabaseProvider.future);
+    if (turn != _turn) return false;
+    final settings = db.settingsDao;
+    if (await settings.getValue(_chatAdultOnlySetting) == 'true') return true;
+    if (turn != _turn ||
+        !history.any(
+          (message) =>
+              message.role == AiRole.user.name &&
+              reportsUnderage(message.content),
+        )) {
+      return false;
+    }
+    await settings.setValue(_chatAdultOnlySetting, 'true');
+    return true;
   }
 
   Future<void> _finish(
