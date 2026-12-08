@@ -81,7 +81,8 @@ class AppDatabase extends _$AppDatabase {
       if (from < 9) {
         // Keep the highest severity for each kind and resolve any duplicates
         // created by older builds before enforcing the partial unique index.
-        await customStatement('''
+        await transaction(() async {
+          await customStatement('''
           UPDATE wellbeing_flags
           SET resolved = 1
           WHERE resolved = 0
@@ -105,10 +106,11 @@ class AppDatabase extends _$AppDatabase {
                 )
             )
         ''');
-        await customStatement(
-          'CREATE UNIQUE INDEX IF NOT EXISTS wellbeing_flags_open_kind '
-          'ON wellbeing_flags (kind) WHERE resolved = 0',
-        );
+          await customStatement(
+            'CREATE UNIQUE INDEX IF NOT EXISTS wellbeing_flags_open_kind '
+            'ON wellbeing_flags (kind) WHERE resolved = 0',
+          );
+        });
       }
     },
     beforeOpen: (details) async {
