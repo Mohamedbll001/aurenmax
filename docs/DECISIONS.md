@@ -146,3 +146,9 @@
 - Encrypted schema v9 adds a partial unique index for one open row per kind. The v8 migration keeps the strongest flag active, marks duplicate rows resolved, and retains their data. Subsequent writes escalate severity atomically.
 - A scan check-in consumes three distinct blocked attempts. Dismissal clears the contributing attempts, and a new check-in requires three new attempts. The independently stored last saved scan still controls the 24-hour cooldown.
 - Scan attempts and check-ins expire after 24 hours. Coach-derived signals expire after seven days. Expired data is pruned at startup and on resume, and expired signals are cleared before a fresh write. The app provides explicit local deletion. Clearing chat deletes its derived flags transactionally, and full vault reset removes all wellbeing data.
+
+## D25 — Shared premium UI system (Sprint 05C)
+
+- Keep one feature-first UI composition layer, with reusable primitives in `lib/app/ui/app_components.dart` and tokens in `lib/app/theme/`. Screens may keep feature-specific layout, but cards, pills, progress and state panels come from the shared layer.
+- Prefer static gradients and one-shot animations over blur filters and repeating effects. Progress and transitions return `Duration.zero` when `MediaQuery.disableAnimationsOf` is true.
+- The sprint is visual-only: no schema, camera, AI safety, encryption or billing changes, and no new dependencies. The branch stays unmerged until M22 approval and device visual acceptance. [Sprint report](SPRINT_05C_REPORT.md)

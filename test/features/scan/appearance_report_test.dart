@@ -37,6 +37,27 @@ void main() {
     expect(find.text('خطوتك القادمة'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('the report holds at 320 RTL with 160% text', (tester) async {
+    tester.view.physicalSize = const Size(320, 680);
+    tester.view.devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = 1.6;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    final l10n = lookupAppLocalizations(const Locale('ar'));
+
+    await tester.pumpWidget(
+      _report(FaceShape.oblong, locale: const Locale('ar')),
+    );
+    await tester.ensureVisible(find.text(l10n.appearanceGeometry));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(l10n.appearanceGeometry));
+    await tester.pumpAndSettle();
+    expect(find.text(l10n.appearanceHeightRatio), findsOneWidget);
+    await tester.scrollUntilVisible(find.text(l10n.appearancePlan), 250);
+    expect(find.text(l10n.appearancePlan), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }
 
 Widget _report(FaceShape shape, {Locale locale = const Locale('en')}) {

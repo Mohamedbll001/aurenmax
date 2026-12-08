@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_typography.dart';
+import '../../../app/ui/app_components.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../localization/application/localized_numbers.dart';
 import '../application/reminders_providers.dart';
@@ -171,88 +171,90 @@ class _RemindersCardState extends ConsumerState<RemindersCard> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final config = _config;
-    return Container(
-      padding: const EdgeInsets.all(20),
-      margin: const EdgeInsets.only(bottom: 12),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              const Icon(Icons.notifications_outlined, color: AppColors.accent),
-              const SizedBox(width: 8),
-              Flexible(child: Text(l10n.reminders, style: AppTypography.h2)),
-            ],
-          ),
-          const SizedBox(height: 4),
-          Text(
-            l10n.reminderSummary(localizedNumber(l10n, maxRemindersPerDay)),
-            style: AppTypography.bodyMedium,
-          ),
-          const SizedBox(height: 8),
-          if (config == null)
-            const Padding(
-              padding: EdgeInsets.all(16),
-              child: Center(child: CircularProgressIndicator()),
-            )
-          else ...[
-            if (validateReminders(config).isNotEmpty)
-              Text(l10n.remindersPaused, style: AppTypography.bodyMedium),
-            for (final kind in ReminderKind.values) _row(l10n, config, kind),
-            const Divider(height: 24),
-            Text(l10n.quietHours, style: AppTypography.bodyLarge),
-            const SizedBox(height: 8),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: AppSurface(
+        radius: 22,
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
             Row(
               children: [
-                Expanded(
-                  child: OutlinedButton(
-                    key: const ValueKey('quiet-start'),
-                    onPressed: _applying
-                        ? null
-                        : () async {
-                            final t = await _pick(config.quiet.start);
-                            if (mounted && t != null) {
-                              _change(
-                                config.withQuiet(
-                                  QuietHours(t, config.quiet.end),
-                                ),
-                              );
-                            }
-                          },
-                    child: Text(
-                      l10n.quietFrom(_clock(context, config.quiet.start)),
-                    ),
-                  ),
+                const AppIconBadge(
+                  icon: Icons.notifications_outlined,
+                  size: 42,
                 ),
                 const SizedBox(width: 12),
-                Expanded(
-                  child: OutlinedButton(
-                    key: const ValueKey('quiet-end'),
-                    onPressed: _applying
-                        ? null
-                        : () async {
-                            final t = await _pick(config.quiet.end);
-                            if (mounted && t != null) {
-                              _change(
-                                config.withQuiet(
-                                  QuietHours(config.quiet.start, t),
-                                ),
-                              );
-                            }
-                          },
-                    child: Text(
-                      l10n.quietTo(_clock(context, config.quiet.end)),
-                    ),
-                  ),
-                ),
+                Flexible(child: Text(l10n.reminders, style: AppTypography.h2)),
               ],
             ),
+            const SizedBox(height: 4),
+            Text(
+              l10n.reminderSummary(localizedNumber(l10n, maxRemindersPerDay)),
+              style: AppTypography.bodyMedium,
+            ),
+            const SizedBox(height: 8),
+            if (config == null)
+              const Padding(
+                padding: EdgeInsets.all(16),
+                child: Center(child: CircularProgressIndicator()),
+              )
+            else ...[
+              if (validateReminders(config).isNotEmpty)
+                Text(l10n.remindersPaused, style: AppTypography.bodyMedium),
+              for (final kind in ReminderKind.values) _row(l10n, config, kind),
+              const Divider(height: 24),
+              Text(l10n.quietHours, style: AppTypography.bodyLarge),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      key: const ValueKey('quiet-start'),
+                      onPressed: _applying
+                          ? null
+                          : () async {
+                              final t = await _pick(config.quiet.start);
+                              if (mounted && t != null) {
+                                _change(
+                                  config.withQuiet(
+                                    QuietHours(t, config.quiet.end),
+                                  ),
+                                );
+                              }
+                            },
+                      child: Text(
+                        l10n.quietFrom(_clock(context, config.quiet.start)),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: OutlinedButton(
+                      key: const ValueKey('quiet-end'),
+                      onPressed: _applying
+                          ? null
+                          : () async {
+                              final t = await _pick(config.quiet.end);
+                              if (mounted && t != null) {
+                                _change(
+                                  config.withQuiet(
+                                    QuietHours(config.quiet.start, t),
+                                  ),
+                                );
+                              }
+                            },
+                      child: Text(
+                        l10n.quietTo(_clock(context, config.quiet.end)),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }

@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../app/theme/app_colors.dart';
+import '../../../app/theme/app_typography.dart';
+import '../../../app/ui/app_components.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/scan_routes.dart';
 import '../domain/face_geometry.dart';
@@ -14,7 +17,6 @@ class AppearanceCards extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
     final decimal = NumberFormat.decimalPattern(l10n.localeName)
       ..maximumFractionDigits = 2;
     final percent = NumberFormat.percentPattern(l10n.localeName);
@@ -22,25 +24,51 @@ class AppearanceCards extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _Panel(
-          icon: Icons.face_outlined,
-          title: l10n.appearanceShapeEstimate,
+        AppSurface(
+          gradient: AppGradients.hero,
+          borderColor: AppColors.accent.withValues(alpha: .3),
+          padding: const EdgeInsets.all(20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              Row(
+                children: [
+                  const AppIconBadge(
+                    icon: Icons.face_retouching_natural_rounded,
+                    size: 42,
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      l10n.appearanceShapeEstimate,
+                      style: AppTypography.overline,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
               Text(
                 _shapeLabel(l10n, geometry.shape),
-                style: theme.textTheme.headlineMedium,
+                style: AppTypography.displaySmall,
               ),
               const SizedBox(height: 8),
-              Text(l10n.appearanceUncertainty),
+              Text(l10n.appearanceUncertainty, style: AppTypography.bodyMedium),
             ],
           ),
         ),
-        Card(
+        const SizedBox(height: 10),
+        AppSurface(
+          padding: EdgeInsets.zero,
+          radius: 22,
           child: ExpansionTile(
-            leading: const Icon(Icons.straighten),
-            title: Text(l10n.appearanceGeometry),
+            leading: const AppIconBadge(
+              icon: Icons.straighten_rounded,
+              size: 38,
+            ),
+            title: Text(l10n.appearanceGeometry, style: AppTypography.h3),
+            childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+            shape: const Border(),
+            collapsedShape: const Border(),
             children: [
               _Measurement(
                 l10n.appearanceHeightRatio,
@@ -57,37 +85,57 @@ class AppearanceCards extends StatelessWidget {
             ],
           ),
         ),
+        const SizedBox(height: 10),
         _Panel(
-          icon: Icons.content_cut,
+          icon: Icons.content_cut_rounded,
           title: l10n.appearanceHair,
-          child: Text(style.hair),
+          child: Text(style.hair, style: AppTypography.bodyLarge),
         ),
         _Panel(
-          icon: Icons.face_retouching_natural,
+          icon: Icons.face_rounded,
           title: l10n.appearanceBeard,
-          child: Text(style.beard),
+          child: Text(style.beard, style: AppTypography.bodyLarge),
         ),
         _Panel(
           icon: Icons.visibility_outlined,
           title: l10n.appearanceGlasses,
-          child: Text(style.glasses),
+          child: Text(style.glasses, style: AppTypography.bodyLarge),
         ),
         _Panel(
           icon: Icons.spa_outlined,
           title: l10n.appearanceGrooming,
-          child: Text(l10n.appearanceGroomingAdvice),
+          child: Text(
+            l10n.appearanceGroomingAdvice,
+            style: AppTypography.bodyLarge,
+          ),
         ),
-        _Panel(
-          icon: Icons.checklist,
-          title: l10n.appearancePlan,
+        AppSurface(
+          gradient: AppGradients.surface,
+          borderColor: AppColors.accent.withValues(alpha: .3),
+          padding: const EdgeInsets.all(20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(style.focus),
-              const SizedBox(height: 12),
-              OutlinedButton(
+              Row(
+                children: [
+                  const AppIconBadge(
+                    icon: Icons.checklist_rounded,
+                    color: AppColors.success,
+                    size: 42,
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(l10n.appearancePlan, style: AppTypography.h2),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 14),
+              Text(style.focus, style: AppTypography.bodyLarge),
+              const SizedBox(height: 16),
+              OutlinedButton.icon(
                 onPressed: () => context.go(appearanceHabitsPath),
-                child: Text(l10n.appearanceOpenToday),
+                icon: const Icon(Icons.today_outlined),
+                label: Text(l10n.appearanceOpenToday),
               ),
             ],
           ),
@@ -105,24 +153,26 @@ class _Panel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Card(
-      child: Padding(
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: AppSurface(
+        radius: 22,
         padding: const EdgeInsets.all(18),
-        child: Column(
+        child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                Icon(icon, color: theme.colorScheme.primary),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(title, style: theme.textTheme.titleMedium),
-                ),
-              ],
+            AppIconBadge(icon: icon, size: 40),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: AppTypography.h3),
+                  const SizedBox(height: 6),
+                  child,
+                ],
+              ),
             ),
-            const SizedBox(height: 12),
-            child,
           ],
         ),
       ),
@@ -137,9 +187,15 @@ class _Measurement extends StatelessWidget {
   final String value;
 
   @override
-  Widget build(BuildContext context) => ListTile(
-    title: Text(label),
-    subtitle: Text(value, style: Theme.of(context).textTheme.titleMedium),
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 8),
+    child: Row(
+      children: [
+        Expanded(child: Text(label, style: AppTypography.bodyMedium)),
+        const SizedBox(width: 12),
+        AppPill(label: value, tone: AppColors.accentSoft),
+      ],
+    ),
   );
 }
 

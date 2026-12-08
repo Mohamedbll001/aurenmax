@@ -359,6 +359,8 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'Compare photos').last);
     await settle(tester);
     expect(find.byType(Slider), findsOneWidget);
+    expect(find.text('Earlier scan'), findsWidgets);
+    expect(find.text('Later scan'), findsWidgets);
     expect(camera.secure, [true]);
     await disposeApp(tester);
     expect(camera.secure, [true, false]);

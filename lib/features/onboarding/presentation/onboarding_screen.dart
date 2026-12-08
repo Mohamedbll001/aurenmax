@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/app_brand.dart';
-import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_typography.dart';
+import '../../../app/ui/app_components.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/onboarding_controller.dart';
 import '../application/onboarding_done_provider.dart';
@@ -58,29 +58,30 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         if (!didPop) _go(_step - 1);
       },
       child: Scaffold(
-        body: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
-            child: Column(
-              children: [
-                LinearProgressIndicator(
-                  value: recheck ? 1 : (_step + 1) / _stepCount,
-                  minHeight: 4,
-                  borderRadius: BorderRadius.circular(2),
-                  backgroundColor: AppColors.surfaceVariant,
-                  color: AppColors.accent,
-                ),
-                const SizedBox(height: 24),
-                Expanded(
-                  child: AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 250),
-                    child: KeyedSubtree(
-                      key: ValueKey(_step),
-                      child: _page(recheck),
+        body: AppBackdrop(
+          child: SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
+              child: Column(
+                children: [
+                  AppProgressBar(
+                    value: recheck ? 1 : (_step + 1) / _stepCount,
+                    height: 4,
+                  ),
+                  const SizedBox(height: 24),
+                  Expanded(
+                    child: AnimatedSwitcher(
+                      duration: MediaQuery.disableAnimationsOf(context)
+                          ? Duration.zero
+                          : const Duration(milliseconds: 240),
+                      child: KeyedSubtree(
+                        key: ValueKey(_step),
+                        child: _page(recheck),
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
@@ -251,30 +252,21 @@ class _UnderAgeView extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(32),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  l10n.adultsOnly,
-                  style: AppTypography.h1,
-                  textAlign: TextAlign.center,
+      body: AppBackdrop(
+        child: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(24),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 520),
+                child: AppStatePanel(
+                  title: l10n.adultsOnly,
+                  message: l10n.underAgeBody,
+                  icon: Icons.shield_outlined,
+                  actionLabel: l10n.retryBirthDate,
+                  onAction: onRetry,
                 ),
-                const SizedBox(height: 12),
-                Text(
-                  l10n.underAgeBody,
-                  style: AppTypography.bodyMedium,
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 24),
-                TextButton(
-                  onPressed: onRetry,
-                  child: Text(l10n.retryBirthDate),
-                ),
-              ],
+              ),
             ),
           ),
         ),

@@ -6,6 +6,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' show NumberFormat;
 
+import '../../../app/theme/app_colors.dart';
+import '../../../app/theme/app_typography.dart';
+import '../../../app/ui/app_components.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../scan/application/scan_providers.dart';
 import '../../scan/application/scan_routes.dart';
@@ -22,38 +25,91 @@ class PhotoTimelineScreen extends ConsumerWidget {
     final scans = ref.watch(savedScansProvider);
     return Scaffold(
       appBar: AppBar(title: Text(l10n.photoTimeline)),
-      body: scans.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, _) => Center(child: Text(l10n.scanStorageError)),
-        data: (items) => ListView(
-          padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
-          children: [
-            Text(
-              items.isEmpty ? l10n.photoTimelineEmpty : l10n.photoTimelineIntro,
-            ),
-            if (items.length > 1) ...[
-              const SizedBox(height: 12),
-              FilledButton.icon(
-                icon: const Icon(Icons.compare_outlined),
-                onPressed: () => _compare(context, items),
-                label: Text(l10n.photoCompare),
+      body: AppBackdrop(
+        child: scans.when(
+          loading: () => ListView(
+            padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
+            children: [AppStatePanel(title: l10n.photoTimeline, loading: true)],
+          ),
+          error: (_, _) => ListView(
+            padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
+            children: [
+              AppStatePanel(
+                title: l10n.scanStorageError,
+                icon: Icons.lock_outline_rounded,
               ),
             ],
-            const SizedBox(height: 16),
-            for (final scan in items)
-              Card(
-                child: ListTile(
-                  leading: const Icon(Icons.photo_outlined),
-                  title: Text(dates.formatMediumDate(scan.takenAt.toLocal())),
-                  subtitle: Text(l10n.photoOpenScan),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => context.pushNamed(
-                    faceScanRouteName,
-                    pathParameters: {faceScanIdParameter: scan.id},
-                  ),
+          ),
+          data: (items) => items.isEmpty
+              ? ListView(
+                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
+                  children: [
+                    AppStatePanel(
+                      title: l10n.photoTimelineEmpty,
+                      icon: Icons.photo_library_outlined,
+                    ),
+                  ],
+                )
+              : ListView(
+                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
+                  children: [
+                    Text(
+                      l10n.photoTimelineIntro,
+                      style: AppTypography.bodyLarge,
+                    ),
+                    if (items.length > 1) ...[
+                      const SizedBox(height: 16),
+                      FilledButton.icon(
+                        icon: const Icon(Icons.compare_outlined),
+                        onPressed: () => _compare(context, items),
+                        label: Text(l10n.photoCompare),
+                      ),
+                    ],
+                    const SizedBox(height: 20),
+                    for (final scan in items)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 8),
+                        child: AppSurface(
+                          radius: 20,
+                          padding: const EdgeInsets.all(14),
+                          onTap: () => context.pushNamed(
+                            faceScanRouteName,
+                            pathParameters: {faceScanIdParameter: scan.id},
+                          ),
+                          child: Row(
+                            children: [
+                              const AppIconBadge(
+                                icon: Icons.face_retouching_natural,
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      dates.formatMediumDate(
+                                        scan.takenAt.toLocal(),
+                                      ),
+                                      style: AppTypography.h3,
+                                    ),
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      l10n.photoOpenScan,
+                                      style: AppTypography.bodyMedium,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const Icon(
+                                Icons.chevron_right_rounded,
+                                color: AppColors.textTertiary,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
-              ),
-          ],
         ),
       ),
     );
@@ -69,6 +125,7 @@ class PhotoTimelineScreen extends ConsumerWidget {
       context: context,
       useSafeArea: true,
       isScrollControlled: true,
+      showDragHandle: true,
       builder: (_) =>
           _PhotoComparison(earlier: pair.earlier, later: pair.later),
     );
@@ -98,29 +155,34 @@ class _ChooseDatesState extends State<_ChooseDates> {
         mainAxisSize: MainAxisSize.min,
         children: [
           for (final earlier in [true, false])
-            DropdownButtonFormField<SavedScan>(
-              isExpanded: true,
-              initialValue: earlier ? _earlier : _later,
-              decoration: InputDecoration(
-                labelText: earlier ? l10n.photoEarlier : l10n.photoLater,
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: DropdownButtonFormField<SavedScan>(
+                isExpanded: true,
+                initialValue: earlier ? _earlier : _later,
+                decoration: InputDecoration(
+                  labelText: earlier ? l10n.photoEarlier : l10n.photoLater,
+                ),
+                items: [
+                  for (final scan in widget.scans)
+                    DropdownMenuItem(
+                      value: scan,
+                      child: Text(
+                        dates.formatMediumDate(scan.takenAt.toLocal()),
+                      ),
+                    ),
+                ],
+                onChanged: (scan) {
+                  if (scan == null) return;
+                  setState(() {
+                    if (earlier) {
+                      _earlier = scan;
+                    } else {
+                      _later = scan;
+                    }
+                  });
+                },
               ),
-              items: [
-                for (final scan in widget.scans)
-                  DropdownMenuItem(
-                    value: scan,
-                    child: Text(dates.formatMediumDate(scan.takenAt.toLocal())),
-                  ),
-              ],
-              onChanged: (scan) {
-                if (scan == null) return;
-                setState(() {
-                  if (earlier) {
-                    _earlier = scan;
-                  } else {
-                    _later = scan;
-                  }
-                });
-              },
             ),
         ],
       ),
@@ -188,27 +250,39 @@ class _PhotoComparisonState extends ConsumerState<_PhotoComparison> {
     final l10n = AppLocalizations.of(context);
     final dates = MaterialLocalizations.of(context);
     return SafeArea(
+      top: false,
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              l10n.photoCompare,
-              style: Theme.of(context).textTheme.headlineSmall,
-            ),
-            const SizedBox(height: 8),
-            Text(l10n.photoCompareHint),
-            const SizedBox(height: 16),
+            Text(l10n.photoCompare, style: AppTypography.h2),
+            const SizedBox(height: 6),
+            Text(l10n.photoCompareHint, style: AppTypography.bodyMedium),
+            const SizedBox(height: 18),
             FutureBuilder(
               future: _photos,
               builder: (context, snapshot) {
+                if (snapshot.hasError) {
+                  return AppStatePanel(
+                    title: l10n.scanStorageError,
+                    icon: Icons.lock_outline_rounded,
+                  );
+                }
                 final photos = snapshot.data;
-                if (photos == null) return const LinearProgressIndicator();
+                if (photos == null) {
+                  return const SizedBox(
+                    height: 280,
+                    child: Center(child: CircularProgressIndicator()),
+                  );
+                }
                 final before = photos[0];
                 final after = photos[1];
                 if (before == null || after == null) {
-                  return Text(l10n.scanStorageError);
+                  return AppStatePanel(
+                    title: l10n.scanStorageError,
+                    icon: Icons.lock_outline_rounded,
+                  );
                 }
                 return Column(
                   children: [
@@ -219,56 +293,106 @@ class _PhotoComparisonState extends ConsumerState<_PhotoComparison> {
                         ),
                         child: AspectRatio(
                           aspectRatio: 3 / 4,
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(16),
-                            child: Stack(
-                              fit: StackFit.expand,
-                              children: [
-                                const ColoredBox(color: Colors.black),
-                                Image.memory(
-                                  before,
-                                  fit: BoxFit.cover,
-                                  semanticLabel: l10n.photoEarlier,
-                                ),
-                                ClipRect(
-                                  clipper: _Reveal(
-                                    _reveal,
-                                    Directionality.of(context),
+                          child: Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(22),
+                              border: Border.all(
+                                color: AppColors.accent.withValues(alpha: .36),
+                              ),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: AppColors.accent.withValues(
+                                    alpha: .18,
                                   ),
-                                  child: Image.memory(
-                                    after,
-                                    fit: BoxFit.cover,
-                                    semanticLabel: l10n.photoLater,
-                                  ),
+                                  blurRadius: 24,
+                                  offset: const Offset(0, 12),
                                 ),
                               ],
+                            ),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(21),
+                              child: Stack(
+                                fit: StackFit.expand,
+                                children: [
+                                  const ColoredBox(color: Colors.black),
+                                  Image.memory(
+                                    before,
+                                    fit: BoxFit.cover,
+                                    semanticLabel: l10n.photoEarlier,
+                                  ),
+                                  ClipRect(
+                                    clipper: _Reveal(
+                                      _reveal,
+                                      Directionality.of(context),
+                                    ),
+                                    child: Image.memory(
+                                      after,
+                                      fit: BoxFit.cover,
+                                      semanticLabel: l10n.photoLater,
+                                    ),
+                                  ),
+                                  PositionedDirectional(
+                                    top: 12,
+                                    start: 12,
+                                    child: _PhotoTag(
+                                      label: l10n.photoEarlier,
+                                      tone: AppColors.accentSoft,
+                                    ),
+                                  ),
+                                  PositionedDirectional(
+                                    top: 12,
+                                    end: 12,
+                                    child: _PhotoTag(
+                                      label: l10n.photoLater,
+                                      tone: AppColors.premium,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ),
                       ),
                     ),
-                    Slider(
-                      value: _reveal,
-                      onChanged: (value) => setState(() => _reveal = value),
-                      semanticFormatterCallback: NumberFormat.percentPattern(
-                        l10n.localeName,
-                      ).format,
+                    const SizedBox(height: 10),
+                    SliderTheme(
+                      data: SliderTheme.of(context).copyWith(
+                        trackHeight: 4,
+                        thumbShape: const RoundSliderThumbShape(
+                          enabledThumbRadius: 9,
+                        ),
+                        overlayShape: const RoundSliderOverlayShape(
+                          overlayRadius: 20,
+                        ),
+                      ),
+                      child: Slider(
+                        value: _reveal,
+                        onChanged: (value) => setState(() => _reveal = value),
+                        semanticFormatterCallback: NumberFormat.percentPattern(
+                          l10n.localeName,
+                        ).format,
+                      ),
                     ),
+                    const SizedBox(height: 4),
                     Row(
                       children: [
                         Expanded(
-                          child: Text(
-                            dates.formatMediumDate(
+                          child: _DateLabel(
+                            label: l10n.photoEarlier,
+                            date: dates.formatMediumDate(
                               widget.earlier.takenAt.toLocal(),
                             ),
+                            alignment: CrossAxisAlignment.start,
                           ),
                         ),
+                        const SizedBox(width: 12),
                         Expanded(
-                          child: Text(
-                            dates.formatMediumDate(
+                          child: _DateLabel(
+                            label: l10n.photoLater,
+                            date: dates.formatMediumDate(
                               widget.later.takenAt.toLocal(),
                             ),
-                            textAlign: TextAlign.end,
+                            alignment: CrossAxisAlignment.end,
                           ),
                         ),
                       ],
@@ -280,6 +404,56 @@ class _PhotoComparisonState extends ConsumerState<_PhotoComparison> {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _PhotoTag extends StatelessWidget {
+  const _PhotoTag({required this.label, required this.tone});
+
+  final String label;
+  final Color tone;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: BoxDecoration(
+        color: Colors.black.withValues(alpha: .58),
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: tone.withValues(alpha: .5)),
+      ),
+      child: Text(
+        label,
+        style: AppTypography.labelSmall.copyWith(
+          color: tone,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+    );
+  }
+}
+
+class _DateLabel extends StatelessWidget {
+  const _DateLabel({
+    required this.label,
+    required this.date,
+    required this.alignment,
+  });
+
+  final String label;
+  final String date;
+  final CrossAxisAlignment alignment;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: alignment,
+      children: [
+        Text(label, style: AppTypography.labelSmall),
+        const SizedBox(height: 2),
+        Text(date, style: AppTypography.bodyLarge),
+      ],
     );
   }
 }

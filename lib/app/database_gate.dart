@@ -8,7 +8,10 @@ import '../features/reminders/domain/reminder_models.dart';
 import '../features/scan/application/scan_providers.dart';
 import '../l10n/app_localizations.dart';
 import 'app_brand.dart';
+import 'theme/app_colors.dart';
 import 'theme/app_theme.dart';
+import 'theme/app_typography.dart';
+import 'ui/app_components.dart';
 
 /// Shows [child] only after the encrypted database is open.
 /// If it cannot be opened, shows an error instead of continuing without it.
@@ -44,7 +47,16 @@ class _GateScreen extends StatelessWidget {
       supportedLocales: AppLocalizations.supportedLocales,
       localeResolutionCallback: resolveAppLocale,
       home: Scaffold(
-        body: Center(child: Builder(builder: builder)),
+        body: AppBackdrop(
+          child: SafeArea(
+            child: Center(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(24),
+                child: Builder(builder: builder),
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -109,23 +121,42 @@ class _DatabaseRecoveryState extends ConsumerState<_DatabaseRecovery> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(32),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(l10n.databaseError, textAlign: TextAlign.center),
-          const SizedBox(height: 24),
-          ElevatedButton(
-            onPressed: _busy ? null : _retry,
-            child: Text(l10n.tryAgain),
-          ),
-          TextButton(
-            onPressed: _busy ? null : _confirmReset,
-            child: Text(l10n.resetData),
-          ),
-          if (_busy) const CircularProgressIndicator(),
-        ],
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 480),
+      child: AppSurface(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const AppIconBadge(
+              icon: Icons.lock_outline_rounded,
+              color: AppColors.warning,
+              size: 52,
+            ),
+            const SizedBox(height: 16),
+            Text(
+              l10n.databaseError,
+              textAlign: TextAlign.center,
+              style: AppTypography.h3,
+            ),
+            const SizedBox(height: 20),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: _busy ? null : _retry,
+                child: Text(l10n.tryAgain),
+              ),
+            ),
+            TextButton(
+              onPressed: _busy ? null : _confirmReset,
+              child: Text(l10n.resetData),
+            ),
+            if (_busy) ...[
+              const SizedBox(height: 8),
+              const CircularProgressIndicator(),
+            ],
+          ],
+        ),
       ),
     );
   }

@@ -126,3 +126,9 @@ Privacy-first AI coach using a layered, feature-first architecture.
 ## Release signing
 
 - `internal` variants use `com.aurenmax.ai.internal` and the development signer. Only the production release variant uses `com.aurenmax.ai`. Its pre-build task validates the owner's private key, rejects debug certificates and checks the configured SHA-256 fingerprint. The CI matrix verifies the generated package and signer without distribution. [Device checklist](DEVICE_TEST_CHECKLIST.md#8-release-and-signing)
+
+## UI composition (Sprint 05C)
+
+- Feature screens compose shared primitives from `lib/app/ui/app_components.dart` (`AppBackdrop`, `AppSurface`, `AppSectionHeader`, `AppPill`, `AppIconBadge`, `AppProgressBar`, `AppStatePanel`, `AppMetric`) instead of styling cards and states locally.
+- The palette, gradients and typography live in `lib/app/theme/`. The ambient backdrop uses static gradients rather than blur or looping animation; progress and transitions honor the platform reduce-motion setting.
+- Widgets continue to depend on providers and use cases; the UI layer gained no database, camera, AI or billing calls. Localization keys and visible state copy stay unchanged.

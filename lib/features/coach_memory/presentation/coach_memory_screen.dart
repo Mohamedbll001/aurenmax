@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../app/ui/app_components.dart';
 import '../../../core/database/app_database.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/memory_providers.dart';
@@ -70,75 +71,100 @@ class CoachMemoryScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l10n.coachMemory)),
       body: SafeArea(
         top: false,
-        child: memories.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (_, _) => Center(child: Text(l10n.memoryLoadFailed)),
-          data: (items) => ListView(
-            padding: const EdgeInsets.all(20),
-            children: [
-              Text(l10n.memoryIntro),
-              const SizedBox(height: 8),
-              Text(l10n.memoryShareNote),
-              const SizedBox(height: 16),
-              FilledButton.icon(
-                onPressed: () => _edit(context),
-                icon: const Icon(Icons.add),
-                label: Text(l10n.memoryAdd),
-              ),
-              if (items.isEmpty) Text(l10n.memoryEmpty),
-              for (final memory in items)
-                Card(
-                  child: Column(
-                    children: [
-                      ListTile(
-                        title: Text(memory.content),
-                        subtitle: Text(
-                          memoryCategoryName(l10n, memory.category),
-                        ),
-                        trailing: PopupMenuButton<_MemoryAction>(
-                          onSelected: (choice) => switch (choice) {
-                            _MemoryAction.edit => _edit(context, memory),
-                            _MemoryAction.delete => _delete(
-                              context,
-                              ref,
-                              memory.id,
-                            ),
-                          },
-                          itemBuilder: (context) => [
-                            PopupMenuItem(
-                              value: _MemoryAction.edit,
-                              child: Text(l10n.memoryEdit),
-                            ),
-                            PopupMenuItem(
-                              value: _MemoryAction.delete,
-                              child: Text(l10n.memoryDelete),
-                            ),
-                          ],
-                        ),
-                      ),
-                      SwitchListTile(
-                        title: Text(l10n.memoryUse),
-                        subtitle: Text(
-                          memory.enabled
-                              ? l10n.memoryEnabled
-                              : l10n.memoryDisabled,
-                        ),
-                        value: memory.enabled,
-                        onChanged: (enabled) => _change(
-                          context,
-                          ref,
-                          (actions) => actions.setEnabled(memory.id, enabled),
-                        ),
-                      ),
-                    ],
+        child: AppBackdrop(
+          child: memories.when(
+            loading: () => ListView(
+              padding: const EdgeInsets.all(20),
+              children: [AppStatePanel(title: l10n.coachMemory, loading: true)],
+            ),
+            error: (_, _) => ListView(
+              padding: const EdgeInsets.all(20),
+              children: [
+                AppStatePanel(
+                  title: l10n.memoryLoadFailed,
+                  icon: Icons.lock_outline_rounded,
+                ),
+              ],
+            ),
+            data: (items) => ListView(
+              padding: const EdgeInsets.all(20),
+              children: [
+                Text(
+                  l10n.memoryIntro,
+                  style: Theme.of(context).textTheme.bodyLarge,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  l10n.memoryShareNote,
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+                const SizedBox(height: 16),
+                FilledButton.icon(
+                  onPressed: () => _edit(context),
+                  icon: const Icon(Icons.add),
+                  label: Text(l10n.memoryAdd),
+                ),
+                if (items.isEmpty) ...[
+                  const SizedBox(height: 16),
+                  AppStatePanel(
+                    title: l10n.memoryEmpty,
+                    icon: Icons.bookmark_border_rounded,
                   ),
-                ),
-              if (items.isNotEmpty)
-                TextButton(
-                  onPressed: () => _delete(context, ref, null),
-                  child: Text(l10n.memoryDeleteAll),
-                ),
-            ],
+                ],
+                for (final memory in items)
+                  Card(
+                    child: Column(
+                      children: [
+                        ListTile(
+                          title: Text(memory.content),
+                          subtitle: Text(
+                            memoryCategoryName(l10n, memory.category),
+                          ),
+                          trailing: PopupMenuButton<_MemoryAction>(
+                            onSelected: (choice) => switch (choice) {
+                              _MemoryAction.edit => _edit(context, memory),
+                              _MemoryAction.delete => _delete(
+                                context,
+                                ref,
+                                memory.id,
+                              ),
+                            },
+                            itemBuilder: (context) => [
+                              PopupMenuItem(
+                                value: _MemoryAction.edit,
+                                child: Text(l10n.memoryEdit),
+                              ),
+                              PopupMenuItem(
+                                value: _MemoryAction.delete,
+                                child: Text(l10n.memoryDelete),
+                              ),
+                            ],
+                          ),
+                        ),
+                        SwitchListTile(
+                          title: Text(l10n.memoryUse),
+                          subtitle: Text(
+                            memory.enabled
+                                ? l10n.memoryEnabled
+                                : l10n.memoryDisabled,
+                          ),
+                          value: memory.enabled,
+                          onChanged: (enabled) => _change(
+                            context,
+                            ref,
+                            (actions) => actions.setEnabled(memory.id, enabled),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                if (items.isNotEmpty)
+                  TextButton(
+                    onPressed: () => _delete(context, ref, null),
+                    child: Text(l10n.memoryDeleteAll),
+                  ),
+              ],
+            ),
           ),
         ),
       ),
