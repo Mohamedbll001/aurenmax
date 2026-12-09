@@ -158,3 +158,12 @@
 - Integrated the security, scan and UI branches on `sprint/integration-06`. The polished report includes localized legacy and v2 geometry coverage and styling focus actions.
 - Restored the Today task accessibility action and pre-Android-12 splash mark, improved shared text contrast, and reduced a Coach age-matching false positive.
 - Added unified verification, a commercial readiness audit and physical acceptance instructions. [Sprint 06 report](SPRINT_06_REPORT.md)
+
+## Sprint 07B — UI acceptance and commercial polish
+
+- Added shared `AppInfoNote` and `AppSheetHeader` primitives, live-region loading states, merged metric semantics, and themed form controls, tooltips and text selection.
+- Reworked the Auren Score hero, challenge cards, achievements, share sheet and rank palette; added a habit-only note and reduced-motion score ring.
+- Split the appearance report into summary, optional measurements and styling panels with visible single-photo and broad-suggestion limits.
+- Rebuilt the Premium preview as an honest free/planned comparison with one return action, no purchase flow and an unavailable label for planned features.
+- Added six accessibility acceptance tests covering 48 dp targets, Arabic RTL, 200% text, reduced motion and 4.5:1 contrast.
+- Added a truthful marketing asset plan with store screenshots, listing drafts, 10 short-form concepts and free/planned Premium rules. [Sprint 07B report](SPRINT_07B_REPORT.md) · [Marketing plan](MARKETING_ASSETS_PLAN.md)

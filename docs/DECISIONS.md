@@ -158,3 +158,11 @@ An explicit age disclosure can disable inference for that chat. The encrypted se
 - Keep one feature-first UI composition layer, with reusable primitives in `lib/app/ui/app_components.dart` and tokens in `lib/app/theme/`. Screens may keep feature-specific layout, but cards, pills, progress and state panels come from the shared layer.
 - Prefer static gradients and one-shot animations over blur filters and repeating effects. Progress and transitions return `Duration.zero` when `MediaQuery.disableAnimationsOf` is true.
 - Sprint 06 applies the visual system to Sprint 05B's measurement coverage and styling focus on the integration branch. Device visual acceptance remains pending. [Sprint report](SPRINT_05C_REPORT.md)
+
+## D27 — UI acceptance and honest commercial claims (Sprint 07B)
+
+- The Auren Score remains habit-only. The UI states that scans, photos and appearance notes never change it.
+- An appearance report describes one saved photo. The UI states that it is not a rating, diagnosis or attractiveness score, that natural asymmetry is common and that suggestions are broad starting points.
+- The Premium preview may describe planned features but must mark them unavailable and must not include a price, purchase action or false availability.
+- Marketing assets use real device captures and consented or synthetic demo data. They must not include fabricated testimonials, user counts, scan accuracy, revenue, before/after transformations or medical claims. Device-dependent claims wait for recorded acceptance.
+- UI acceptance covers 320–340 dp layouts, 160–200% text, Arabic RTL, 48 dp targets, 4.5:1 semantic contrast, semantics and reduced motion. [Sprint report](SPRINT_07B_REPORT.md) · [Marketing plan](MARKETING_ASSETS_PLAN.md)

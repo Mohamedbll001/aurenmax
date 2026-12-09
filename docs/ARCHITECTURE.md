@@ -131,8 +131,10 @@ Privacy-first AI coach using a layered, feature-first architecture.
 
 The Coach controller checks explicit user disclosures before calling the model and persists one restriction bit in encrypted settings for the active chat. Clear chat deletes it together with chat history and Coach-derived wellbeing flags. The inference pipeline still filters unsafe history and validates replies.
 
-## UI composition (Sprint 05C)
+## UI composition (Sprint 05C, extended in Sprint 07B)
 
-- Feature screens compose shared primitives from `lib/app/ui/app_components.dart` (`AppBackdrop`, `AppSurface`, `AppSectionHeader`, `AppPill`, `AppIconBadge`, `AppProgressBar`, `AppStatePanel`, `AppMetric`) instead of styling cards and states locally.
+- Feature screens compose shared primitives from `lib/app/ui/app_components.dart` (`AppBackdrop`, `AppSurface`, `AppSectionHeader`, `AppPill`, `AppIconBadge`, `AppProgressBar`, `AppStatePanel`, `AppMetric`, `AppInfoNote`, `AppSheetHeader`) instead of styling cards and states locally.
 - The palette, gradients and typography live in `lib/app/theme/`. The ambient backdrop uses static gradients rather than blur or looping animation; progress and transitions honor the platform reduce-motion setting.
 - Widgets continue to depend on providers and use cases. The integrated appearance report combines shared surfaces with localized measurement coverage and styling actions.
+- Sprint 07B splits the appearance report into `appearance_cards.dart`, `appearance_measurements.dart` and `appearance_style_panels.dart`, adds rank tones in `gamification/presentation/rank_palette.dart`, and uses `AppInfoNote` for limitation and privacy copy. The Auren Score stays habit-only and the Premium preview stays informational.
+- Acceptance coverage includes 320–340 dp layouts, 160–200% text, Arabic RTL, 48 dp navigation targets, 4.5:1 semantic contrast and reduced-motion progress. Device-level visual and TalkBack acceptance remains pending. [Sprint 07B report](SPRINT_07B_REPORT.md) · [Marketing plan](MARKETING_ASSETS_PLAN.md)
