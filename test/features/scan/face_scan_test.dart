@@ -332,6 +332,39 @@ void main() {
     await disposeApp(tester);
   });
 
+  test(
+    'history includes bad geometry and reads legacy and v2 reports by ID',
+    () async {
+      final db = AppDatabase(NativeDatabase.memory());
+      addTearDown(db.close);
+      final repository = ScanRepository(db, _Vault());
+      const current = FaceGeometry(
+        lengthToWidth: 1.5,
+        eyeSpacing: .41,
+        sideDifference: .04,
+        lowerContourWidth: .8,
+        browToNoseShare: .45,
+        shape: FaceShape.uncertain,
+      );
+      await _seedScan(db, 'v1', _now, jsonEncode(_geometry.toJson()));
+      await _seedScan(db, 'v2', _now, jsonEncode(current.toJson()));
+      await _seedScan(db, 'broken', _now.add(const Duration(days: 1)), '[]');
+
+      final page = await repository.watchHistory(2).first;
+      expect(page.items.map((scan) => scan.id), ['broken', 'v2']);
+      expect(page.hasOlder, isTrue);
+      expect((await repository.watchScan('broken').first)?.geometry, isNull);
+      expect(
+        (await repository.watchScan('v1').first)?.geometry?.toJson(),
+        _geometry.toJson(),
+      );
+      expect(
+        (await repository.watchScan('v2').first)?.geometry?.toJson(),
+        current.toJson(),
+      );
+    },
+  );
+
   testWidgets(
     'timeline builds visible metadata and loads an older batch on request',
     (tester) async {
