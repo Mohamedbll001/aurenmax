@@ -82,14 +82,33 @@ class AppBrandLockup extends StatelessWidget {
       children: [
         const AppBrandMark(size: 84),
         const SizedBox(height: 18),
-        Text(
-          'AurenMax',
-          style: AppTypography.h1.copyWith(
-            letterSpacing: -.9,
-            fontWeight: FontWeight.w700,
+        Semantics(
+          label: 'AurenMax',
+          child: ExcludeSemantics(
+            child: ShaderMask(
+              blendMode: BlendMode.srcIn,
+              shaderCallback: (bounds) => const LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  AppColors.textPrimary,
+                  AppColors.accentSoft,
+                  AppColors.accent,
+                ],
+                stops: [0, .62, 1],
+              ).createShader(bounds),
+              child: Text(
+                'AurenMax',
+                style: AppTypography.h1.copyWith(
+                  color: Colors.white,
+                  letterSpacing: -.9,
+                  fontWeight: FontWeight.w700,
+                ),
+                textAlign: TextAlign.center,
+                textDirection: TextDirection.ltr,
+              ),
+            ),
           ),
-          textAlign: TextAlign.center,
-          textDirection: TextDirection.ltr,
         ),
       ],
     );

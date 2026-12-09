@@ -43,15 +43,16 @@ class AppTheme {
         bodySmall: AppTypography.labelSmall,
         labelSmall: AppTypography.overline,
       ),
-      appBarTheme: const AppBarTheme(
+      appBarTheme: AppBarTheme(
         backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
         foregroundColor: AppColors.textPrimary,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
+        toolbarHeight: 62,
         titleSpacing: 20,
-        titleTextStyle: AppTypography.h1,
+        titleTextStyle: AppTypography.h2.copyWith(fontSize: 21),
       ),
       cardTheme: CardThemeData(
         color: AppColors.surface,
@@ -141,6 +142,68 @@ class AppTheme {
         ),
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
+      ),
+      checkboxTheme: CheckboxThemeData(
+        fillColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? AppColors.accentDeep
+              : Colors.transparent,
+        ),
+        checkColor: const WidgetStatePropertyAll(Colors.white),
+        side: const BorderSide(color: AppColors.textTertiary, width: 1.5),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+      ),
+      radioTheme: RadioThemeData(
+        fillColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? AppColors.accent
+              : AppColors.textTertiary,
+        ),
+      ),
+      switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? Colors.white
+              : AppColors.textSecondary,
+        ),
+        trackColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? AppColors.accentDeep
+              : AppColors.surfaceVariant,
+        ),
+        trackOutlineColor: const WidgetStatePropertyAll(AppColors.border),
+      ),
+      sliderTheme: base.sliderTheme.copyWith(
+        activeTrackColor: AppColors.accent,
+        inactiveTrackColor: AppColors.surfaceVariant,
+        thumbColor: AppColors.accentSoft,
+        overlayColor: AppColors.accentLowOpacity,
+        valueIndicatorColor: AppColors.surfaceElevated,
+        valueIndicatorTextStyle: AppTypography.bodyMedium.copyWith(
+          color: AppColors.textPrimary,
+        ),
+      ),
+      iconButtonTheme: IconButtonThemeData(
+        style: IconButton.styleFrom(
+          minimumSize: const Size(48, 48),
+          foregroundColor: AppColors.textSecondary,
+          highlightColor: AppColors.accentLowOpacity,
+        ),
+      ),
+      tooltipTheme: TooltipThemeData(
+        decoration: BoxDecoration(
+          color: AppColors.surfaceElevated,
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: AppColors.border),
+        ),
+        textStyle: AppTypography.labelSmall.copyWith(
+          color: AppColors.textPrimary,
+        ),
+      ),
+      textSelectionTheme: const TextSelectionThemeData(
+        cursorColor: AppColors.accentSoft,
+        selectionColor: AppColors.accentMediumOpacity,
+        selectionHandleColor: AppColors.accent,
       ),
       dividerTheme: const DividerThemeData(
         color: AppColors.border,

@@ -318,6 +318,18 @@ abstract class AppLocalizations {
   /// **'Achievements'**
   String get achievements;
 
+  /// No description provided for @achievementsUnlockedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{unlocked} of {total} unlocked'**
+  String achievementsUnlockedCount(String unlocked, String total);
+
+  /// No description provided for @achievementsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete a habit to start unlocking badges.'**
+  String get achievementsEmpty;
+
   /// No description provided for @water.
   ///
   /// In en, this message translates to:
@@ -1710,6 +1722,24 @@ abstract class AppLocalizations {
   /// **'These estimates describe this photo. Pose, expression and camera distance can change the measurements. Natural differences between sides are common.'**
   String get appearanceUncertainty;
 
+  /// No description provided for @appearanceReportBasis.
+  ///
+  /// In en, this message translates to:
+  /// **'This report describes one saved photo. It is not a rating, diagnosis or attractiveness score.'**
+  String get appearanceReportBasis;
+
+  /// No description provided for @appearanceMeasureHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Natural asymmetry is common. Compare reports taken in similar light and pose.'**
+  String get appearanceMeasureHint;
+
+  /// No description provided for @appearanceSuggestionNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestions are broad starting points. Choose what suits your hair, growth, comfort and budget.'**
+  String get appearanceSuggestionNote;
+
   /// No description provided for @appearanceGeometry.
   ///
   /// In en, this message translates to:
@@ -2160,6 +2190,12 @@ abstract class AppLocalizations {
   /// **'Based on habit completion over the last 28 days.'**
   String get aurenScoreHint;
 
+  /// No description provided for @aurenScoreHabitOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit-only: scans, photos and appearance notes never change this score.'**
+  String get aurenScoreHabitOnly;
+
   /// No description provided for @habitRankBronze.
   ///
   /// In en, this message translates to:
@@ -2237,6 +2273,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Complete a habit on twelve different days this month.'**
   String get seasonHabitChallengeHint;
+
+  /// No description provided for @challengeComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get challengeComplete;
 
   /// No description provided for @shareHabitCard.
   ///
@@ -2357,6 +2399,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Planned Premium features'**
   String get premiumPlanned;
+
+  /// No description provided for @premiumPlannedUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available in this build'**
+  String get premiumPlannedUnavailable;
 
   /// No description provided for @premiumMoreStyle.
   ///

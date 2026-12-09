@@ -300,41 +300,155 @@ class AppStatePanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AppSurface(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: 58,
-            height: 58,
-            decoration: BoxDecoration(
-              color: AppColors.accentLowOpacity,
-              shape: BoxShape.circle,
-              border: Border.all(
-                color: AppColors.accent.withValues(alpha: .24),
+    return Semantics(
+      container: true,
+      liveRegion: loading,
+      child: AppSurface(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ExcludeSemantics(
+              child: Container(
+                width: 58,
+                height: 58,
+                decoration: BoxDecoration(
+                  color: AppColors.accentLowOpacity,
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: AppColors.accent.withValues(alpha: .24),
+                  ),
+                ),
+                child: loading
+                    ? const Padding(
+                        padding: EdgeInsets.all(17),
+                        child: CircularProgressIndicator(strokeWidth: 2.4),
+                      )
+                    : Icon(icon, color: AppColors.accentSoft, size: 28),
               ),
             ),
-            child: loading
-                ? const Padding(
-                    padding: EdgeInsets.all(17),
-                    child: CircularProgressIndicator(strokeWidth: 2.4),
-                  )
-                : Icon(icon, color: AppColors.accentSoft, size: 28),
-          ),
-          const SizedBox(height: 16),
-          Text(title, textAlign: TextAlign.center, style: AppTypography.h3),
-          if (message case final body?) ...[
-            const SizedBox(height: 6),
-            Text(
-              body,
-              textAlign: TextAlign.center,
-              style: AppTypography.bodyMedium,
+            const SizedBox(height: 16),
+            Text(title, textAlign: TextAlign.center, style: AppTypography.h3),
+            if (message case final body?) ...[
+              const SizedBox(height: 6),
+              Text(
+                body,
+                textAlign: TextAlign.center,
+                style: AppTypography.bodyMedium,
+              ),
+            ],
+            if (actionLabel != null && onAction != null) ...[
+              const SizedBox(height: 8),
+              TextButton(onPressed: onAction, child: Text(actionLabel!)),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Soft informational note used for limitations, privacy and honest-claim copy.
+class AppInfoNote extends StatelessWidget {
+  const AppInfoNote({
+    super.key,
+    required this.message,
+    this.title,
+    this.icon = Icons.info_outline_rounded,
+    this.tone = AppColors.accentSoft,
+  });
+
+  final String message;
+  final String? title;
+  final IconData icon;
+  final Color tone;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      container: true,
+      child: Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: tone.withValues(alpha: .07),
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: tone.withValues(alpha: .2)),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(top: 1),
+              child: Icon(icon, size: 19, color: tone),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (title case final heading?) ...[
+                    Text(
+                      heading,
+                      style: AppTypography.h3.copyWith(fontSize: 15),
+                    ),
+                    const SizedBox(height: 3),
+                  ],
+                  Text(
+                    message,
+                    style: AppTypography.bodyMedium.copyWith(
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ],
-          if (actionLabel != null && onAction != null) ...[
-            const SizedBox(height: 8),
-            TextButton(onPressed: onAction, child: Text(actionLabel!)),
+        ),
+      ),
+    );
+  }
+}
+
+/// Header used at the top of bottom sheets, with an optional trailing action.
+class AppSheetHeader extends StatelessWidget {
+  const AppSheetHeader({
+    super.key,
+    required this.title,
+    required this.icon,
+    this.subtitle,
+    this.tone = AppColors.accentSoft,
+    this.trailing,
+  });
+
+  final String title;
+  final String? subtitle;
+  final IconData icon;
+  final Color tone;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      header: true,
+      child: Row(
+        children: [
+          AppIconBadge(icon: icon, color: tone, size: 42),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: AppTypography.h2),
+                if (subtitle case final info?) ...[
+                  const SizedBox(height: 2),
+                  Text(info, style: AppTypography.bodyMedium),
+                ],
+              ],
+            ),
+          ),
+          if (trailing case final action?) ...[
+            const SizedBox(width: 8),
+            action,
           ],
         ],
       ),
@@ -357,23 +471,25 @@ class AppMetric extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          value,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: AppTypography.metric.copyWith(color: tone),
-        ),
-        const SizedBox(height: 2),
-        Text(
-          label,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          style: AppTypography.labelSmall,
-        ),
-      ],
+    return MergeSemantics(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            value,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTypography.metric.copyWith(color: tone),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            label,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: AppTypography.labelSmall,
+          ),
+        ],
+      ),
     );
   }
 }

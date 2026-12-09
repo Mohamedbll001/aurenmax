@@ -141,6 +141,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get achievements => 'الإنجازات';
 
   @override
+  String achievementsUnlockedCount(String unlocked, String total) {
+    return 'تم فتح $unlocked من $total';
+  }
+
+  @override
+  String get achievementsEmpty => 'أكمل عادة لتبدأ في فتح الشارات.';
+
+  @override
   String get water => 'الماء';
 
   @override
@@ -910,6 +918,18 @@ class AppLocalizationsAr extends AppLocalizations {
       'تصف هذه التقديرات هذه الصورة. قد تتغيّر القياسات حسب وضع الرأس والتعبير والمسافة من الكاميرا. الاختلاف الطبيعي بين جانبي الوجه مألوف.';
 
   @override
+  String get appearanceReportBasis =>
+      'يصف هذا التقرير صورة واحدة محفوظة. وهو ليس تقييمًا ولا تشخيصًا ولا درجة جاذبية.';
+
+  @override
+  String get appearanceMeasureHint =>
+      'الاختلاف الطبيعي بين الجانبين شائع. قارن تقارير أُخذت في إضاءة ووضعية متشابهتين.';
+
+  @override
+  String get appearanceSuggestionNote =>
+      'الاقتراحات نقاط بداية عامة. اختر ما يناسب شعرك ونموّ لحيتك وراحتك وميزانيتك.';
+
+  @override
   String get appearanceGeometry => 'النسب والتماثل';
 
   @override
@@ -1165,6 +1185,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get aurenScoreHint => 'تستند إلى إكمال العادات خلال آخر 28 يومًا.';
 
   @override
+  String get aurenScoreHabitOnly =>
+      'العادات فقط: لا تغيّر الفحوص والصور وملاحظات المظهر هذه الدرجة أبدًا.';
+
+  @override
   String get habitRankBronze => 'برونزي';
 
   @override
@@ -1204,6 +1228,9 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get seasonHabitChallengeHint =>
       'أكمل عادة في اثني عشر يومًا مختلفًا هذا الشهر.';
+
+  @override
+  String get challengeComplete => 'مكتمل';
 
   @override
   String get shareHabitCard => 'شارك بطاقة التقدّم';
@@ -1266,6 +1293,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get premiumPlanned => 'ميزات بريميوم المخطط لها';
+
+  @override
+  String get premiumPlannedUnavailable => 'غير متاح في هذا الإصدار';
 
   @override
   String get premiumMoreStyle => 'خيارات إضافية للمظهر وتقارير قابلة للتصدير';
