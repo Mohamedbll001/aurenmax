@@ -164,3 +164,12 @@
 - Added an inline retry for failed onboarding writes and app-wide local-day rollover.
 - Paged private scan history, deferred photo reads, and kept confirmed deletion available for unreadable reports.
 - Buffered generated Coach replies until validation completed and added reproducible Android acceptance procedures.
+
+## Sprint 07B — UI acceptance and commercial polish
+
+- Added shared `AppInfoNote` and `AppSheetHeader` primitives, live-region loading states, merged metric semantics, and themed form controls, tooltips and text selection.
+- Reworked the Auren Score hero, challenge cards, achievements, share sheet and rank palette; added a habit-only note and reduced-motion score ring.
+- Split the appearance report into summary, optional measurements and styling panels with visible single-photo and broad-suggestion limits.
+- Rebuilt the Premium preview as an honest free/planned comparison with one return action, no purchase flow and an unavailable label for planned features.
+- Added six accessibility acceptance tests covering 48 dp targets, Arabic RTL, 200% text, reduced motion and 4.5:1 contrast.
+- Added a truthful marketing asset plan with store screenshots, listing drafts, 10 short-form concepts and free/planned Premium rules. [Sprint 07B report](SPRINT_07B_REPORT.md) · [Marketing plan](MARKETING_ASSETS_PLAN.md)

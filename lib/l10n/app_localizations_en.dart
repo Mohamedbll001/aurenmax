@@ -137,6 +137,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get achievements => 'Achievements';
 
   @override
+  String achievementsUnlockedCount(String unlocked, String total) {
+    return '$unlocked of $total unlocked';
+  }
+
+  @override
+  String get achievementsEmpty => 'Complete a habit to start unlocking badges.';
+
+  @override
   String get water => 'Water';
 
   @override
@@ -921,6 +929,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'These estimates describe this photo. Pose, expression and camera distance can change the measurements. Natural differences between sides are common.';
 
   @override
+  String get appearanceReportBasis =>
+      'This report describes one saved photo. It is not a rating, diagnosis or attractiveness score.';
+
+  @override
+  String get appearanceMeasureHint =>
+      'Natural asymmetry is common. Compare reports taken in similar light and pose.';
+
+  @override
+  String get appearanceSuggestionNote =>
+      'Suggestions are broad starting points. Choose what suits your hair, growth, comfort and budget.';
+
+  @override
   String get appearanceGeometry => 'Proportions and symmetry';
 
   @override
@@ -1181,6 +1201,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Based on habit completion over the last 28 days.';
 
   @override
+  String get aurenScoreHabitOnly =>
+      'Habit-only: scans, photos and appearance notes never change this score.';
+
+  @override
   String get habitRankBronze => 'Bronze';
 
   @override
@@ -1220,6 +1244,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get seasonHabitChallengeHint =>
       'Complete a habit on twelve different days this month.';
+
+  @override
+  String get challengeComplete => 'Complete';
 
   @override
   String get shareHabitCard => 'Share progress card';
@@ -1283,6 +1310,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get premiumPlanned => 'Planned Premium features';
+
+  @override
+  String get premiumPlannedUnavailable => 'Not available in this build';
 
   @override
   String get premiumMoreStyle => 'More styling options and exportable reports';

@@ -26,6 +26,7 @@
 - Sprint 05A: independent security and validation review. M22 remains withheld. See [Sprint 05A report](SPRINT_05A_REPORT.md).
 - Sprint 05C: premium dark-violet UI polish. Device visual acceptance remains pending. See [Sprint 05C report](SPRINT_05C_REPORT.md).
 - Sprint 06: integrated security, scan and UI with unified verification. M22 remains withheld while the device and wellbeing-copy evidence is pending. [Sprint 06 report](SPRINT_06_REPORT.md)
+- Sprint 07B: UI acceptance and commercial polish on `sprint/ui-acceptance-07`. Host checks pass; device visual, TalkBack and RTL acceptance remain pending. [Sprint 07B report](SPRINT_07B_REPORT.md)
 
 ## Phase 4: Face scan
 - [ ] M13: Camera and quality check. Implemented, pending physical Android acceptance and threshold calibration.

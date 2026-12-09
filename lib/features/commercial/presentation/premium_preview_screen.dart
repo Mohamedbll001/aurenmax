@@ -20,11 +20,7 @@ class PremiumPreviewScreen extends ConsumerWidget {
     final tier =
         ref.watch(entitlementProvider).valueOrNull?.tier ?? AccessTier.free;
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.premiumPreview),
-        backgroundColor: AppColors.background,
-        foregroundColor: AppColors.textPrimary,
-      ),
+      appBar: AppBar(title: Text(l10n.premiumPreview)),
       body: AppBackdrop(
         child: Center(
           child: ConstrainedBox(
@@ -53,7 +49,7 @@ class PremiumPreviewScreen extends ConsumerWidget {
                 const SizedBox(height: 16),
                 _TierCard(
                   title: l10n.premiumFree,
-                  subtitle: tier == AccessTier.free
+                  badgeLabel: tier == AccessTier.free
                       ? l10n.premiumCurrent
                       : null,
                   items: [
@@ -67,31 +63,15 @@ class PremiumPreviewScreen extends ConsumerWidget {
                 _TierCard(
                   title: l10n.premiumTier,
                   subtitle: l10n.premiumPlanned,
+                  badgeLabel: l10n.premiumPlannedUnavailable,
                   items: [l10n.premiumMoreStyle, l10n.premiumDeepCoach],
                   proposed: true,
                 ),
                 const SizedBox(height: 16),
-                AppSurface(
-                  radius: 18,
-                  padding: const EdgeInsets.all(14),
-                  color: AppColors.backgroundRaised,
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const AppIconBadge(
-                        icon: Icons.lock_outline_rounded,
-                        color: AppColors.success,
-                        size: 38,
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Text(
-                          l10n.premiumNoAccount,
-                          style: AppTypography.bodyMedium,
-                        ),
-                      ),
-                    ],
-                  ),
+                AppInfoNote(
+                  message: l10n.premiumNoAccount,
+                  icon: Icons.lock_outline_rounded,
+                  tone: AppColors.success,
                 ),
                 const SizedBox(height: 20),
                 FilledButton(
@@ -118,12 +98,14 @@ class _TierCard extends StatelessWidget {
     required this.title,
     required this.items,
     this.subtitle,
+    this.badgeLabel,
     this.proposed = false,
     this.current = false,
   });
 
   final String title;
   final String? subtitle;
+  final String? badgeLabel;
   final List<String> items;
   final bool proposed;
   final bool current;
@@ -131,6 +113,7 @@ class _TierCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const premium = AppColors.premium;
+    final tone = proposed ? premium : AppColors.success;
     return AppSurface(
       gradient: proposed
           ? LinearGradient(
@@ -154,24 +137,38 @@ class _TierCard extends StatelessWidget {
                 icon: proposed
                     ? Icons.auto_awesome_rounded
                     : Icons.check_rounded,
-                color: proposed ? premium : AppColors.success,
+                color: tone,
                 size: 42,
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(title, style: AppTypography.h2),
-                    if (subtitle case final info?) ...[
-                      const SizedBox(height: 2),
-                      Text(info, style: AppTypography.bodyMedium),
+                child: Semantics(
+                  header: true,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(title, style: AppTypography.h2),
+                      if (subtitle case final info?) ...[
+                        const SizedBox(height: 2),
+                        Text(info, style: AppTypography.bodyMedium),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
               ),
             ],
           ),
+          if (badgeLabel case final badge?) ...[
+            const SizedBox(height: 12),
+            AppPill(
+              label: badge,
+              icon: proposed
+                  ? Icons.schedule_rounded
+                  : Icons.check_circle_outline_rounded,
+              tone: tone,
+              filled: proposed,
+            ),
+          ],
           const SizedBox(height: 14),
           for (final item in items)
             Padding(
@@ -186,7 +183,7 @@ class _TierCard extends StatelessWidget {
                           ? Icons.auto_awesome_outlined
                           : Icons.check_rounded,
                       size: 18,
-                      color: proposed ? premium : AppColors.success,
+                      color: tone,
                     ),
                   ),
                   const SizedBox(width: 10),

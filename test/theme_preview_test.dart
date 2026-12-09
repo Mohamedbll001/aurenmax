@@ -24,6 +24,7 @@ void main() {
     // Verify some key sections are present to ensure the body rendered
     expect(find.text('Typography'), findsOneWidget);
     expect(find.text('Colors'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Components'), 300);
     expect(find.text('Components'), findsOneWidget);
   });
 }

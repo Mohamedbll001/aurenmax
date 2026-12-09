@@ -100,6 +100,18 @@
     }
   },
   "achievements": "Achievements",
+  "achievementsUnlockedCount": "{unlocked} of {total} unlocked",
+  "@achievementsUnlockedCount": {
+    "placeholders": {
+      "unlocked": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "achievementsEmpty": "Complete a habit to start unlocking badges.",
   "water": "Water",
   "waterCount": "{amount} / {goal} ml",
   "@waterCount": {
@@ -427,6 +439,9 @@
   "faceShapeDiamond": "Diamond-shaped",
   "faceShapeUncertain": "No clear match",
   "appearanceUncertainty": "These estimates describe this photo. Pose, expression and camera distance can change the measurements. Natural differences between sides are common.",
+  "appearanceReportBasis": "This report describes one saved photo. It is not a rating, diagnosis or attractiveness score.",
+  "appearanceMeasureHint": "Natural asymmetry is common. Compare reports taken in similar light and pose.",
+  "appearanceSuggestionNote": "Suggestions are broad starting points. Choose what suits your hair, growth, comfort and budget.",
   "appearanceGeometry": "Proportions and symmetry",
   "appearanceHeightRatio": "Face height ÷ width",
   "appearanceEyeSpacing": "Eye spacing as a share of face width",
@@ -503,6 +518,7 @@
   "skinRecentObservations": "Recent appearance notes",
   "aurenScore": "Auren Score",
   "aurenScoreHint": "Based on habit completion over the last 28 days.",
+  "aurenScoreHabitOnly": "Habit-only: scans, photos and appearance notes never change this score.",
   "habitRankBronze": "Bronze",
   "habitRankSilver": "Silver",
   "habitRankGold": "Gold",
@@ -516,6 +532,7 @@
   "weeklyHabitChallengeHint": "Complete a habit on three different days this week.",
   "seasonHabitChallenge": "Monthly season",
   "seasonHabitChallengeHint": "Complete a habit on twelve different days this month.",
+  "challengeComplete": "Complete",
   "shareHabitCard": "Share progress card",
   "shareHabitError": "Couldn’t share the card on this device.",
   "shareHabitPreviewHint": "This card includes your habit score and rank. It leaves out your name, photos and measurements.",
@@ -536,6 +553,7 @@
   "premiumFreePhotos": "Private face scans, style advice and photo comparison",
   "premiumFreeControl": "Local storage and photo deletion",
   "premiumPlanned": "Planned Premium features",
+  "premiumPlannedUnavailable": "Not available in this build",
   "premiumMoreStyle": "More styling options and exportable reports",
   "premiumDeepCoach": "Optional extended coaching with your consent",
   "premiumNoAccount": "The current app works without an account.",

@@ -142,6 +142,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get achievements => 'Succès';
 
   @override
+  String achievementsUnlockedCount(String unlocked, String total) {
+    return '$unlocked sur $total débloqués';
+  }
+
+  @override
+  String get achievementsEmpty =>
+      'Terminez une habitude pour commencer à débloquer des badges.';
+
+  @override
   String get water => 'Eau';
 
   @override
@@ -943,6 +952,18 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ces estimations décrivent cette photo. La pose, l’expression et la distance de prise de vue peuvent modifier les mesures. Les différences entre les deux côtés sont courantes.';
 
   @override
+  String get appearanceReportBasis =>
+      'Ce rapport décrit une photo enregistrée. Ce n’est ni une note, ni un diagnostic, ni un score d’attractivité.';
+
+  @override
+  String get appearanceMeasureHint =>
+      'Une asymétrie naturelle est courante. Comparez des rapports pris sous un éclairage et une pose similaires.';
+
+  @override
+  String get appearanceSuggestionNote =>
+      'Les suggestions sont des pistes générales. Choisissez ce qui convient à vos cheveux, votre pilosité, votre confort et votre budget.';
+
+  @override
   String get appearanceGeometry => 'Proportions et symétrie';
 
   @override
@@ -1208,6 +1229,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Fondé sur les habitudes terminées au cours des 28 derniers jours.';
 
   @override
+  String get aurenScoreHabitOnly =>
+      'Uniquement les habitudes : les scans, photos et notes d’apparence ne changent jamais ce score.';
+
+  @override
   String get habitRankBronze => 'Bronze';
 
   @override
@@ -1248,6 +1273,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get seasonHabitChallengeHint =>
       'Terminez une habitude lors de douze jours différents ce mois-ci.';
+
+  @override
+  String get challengeComplete => 'Terminé';
 
   @override
   String get shareHabitCard => 'Partager la carte de progression';
@@ -1313,6 +1341,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get premiumPlanned => 'Fonctions Premium prévues';
+
+  @override
+  String get premiumPlannedUnavailable => 'Non disponible dans cette version';
 
   @override
   String get premiumMoreStyle =>

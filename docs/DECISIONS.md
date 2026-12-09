@@ -166,3 +166,11 @@ checks. Stopping discards the buffer and leaves the question retryable.
 The scan timeline reads scan IDs and dates in batches. Geometry decoding and
 photo decryption run on demand. The existing confirmed erase path uses the
 record ID even when its geometry cannot be read.
+
+## D27 — UI acceptance and honest commercial claims (Sprint 07B)
+
+- The Auren Score remains habit-only. The UI states that scans, photos and appearance notes never change it.
+- An appearance report describes one saved photo. The UI states that it is not a rating, diagnosis or attractiveness score, that natural asymmetry is common and that suggestions are broad starting points.
+- The Premium preview may describe planned features but must mark them unavailable and must not include a price, purchase action or false availability.
+- Marketing assets use real device captures and consented or synthetic demo data. They must not include fabricated testimonials, user counts, scan accuracy, revenue, before/after transformations or medical claims. Device-dependent claims wait for recorded acceptance.
+- UI acceptance covers 320–340 dp layouts, 160–200% text, Arabic RTL, 48 dp targets, 4.5:1 semantic contrast, semantics and reduced motion. [Sprint report](SPRINT_07B_REPORT.md) · [Marketing plan](MARKETING_ASSETS_PLAN.md)

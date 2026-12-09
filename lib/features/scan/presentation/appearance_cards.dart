@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_typography.dart';
@@ -9,6 +8,8 @@ import '../../../l10n/app_localizations.dart';
 import '../../progress/application/progress_routes.dart';
 import '../application/scan_routes.dart';
 import '../domain/face_geometry.dart';
+import 'appearance_measurements.dart';
+import 'appearance_style_panels.dart';
 
 class AppearanceCards extends StatefulWidget {
   const AppearanceCards(this.geometry, {super.key});
@@ -27,9 +28,6 @@ class _AppearanceCardsState extends State<AppearanceCards> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final decimal = NumberFormat.decimalPattern(l10n.localeName)
-      ..maximumFractionDigits = 2;
-    final percent = NumberFormat.percentPattern(l10n.localeName);
     final geometry = widget.geometry;
     final style = _style(l10n, geometry.shape);
     final focuses = {
@@ -80,91 +78,47 @@ class _AppearanceCardsState extends State<AppearanceCards> {
               ),
               const SizedBox(height: 8),
               Text(l10n.appearanceUncertainty, style: AppTypography.bodyMedium),
+              const SizedBox(height: 14),
+              AppInfoNote(
+                message: l10n.appearanceReportBasis,
+                icon: Icons.verified_user_outlined,
+                tone: AppColors.success,
+              ),
             ],
           ),
         ),
         const SizedBox(height: 10),
-        AppSurface(
-          padding: EdgeInsets.zero,
-          radius: 22,
-          child: ExpansionTile(
-            leading: const AppIconBadge(
-              icon: Icons.straighten_rounded,
-              size: 38,
-            ),
-            title: Text(l10n.appearanceGeometry, style: AppTypography.h3),
-            childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-            shape: const Border(),
-            collapsedShape: const Border(),
-            children: [
-              _Measurement(
-                l10n.appearanceHeightRatio,
-                decimal.format(geometry.lengthToWidth),
-              ),
-              _Measurement(
-                geometry.coverage == FaceMeasurementCoverage.legacy
-                    ? l10n.appearanceEyeSpacing
-                    : l10n.appearanceEyeCenters,
-                percent.format(geometry.eyeSpacing),
-              ),
-              _Measurement(
-                l10n.appearanceSideDifference,
-                percent.format(geometry.sideDifference),
-              ),
-              if (geometry.lowerContourWidth case final width?)
-                _Measurement(
-                  l10n.appearanceLowerContour,
-                  percent.format(width),
-                ),
-              if (geometry.browToNoseShare case final share?) ...[
-                _Measurement(
-                  l10n.appearanceBrowNoseSpan,
-                  percent.format(share),
-                ),
-                _Measurement(
-                  l10n.appearanceNoseChinSpan,
-                  percent.format(1 - share),
-                ),
-                Text(
-                  l10n.appearanceVerticalBasis,
-                  style: AppTypography.bodyMedium,
-                ),
-                const SizedBox(height: 8),
-              ],
-              Text(switch (geometry.coverage) {
-                FaceMeasurementCoverage.legacy => l10n.appearanceLegacyGeometry,
-                FaceMeasurementCoverage.contourAndEyes =>
-                  l10n.appearanceCoveragePartial,
-                FaceMeasurementCoverage.verticalLandmarks =>
-                  l10n.appearanceCoverageFull,
-              }, style: AppTypography.bodyMedium),
-            ],
-          ),
-        ),
+        AppearanceMeasurements(geometry: geometry),
         const SizedBox(height: 10),
-        _Panel(
+        AppearanceStylePanel(
           icon: Icons.content_cut_rounded,
           title: l10n.appearanceHair,
-          child: Text(style.hair, style: AppTypography.bodyLarge),
+          body: style.hair,
         ),
-        _Panel(
+        AppearanceStylePanel(
           icon: Icons.face_rounded,
           title: l10n.appearanceBeard,
-          child: Text(style.beard, style: AppTypography.bodyLarge),
+          body: style.beard,
+          tone: AppColors.warning,
         ),
-        _Panel(
+        AppearanceStylePanel(
           icon: Icons.visibility_outlined,
           title: l10n.appearanceGlasses,
-          child: Text(style.glasses, style: AppTypography.bodyLarge),
+          body: style.glasses,
+          tone: AppColors.water,
         ),
-        _Panel(
+        AppearanceStylePanel(
           icon: Icons.spa_outlined,
           title: l10n.appearanceGrooming,
-          child: Text(
-            l10n.appearanceGroomingAdvice,
-            style: AppTypography.bodyLarge,
-          ),
+          body: l10n.appearanceGroomingAdvice,
+          tone: AppColors.success,
         ),
+        const SizedBox(height: 4),
+        AppInfoNote(
+          message: l10n.appearanceSuggestionNote,
+          icon: Icons.tune_rounded,
+        ),
+        const SizedBox(height: 14),
         AppSurface(
           gradient: AppGradients.surface,
           borderColor: AppColors.accent.withValues(alpha: .3),
@@ -201,7 +155,21 @@ class _AppearanceCardsState extends State<AppearanceCards> {
                 ],
               ),
               const SizedBox(height: 12),
-              Text(advice, style: AppTypography.bodyLarge),
+              Semantics(
+                liveRegion: true,
+                child: Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: AppColors.accentLowOpacity,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                      color: AppColors.accent.withValues(alpha: .2),
+                    ),
+                  ),
+                  child: Text(advice, style: AppTypography.bodyLarge),
+                ),
+              ),
               const SizedBox(height: 16),
               OutlinedButton.icon(
                 onPressed: skincare
@@ -222,60 +190,6 @@ class _AppearanceCardsState extends State<AppearanceCards> {
       ],
     );
   }
-}
-
-class _Panel extends StatelessWidget {
-  const _Panel({required this.icon, required this.title, required this.child});
-  final IconData icon;
-  final String title;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
-      child: AppSurface(
-        radius: 22,
-        padding: const EdgeInsets.all(18),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            AppIconBadge(icon: icon, size: 40),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(title, style: AppTypography.h3),
-                  const SizedBox(height: 6),
-                  child,
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _Measurement extends StatelessWidget {
-  const _Measurement(this.label, this.value);
-
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 8),
-    child: Row(
-      children: [
-        Expanded(child: Text(label, style: AppTypography.bodyMedium)),
-        const SizedBox(width: 12),
-        AppPill(label: value, tone: AppColors.accentSoft),
-      ],
-    ),
-  );
 }
 
 String _shapeLabel(AppLocalizations l10n, FaceShape shape) => switch (shape) {
