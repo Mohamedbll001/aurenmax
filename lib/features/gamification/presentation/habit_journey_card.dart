@@ -57,11 +57,13 @@ class _JourneyCard extends StatelessWidget {
               Expanded(
                 child: Text(l10n.aurenScore, style: AppTypography.overline),
               ),
-              AppPill(
-                label: habitRankLabel(l10n, journey.rank),
-                icon: Icons.workspace_premium_rounded,
-                tone: tone,
-                filled: true,
+              Flexible(
+                child: AppPill(
+                  label: habitRankLabel(l10n, journey.rank),
+                  icon: Icons.workspace_premium_rounded,
+                  tone: tone,
+                  filled: true,
+                ),
               ),
             ],
           ),
@@ -119,12 +121,15 @@ class _JourneyCard extends StatelessWidget {
           Row(
             children: [
               Expanded(child: Text(l10n.achievements, style: AppTypography.h3)),
-              AppPill(
-                label: l10n.achievementsUnlockedCount(
-                  localizedNumber(l10n, unlocked.length),
-                  localizedNumber(l10n, achievementCatalog.length),
+              const SizedBox(width: 8),
+              Flexible(
+                child: AppPill(
+                  label: l10n.achievementsUnlockedCount(
+                    localizedNumber(l10n, unlocked.length),
+                    localizedNumber(l10n, achievementCatalog.length),
+                  ),
+                  tone: AppColors.premium,
                 ),
-                tone: AppColors.premium,
               ),
             ],
           ),
@@ -273,11 +278,13 @@ class _Challenge extends StatelessWidget {
                       Expanded(child: Text(title, style: AppTypography.h3)),
                       if (complete) ...[
                         const SizedBox(width: 6),
-                        AppPill(
-                          label: l10n.challengeComplete,
-                          icon: Icons.check_rounded,
-                          tone: AppColors.success,
-                          filled: true,
+                        Flexible(
+                          child: AppPill(
+                            label: l10n.challengeComplete,
+                            icon: Icons.check_rounded,
+                            tone: AppColors.success,
+                            filled: true,
+                          ),
                         ),
                       ],
                     ],

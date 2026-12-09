@@ -50,7 +50,6 @@ class AppTheme {
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
-        toolbarHeight: 62,
         titleSpacing: 20,
         titleTextStyle: AppTypography.h2.copyWith(fontSize: 21),
       ),
