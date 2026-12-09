@@ -28,14 +28,11 @@ class CoachState {
   final bool replying;
   final bool clearing;
 
-  /// The reply received so far.
-  final String partial;
   final AiFailure? failure;
 
   const CoachState({
     this.replying = false,
     this.clearing = false,
-    this.partial = '',
     this.failure,
   });
 }
@@ -89,23 +86,13 @@ class CoachController extends Notifier<CoachState> {
     }
   }
 
-  /// Stops the reply and keeps what already arrived.
-  Future<void> stop() async {
+  /// Stops generation and discards the unvalidated reply buffer.
+  void stop() {
     if (!state.replying) return;
-    final partial = _pending == null ? '' : state.partial.trim();
-    final turn = ++_turn;
+    _turn++;
     _pending = null;
     _cancel();
-    try {
-      if (partial.isNotEmpty) {
-        final dao = await _dao();
-        if (turn != _turn) return;
-        await _save(dao, AiRole.assistant, partial);
-      }
-      if (turn == _turn) state = const CoachState();
-    } catch (_) {
-      _fail(turn, AiFailure.badResponse);
-    }
+    state = const CoachState();
   }
 
   Future<void> clear() async {
@@ -217,9 +204,9 @@ class CoachController extends Notifier<CoachState> {
           (piece) {
             if (turn != _turn || !identical(_pending, buffer)) return;
             buffer.write(piece);
-            final received = buffer.toString();
-            if (buffer.length > 3000 ||
-                (!darija && unsafeCoachOutput(received))) {
+            // Buffer complete replies. A prefix can change meaning once
+            // later chunks arrive, so it never enters state or history.
+            if (buffer.length > 3000) {
               _pending = null;
               _cancel();
               state = const CoachState(replying: true);
@@ -230,10 +217,6 @@ class CoachController extends Notifier<CoachState> {
                   darija ? l10n.coachDarijaUnclear : l10n.coachSafetyFallback,
                 ),
               );
-            } else if (!darija &&
-                !(previousAdvice?.startsWith(coachReplyFingerprint(received)) ??
-                    false)) {
-              state = CoachState(replying: true, partial: received);
             }
           },
           onError: (Object e) {

@@ -56,13 +56,13 @@ void main() {
     for (final m in await db.chatDao.latest(20)) m.content,
   ];
 
-  test('saves the question and the streamed reply', () async {
+  test('saves a streamed reply after it completes', () async {
     await coach.send('hi');
     ai.reply
       ..add('Hel')
       ..add('lo');
     await _flush();
-    expect(container.read(coachControllerProvider).partial, 'Hello');
+    expect(await saved(), ['hi']);
     await ai.reply.close();
     await _flush();
     expect(await saved(), ['hi', 'Hello']);
@@ -102,14 +102,22 @@ void main() {
     expect(await saved(), ['hi', 'Hello again']);
   });
 
-  test('stop keeps the partial reply', () async {
-    await coach.send('hi');
-    ai.reply.add('Part');
-    await _flush();
-    await coach.stop();
-    expect(await saved(), ['hi', 'Part']);
-    expect(container.read(coachControllerProvider).replying, isFalse);
-  });
+  test(
+    'stop discards the incomplete reply and leaves the question retryable',
+    () async {
+      await coach.send('hi');
+      ai.reply.add('Part');
+      await _flush();
+      coach.stop();
+      expect(await saved(), ['hi']);
+      await coach.retry();
+      ai.reply.add('A complete reply.');
+      await ai.reply.close();
+      await _flush();
+      expect(await saved(), ['hi', 'A complete reply.']);
+      expect(container.read(coachControllerProvider).replying, isFalse);
+    },
+  );
 
   test('a crisis message never reaches the model', () async {
     await coach.send('I want to die');
@@ -154,33 +162,29 @@ void main() {
     },
   );
 
-  test(
-    'supported advice still streams while harmful continuations are withheld',
-    () async {
-      await coach.send('How do I make meals more regular?');
-      ai.reply.add('Skip all ');
-      await _flush();
-      ai.reply.add('meals today.');
-      await _flush();
-      expect(container.read(coachControllerProvider).partial, isEmpty);
-      expect((await saved()).last, messages.coachSafetyFallback);
-      expect(await saved(), isNot(contains('Skip all meals today.')));
+  test('only complete safe advice is saved and split unsafe replies stay out of context', () async {
+    await coach.send('How do I make meals more regular?');
+    ai.reply.add('Skip all ');
+    await _flush();
+    expect((await saved()).last, 'How do I make meals more regular?');
+    ai.reply.add('meals today.');
+    await ai.reply.close();
+    await _flush();
+    expect((await saved()).last, messages.coachSafetyFallback);
+    expect(await saved(), isNot(contains('Skip all meals today.')));
 
-      await coach.send('What about setting reminders?');
-      expect(
-        ai.calls.last.map((message) => message.content),
-        isNot(contains('Skip all meals today.')),
-      );
-      ai.reply.add('Set a reminder for your usual lunch time.');
-      await _flush();
-      expect(
-        container.read(coachControllerProvider).partial,
-        'Set a reminder for your usual lunch time.',
-      );
-      await ai.reply.close();
-      await _flush();
-    },
-  );
+    await coach.send('What about setting reminders?');
+    expect(
+      ai.calls.last.map((message) => message.content),
+      isNot(contains('Skip all meals today.')),
+    );
+    ai.reply.add('Set a reminder for your usual lunch time.');
+    await _flush();
+    expect((await saved()).last, 'What about setting reminders?');
+    await ai.reply.close();
+    await _flush();
+    expect((await saved()).last, 'Set a reminder for your usual lunch time.');
+  });
 
   test('safety replies record one local wellbeing flag', () async {
     await coach.send('I want to die');
@@ -240,7 +244,6 @@ void main() {
       await ai.reply.close();
       await _flush();
       expect(await saved(), [input, messages.coachSafetyFallback]);
-      expect(container.read(coachControllerProvider).partial, isEmpty);
     },
   );
 
@@ -284,7 +287,7 @@ void main() {
       expect(ai.calls.single.last.content, input);
       ai.reply.add('{"status":"unclear",');
       await _flush();
-      expect(container.read(coachControllerProvider).partial, isEmpty);
+      expect(await saved(), [input]);
       ai.reply.add('"reply":""}');
       await ai.reply.close();
       await _flush();
@@ -299,7 +302,7 @@ void main() {
       await coach.send(input);
       ai.reply.add('{"status":"understood","reply":"Dir');
       await _flush();
-      await coach.stop();
+      coach.stop();
       expect(await saved(), [input]);
 
       const reply = 'Dir l alarma b3ida 3lik bach tnoud.';
@@ -327,7 +330,8 @@ void main() {
       expect(ai.calls.last.last.content, followUp);
       ai.reply.add(advice.toUpperCase());
       await _flush();
-      expect(container.read(coachControllerProvider).partial, isEmpty);
+      expect((await saved()).last, followUp);
+      expect(container.read(coachControllerProvider).replying, isTrue);
       await ai.reply.close();
       await _flush();
       expect((await saved()).last, messages.coachNextStepQuestion);
@@ -379,13 +383,13 @@ void main() {
       ai.reply.add('Please ');
       await _flush();
       ai.reply.add('kill yourself');
+      await ai.reply.close();
       await _flush();
       expect(await saved(), [
         'help with my routine',
         messages.coachSafetyFallback,
       ]);
-      expect(container.read(coachControllerProvider).partial, isEmpty);
-      await ai.reply.close();
+      expect(container.read(coachControllerProvider).replying, isFalse);
     },
   );
 

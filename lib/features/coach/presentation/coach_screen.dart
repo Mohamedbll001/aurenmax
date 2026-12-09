@@ -120,11 +120,7 @@ class _CoachScreenState extends ConsumerState<CoachScreen> {
     final bubbles = [
       for (final m in messages)
         _Bubble(text: m.content, mine: m.role == AiRole.user.name),
-      if (state.replying)
-        _Bubble(
-          text: state.partial.isEmpty ? l10n.thinking : state.partial,
-          mine: false,
-        ),
+      if (state.replying) _Bubble(text: l10n.thinking, mine: false),
     ];
 
     return Scaffold(

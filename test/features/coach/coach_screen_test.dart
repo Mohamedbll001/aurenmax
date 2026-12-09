@@ -47,6 +47,9 @@ void main() {
     expect(find.byKey(const ValueKey('coach-stop')), findsOneWidget);
 
     ai.reply.add('Hello!');
+    await settle(tester);
+    expect(find.text('Hello!'), findsNothing);
+    expect(find.byKey(const ValueKey('coach-stop')), findsOneWidget);
     unawaited(ai.reply.close());
     await settle(tester);
     expect(find.text('Hello!'), findsOneWidget);
