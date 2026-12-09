@@ -158,3 +158,9 @@
 - Integrated the security, scan and UI branches on `sprint/integration-06`. The polished report includes localized legacy and v2 geometry coverage and styling focus actions.
 - Restored the Today task accessibility action and pre-Android-12 splash mark, improved shared text contrast, and reduced a Coach age-matching false positive.
 - Added unified verification, a commercial readiness audit and physical acceptance instructions. [Sprint 06 report](SPRINT_06_REPORT.md)
+
+## Sprint 07 — Physical acceptance and remediation
+
+- Added an inline retry for failed onboarding writes and app-wide local-day rollover.
+- Paged private scan history, deferred photo reads, and kept confirmed deletion available for unreadable reports.
+- Buffered generated Coach replies until validation completed and added reproducible Android acceptance procedures.

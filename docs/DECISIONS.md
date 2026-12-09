@@ -158,3 +158,11 @@ An explicit age disclosure can disable inference for that chat. The encrypted se
 - Keep one feature-first UI composition layer, with reusable primitives in `lib/app/ui/app_components.dart` and tokens in `lib/app/theme/`. Screens may keep feature-specific layout, but cards, pills, progress and state panels come from the shared layer.
 - Prefer static gradients and one-shot animations over blur filters and repeating effects. Progress and transitions return `Duration.zero` when `MediaQuery.disableAnimationsOf` is true.
 - Sprint 06 applies the visual system to Sprint 05B's measurement coverage and styling focus on the integration branch. Device visual acceptance remains pending. [Sprint report](SPRINT_05C_REPORT.md)
+
+## Sprint 07 — Coach display and scan history
+
+Generated Coach text stays buffered until the complete reply passes the current
+checks. Stopping discards the buffer and leaves the question retryable.
+The scan timeline reads scan IDs and dates in batches. Geometry decoding and
+photo decryption run on demand. The existing confirmed erase path uses the
+record ID even when its geometry cannot be read.

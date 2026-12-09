@@ -99,6 +99,20 @@ Privacy-first AI coach using a layered, feature-first architecture.
 - `AppearanceCards` renders a stored scan's shape estimate, optional landmark ratios and localized hair, beard, glasses and grooming ideas. Broad recommendation groups use the available shape estimate. An uncertain estimate uses flexible styling and fit suggestions.
 - The report offers a session-local focus and one short experiment with links to Today or the existing skincare routine. Appearance metrics stay in the scan vault and have no role in XP or streaks. Advice and localization run offline.
 
+## Foreground day rollover and private history
+
+The app root refreshes the local calendar key at midnight and on resume.
+Today, habit reporting, tracker totals and routines use that shared day.
+A task detail saves against its task's original date. Onboarding writes
+consents, profile and the age-confirmation bit in one transaction and preserves
+the active form when a write fails.
+
+Scan history watches IDs and dates in batches and builds visible rows lazily.
+A saved report reads its own geometry by ID, and its photos load on expansion.
+Unreadable geometry leaves the individual confirmed deletion path available.
+Coach generation buffers model chunks and checks the complete response before
+publishing it or adding it to local history.
+
 ## Progress and skincare (M18–M21)
 
 - Progress provides rolling seven- and thirty-day reports from the original saved task states. The photo timeline lists saved scan dates and decrypts the selected front photos into memory for comparison.

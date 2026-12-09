@@ -43,6 +43,8 @@
 - [x] M21: Rolling seven- and thirty-day habit reports.
 - [x] Commercial sprint: habit score, ranks, local challenges, badges, profile customization and share cards. Native share-target acceptance is pending.
 
+- Sprint 07: addressed onboarding retry, foreground midnight, private scan history and Coach output buffering. Physical acceptance remains blocked on an authorized device. [Sprint 07 report](SPRINT_07_REPORT.md)
+
 ## Phase 6: Wellbeing and body tools
 - [ ] M22: Wellbeing remediation implemented. Approval remains withheld pending independent re-review, physical Android checks and native-speaker acceptance.
 - [ ] M23: Nutrition and workouts

@@ -1,6 +1,6 @@
 # Physical Android device checklist
 
-Sprint 06 · 2026-12-08
+Sprint 07 · 2026-12-09
 
 This checklist records pending hardware acceptance. Run the procedures on a
 disposable install with test data and record the result, device model, Android
@@ -283,6 +283,49 @@ guidance. On a fresh adult chat with USB inference, confirm that a Spanish
 ten-minute walking question can still receive ordinary advice. Verify prompt
 exclusions and unsafe-output replacement with the controller tests. A
 physical language pass also needs contextual samples and native-speaker review.
+
+## Sprint 07 device run
+
+ADB listed no devices during Sprint 07. Start with an authorized phone, a disposable test
+profile, and the two internal APKs from the [Sprint 07 report](SPRINT_07_REPORT.md).
+Record the device model, Android build, APK SHA-256, locale, text scale and
+observed result for each case. Use synthetic profiles and consented captures.
+Keep keys, personal data, screenshots containing faces and raw photos off the host.
+
+| Check | Reproduction and evidence |
+| --- | --- |
+| Setup and offline mode | Install the internal debug APK on the disposable profile. Run the fresh setup and upgrade cases in sections 1–2. Upgrade the same profile to internal release mode with the same development signer. Enable airplane mode and open Today, Progress, the appearance report, the skincare builder and Wellbeing. Record each flow and confirm that Coach composition is unavailable in release mode. |
+| Day rollover | On a disposable phone, set the local clock to 23:59 and return to the app before midnight. Leave Progress or the skincare routine open at midnight, then open Today. Verify the new date, reset daily water count and new plan. On a separate run, leave a task detail open before midnight and finish it after the rollover. Confirm the completion belongs to the date shown when the task opened. Repeat with the app backgrounded and resumed. Restore automatic time settings. |
+| Photo history | With more than 25 synthetic scan records in a disposable vault, scroll past the first batch, load older scans and compare two dates. Verify that the scroll position remains near the existing rows, the new dates are selectable and the report renders both v1 and v2 geometry. Use the host regression fixture for malformed geometry unless there is a prepared disposable device fixture. An unreadable report must offer confirmed deletion of that scan only. |
+| Camera repeatability and latency | Follow the calibration protocol on more than one physical phone. Record time from shutter to the next accepted or rejected state and, for usable front captures, the availability of landmarks and within-person ratio spread. Keep the same camera position, distance, expression and light for repeat captures on eligible days. [Calibration protocol](SCAN_CALIBRATION_PROTOCOL.md) |
+| Keystore | Use the disposable recovery procedure in section 2. Verify encrypted images open after reboot, wrong or missing keys surface recovery, and cancelling keeps data. Confirm individual deletion and a separate full reset on disposable data. Obtain the owner's explicit permission before erasing any actual data. |
+| Reminders | In both internal modes use section 5 and the reproducible security procedures. Record local wall time, timezone, quiet hours, actual delivery time and whether Android delayed, skipped or suppressed the reminder. Include permission changes, reboot, battery saver and forced Doze. |
+| TalkBack, RTL and accessibility | Enable TalkBack and use Arabic at 200% text size. Traverse onboarding, the Today task action, the timeline and its load-older control, scan deletion confirmation, comparison slider and Wellbeing links. Repeat key actions in English and with gesture and three-button navigation. Record focus order, reading order, target reachability and clipping. Review wellbeing and privacy language with native speakers and a qualified reviewer. |
+| Coach buffering | On debug, use the USB-only local model and the test prompts in section 4. The thinking state stays visible until a completed reply is checked. Stop before a reply finishes and confirm its partial text is absent and Retry is offered. Use synthetic controller fixtures for split unsafe responses. |
+
+### Runtime measurements
+
+Measure with an authorized physical low-end and mid-range device. Fill the
+timeline with synthetic entries in the disposable fixture and record the number
+available. Time a cold launch and time to the usable Today screen separately.
+The Android start record covers the activity launch. Time the first usable
+screen by observing it on the device.
+
+~~~bash
+adb devices -l
+adb shell am force-stop com.aurenmax.ai.internal
+adb shell am start -W -n com.aurenmax.ai.internal/com.aurenmax.ai.MainActivity
+adb shell dumpsys meminfo com.aurenmax.ai.internal
+flutter run --profile --flavor internal -d DEVICE_SERIAL
+~~~
+
+Use the release-mode APK for cold-start and memory snapshots. Record memory
+before opening history, after scrolling or comparison, and after closing
+the image view. Use a separate profile-mode run and Flutter DevTools to trace
+frame times during scrolling, loading older rows and dragging the comparison
+slider. Record timing and memory per device, including slow and failed runs.
+[Android memory inspection](https://developer.android.com/tools/dumpsys)
+· [Flutter frame profiling](https://docs.flutter.dev/tools/devtools/performance)
 
 ## Result log
 
