@@ -24,6 +24,7 @@ Future<void> settle(WidgetTester tester) async {
 Future<AppDatabase> pumpAurenMax(
   WidgetTester tester, {
   bool onboarded = false,
+  DateTime Function()? clock,
 }) async {
   tester.view.physicalSize = const Size(900, 1800);
   tester.view.devicePixelRatio = 1.0;
@@ -46,7 +47,7 @@ Future<AppDatabase> pumpAurenMax(
     ProviderScope(
       overrides: [
         appDatabaseProvider.overrideWith((ref) async => db),
-        clockProvider.overrideWithValue(() => DateTime(2026, 11, 27)),
+        clockProvider.overrideWithValue(clock ?? () => DateTime(2026, 11, 27)),
       ],
       child: const AurenMaxApp(),
     ),

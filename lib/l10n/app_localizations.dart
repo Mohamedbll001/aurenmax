@@ -462,6 +462,12 @@ abstract class AppLocalizations {
   /// **'Scores and AI results are rough estimates, not facts.'**
   String get consentEstimates;
 
+  /// No description provided for @onboardingSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn’t save your setup. Your entries are still here. Try again.'**
+  String get onboardingSaveError;
+
   /// No description provided for @consentMissing.
   ///
   /// In en, this message translates to:
@@ -1985,6 +1991,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Private photo timeline'**
   String get photoTimeline;
+
+  /// No description provided for @photoLoadOlder.
+  ///
+  /// In en, this message translates to:
+  /// **'Load older scans'**
+  String get photoLoadOlder;
 
   /// No description provided for @photoTimelineIntro.
   ///

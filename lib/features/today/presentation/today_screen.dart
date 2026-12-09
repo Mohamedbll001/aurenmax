@@ -18,44 +18,24 @@ import '../application/today_providers.dart';
 import 'task_copy.dart';
 import 'today_cards.dart';
 
-class TodayScreen extends ConsumerStatefulWidget {
+class TodayScreen extends ConsumerWidget {
   const TodayScreen({super.key});
 
-  @override
-  ConsumerState<TodayScreen> createState() => _TodayScreenState();
-}
-
-class _TodayScreenState extends ConsumerState<TodayScreen>
-    with WidgetsBindingObserver {
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addObserver(this);
-  }
-
-  @override
-  void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
-    super.dispose();
-  }
-
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    // New day while the app was in the background: rebuild the plan.
-    if (state == AppLifecycleState.resumed) {
-      ref.invalidate(todayKeyProvider);
-    }
-  }
-
-  Future<void> _setDone(String taskKey, bool done) async {
+  Future<void> _setDone(
+    BuildContext context,
+    WidgetRef ref,
+    DailyTask task,
+  ) async {
     final service = await ref.read(gamificationServiceProvider.future);
-    final date = ref.read(todayKeyProvider);
+    final date = task.date;
+    final taskKey = task.taskKey;
+    final done = !task.done;
     if (!done) {
       await service.uncompleteTask(date, taskKey);
       return;
     }
     final r = await service.completeTask(date, taskKey);
-    if (!mounted) return;
+    if (!context.mounted) return;
     final l10n = AppLocalizations.of(context);
     final parts = <String>[
       if (r.xpGained > 0) l10n.earnedXp(localizedNumber(l10n, r.xpGained)),
@@ -71,7 +51,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen>
       );
   }
 
-  void _openDetail(DailyTask task) {
+  void _openDetail(BuildContext context, WidgetRef ref, DailyTask task) {
     final l10n = AppLocalizations.of(context);
     final (title, details) = taskCopy(l10n, task.taskKey);
     showModalBottomSheet<void>(
@@ -96,7 +76,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen>
                 child: ElevatedButton(
                   onPressed: () {
                     Navigator.of(sheetContext).pop();
-                    _setDone(task.taskKey, !task.done);
+                    _setDone(context, ref, task);
                   },
                   child: Text(task.done ? l10n.markPending : l10n.markDone),
                 ),
@@ -115,7 +95,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen>
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final tasks = ref.watch(todayTasksProvider);
     final name = ref.watch(profileProvider).valueOrNull?.displayName;
@@ -173,7 +153,10 @@ class _TodayScreenState extends ConsumerState<TodayScreen>
                 ),
                 const SizedBox(height: 12),
                 for (final task in list)
-                  TodayTaskRow(task: task, onTap: () => _openDetail(task)),
+                  TodayTaskRow(
+                    task: task,
+                    onTap: () => _openDetail(context, ref, task),
+                  ),
               ],
             ),
           ],

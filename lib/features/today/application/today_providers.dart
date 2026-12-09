@@ -12,7 +12,7 @@ import '../../onboarding/application/onboarding_controller.dart';
 import '../data/ai_plan_generator.dart';
 import '../domain/plan_generator.dart';
 
-/// Today's date key. Invalidate it when the app resumes (new day).
+/// Active local calendar day, refreshed by the app lifecycle and day timer.
 final todayKeyProvider = Provider<String>(
   (ref) => dateKey(ref.watch(clockProvider)()),
 );

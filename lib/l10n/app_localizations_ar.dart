@@ -228,6 +228,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'المؤشرات ونتائج الذكاء الاصطناعي تقديرات تقريبية وليست حقائق.';
 
   @override
+  String get onboardingSaveError =>
+      'تعذّر حفظ إعداداتك. لا تزال بياناتك في هذه الشاشة. حاول مرة أخرى.';
+
+  @override
   String get consentMissing => 'يرجى الموافقة على البنود الثلاثة.';
 
   @override
@@ -1072,6 +1076,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get photoTimeline => 'السجل الزمني للصور الخاصة';
+
+  @override
+  String get photoLoadOlder => 'تحميل الفحوصات الأقدم';
 
   @override
   String get photoTimelineIntro =>

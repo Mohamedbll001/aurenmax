@@ -32,8 +32,5 @@ class OnboardingDoneNotifier extends AsyncNotifier<OnboardingAccess> {
   }
 
   /// Called after the onboarding data was saved in the database.
-  Future<void> markDone() async {
-    await future;
-    state = const AsyncData(OnboardingAccess.complete);
-  }
+  void markDone() => state = const AsyncData(OnboardingAccess.complete);
 }

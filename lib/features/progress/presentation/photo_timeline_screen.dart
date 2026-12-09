@@ -15,108 +15,150 @@ import '../../scan/application/scan_routes.dart';
 import '../../scan/data/scan_repository.dart';
 import '../../scan/domain/scan_capture.dart';
 
-class PhotoTimelineScreen extends ConsumerWidget {
+class PhotoTimelineScreen extends ConsumerStatefulWidget {
   const PhotoTimelineScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<PhotoTimelineScreen> createState() =>
+      _PhotoTimelineScreenState();
+}
+
+class _PhotoTimelineScreenState extends ConsumerState<PhotoTimelineScreen> {
+  static const _pageSize = 25;
+  var _limit = _pageSize;
+  ScanHistory? _visible;
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final dates = MaterialLocalizations.of(context);
-    final scans = ref.watch(savedScansProvider);
+    final history = ref.watch(scanHistoryProvider(_limit));
     return Scaffold(
       appBar: AppBar(title: Text(l10n.photoTimeline)),
       body: AppBackdrop(
-        child: scans.when(
-          loading: () => ListView(
-            padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
-            children: [AppStatePanel(title: l10n.photoTimeline, loading: true)],
+        child: history.when(
+          loading: () => _visible == null
+              ? _panel(AppStatePanel(title: l10n.photoTimeline, loading: true))
+              : _history(context, _visible!, loadingOlder: true),
+          error: (_, _) => _panel(
+            AppStatePanel(
+              title: l10n.scanStorageError,
+              icon: Icons.lock_outline_rounded,
+            ),
           ),
-          error: (_, _) => ListView(
-            padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
-            children: [
-              AppStatePanel(
-                title: l10n.scanStorageError,
-                icon: Icons.lock_outline_rounded,
-              ),
-            ],
-          ),
-          data: (items) => items.isEmpty
-              ? ListView(
-                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
-                  children: [
+          data: (page) {
+            _visible = page;
+            return page.items.isEmpty
+                ? _panel(
                     AppStatePanel(
                       title: l10n.photoTimelineEmpty,
                       icon: Icons.photo_library_outlined,
                     ),
-                  ],
-                )
-              : ListView(
-                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
-                  children: [
-                    Text(
-                      l10n.photoTimelineIntro,
-                      style: AppTypography.bodyLarge,
-                    ),
-                    if (items.length > 1) ...[
-                      const SizedBox(height: 16),
-                      FilledButton.icon(
-                        icon: const Icon(Icons.compare_outlined),
-                        onPressed: () => _compare(context, items),
-                        label: Text(l10n.photoCompare),
-                      ),
-                    ],
-                    const SizedBox(height: 20),
-                    for (final scan in items)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 8),
-                        child: AppSurface(
-                          radius: 20,
-                          padding: const EdgeInsets.all(14),
-                          onTap: () => context.pushNamed(
-                            faceScanRouteName,
-                            pathParameters: {faceScanIdParameter: scan.id},
-                          ),
-                          child: Row(
-                            children: [
-                              const AppIconBadge(
-                                icon: Icons.face_retouching_natural,
-                              ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      dates.formatMediumDate(
-                                        scan.takenAt.toLocal(),
-                                      ),
-                                      style: AppTypography.h3,
-                                    ),
-                                    const SizedBox(height: 2),
-                                    Text(
-                                      l10n.photoOpenScan,
-                                      style: AppTypography.bodyMedium,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              const Icon(
-                                Icons.chevron_right_rounded,
-                                color: AppColors.textTertiary,
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
+                  )
+                : _history(context, page);
+          },
         ),
       ),
     );
   }
 
-  Future<void> _compare(BuildContext context, List<SavedScan> scans) async {
-    final pair = await showDialog<({SavedScan earlier, SavedScan later})>(
+  Widget _panel(Widget child) => ListView(
+    padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
+    children: [child],
+  );
+
+  Widget _history(
+    BuildContext context,
+    ScanHistory page, {
+    bool loadingOlder = false,
+  }) {
+    final l10n = AppLocalizations.of(context);
+    return CustomScrollView(
+      slivers: [
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
+          sliver: SliverToBoxAdapter(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l10n.photoTimelineIntro, style: AppTypography.bodyLarge),
+                if (page.items.length > 1) ...[
+                  const SizedBox(height: 16),
+                  FilledButton.icon(
+                    icon: const Icon(Icons.compare_outlined),
+                    onPressed: () => _compare(context, page.items),
+                    label: Text(l10n.photoCompare),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+        SliverPadding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          sliver: SliverList.builder(
+            itemCount: page.items.length,
+            itemBuilder: (context, index) => _row(context, page.items[index]),
+          ),
+        ),
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
+          sliver: SliverToBoxAdapter(
+            child: page.hasOlder
+                ? OutlinedButton(
+                    onPressed: loadingOlder
+                        ? null
+                        : () => setState(() => _limit += _pageSize),
+                    child: Text(l10n.photoLoadOlder),
+                  )
+                : null,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _row(BuildContext context, ScanSummary scan) => Padding(
+    key: ValueKey(scan.id),
+    padding: const EdgeInsets.only(bottom: 8),
+    child: AppSurface(
+      radius: 20,
+      padding: const EdgeInsets.all(14),
+      onTap: () => context.pushNamed(
+        faceScanRouteName,
+        pathParameters: {faceScanIdParameter: scan.id},
+      ),
+      child: Row(
+        children: [
+          const AppIconBadge(icon: Icons.face_retouching_natural),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  MaterialLocalizations.of(context)
+                      .formatMediumDate(scan.takenAt.toLocal()),
+                  style: AppTypography.h3,
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  AppLocalizations.of(context).photoOpenScan,
+                  style: AppTypography.bodyMedium,
+                ),
+              ],
+            ),
+          ),
+          const Icon(
+            Icons.chevron_right_rounded,
+            color: AppColors.textTertiary,
+          ),
+        ],
+      ),
+    ),
+  );
+
+  Future<void> _compare(BuildContext context, List<ScanSummary> scans) async {
+    final pair = await showDialog<({ScanSummary earlier, ScanSummary later})>(
       context: context,
       builder: (_) => _ChooseDates(scans),
     );
@@ -134,15 +176,15 @@ class PhotoTimelineScreen extends ConsumerWidget {
 
 class _ChooseDates extends StatefulWidget {
   const _ChooseDates(this.scans);
-  final List<SavedScan> scans;
+  final List<ScanSummary> scans;
 
   @override
   State<_ChooseDates> createState() => _ChooseDatesState();
 }
 
 class _ChooseDatesState extends State<_ChooseDates> {
-  late SavedScan _earlier = widget.scans.last;
-  late SavedScan _later = widget.scans.first;
+  late ScanSummary _earlier = widget.scans.last;
+  late ScanSummary _later = widget.scans.first;
 
   @override
   Widget build(BuildContext context) {
@@ -157,7 +199,7 @@ class _ChooseDatesState extends State<_ChooseDates> {
           for (final earlier in [true, false])
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
-              child: DropdownButtonFormField<SavedScan>(
+              child: DropdownButtonFormField<ScanSummary>(
                 isExpanded: true,
                 initialValue: earlier ? _earlier : _later,
                 decoration: InputDecoration(
@@ -204,8 +246,8 @@ class _ChooseDatesState extends State<_ChooseDates> {
 
 class _PhotoComparison extends ConsumerStatefulWidget {
   const _PhotoComparison({required this.earlier, required this.later});
-  final SavedScan earlier;
-  final SavedScan later;
+  final ScanSummary earlier;
+  final ScanSummary later;
 
   @override
   ConsumerState<_PhotoComparison> createState() => _PhotoComparisonState();

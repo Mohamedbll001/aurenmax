@@ -1,7 +1,9 @@
 import 'package:aurenmax/app/navigation_bar.dart';
 import 'package:aurenmax/features/today/application/today_providers.dart';
 import 'package:aurenmax/features/today/domain/plan_generator.dart';
+import 'package:aurenmax/features/trackers/application/trackers_providers.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/pump_app.dart';
@@ -30,6 +32,63 @@ void main() {
     );
     expect(rows, hasLength(total));
 
+    await disposeApp(tester);
+  });
+
+  testWidgets('open Progress refreshes the local day and water at midnight', (
+    tester,
+  ) async {
+    var now = DateTime(2026, 11, 27, 23, 59, 50);
+    final db = await pumpAurenMax(tester, onboarded: true, clock: () => now);
+    final scope = ProviderScope.containerOf(
+      tester.element(find.byType(AppNavigationBar)),
+    );
+    await tester.runAsync(() => db.trackersDao.addWater(now, 250));
+    await settle(tester);
+    expect(await scope.read(todayWaterMlProvider.future), 250);
+    final nav = find.byType(AppNavigationBar);
+    await tester.tap(find.descendant(of: nav, matching: find.text('Progress')));
+    await settle(tester);
+
+    now = DateTime(2026, 11, 28);
+    await tester.pump(const Duration(seconds: 10));
+    await settle(tester);
+
+    expect(scope.read(todayKeyProvider), '2026-11-28');
+    expect(await scope.read(todayWaterMlProvider.future), 0);
+    await tester.tap(find.descendant(of: nav, matching: find.text('Today')));
+    await settle(tester);
+    expect(
+      await tester.runAsync(() => db.dailyTasksDao.tasksFor('2026-11-28')),
+      isNotEmpty,
+    );
+    await disposeApp(tester);
+  });
+
+  testWidgets('a task opened before midnight still writes to its own day', (
+    tester,
+  ) async {
+    var now = DateTime(2026, 11, 27, 23, 59, 50);
+    final db = await pumpAurenMax(tester, onboarded: true, clock: () => now);
+    await tester.tap(find.text('Drink water through the day'));
+    await tester.pumpAndSettle();
+    now = DateTime(2026, 11, 28);
+    await tester.pump(const Duration(seconds: 10));
+    await settle(tester);
+    await tester.tap(find.text('Mark done'));
+    await settle(tester);
+
+    final rows = await tester.runAsync(
+      () => Future.wait([
+        db.dailyTasksDao.tasksFor('2026-11-27'),
+        db.dailyTasksDao.tasksFor('2026-11-28'),
+      ]),
+    );
+    expect(
+      rows!.first.firstWhere((task) => task.taskKey == 'water').done,
+      isTrue,
+    );
+    expect(rows.last.every((task) => !task.done), isTrue);
     await disposeApp(tester);
   });
 

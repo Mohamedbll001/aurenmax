@@ -174,10 +174,10 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          savedScansProvider.overrideWith(
-            (ref) => Stream.value([
+          savedScanProvider('scan-1').overrideWith(
+            (ref) => Stream.value(
               SavedScan('scan-1', DateTime.utc(2026, 12, 6), geometry),
-            ]),
+            ),
           ),
           faceCaptureProvider.overrideWithValue(_Camera()),
           scanPhotoVaultProvider.overrideWithValue(_Vault()),

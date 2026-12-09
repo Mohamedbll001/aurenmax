@@ -23,25 +23,27 @@ class SavedScanScreen extends ConsumerStatefulWidget {
 }
 
 class _SavedScanScreenState extends ConsumerState<SavedScanScreen> {
-  FaceCapture? _secured;
+  late final FaceCapture _secured;
+  late final Future<bool> _secureReady;
   Future<List<Uint8List?>>? _photos;
   bool _deleting = false;
 
   @override
   void initState() {
     super.initState();
-    final camera = ref.read(faceCaptureProvider);
-    _secured = camera;
-    final vault = ref.read(scanPhotoVaultProvider);
-    _photos = camera
+    _secured = ref.read(faceCaptureProvider);
+    _secureReady = _secured
         .secureWindow(true)
-        .then(
-          (_) => Future.wait([
-            vault.read(widget.id, CaptureAngle.front),
-            vault.read(widget.id, CaptureAngle.side),
-          ]),
-        )
-        .onError((Object _, StackTrace _) => [null, null]);
+        .then((_) => true, onError: (Object _, StackTrace _) => false);
+  }
+
+  Future<List<Uint8List?>> _readPhotos() async {
+    final vault = ref.read(scanPhotoVaultProvider);
+    if (!await _secureReady || !mounted) return [null, null];
+    return Future.wait([
+      vault.read(widget.id, CaptureAngle.front),
+      vault.read(widget.id, CaptureAngle.side),
+    ]).onError((Object _, StackTrace _) => [null, null]);
   }
 
   @override
@@ -56,12 +58,13 @@ class _SavedScanScreenState extends ConsumerState<SavedScanScreen> {
         }),
       );
     }
-    final camera = _secured;
-    if (camera != null) {
-      unawaited(
-        camera.secureWindow(false).then((_) {}, onError: (Object _) {}),
-      );
-    }
+    unawaited(
+      _secureReady
+          .then((secured) async {
+            if (secured) await _secured.secureWindow(false);
+          })
+          .then((_) {}, onError: (Object _) {}),
+    );
     super.dispose();
   }
 
@@ -103,10 +106,8 @@ class _SavedScanScreenState extends ConsumerState<SavedScanScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final scans = ref.watch(savedScansProvider);
-    final scan = scans.valueOrNull
-        ?.where((scan) => scan.id == widget.id)
-        .firstOrNull;
+    final saved = ref.watch(savedScanProvider(widget.id));
+    final scan = saved.valueOrNull;
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.appearanceReport),
@@ -148,7 +149,15 @@ class _SavedScanScreenState extends ConsumerState<SavedScanScreen> {
                 ],
               ),
               const SizedBox(height: 12),
-              AppearanceCards(scan.geometry),
+              if (scan.geometry case final geometry?)
+                AppearanceCards(geometry)
+              else
+                AppStatePanel(
+                  title: l10n.scanStorageError,
+                  icon: Icons.lock_outline_rounded,
+                  actionLabel: l10n.scanDelete,
+                  onAction: _deleting ? null : _delete,
+                ),
               const SizedBox(height: 4),
               AppSurface(
                 padding: EdgeInsets.zero,
@@ -159,6 +168,11 @@ class _SavedScanScreenState extends ConsumerState<SavedScanScreen> {
                     size: 38,
                   ),
                   title: Text(l10n.scanReview, style: AppTypography.h3),
+                  onExpansionChanged: (open) {
+                    if (open && _photos == null) {
+                      setState(() => _photos = _readPhotos());
+                    }
+                  },
                   shape: const Border(),
                   collapsedShape: const Border(),
                   childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
@@ -211,7 +225,7 @@ class _SavedScanScreenState extends ConsumerState<SavedScanScreen> {
                   ],
                 ),
               ),
-            ] else if (scans.isLoading)
+            ] else if (saved.isLoading)
               AppStatePanel(title: l10n.appearanceReport, loading: true)
             else
               AppStatePanel(

@@ -8,19 +8,23 @@ import 'package:aurenmax/features/onboarding/application/onboarding_controller.d
     show clockProvider;
 import 'package:aurenmax/features/progress/presentation/photo_timeline_screen.dart';
 import 'package:aurenmax/features/scan/application/scan_providers.dart';
+import 'package:aurenmax/features/scan/application/scan_routes.dart';
 import 'package:aurenmax/features/scan/data/android_face_capture.dart';
 import 'package:aurenmax/features/scan/data/scan_repository.dart';
 import 'package:aurenmax/features/scan/domain/face_geometry.dart';
 import 'package:aurenmax/features/scan/domain/scan_capture.dart';
+import 'package:aurenmax/features/scan/presentation/saved_scan_screen.dart';
 import 'package:aurenmax/features/scan/presentation/scan_capture_screen.dart';
 import 'package:aurenmax/features/scan/presentation/scan_screen.dart';
 import 'package:aurenmax/features/wellbeing/application/wellbeing_providers.dart';
 import 'package:aurenmax/features/wellbeing/domain/wellbeing_rules.dart';
 import 'package:aurenmax/l10n/app_localizations.dart';
+import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../helpers/pump_app.dart';
 
@@ -184,12 +188,13 @@ void main() {
         repository.save(_front, _side, _now),
       ]);
       expect(outcomes, [ScanSaveResult.saved, ScanSaveResult.cooldown]);
-      final saved = (await repository.watch().first).single;
-      expect(saved.geometry.shape, FaceShape.oval);
+      final summary = (await repository.watchHistory(1).first).items.single;
+      final saved = (await repository.watchScan(summary.id).first)!;
+      expect(saved.geometry?.shape, FaceShape.oval);
       expect(vault.entries[saved.id], hasLength(2));
 
       await repository.delete(saved.id);
-      expect(await repository.watch().first, isEmpty);
+      expect((await repository.watchHistory(1).first).items, isEmpty);
       expect(vault.entries, isEmpty);
       expect(
         await repository.canSave(_now.add(const Duration(hours: 23))),
@@ -327,6 +332,88 @@ void main() {
     await disposeApp(tester);
   });
 
+  testWidgets(
+    'timeline builds visible metadata and loads an older batch on request',
+    (tester) async {
+      final db = AppDatabase(NativeDatabase.memory());
+      addTearDown(() => tester.runAsync(db.close));
+      final camera = _Camera();
+      final vault = _Vault();
+      await tester.runAsync(() async {
+        for (var day = 1; day <= 30; day++) {
+          await _seedScan(db, 'scan-$day', DateTime.utc(2026, 11, day), '{}');
+        }
+      });
+      await _mountTimeline(tester, db, camera, vault);
+      expect(find.byKey(const ValueKey('scan-30')), findsOneWidget);
+      expect(find.byKey(const ValueKey('scan-10')), findsNothing);
+      final oldest = find.byKey(const ValueKey('scan-1'));
+      expect(oldest, findsNothing);
+      final load = find.text('Load older scans');
+      await tester.scrollUntilVisible(load, 400, maxScrolls: 35);
+      await tester.tap(load);
+      await settle(tester);
+      await tester.scrollUntilVisible(oldest, 320);
+      expect(oldest, findsOneWidget);
+      expect(find.text('Load older scans'), findsNothing);
+      expect(vault.reads, isEmpty);
+      await disposeApp(tester);
+    },
+  );
+
+  testWidgets(
+    'an unreadable report can be deleted without opening other scans or photos',
+    (tester) async {
+      final db = AppDatabase(NativeDatabase.memory());
+      addTearDown(() => tester.runAsync(db.close));
+      final camera = _Camera();
+      final vault = _Vault();
+      final broken = 'a' * 32;
+      final good = 'b' * 32;
+      await tester.runAsync(() async {
+        await _seedScan(db, good, _now, jsonEncode(_geometry.toJson()));
+        await _seedScan(
+          db,
+          broken,
+          _now.add(const Duration(days: 1)),
+          'invalid document',
+        );
+        await vault.store(broken, _photo, _photo);
+        await vault.store(good, _photo, _photo);
+      });
+      await _mountTimeline(tester, db, camera, vault);
+      await tester.tap(find.byKey(ValueKey(broken)));
+      await settle(tester);
+      expect(find.byType(SavedScanScreen), findsOneWidget);
+      expect(
+        find.textContaining('couldn’t access the encrypted scan'),
+        findsOneWidget,
+      );
+      expect(vault.reads, isEmpty);
+
+      await tester.tap(find.byTooltip('Delete scan'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(vault.entries.keys, containsAll([good, broken]));
+
+      await tester.tap(find.byTooltip('Delete scan'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Delete'));
+      await settle(tester);
+      expect(find.byType(PhotoTimelineScreen), findsOneWidget);
+      expect(find.byKey(ValueKey(broken)), findsNothing);
+      expect(find.byKey(ValueKey(good)), findsOneWidget);
+      expect(vault.entries.keys, [good]);
+      expect(vault.reads, isEmpty);
+      expect(
+        (await tester.runAsync(() => db.select(db.faceScans).get()))!.single.id,
+        good,
+      );
+      await disposeApp(tester);
+    },
+  );
+
   testWidgets('a comparison only opens real saved dates and secures photos', (
     tester,
   ) async {
@@ -354,17 +441,75 @@ void main() {
       ),
     );
     await settle(tester);
+    expect(vault.reads, isEmpty);
     await tester.tap(find.text('Compare photos'));
     await settle(tester);
+    expect(vault.reads, isEmpty);
     await tester.tap(find.widgetWithText(FilledButton, 'Compare photos').last);
     await settle(tester);
     expect(find.byType(Slider), findsOneWidget);
+    expect(vault.reads.map((read) => read.$2), [
+      CaptureAngle.front,
+      CaptureAngle.front,
+    ]);
+    expect(vault.reads.map((read) => read.$1).toSet(), hasLength(2));
     expect(find.text('Earlier scan'), findsWidgets);
     expect(find.text('Later scan'), findsWidgets);
     expect(camera.secure, [true]);
     await disposeApp(tester);
     expect(camera.secure, [true, false]);
   });
+}
+
+Future<void> _seedScan(
+  AppDatabase db,
+  String id,
+  DateTime date,
+  String geometry,
+) => db
+    .into(db.faceScans)
+    .insert(
+      FaceScansCompanion.insert(
+        id: id,
+        takenAt: date,
+        geometry: geometry,
+        ready: const Value(true),
+      ),
+    );
+
+Future<void> _mountTimeline(
+  WidgetTester tester,
+  AppDatabase db,
+  _Camera camera,
+  _Vault vault,
+) async {
+  final router = GoRouter(
+    routes: [
+      GoRoute(path: '/', builder: (_, _) => const PhotoTimelineScreen()),
+      GoRoute(
+        path: faceScanPath,
+        name: faceScanRouteName,
+        builder: (_, state) =>
+            SavedScanScreen(id: state.pathParameters[faceScanIdParameter]!),
+      ),
+    ],
+  );
+  addTearDown(router.dispose);
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        appDatabaseProvider.overrideWith((ref) async => db),
+        faceCaptureProvider.overrideWithValue(camera),
+        scanPhotoVaultProvider.overrideWithValue(vault),
+      ],
+      child: MaterialApp.router(
+        routerConfig: router,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+      ),
+    ),
+  );
+  await settle(tester);
 }
 
 Future<void> _mount(WidgetTester tester, _Camera camera, _Vault vault) async {
@@ -446,6 +591,7 @@ class _Camera implements FaceCapture {
 
 class _Vault implements ScanPhotoVault {
   final entries = <String, List<Uint8List>>{};
+  final reads = <(String, CaptureAngle)>[];
 
   @override
   Future<void> store(String id, Uint8List front, Uint8List side) async {
@@ -453,8 +599,10 @@ class _Vault implements ScanPhotoVault {
   }
 
   @override
-  Future<Uint8List?> read(String id, CaptureAngle angle) async =>
-      entries[id]?[angle.index];
+  Future<Uint8List?> read(String id, CaptureAngle angle) async {
+    reads.add((id, angle));
+    return entries[id]?[angle.index];
+  }
 
   @override
   Future<void> erase(String id) async => entries.remove(id);

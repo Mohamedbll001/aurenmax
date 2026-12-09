@@ -226,6 +226,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Los indicadores y resultados de IA son estimaciones aproximadas, no hechos.';
 
   @override
+  String get onboardingSaveError =>
+      'No pudimos guardar tu configuración. Tus datos siguen en esta pantalla. Inténtalo de nuevo.';
+
+  @override
   String get consentMissing => 'Acepta las tres condiciones.';
 
   @override
@@ -1095,6 +1099,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get photoTimeline => 'Cronología privada de fotos';
+
+  @override
+  String get photoLoadOlder => 'Cargar escaneos anteriores';
 
   @override
   String get photoTimelineIntro =>

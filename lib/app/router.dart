@@ -78,8 +78,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: faceScanPath,
         name: faceScanRouteName,
-        builder: (context, state) =>
-            SavedScanScreen(id: state.pathParameters[faceScanIdParameter]!),
+        builder: (context, state) => SavedScanScreen(
+          key: ValueKey(state.pathParameters[faceScanIdParameter]),
+          id: state.pathParameters[faceScanIdParameter]!,
+        ),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {

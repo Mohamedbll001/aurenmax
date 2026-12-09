@@ -16,9 +16,8 @@ final waterGoalProvider = StreamProvider<int>((ref) async* {
 
 /// Total ml drunk today.
 final todayWaterMlProvider = StreamProvider<int>((ref) async* {
+  final now = DateTime.parse(ref.watch(todayKeyProvider));
   final db = await ref.watch(appDatabaseProvider.future);
-  ref.watch(todayKeyProvider);
-  final now = ref.read(clockProvider)();
   final from = startOfDay(now);
   final to = DateTime(now.year, now.month, now.day + 1);
   yield* db.trackersDao
@@ -28,9 +27,8 @@ final todayWaterMlProvider = StreamProvider<int>((ref) async* {
 
 /// Last 7 days, oldest first: (date key, ml).
 final weekWaterProvider = StreamProvider<List<(String, int)>>((ref) async* {
+  final now = DateTime.parse(ref.watch(todayKeyProvider));
   final db = await ref.watch(appDatabaseProvider.future);
-  ref.watch(todayKeyProvider);
-  final now = ref.read(clockProvider)();
   final days = lastNDays(now, 7);
   final from = DateTime(now.year, now.month, now.day - 6);
   final to = DateTime(now.year, now.month, now.day + 1);
@@ -44,9 +42,8 @@ final weekWaterProvider = StreamProvider<List<(String, int)>>((ref) async* {
 
 /// Last 7 days, oldest first: (date key, minutes).
 final weekSleepProvider = StreamProvider<List<(String, int)>>((ref) async* {
+  final days = lastNDays(DateTime.parse(ref.watch(todayKeyProvider)), 7);
   final db = await ref.watch(appDatabaseProvider.future);
-  ref.watch(todayKeyProvider);
-  final days = lastNDays(ref.read(clockProvider)(), 7);
   yield* db.trackersDao.watchSleepBetweenDates(days.first, days.last).map((
     rows,
   ) {

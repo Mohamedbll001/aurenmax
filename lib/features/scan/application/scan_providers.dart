@@ -19,7 +19,16 @@ final scanRepositoryProvider = FutureProvider<ScanRepository>((ref) async {
   return repository;
 });
 
-final savedScansProvider = StreamProvider<List<SavedScan>>((ref) async* {
-  final store = await ref.watch(scanRepositoryProvider.future);
-  yield* store.watch();
-});
+final scanHistoryProvider = StreamProvider.autoDispose.family<ScanHistory, int>(
+  (ref, limit) async* {
+    final store = await ref.watch(scanRepositoryProvider.future);
+    yield* store.watchHistory(limit);
+  },
+);
+
+final savedScanProvider = StreamProvider.autoDispose.family<SavedScan?, String>(
+  (ref, id) async* {
+    final store = await ref.watch(scanRepositoryProvider.future);
+    yield* store.watchScan(id);
+  },
+);

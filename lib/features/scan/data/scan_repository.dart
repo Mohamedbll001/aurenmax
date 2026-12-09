@@ -10,12 +10,20 @@ import '../domain/scan_capture.dart';
 
 enum ScanSaveResult { saved, cooldown, invalid }
 
-class SavedScan {
-  const SavedScan(this.id, this.takenAt, this.geometry);
+class ScanSummary {
+  const ScanSummary(this.id, this.takenAt);
+
   final String id;
   final DateTime takenAt;
-  final FaceGeometry geometry;
 }
+
+class SavedScan extends ScanSummary {
+  const SavedScan(super.id, super.takenAt, this.geometry);
+
+  final FaceGeometry? geometry;
+}
+
+typedef ScanHistory = ({List<ScanSummary> items, bool hasOlder});
 
 class ScanRepository {
   ScanRepository(this.db, this.vault);
@@ -27,11 +35,34 @@ class ScanRepository {
   static const _cooldownKey = 'last_saved_face_scan';
   static const _cooldown = Duration(hours: 24);
 
-  Stream<List<SavedScan>> watch() {
+  /// History projects only IDs and dates. One extra row tells the caller
+  /// whether to offer older results, even when there are no readable reports.
+  Stream<ScanHistory> watchHistory(int limit) {
+    final scans = db.faceScans;
+    final query = db.selectOnly(scans)
+      ..addColumns([scans.id, scans.takenAt])
+      ..where(scans.ready)
+      ..orderBy([OrderingTerm.desc(scans.takenAt), OrderingTerm.desc(scans.id)])
+      ..limit(limit + 1);
+    return query.watch().map(
+      (rows) => (
+        items: [
+          for (final row in rows.take(limit))
+            ScanSummary(row.read(scans.id)!, row.read(scans.takenAt)!),
+        ],
+        hasOlder: rows.length > limit,
+      ),
+    );
+  }
+
+  Stream<SavedScan?> watchScan(String id) {
     final query = db.select(db.faceScans)
-      ..where((scan) => scan.ready)
-      ..orderBy([(scan) => OrderingTerm.desc(scan.takenAt)]);
-    return query.watch().map((rows) => rows.map(_parse).nonNulls.toList());
+      ..where((scan) => scan.id.equals(id) & scan.ready);
+    return query.watchSingleOrNull().map(
+      (scan) => scan == null
+          ? null
+          : SavedScan(scan.id, scan.takenAt, _readGeometry(scan.geometry)),
+    );
   }
 
   Future<bool> canSave(DateTime now) => _serial(() async {
@@ -173,12 +204,9 @@ class ScanRepository {
     }
   }
 
-  SavedScan? _parse(FaceScan scan) {
+  FaceGeometry? _readGeometry(String json) {
     try {
-      final geometry = FaceGeometry.fromJson(jsonDecode(scan.geometry));
-      return geometry == null
-          ? null
-          : SavedScan(scan.id, scan.takenAt, geometry);
+      return FaceGeometry.fromJson(jsonDecode(json));
     } on FormatException {
       return null;
     }

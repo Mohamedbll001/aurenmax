@@ -22,8 +22,8 @@ class ScanScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final scans = ref.watch(savedScansProvider);
-    final latest = scans.valueOrNull?.firstOrNull;
+    final scans = ref.watch(scanHistoryProvider(1));
+    final latest = scans.valueOrNull?.items.firstOrNull;
     final checkIn = ref.watch(scanCheckInProvider).valueOrNull ?? false;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.scan)),

@@ -30,6 +30,7 @@ class _BirthDatePageState extends ConsumerState<BirthDatePage> {
   final _day = TextEditingController();
   bool _invalid = false;
   bool _busy = false;
+  bool _storageError = false;
 
   int? _number(TextEditingController controller) =>
       int.tryParse(asciiDigits(controller.text));
@@ -53,15 +54,14 @@ class _BirthDatePageState extends ConsumerState<BirthDatePage> {
 
     final controller = ref.read(onboardingControllerProvider.notifier);
     if (widget.recheck) {
-      setState(() => _busy = true);
+      setState(() {
+        _busy = true;
+        _storageError = false;
+      });
       try {
         await controller.confirmExistingAge(date);
       } catch (_) {
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(AppLocalizations.of(context).startupError)),
-          );
-        }
+        if (mounted) setState(() => _storageError = true);
       } finally {
         if (mounted) setState(() => _busy = false);
       }
@@ -90,7 +90,10 @@ class _BirthDatePageState extends ConsumerState<BirthDatePage> {
           LengthLimitingTextInputFormatter(length),
         ],
         decoration: InputDecoration(labelText: label),
-        onChanged: (_) => setState(() => _invalid = false),
+        onChanged: (_) => setState(() {
+          _invalid = false;
+          _storageError = false;
+        }),
       );
 
   @override
@@ -109,6 +112,10 @@ class _BirthDatePageState extends ConsumerState<BirthDatePage> {
           _field(_month, l10n.birthMonth, 2),
           const SizedBox(height: 12),
           _field(_day, l10n.birthDay, 2),
+          if (_storageError) ...[
+            const SizedBox(height: 12),
+            Semantics(liveRegion: true, child: Text(l10n.onboardingSaveError)),
+          ],
           if (_invalid) ...[
             const SizedBox(height: 12),
             Semantics(liveRegion: true, child: Text(l10n.invalidBirthDate)),

@@ -157,6 +157,7 @@ class _ProfilePage extends ConsumerStatefulWidget {
 class _ProfilePageState extends ConsumerState<_ProfilePage> {
   late final TextEditingController _name;
   bool _busy = false;
+  bool _storageError = false;
 
   Map<String, String> _goalLabels(AppLocalizations l10n) => {
     'skin': l10n.skin,
@@ -182,15 +183,23 @@ class _ProfilePageState extends ConsumerState<_ProfilePage> {
   }
 
   Future<void> _finish() async {
-    setState(() => _busy = true);
+    if (_busy) return;
+    setState(() {
+      _busy = true;
+      _storageError = false;
+    });
     final result = await ref
         .read(onboardingControllerProvider.notifier)
         .complete();
     if (!mounted) return;
-    setState(() => _busy = false);
+    setState(() {
+      _busy = false;
+      _storageError = result == OnboardingResult.storageFailure;
+    });
     switch (result) {
       case OnboardingResult.success:
-        break; // the router redirects to /today
+      case OnboardingResult.storageFailure:
+        break;
       case OnboardingResult.invalidDate:
       case OnboardingResult.underAge:
         widget.onBackToAge();
@@ -216,8 +225,21 @@ class _ProfilePageState extends ConsumerState<_ProfilePage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (_storageError) ...[
+            Semantics(
+              liveRegion: true,
+              child: Text(
+                l10n.onboardingSaveError,
+                style: AppTypography.bodyMedium.copyWith(
+                  color: Theme.of(context).colorScheme.error,
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+          ],
           TextField(
             controller: _name,
+            enabled: !_busy,
             maxLength: maxDisplayNameLength,
             decoration: InputDecoration(labelText: l10n.nickname),
             onChanged: c.setDisplayName,
@@ -233,7 +255,7 @@ class _ProfilePageState extends ConsumerState<_ProfilePage> {
                 FilterChip(
                   label: Text(labels[g]!),
                   selected: goals.contains(g),
-                  onSelected: (_) => c.toggleGoal(g),
+                  onSelected: _busy ? null : (_) => c.toggleGoal(g),
                 ),
             ],
           ),

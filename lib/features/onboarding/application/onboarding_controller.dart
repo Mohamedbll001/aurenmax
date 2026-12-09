@@ -11,7 +11,13 @@ import 'onboarding_done_provider.dart';
 
 export 'onboarding_done_provider.dart' show clockProvider;
 
-enum OnboardingResult { success, invalidDate, underAge, missingConsent }
+enum OnboardingResult {
+  success,
+  invalidDate,
+  underAge,
+  missingConsent,
+  storageFailure,
+}
 
 class OnboardingState {
   final DateTime? birthDate;
@@ -92,10 +98,14 @@ class OnboardingController extends Notifier<OnboardingState> {
     if (!isAdult(date, now)) return OnboardingResult.underAge;
     if (!s.allConsentsGranted) return OnboardingResult.missingConsent;
 
-    final db = await ref.read(appDatabaseProvider.future);
-    await _save(db, s, date.year);
+    try {
+      final db = await ref.read(appDatabaseProvider.future);
+      await _save(db, s, date.year);
+    } catch (_) {
+      return OnboardingResult.storageFailure;
+    }
     setBirthDate(null);
-    await ref.read(onboardingDoneProvider.notifier).markDone();
+    ref.read(onboardingDoneProvider.notifier).markDone();
     return OnboardingResult.success;
   }
 
@@ -113,7 +123,7 @@ class OnboardingController extends Notifier<OnboardingState> {
       );
       await db.settingsDao.setValue(adultConfirmationSetting, '1');
     });
-    await ref.read(onboardingDoneProvider.notifier).markDone();
+    ref.read(onboardingDoneProvider.notifier).markDone();
   }
 
   Future<void> _save(AppDatabase db, OnboardingState s, int year) {

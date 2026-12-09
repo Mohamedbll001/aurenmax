@@ -223,6 +223,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Scores and AI results are rough estimates, not facts.';
 
   @override
+  String get onboardingSaveError =>
+      'We couldn’t save your setup. Your entries are still here. Try again.';
+
+  @override
   String get consentMissing => 'Please accept all three consents.';
 
   @override
@@ -1080,6 +1084,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get photoTimeline => 'Private photo timeline';
+
+  @override
+  String get photoLoadOlder => 'Load older scans';
 
   @override
   String get photoTimelineIntro =>
