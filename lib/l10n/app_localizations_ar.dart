@@ -860,6 +860,26 @@ class AppLocalizationsAr extends AppLocalizations {
   String get scanCaptureError => 'تعذّر التحقق من هذه الصورة. حاول مرة أخرى.';
 
   @override
+  String get scanCameraBusy =>
+      'الكاميرا قيد الاستخدام. أغلق التطبيقات الأخرى التي تستخدمها ثم أعِد المحاولة.';
+
+  @override
+  String get scanCameraDisabled =>
+      'الوصول إلى الكاميرا معطّل. فعّله في إعدادات Android ثم أعِد المحاولة.';
+
+  @override
+  String get scanCameraTimeout =>
+      'استغرق ظهور المعاينة وقتًا طويلًا. أعِد المحاولة لتشغيل الكاميرا من جديد.';
+
+  @override
+  String get scanCameraFailed =>
+      'تعذّر تشغيل الكاميرا الأمامية. تحقّق من إذن الوصول إلى الكاميرا ثم أعِد المحاولة.';
+
+  @override
+  String get scanAnalysisError =>
+      'تعذّر بدء تحليل الوجه. التقط الصورة مرة أخرى.';
+
+  @override
   String get scanNoFace => 'ضع وجهك داخل الإطار حتى تتمكن الكاميرا من رؤيته.';
 
   @override

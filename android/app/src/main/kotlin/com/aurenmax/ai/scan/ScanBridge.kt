@@ -3,9 +3,11 @@ package com.aurenmax.ai.scan
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
+import android.util.Log
 import android.view.WindowManager
 import com.aurenmax.ai.MainActivity
 import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodChannel
 import io.flutter.plugin.common.StandardMessageCodec
 import io.flutter.plugin.platform.PlatformViewFactory
@@ -24,7 +26,8 @@ internal class ScanBridge(private val activity: MainActivity, engine: FlutterEng
             "aurenmax/face_camera",
             object : PlatformViewFactory(StandardMessageCodec.INSTANCE) {
                 override fun create(context: Context, viewId: Int, args: Any?): FaceCaptureView {
-                    return FaceCaptureView(activity) { cameras.remove(viewId) }
+                    val events = EventChannel(engine.dartExecutor.binaryMessenger, "aurenmax/face_camera/$viewId")
+                    return FaceCaptureView(context, activity, events) { cameras.remove(viewId) }
                         .also { cameras[viewId] = it }
                 }
             },
@@ -81,24 +84,26 @@ internal class ScanBridge(private val activity: MainActivity, engine: FlutterEng
     }
 
     private fun requestCamera(result: MethodChannel.Result) {
-        when {
-            !activity.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_FRONT) ->
-                result.success("unsupported")
+        val status = when {
+            !activity.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_FRONT) -> "unsupported"
             activity.checkSelfPermission(Manifest.permission.CAMERA) ==
-                PackageManager.PERMISSION_GRANTED -> result.success("granted")
-            permissionResult != null -> result.success("denied")
+                PackageManager.PERMISSION_GRANTED -> "granted"
+            permissionResult != null -> "denied"
             else -> {
                 permissionResult = result
                 activity.requestPermissions(arrayOf(Manifest.permission.CAMERA), CAMERA_REQUEST)
+                return
             }
         }
+        Log.i(CAMERA_TAG, "access=$status")
+        result.success(status)
     }
 
     fun permissions(requestCode: Int, grants: IntArray) {
         if (requestCode != CAMERA_REQUEST) return
-        permissionResult?.success(
-            if (grants.firstOrNull() == PackageManager.PERMISSION_GRANTED) "granted" else "denied",
-        )
+        val status = if (grants.firstOrNull() == PackageManager.PERMISSION_GRANTED) "granted" else "denied"
+        Log.i(CAMERA_TAG, "permission=$status")
+        permissionResult?.success(status)
         permissionResult = null
     }
 

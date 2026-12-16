@@ -23,6 +23,9 @@ class _Camera implements FaceCapture {
   Future<CameraAccess> requestCamera() async => CameraAccess.granted;
 
   @override
+  Stream<PreviewState> previewStates(int view) => const Stream.empty();
+
+  @override
   Future<CaptureResult> capture(int view, CaptureAngle angle) async =>
       throw UnimplementedError();
 

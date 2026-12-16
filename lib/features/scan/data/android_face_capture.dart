@@ -22,13 +22,21 @@ class AndroidFaceCapture implements FaceCapture, ScanPhotoVault {
       return CameraAccess.values
               .where((value) => value.name == status)
               .firstOrNull ??
-          CameraAccess.unsupported;
+          CameraAccess.failed;
     } on PlatformException {
-      return CameraAccess.unsupported;
+      return CameraAccess.failed;
     } on MissingPluginException {
       return CameraAccess.unsupported;
     }
   }
+
+  @override
+  Stream<PreviewState> previewStates(int view) =>
+      EventChannel('$viewType/$view').receiveBroadcastStream().map(
+        (state) =>
+            PreviewState.values.where((s) => s.name == state).firstOrNull ??
+            PreviewState.failed,
+      );
 
   @override
   Future<CaptureResult> capture(int view, CaptureAngle angle) async {

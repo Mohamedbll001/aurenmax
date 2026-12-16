@@ -884,6 +884,26 @@ class AppLocalizationsFr extends AppLocalizations {
       'Impossible de vérifier cette photo. Réessayez.';
 
   @override
+  String get scanCameraBusy =>
+      'L’appareil photo est déjà utilisé. Fermez les autres applications qui l’utilisent et réessayez.';
+
+  @override
+  String get scanCameraDisabled =>
+      'L’accès à l’appareil photo est désactivé. Activez-le dans les paramètres Android et réessayez.';
+
+  @override
+  String get scanCameraTimeout =>
+      'L’aperçu a mis trop de temps à s’afficher. Réessayez pour relancer l’appareil photo.';
+
+  @override
+  String get scanCameraFailed =>
+      'Impossible de démarrer l’appareil photo avant. Vérifiez les autorisations et réessayez.';
+
+  @override
+  String get scanAnalysisError =>
+      'Impossible de démarrer l’analyse du visage. Reprenez la photo.';
+
+  @override
   String get scanNoFace =>
       'Placez votre visage dans le cadre pour que l’appareil photo puisse le détecter.';
 

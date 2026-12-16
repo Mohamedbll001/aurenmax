@@ -7,17 +7,9 @@ import '../../../l10n/app_localizations.dart';
 import '../../onboarding/application/onboarding_controller.dart'
     show clockProvider;
 import '../application/scan_providers.dart';
-import '../data/android_face_capture.dart';
 import '../data/scan_repository.dart';
 import '../domain/scan_capture.dart';
-
-final cameraPreviewProvider = Provider<Widget Function(ValueChanged<int>)>(
-  (ref) =>
-      (onCreated) => AndroidView(
-        viewType: AndroidFaceCapture.viewType,
-        onPlatformViewCreated: onCreated,
-      ),
-);
+import 'scan_camera_preview.dart';
 
 class ScanCaptureScreen extends ConsumerStatefulWidget {
   const ScanCaptureScreen({super.key});
@@ -28,6 +20,7 @@ class ScanCaptureScreen extends ConsumerStatefulWidget {
 
 class _ScanCaptureScreenState extends ConsumerState<ScanCaptureScreen> {
   CameraAccess? _access;
+  PreviewState? _previewError;
   AcceptedCapture? _front;
   AcceptedCapture? _side;
   ScanIssue? _issue;
@@ -55,12 +48,19 @@ class _ScanCaptureScreenState extends ConsumerState<ScanCaptureScreen> {
       final camera = ref.read(faceCaptureProvider);
       final access = await camera.requestCamera();
       if (!mounted) return;
-      if (access == CameraAccess.granted) {
-        _secured = camera;
+      if (access == CameraAccess.granted && _secured == null) {
         await camera.secureWindow(true);
-        if (!mounted) return;
+        if (!mounted) {
+          await camera.secureWindow(false);
+          return;
+        }
+        _secured = camera;
       }
-      setState(() => _access = access);
+      setState(() {
+        _access = access;
+        _previewError = null;
+        _issue = null;
+      });
     } catch (_) {
       if (mounted) setState(() => _storageError = true);
     } finally {
@@ -202,7 +202,8 @@ class _ScanCaptureScreenState extends ConsumerState<ScanCaptureScreen> {
                         }),
                   child: Text(l10n.scanRetake),
                 ),
-              ] else if (_access == CameraAccess.granted) ...[
+              ] else if (_access == CameraAccess.granted &&
+                  _previewError == null) ...[
                 Text(
                   angle == CaptureAngle.front
                       ? l10n.scanFrontTitle
@@ -231,9 +232,15 @@ class _ScanCaptureScreenState extends ConsumerState<ScanCaptureScreen> {
                           fit: StackFit.expand,
                           children: [
                             const ColoredBox(color: Colors.black),
-                            ref.watch(cameraPreviewProvider)((id) {
-                              if (mounted) setState(() => _view = id);
-                            }),
+                            ScanCameraPreview(
+                              onReady: (id) => setState(() => _view = id),
+                              onError: (error) => setState(() {
+                                _view = null;
+                                _previewError = error;
+                              }),
+                            ),
+                            if (_view == null)
+                              const Center(child: CircularProgressIndicator()),
                             IgnorePointer(
                               child: FractionallySizedBox(
                                 widthFactor: 0.65,
@@ -280,19 +287,29 @@ class _ScanCaptureScreenState extends ConsumerState<ScanCaptureScreen> {
                 Text(l10n.scanLocalOnly),
                 if (_access case final access?) ...[
                   const SizedBox(height: 12),
-                  Text(
-                    access == CameraAccess.denied
-                        ? l10n.scanPermissionDenied
-                        : l10n.scanUnsupported,
+                  Semantics(
+                    liveRegion: true,
+                    child: Text(switch (_previewError) {
+                      PreviewState.busy => l10n.scanCameraBusy,
+                      PreviewState.disabled => l10n.scanCameraDisabled,
+                      PreviewState.timeout => l10n.scanCameraTimeout,
+                      PreviewState.denied => l10n.scanPermissionDenied,
+                      PreviewState.unsupported => l10n.scanUnsupported,
+                      _ => switch (access) {
+                        CameraAccess.denied => l10n.scanPermissionDenied,
+                        CameraAccess.unsupported => l10n.scanUnsupported,
+                        _ => l10n.scanCameraFailed,
+                      },
+                    }),
                   ),
                 ],
                 const SizedBox(height: 16),
                 FilledButton(
                   key: const ValueKey('scan-permission'),
-                  onPressed: _busy || _access == CameraAccess.unsupported
-                      ? null
-                      : _start,
-                  child: Text(l10n.scanOpenCamera),
+                  onPressed: _busy ? null : _start,
+                  child: Text(
+                    _access == null ? l10n.scanOpenCamera : l10n.retry,
+                  ),
                 ),
               ],
               if (_busy || _saving) const LinearProgressIndicator(),
@@ -332,6 +349,7 @@ String _captureIssue(AppLocalizations l10n, ScanIssue issue) => switch (issue) {
   ScanIssue.unsupported => l10n.scanUnsupported,
   ScanIssue.notReady => l10n.scanNotReady,
   ScanIssue.timeout || ScanIssue.capture => l10n.scanCaptureError,
+  ScanIssue.analysis => l10n.scanAnalysisError,
   ScanIssue.noFace => l10n.scanNoFace,
   ScanIssue.manyFaces => l10n.scanManyFaces,
   ScanIssue.far => l10n.scanTooFar,

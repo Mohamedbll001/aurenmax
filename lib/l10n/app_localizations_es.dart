@@ -876,6 +876,26 @@ class AppLocalizationsEs extends AppLocalizations {
       'No pudimos revisar esta foto. Inténtalo de nuevo.';
 
   @override
+  String get scanCameraBusy =>
+      'La cámara está en uso. Cierra las otras apps que la usan y vuelve a intentarlo.';
+
+  @override
+  String get scanCameraDisabled =>
+      'El acceso a la cámara está desactivado. Actívalo en los ajustes de Android y vuelve a intentarlo.';
+
+  @override
+  String get scanCameraTimeout =>
+      'La vista previa tardó demasiado en aparecer. Vuelve a intentarlo para reiniciar la cámara.';
+
+  @override
+  String get scanCameraFailed =>
+      'No se pudo iniciar la cámara frontal. Comprueba los permisos y vuelve a intentarlo.';
+
+  @override
+  String get scanAnalysisError =>
+      'No se pudo iniciar el análisis facial. Vuelve a tomar la foto.';
+
+  @override
   String get scanNoFace =>
       'Coloca tu rostro dentro de la guía para que la cámara pueda verlo.';
 

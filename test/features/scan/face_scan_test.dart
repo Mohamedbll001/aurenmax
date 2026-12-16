@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 import 'dart:typed_data';
@@ -14,6 +15,7 @@ import 'package:aurenmax/features/scan/data/scan_repository.dart';
 import 'package:aurenmax/features/scan/domain/face_geometry.dart';
 import 'package:aurenmax/features/scan/domain/scan_capture.dart';
 import 'package:aurenmax/features/scan/presentation/saved_scan_screen.dart';
+import 'package:aurenmax/features/scan/presentation/scan_camera_preview.dart';
 import 'package:aurenmax/features/scan/presentation/scan_capture_screen.dart';
 import 'package:aurenmax/features/scan/presentation/scan_screen.dart';
 import 'package:aurenmax/features/wellbeing/application/wellbeing_providers.dart';
@@ -251,6 +253,73 @@ void main() {
     expect(find.byKey(const ValueKey('scan-capture')), findsNothing);
     await disposeApp(tester);
   });
+
+  testWidgets(
+    'shutter waits for streaming and retry keeps the accepted front photo',
+    (tester) async {
+      final events = StreamController<PreviewState>();
+      addTearDown(events.close);
+      final camera = _Camera(replies: [_front, _side])
+        ..previews.add(events.stream);
+      final vault = _Vault();
+      await _mount(tester, camera, vault);
+      await tester.tap(find.byKey(const ValueKey('scan-permission')));
+      await settle(tester);
+      final shutter = find.byKey(const ValueKey('scan-capture'));
+      expect(tester.widget<FilledButton>(shutter).onPressed, isNull);
+      events.add(PreviewState.streaming);
+      await settle(tester);
+      await tester.ensureVisible(shutter);
+      await tester.tap(shutter);
+      await settle(tester);
+      expect(find.text('Side-angle photo'), findsOneWidget);
+      events.add(PreviewState.starting);
+      await tester.pump();
+      await tester.pump();
+      expect(tester.widget<FilledButton>(shutter).onPressed, isNull);
+
+      events.add(PreviewState.busy);
+      await settle(tester);
+      expect(find.textContaining('camera is in use'), findsOneWidget);
+      expect(find.byType(_PreviewStub), findsNothing);
+      expect(events.hasListener, isFalse);
+      await tester.tap(find.text('Retry'));
+      await settle(tester);
+      expect(camera.secure, [true]);
+      await tester.ensureVisible(shutter);
+      await tester.tap(shutter);
+      await settle(tester);
+      expect(camera.angles, [CaptureAngle.front, CaptureAngle.side]);
+      expect(find.text('Review both photos'), findsOneWidget);
+      expect(vault.entries, isEmpty);
+      await disposeApp(tester);
+      expect(camera.secure, [true, false]);
+    },
+  );
+
+  testWidgets(
+    'a stalled preview times out only in the foreground and can restart',
+    (tester) async {
+      final camera = _Camera()..previews.add(const Stream.empty());
+      await _mount(tester, camera, _Vault());
+      await tester.tap(find.byKey(const ValueKey('scan-permission')));
+      await settle(tester);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+      await tester.pump(const Duration(seconds: 15));
+      expect(find.text('Retry'), findsNothing);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pump(const Duration(seconds: 13));
+      await tester.pump();
+      expect(find.textContaining('preview didn’t start'), findsOneWidget);
+      await tester.tap(find.text('Retry'));
+      await settle(tester);
+      final shutter = find.byKey(const ValueKey('scan-capture'));
+      expect(tester.widget<FilledButton>(shutter).onPressed, isNotNull);
+      expect(camera.secure, [true]);
+      await disposeApp(tester);
+      expect(camera.secure, [true, false]);
+    },
+  );
 
   testWidgets(
     'rejects poor quality, then reviews and saves both accepted photos',
@@ -608,6 +677,12 @@ class _Camera implements FaceCapture {
   final List<CaptureResult> replies;
   final angles = <CaptureAngle>[];
   final secure = <bool>[];
+  final previews = <Stream<PreviewState>>[];
+
+  @override
+  Stream<PreviewState> previewStates(int view) => previews.isEmpty
+      ? Stream.value(PreviewState.streaming)
+      : previews.removeAt(0);
 
   @override
   Future<CaptureResult> capture(int view, CaptureAngle angle) async {

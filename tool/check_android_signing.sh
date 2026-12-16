@@ -42,6 +42,24 @@ debug_cert=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' <<< "$debug_s
 tool/verify_android_signer.sh "$apk_dir/app-internal-debug.apk" "$debug_cert" com.aurenmax.ai.internal
 tool/verify_android_signer.sh "$apk_dir/app-internal-release.apk" "$debug_cert" com.aurenmax.ai.internal
 
+# ML Kit loads the manifest registrars reflectively. Check the final, shrunk
+# DEX because a debug build and the Flutter tests cannot catch their removal.
+"$sdk/build-tools/36.0.0/dexdump" "$apk_dir/app-internal-release.apk" |
+  awk -F"'" '
+    /Class descriptor/ { descriptor = $2 }
+    / name +:/ { name = $2 }
+    / type +:/ { signature = $2 }
+    /PUBLIC CONSTRUCTOR/ && name == "<init>" && signature == "()V" { print descriptor }
+  ' > "$scratch/constructors"
+for registrar in common/internal/CommonComponentRegistrar \
+                 vision/common/internal/VisionCommonRegistrar \
+                 vision/face/internal/FaceRegistrar; do
+  if ! grep -Fxq "Lcom/google/mlkit/$registrar;" "$scratch/constructors"; then
+    echo "Missing ML Kit constructor in internal release: $registrar" >&2
+    exit 1
+  fi
+done
+
 # Generate a disposable CI fixture. These credentials and APK are never published.
 fixture_password=$(openssl rand -hex 24)
 keytool -genkeypair -alias fixture -keyalg RSA -dname 'CN=AurenMax Signing Fixture' \

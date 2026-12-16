@@ -1,27 +1,26 @@
 package com.aurenmax.ai.scan
 
+import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.ImageFormat
 import android.graphics.Matrix
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import android.util.Size
 import android.view.View
-import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageCapture
 import androidx.camera.core.ImageCaptureException
 import androidx.camera.core.ImageProxy
-import androidx.camera.core.Preview
 import androidx.camera.core.resolutionselector.ResolutionSelector
 import androidx.camera.core.resolutionselector.ResolutionStrategy
-import androidx.camera.lifecycle.ProcessCameraProvider
-import androidx.camera.view.PreviewView
 import androidx.core.content.ContextCompat
 import com.aurenmax.ai.MainActivity
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.face.FaceDetection
 import com.google.mlkit.vision.face.FaceDetectorOptions
+import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodChannel
 import io.flutter.plugin.platform.PlatformView
 import java.io.ByteArrayOutputStream
@@ -29,14 +28,11 @@ import java.util.concurrent.Executors
 
 /** JPEG pixels and estimates stay in memory until the user chooses to save. */
 internal class FaceCaptureView(
+    context: Context,
     activity: MainActivity,
+    events: EventChannel,
     private val onDispose: () -> Unit,
 ) : PlatformView {
-    private val previewView = PreviewView(activity).apply {
-        implementationMode = PreviewView.ImplementationMode.COMPATIBLE
-        scaleType = PreviewView.ScaleType.FIT_CENTER
-    }
-    private val preview = Preview.Builder().build()
     private val cameraPhoto = ImageCapture.Builder()
         .setResolutionSelector(
             ResolutionSelector.Builder()
@@ -50,71 +46,48 @@ internal class FaceCaptureView(
         )
         .setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY)
         .build()
+    private val preview = CameraPreview(context, activity, events, cameraPhoto)
+    // Detector initialization can fail independently of the camera. Defer it
+    // until capture so the platform view can always report preview state.
     // Contour mode can return only the dominant face. Count faces first
     // without requesting landmarks that the quality gate does not use.
-    private val faces = FaceDetection.getClient(
-        FaceDetectorOptions.Builder()
-            .setPerformanceMode(FaceDetectorOptions.PERFORMANCE_MODE_ACCURATE)
-            .build(),
-    )
-    private val contours = FaceDetection.getClient(
-        FaceDetectorOptions.Builder()
-            .setPerformanceMode(FaceDetectorOptions.PERFORMANCE_MODE_ACCURATE)
-            .setLandmarkMode(FaceDetectorOptions.LANDMARK_MODE_ALL)
-            .setContourMode(FaceDetectorOptions.CONTOUR_MODE_ALL)
-            .build(),
-    )
+    private val faces = lazy {
+        FaceDetection.getClient(
+            FaceDetectorOptions.Builder()
+                .setPerformanceMode(FaceDetectorOptions.PERFORMANCE_MODE_ACCURATE)
+                .build(),
+        )
+    }
+    private val contours = lazy {
+        FaceDetection.getClient(
+            FaceDetectorOptions.Builder()
+                .setPerformanceMode(FaceDetectorOptions.PERFORMANCE_MODE_ACCURATE)
+                .setLandmarkMode(FaceDetectorOptions.LANDMARK_MODE_ALL)
+                .setContourMode(FaceDetectorOptions.CONTOUR_MODE_ALL)
+                .build(),
+        )
+    }
     private val main = ContextCompat.getMainExecutor(activity)
     private val worker = Executors.newSingleThreadExecutor()
     private val handler = Handler(Looper.getMainLooper())
-    private var camera: ProcessCameraProvider? = null
     private var pending: MethodChannel.Result? = null
-    private var inFlight = false
     private var disposed = false
-    private var unsupported = false
     private val captureTimeout = Runnable {
-        val result = pending
-        pending = null
-        result?.success(issue("timeout"))
+        Log.w(CAMERA_TAG, "capture timed out")
+        pending?.let { finish(it, issue("timeout")) }
     }
 
-    init {
-        val provider = ProcessCameraProvider.getInstance(activity)
-        provider.addListener({
-            if (disposed) return@addListener
-            try {
-                val cameras = provider.get()
-                if (!cameras.hasCamera(CameraSelector.DEFAULT_FRONT_CAMERA)) {
-                    unsupported = true
-                    return@addListener
-                }
-                preview.setSurfaceProvider(previewView.surfaceProvider)
-                cameras.bindToLifecycle(
-                    activity, CameraSelector.DEFAULT_FRONT_CAMERA, preview, cameraPhoto,
-                )
-                camera = cameras
-            } catch (_: Exception) {
-                unsupported = true
-            }
-        }, main)
-    }
-
-    override fun getView(): View = previewView
+    override fun getView(): View = preview.view
 
     fun capture(side: Boolean, result: MethodChannel.Result) {
-        if (unsupported || disposed) {
-            result.success(issue("unsupported"))
-            return
-        }
-        if (camera == null || inFlight) {
+        if (!preview.streaming || pending != null) {
             result.success(issue("notReady"))
             return
         }
 
-        inFlight = true
         pending = result
         handler.postDelayed(captureTimeout, 12_000)
-        previewView.display?.rotation?.let { cameraPhoto.targetRotation = it }
+        preview.view.display?.rotation?.let { cameraPhoto.targetRotation = it }
         cameraPhoto.takePicture(worker, object : ImageCapture.OnImageCapturedCallback() {
             override fun onCaptureSuccess(image: ImageProxy) {
                 val bitmap = image.use {
@@ -133,6 +106,7 @@ internal class FaceCaptureView(
             }
 
             override fun onError(exception: ImageCaptureException) {
+                Log.w(CAMERA_TAG, "capture error=${exception.imageCaptureError}")
                 main.execute { finish(result, issue("capture")) }
             }
         })
@@ -140,7 +114,13 @@ internal class FaceCaptureView(
 
     private fun inspect(bitmap: Bitmap, side: Boolean, result: MethodChannel.Result) {
         val image = InputImage.fromBitmap(bitmap, 0)
-        faces.process(image)
+        val detection = try {
+            faces.value.process(image)
+        } catch (error: Exception) {
+            detectorFailed(bitmap, result, error)
+            return
+        }
+        detection
             .addOnSuccessListener { found ->
                 if (pending !== result || disposed) {
                     bitmap.recycle()
@@ -172,14 +152,17 @@ internal class FaceCaptureView(
                     }
                 }
             }
-            .addOnFailureListener {
-                bitmap.recycle()
-                finish(result, issue("capture"))
-            }
+            .addOnFailureListener { detectorFailed(bitmap, result, it) }
     }
 
     private fun extractContour(image: InputImage, bitmap: Bitmap, result: MethodChannel.Result) {
-        contours.process(image)
+        val detection = try {
+            contours.value.process(image)
+        } catch (error: Exception) {
+            detectorFailed(bitmap, result, error)
+            return
+        }
+        detection
             .addOnSuccessListener { found ->
                 val geometry = found.singleOrNull()?.let(::frontGeometry)
                 if (disposed || pending !== result || geometry == null) {
@@ -189,10 +172,13 @@ internal class FaceCaptureView(
                     encode(bitmap, geometry, result)
                 }
             }
-            .addOnFailureListener {
-                bitmap.recycle()
-                finish(result, issue("landmarks"))
-            }
+            .addOnFailureListener { detectorFailed(bitmap, result, it) }
+    }
+
+    private fun detectorFailed(bitmap: Bitmap, result: MethodChannel.Result, error: Exception) {
+        Log.w(CAMERA_TAG, "detector failed: ${error.javaClass.simpleName}")
+        bitmap.recycle()
+        finish(result, issue("analysis"))
     }
 
     private fun encode(bitmap: Bitmap, geometry: Map<String, Any>, result: MethodChannel.Result) {
@@ -213,7 +199,6 @@ internal class FaceCaptureView(
     }
 
     private fun finish(result: MethodChannel.Result, data: Map<String, Any>) {
-        inFlight = false
         if (pending !== result) return
         pending = null
         handler.removeCallbacks(captureTimeout)
@@ -224,9 +209,9 @@ internal class FaceCaptureView(
         if (disposed) return
         disposed = true
         pending?.let { finish(it, issue("capture")) }
-        camera?.unbind(preview, cameraPhoto)
-        faces.close()
-        contours.close()
+        preview.dispose()
+        if (faces.isInitialized()) faces.value.close()
+        if (contours.isInitialized()) contours.value.close()
         worker.shutdown()
         onDispose()
     }

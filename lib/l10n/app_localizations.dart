@@ -1608,6 +1608,36 @@ abstract class AppLocalizations {
   /// **'We couldn’t check this photo. Try again.'**
   String get scanCaptureError;
 
+  /// No description provided for @scanCameraBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera is in use. Close other camera apps and retry.'**
+  String get scanCameraBusy;
+
+  /// No description provided for @scanCameraDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera access is off. Turn it on in Android settings and retry.'**
+  String get scanCameraDisabled;
+
+  /// No description provided for @scanCameraTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera preview didn’t start in time. Retry to restart the camera.'**
+  String get scanCameraTimeout;
+
+  /// No description provided for @scanCameraFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The front camera couldn’t start. Check camera access and retry.'**
+  String get scanCameraFailed;
+
+  /// No description provided for @scanAnalysisError.
+  ///
+  /// In en, this message translates to:
+  /// **'Face analysis couldn’t start. Take the photo again.'**
+  String get scanAnalysisError;
+
   /// No description provided for @scanNoFace.
   ///
   /// In en, this message translates to:
