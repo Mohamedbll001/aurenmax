@@ -924,6 +924,102 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appearanceShapeEstimate => 'Estimated face shape';
 
   @override
+  String get scanCaptureTimeout =>
+      'This photo took too long. Tap Retry to restart the camera.';
+
+  @override
+  String get appearanceFour => '4 of 4 measures';
+
+  @override
+  String get appearanceThree => '3 of 4 measures';
+
+  @override
+  String get appearanceRatio => 'Face ratio';
+
+  @override
+  String appearanceMultiplier(String ratio) {
+    return '$ratio×';
+  }
+
+  @override
+  String get appearanceRatioHint => 'Height compared to width';
+
+  @override
+  String get appearanceSpacing => 'Eye spacing';
+
+  @override
+  String get appearanceSpacingHint =>
+      'Centre to centre, as a share of face width';
+
+  @override
+  String get appearanceSides => 'Side difference';
+
+  @override
+  String get appearanceSidesHint => 'How much left and right widths differ';
+
+  @override
+  String get appearanceLower => 'Lower width';
+
+  @override
+  String get appearanceLowerHint => 'Width near the jaw compared to the cheeks';
+
+  @override
+  String get appearanceMissing => 'Not saved';
+
+  @override
+  String get appearanceStyles => 'Styles to try';
+
+  @override
+  String get appearanceHome => 'At home';
+
+  @override
+  String get appearanceSalon => 'At the salon';
+
+  @override
+  String get appearancePart => 'Soft side part';
+
+  @override
+  String get appearanceVolume => 'Fuller sides';
+
+  @override
+  String get appearanceTaper => 'Textured taper';
+
+  @override
+  String get appearanceRounded => 'Rounded beard';
+
+  @override
+  String get appearanceStubble => 'Light stubble';
+
+  @override
+  String get appearanceBoxed => 'Short boxed beard';
+
+  @override
+  String get appearanceClean => 'No beard';
+
+  @override
+  String get appearanceRoundFrames => 'Round frames';
+
+  @override
+  String get appearanceWideFrames => 'Wide frames';
+
+  @override
+  String get appearanceSlimFrames => 'Slim rectangles';
+
+  @override
+  String get appearanceNoFrames => 'No glasses';
+
+  @override
+  String get appearanceSalonPart => 'Ask for soft layers around a side part.';
+
+  @override
+  String get appearanceSalonVolume =>
+      'Ask to keep volume at the sides and less height on top.';
+
+  @override
+  String get appearanceSalonTaper =>
+      'Show the taper and ask to keep texture on top.';
+
+  @override
   String get faceShapeOval => 'Oval';
 
   @override
@@ -946,7 +1042,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appearanceUncertainty =>
-      'These estimates describe this photo. Pose, expression and camera distance can change the measurements. Natural differences between sides are common.';
+      'Pose, expression and distance can change these estimates. Small differences between sides are common.';
 
   @override
   String get appearanceReportBasis =>
@@ -954,14 +1050,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appearanceMeasureHint =>
-      'Natural asymmetry is common. Compare reports taken in similar light and pose.';
+      'We compare both sides at five heights, using the midpoint between the eyes. Each difference is relative to the width at that height.';
 
   @override
   String get appearanceSuggestionNote =>
-      'Suggestions are broad starting points. Choose what suits your hair, growth, comfort and budget.';
+      'Starting ideas only. Tap a style to change it for this visit.';
 
   @override
-  String get appearanceGeometry => 'Proportions and symmetry';
+  String get appearanceGeometry => 'View details';
 
   @override
   String get appearanceHeightRatio => 'Face height ÷ width';
@@ -1000,15 +1096,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appearanceLegacyGeometry =>
-      'This saved report uses the original measurement method.';
-
-  @override
-  String get appearanceBeardByGrowth =>
-      'Choose a style that suits your growth and routine. If growth is uneven, try light stubble or a clean shave. If you prefer a fuller beard, start by tidying your usual neckline.';
+      'This older report uses one reference width for all five side comparisons. New scans use the width at each height.';
 
   @override
   String get appearanceSkinPlan =>
-      'Choose one step from your morning or evening routine that you already tolerate and can repeat. Use your own observations to decide whether it fits.';
+      'Repeat one skincare step you already tolerate.';
 
   @override
   String get appearanceOpenRoutine => 'Open skincare routine';
@@ -1027,77 +1119,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appearanceHairSoft =>
-      'Try soft layers or a side part. Ask your stylist how each option works with your natural texture.';
+      'Sweep damp hair to one side and let it dry.';
 
   @override
   String get appearanceHairWidth =>
-      'Try leaving some volume at the sides. Bring a reference photo and ask for a version you can manage each morning.';
+      'Lift the sides with your fingers as your hair dries.';
 
   @override
   String get appearanceHairAngles =>
-      'Try a textured top with a gradual taper. Adjust the length to the time you want to spend styling it.';
-
-  @override
-  String get appearanceHairGeneral =>
-      'Save a reference that matches your texture and length. Start with a small change you can style on an ordinary day.';
+      'Shape the top with your fingers and smooth the sides.';
 
   @override
   String get appearanceBeardSoft =>
-      'If you wear a beard, try a short rounded outline and keep the length you find comfortable.';
+      'Comb your beard down and round the corners.';
 
   @override
   String get appearanceBeardWidth =>
-      'If you wear a beard, try an even short length around the chin and cheeks before changing the outline.';
+      'Use the same short guard on cheeks and chin.';
 
   @override
   String get appearanceBeardAngles =>
-      'If you wear a beard, compare neat stubble with a short, softly squared outline.';
-
-  @override
-  String get appearanceBeardGeneral =>
-      'If you wear a beard, start with your usual length and tidy the neckline. Keep the style if it feels easy to maintain.';
+      'Keep the chin short and square off the edges.';
 
   @override
   String get appearanceGlassesSoft =>
-      'Try rounded or softly oval frames. Check that they sit comfortably when you smile.';
+      'Smile in round frames to check they clear your cheeks.';
 
   @override
   String get appearanceGlassesWidth =>
-      'Try a slightly wider frame with some lens height. Check the fit at the bridge and temples.';
+      'Try wide frames and check for pressure at the temples.';
 
   @override
   String get appearanceGlassesAngles =>
-      'Compare a slim rectangular frame with a soft square frame. Choose the one that rests comfortably at the bridge.';
+      'Try slim frames and check that the bridge stays put.';
 
   @override
-  String get appearanceGlassesGeneral =>
-      'Try two frame shapes in person. Check bridge comfort and whether the temples feel secure.';
-
-  @override
-  String get appearanceGroomingAdvice =>
-      'Set aside ten minutes to tidy one detail you care about, such as styling your hair or cleaning your glasses.';
-
-  @override
-  String get appearancePlan => 'Your next step';
+  String get appearancePlan => 'Your next 3 steps';
 
   @override
   String get appearancePlanAdvice =>
-      'Pick one change from the suggestions. Try it for a week and keep what feels comfortable and practical.';
-
-  @override
-  String get appearanceOpenToday => 'View today’s habits';
-
-  @override
-  String get appearanceFocusSoft =>
-      'Start with a frame fitting. Compare two rounded shapes and note which feels comfortable after a few minutes.';
-
-  @override
-  String get appearanceFocusWidth =>
-      'At your next styling session, keep the sides a little fuller. Check how quickly you can repeat the look the next morning.';
-
-  @override
-  String get appearanceFocusAngles =>
-      'Try one new styling technique on a day without time pressure. Keep it if it fits your usual grooming routine.';
+      'Check the look in daylight before deciding.';
 
   @override
   String get progressWeek => 'Last 7 days';

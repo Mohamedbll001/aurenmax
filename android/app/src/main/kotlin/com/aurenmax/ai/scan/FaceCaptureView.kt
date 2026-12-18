@@ -72,7 +72,11 @@ internal class FaceCaptureView(
     private val handler = Handler(Looper.getMainLooper())
     private var pending: MethodChannel.Result? = null
     private var disposed = false
+    private var timedOut = false
     private val captureTimeout = Runnable {
+        // Finishing a channel call cannot cancel an in-flight detector task.
+        // Only a fresh platform view may start the next capture.
+        timedOut = true
         Log.w(CAMERA_TAG, "capture timed out")
         pending?.let { finish(it, issue("timeout")) }
     }
@@ -80,15 +84,14 @@ internal class FaceCaptureView(
     override fun getView(): View = preview.view
 
     fun capture(side: Boolean, result: MethodChannel.Result) {
-        if (!preview.streaming || pending != null) {
+        if (disposed || timedOut || !preview.streaming || pending != null) {
             result.success(issue("notReady"))
             return
         }
 
         pending = result
         handler.postDelayed(captureTimeout, 12_000)
-        preview.view.display?.rotation?.let { cameraPhoto.targetRotation = it }
-        cameraPhoto.takePicture(worker, object : ImageCapture.OnImageCapturedCallback() {
+        val callback = object : ImageCapture.OnImageCapturedCallback() {
             override fun onCaptureSuccess(image: ImageProxy) {
                 val bitmap = image.use {
                     runCatching { uprightBitmap(it) }.getOrNull()
@@ -109,7 +112,14 @@ internal class FaceCaptureView(
                 Log.w(CAMERA_TAG, "capture error=${exception.imageCaptureError}")
                 main.execute { finish(result, issue("capture")) }
             }
-        })
+        }
+        try {
+            preview.view.display?.rotation?.let { cameraPhoto.targetRotation = it }
+            cameraPhoto.takePicture(worker, callback)
+        } catch (_: RuntimeException) {
+            Log.w(CAMERA_TAG, "capture could not start")
+            finish(result, issue("capture"))
+        }
     }
 
     private fun inspect(bitmap: Bitmap, side: Boolean, result: MethodChannel.Result) {

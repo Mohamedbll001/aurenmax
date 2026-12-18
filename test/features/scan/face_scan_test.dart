@@ -298,6 +298,46 @@ void main() {
   );
 
   testWidgets(
+    'capture timeout retires the preview and retries only the side photo',
+    (tester) async {
+      final camera = _Camera(
+        replies: [_front, const RejectedCapture(ScanIssue.timeout), _side],
+      );
+      final vault = _Vault();
+      await _mount(tester, camera, vault);
+      await tester.tap(find.byKey(const ValueKey('scan-permission')));
+      await settle(tester);
+      final shutter = find.byKey(const ValueKey('scan-capture'));
+      final capture = tester.widget<FilledButton>(shutter).onPressed!;
+      capture();
+      capture();
+      await settle(tester);
+      expect(camera.angles, [CaptureAngle.front]);
+      await tester.ensureVisible(shutter);
+      await tester.tap(shutter);
+      await settle(tester);
+      expect(find.byType(_PreviewStub), findsNothing);
+      expect(find.textContaining('photo took too long'), findsOneWidget);
+      expect(shutter, findsNothing);
+      await tester.tap(find.text('Retry'));
+      await settle(tester);
+      await tester.ensureVisible(shutter);
+      await tester.tap(shutter);
+      await settle(tester);
+      expect(camera.angles, [
+        CaptureAngle.front,
+        CaptureAngle.side,
+        CaptureAngle.side,
+      ]);
+      expect(find.text('Review both photos'), findsOneWidget);
+      expect(vault.entries, isEmpty);
+      expect(camera.secure, [true]);
+      await disposeApp(tester);
+      expect(camera.secure, [true, false]);
+    },
+  );
+
+  testWidgets(
     'a stalled preview times out only in the foreground and can restart',
     (tester) async {
       final camera = _Camera()..previews.add(const Stream.empty());

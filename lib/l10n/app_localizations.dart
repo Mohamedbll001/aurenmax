@@ -1710,6 +1710,186 @@ abstract class AppLocalizations {
   /// **'Estimated face shape'**
   String get appearanceShapeEstimate;
 
+  /// No description provided for @scanCaptureTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'This photo took too long. Tap Retry to restart the camera.'**
+  String get scanCaptureTimeout;
+
+  /// No description provided for @appearanceFour.
+  ///
+  /// In en, this message translates to:
+  /// **'4 of 4 measures'**
+  String get appearanceFour;
+
+  /// No description provided for @appearanceThree.
+  ///
+  /// In en, this message translates to:
+  /// **'3 of 4 measures'**
+  String get appearanceThree;
+
+  /// No description provided for @appearanceRatio.
+  ///
+  /// In en, this message translates to:
+  /// **'Face ratio'**
+  String get appearanceRatio;
+
+  /// No description provided for @appearanceMultiplier.
+  ///
+  /// In en, this message translates to:
+  /// **'{ratio}×'**
+  String appearanceMultiplier(String ratio);
+
+  /// No description provided for @appearanceRatioHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Height compared to width'**
+  String get appearanceRatioHint;
+
+  /// No description provided for @appearanceSpacing.
+  ///
+  /// In en, this message translates to:
+  /// **'Eye spacing'**
+  String get appearanceSpacing;
+
+  /// No description provided for @appearanceSpacingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Centre to centre, as a share of face width'**
+  String get appearanceSpacingHint;
+
+  /// No description provided for @appearanceSides.
+  ///
+  /// In en, this message translates to:
+  /// **'Side difference'**
+  String get appearanceSides;
+
+  /// No description provided for @appearanceSidesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'How much left and right widths differ'**
+  String get appearanceSidesHint;
+
+  /// No description provided for @appearanceLower.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower width'**
+  String get appearanceLower;
+
+  /// No description provided for @appearanceLowerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Width near the jaw compared to the cheeks'**
+  String get appearanceLowerHint;
+
+  /// No description provided for @appearanceMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved'**
+  String get appearanceMissing;
+
+  /// No description provided for @appearanceStyles.
+  ///
+  /// In en, this message translates to:
+  /// **'Styles to try'**
+  String get appearanceStyles;
+
+  /// No description provided for @appearanceHome.
+  ///
+  /// In en, this message translates to:
+  /// **'At home'**
+  String get appearanceHome;
+
+  /// No description provided for @appearanceSalon.
+  ///
+  /// In en, this message translates to:
+  /// **'At the salon'**
+  String get appearanceSalon;
+
+  /// No description provided for @appearancePart.
+  ///
+  /// In en, this message translates to:
+  /// **'Soft side part'**
+  String get appearancePart;
+
+  /// No description provided for @appearanceVolume.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuller sides'**
+  String get appearanceVolume;
+
+  /// No description provided for @appearanceTaper.
+  ///
+  /// In en, this message translates to:
+  /// **'Textured taper'**
+  String get appearanceTaper;
+
+  /// No description provided for @appearanceRounded.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounded beard'**
+  String get appearanceRounded;
+
+  /// No description provided for @appearanceStubble.
+  ///
+  /// In en, this message translates to:
+  /// **'Light stubble'**
+  String get appearanceStubble;
+
+  /// No description provided for @appearanceBoxed.
+  ///
+  /// In en, this message translates to:
+  /// **'Short boxed beard'**
+  String get appearanceBoxed;
+
+  /// No description provided for @appearanceClean.
+  ///
+  /// In en, this message translates to:
+  /// **'No beard'**
+  String get appearanceClean;
+
+  /// No description provided for @appearanceRoundFrames.
+  ///
+  /// In en, this message translates to:
+  /// **'Round frames'**
+  String get appearanceRoundFrames;
+
+  /// No description provided for @appearanceWideFrames.
+  ///
+  /// In en, this message translates to:
+  /// **'Wide frames'**
+  String get appearanceWideFrames;
+
+  /// No description provided for @appearanceSlimFrames.
+  ///
+  /// In en, this message translates to:
+  /// **'Slim rectangles'**
+  String get appearanceSlimFrames;
+
+  /// No description provided for @appearanceNoFrames.
+  ///
+  /// In en, this message translates to:
+  /// **'No glasses'**
+  String get appearanceNoFrames;
+
+  /// No description provided for @appearanceSalonPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for soft layers around a side part.'**
+  String get appearanceSalonPart;
+
+  /// No description provided for @appearanceSalonVolume.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask to keep volume at the sides and less height on top.'**
+  String get appearanceSalonVolume;
+
+  /// No description provided for @appearanceSalonTaper.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the taper and ask to keep texture on top.'**
+  String get appearanceSalonTaper;
+
   /// No description provided for @faceShapeOval.
   ///
   /// In en, this message translates to:
@@ -1755,7 +1935,7 @@ abstract class AppLocalizations {
   /// No description provided for @appearanceUncertainty.
   ///
   /// In en, this message translates to:
-  /// **'These estimates describe this photo. Pose, expression and camera distance can change the measurements. Natural differences between sides are common.'**
+  /// **'Pose, expression and distance can change these estimates. Small differences between sides are common.'**
   String get appearanceUncertainty;
 
   /// No description provided for @appearanceReportBasis.
@@ -1767,19 +1947,19 @@ abstract class AppLocalizations {
   /// No description provided for @appearanceMeasureHint.
   ///
   /// In en, this message translates to:
-  /// **'Natural asymmetry is common. Compare reports taken in similar light and pose.'**
+  /// **'We compare both sides at five heights, using the midpoint between the eyes. Each difference is relative to the width at that height.'**
   String get appearanceMeasureHint;
 
   /// No description provided for @appearanceSuggestionNote.
   ///
   /// In en, this message translates to:
-  /// **'Suggestions are broad starting points. Choose what suits your hair, growth, comfort and budget.'**
+  /// **'Starting ideas only. Tap a style to change it for this visit.'**
   String get appearanceSuggestionNote;
 
   /// No description provided for @appearanceGeometry.
   ///
   /// In en, this message translates to:
-  /// **'Proportions and symmetry'**
+  /// **'View details'**
   String get appearanceGeometry;
 
   /// No description provided for @appearanceHeightRatio.
@@ -1845,19 +2025,13 @@ abstract class AppLocalizations {
   /// No description provided for @appearanceLegacyGeometry.
   ///
   /// In en, this message translates to:
-  /// **'This saved report uses the original measurement method.'**
+  /// **'This older report uses one reference width for all five side comparisons. New scans use the width at each height.'**
   String get appearanceLegacyGeometry;
-
-  /// No description provided for @appearanceBeardByGrowth.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose a style that suits your growth and routine. If growth is uneven, try light stubble or a clean shave. If you prefer a fuller beard, start by tidying your usual neckline.'**
-  String get appearanceBeardByGrowth;
 
   /// No description provided for @appearanceSkinPlan.
   ///
   /// In en, this message translates to:
-  /// **'Choose one step from your morning or evening routine that you already tolerate and can repeat. Use your own observations to decide whether it fits.'**
+  /// **'Repeat one skincare step you already tolerate.'**
   String get appearanceSkinPlan;
 
   /// No description provided for @appearanceOpenRoutine.
@@ -1893,116 +2067,68 @@ abstract class AppLocalizations {
   /// No description provided for @appearanceHairSoft.
   ///
   /// In en, this message translates to:
-  /// **'Try soft layers or a side part. Ask your stylist how each option works with your natural texture.'**
+  /// **'Sweep damp hair to one side and let it dry.'**
   String get appearanceHairSoft;
 
   /// No description provided for @appearanceHairWidth.
   ///
   /// In en, this message translates to:
-  /// **'Try leaving some volume at the sides. Bring a reference photo and ask for a version you can manage each morning.'**
+  /// **'Lift the sides with your fingers as your hair dries.'**
   String get appearanceHairWidth;
 
   /// No description provided for @appearanceHairAngles.
   ///
   /// In en, this message translates to:
-  /// **'Try a textured top with a gradual taper. Adjust the length to the time you want to spend styling it.'**
+  /// **'Shape the top with your fingers and smooth the sides.'**
   String get appearanceHairAngles;
-
-  /// No description provided for @appearanceHairGeneral.
-  ///
-  /// In en, this message translates to:
-  /// **'Save a reference that matches your texture and length. Start with a small change you can style on an ordinary day.'**
-  String get appearanceHairGeneral;
 
   /// No description provided for @appearanceBeardSoft.
   ///
   /// In en, this message translates to:
-  /// **'If you wear a beard, try a short rounded outline and keep the length you find comfortable.'**
+  /// **'Comb your beard down and round the corners.'**
   String get appearanceBeardSoft;
 
   /// No description provided for @appearanceBeardWidth.
   ///
   /// In en, this message translates to:
-  /// **'If you wear a beard, try an even short length around the chin and cheeks before changing the outline.'**
+  /// **'Use the same short guard on cheeks and chin.'**
   String get appearanceBeardWidth;
 
   /// No description provided for @appearanceBeardAngles.
   ///
   /// In en, this message translates to:
-  /// **'If you wear a beard, compare neat stubble with a short, softly squared outline.'**
+  /// **'Keep the chin short and square off the edges.'**
   String get appearanceBeardAngles;
-
-  /// No description provided for @appearanceBeardGeneral.
-  ///
-  /// In en, this message translates to:
-  /// **'If you wear a beard, start with your usual length and tidy the neckline. Keep the style if it feels easy to maintain.'**
-  String get appearanceBeardGeneral;
 
   /// No description provided for @appearanceGlassesSoft.
   ///
   /// In en, this message translates to:
-  /// **'Try rounded or softly oval frames. Check that they sit comfortably when you smile.'**
+  /// **'Smile in round frames to check they clear your cheeks.'**
   String get appearanceGlassesSoft;
 
   /// No description provided for @appearanceGlassesWidth.
   ///
   /// In en, this message translates to:
-  /// **'Try a slightly wider frame with some lens height. Check the fit at the bridge and temples.'**
+  /// **'Try wide frames and check for pressure at the temples.'**
   String get appearanceGlassesWidth;
 
   /// No description provided for @appearanceGlassesAngles.
   ///
   /// In en, this message translates to:
-  /// **'Compare a slim rectangular frame with a soft square frame. Choose the one that rests comfortably at the bridge.'**
+  /// **'Try slim frames and check that the bridge stays put.'**
   String get appearanceGlassesAngles;
-
-  /// No description provided for @appearanceGlassesGeneral.
-  ///
-  /// In en, this message translates to:
-  /// **'Try two frame shapes in person. Check bridge comfort and whether the temples feel secure.'**
-  String get appearanceGlassesGeneral;
-
-  /// No description provided for @appearanceGroomingAdvice.
-  ///
-  /// In en, this message translates to:
-  /// **'Set aside ten minutes to tidy one detail you care about, such as styling your hair or cleaning your glasses.'**
-  String get appearanceGroomingAdvice;
 
   /// No description provided for @appearancePlan.
   ///
   /// In en, this message translates to:
-  /// **'Your next step'**
+  /// **'Your next 3 steps'**
   String get appearancePlan;
 
   /// No description provided for @appearancePlanAdvice.
   ///
   /// In en, this message translates to:
-  /// **'Pick one change from the suggestions. Try it for a week and keep what feels comfortable and practical.'**
+  /// **'Check the look in daylight before deciding.'**
   String get appearancePlanAdvice;
-
-  /// No description provided for @appearanceOpenToday.
-  ///
-  /// In en, this message translates to:
-  /// **'View today’s habits'**
-  String get appearanceOpenToday;
-
-  /// No description provided for @appearanceFocusSoft.
-  ///
-  /// In en, this message translates to:
-  /// **'Start with a frame fitting. Compare two rounded shapes and note which feels comfortable after a few minutes.'**
-  String get appearanceFocusSoft;
-
-  /// No description provided for @appearanceFocusWidth.
-  ///
-  /// In en, this message translates to:
-  /// **'At your next styling session, keep the sides a little fuller. Check how quickly you can repeat the look the next morning.'**
-  String get appearanceFocusWidth;
-
-  /// No description provided for @appearanceFocusAngles.
-  ///
-  /// In en, this message translates to:
-  /// **'Try one new styling technique on a day without time pressure. Keep it if it fits your usual grooming routine.'**
-  String get appearanceFocusAngles;
 
   /// No description provided for @progressWeek.
   ///

@@ -69,6 +69,7 @@ class _ScanCaptureScreenState extends ConsumerState<ScanCaptureScreen> {
   }
 
   Future<void> _capture(int view, CaptureAngle angle) async {
+    if (_busy || _view != view) return;
     setState(() {
       _busy = true;
       _issue = null;
@@ -91,6 +92,10 @@ class _ScanCaptureScreenState extends ConsumerState<ScanCaptureScreen> {
       switch (result) {
         case RejectedCapture(:final issue):
           _issue = issue;
+          if (issue == ScanIssue.timeout) {
+            _view = null;
+            _previewError = PreviewState.timeout;
+          }
         case AcceptedCapture():
           if (angle == CaptureAngle.front) {
             _front = result;
@@ -272,9 +277,10 @@ class _ScanCaptureScreenState extends ConsumerState<ScanCaptureScreen> {
                 const SizedBox(height: 16),
                 FilledButton.icon(
                   key: const ValueKey('scan-capture'),
-                  onPressed: _busy || _view == null
-                      ? null
-                      : () => _capture(_view!, angle),
+                  onPressed: switch (_view) {
+                    final view? when !_busy => () => _capture(view, angle),
+                    _ => null,
+                  },
                   icon: const Icon(Icons.camera_alt_outlined),
                   label: Text(l10n.scanTakePhoto),
                 ),
@@ -292,6 +298,8 @@ class _ScanCaptureScreenState extends ConsumerState<ScanCaptureScreen> {
                     child: Text(switch (_previewError) {
                       PreviewState.busy => l10n.scanCameraBusy,
                       PreviewState.disabled => l10n.scanCameraDisabled,
+                      PreviewState.timeout when _issue == ScanIssue.timeout =>
+                        l10n.scanCaptureTimeout,
                       PreviewState.timeout => l10n.scanCameraTimeout,
                       PreviewState.denied => l10n.scanPermissionDenied,
                       PreviewState.unsupported => l10n.scanUnsupported,

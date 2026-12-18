@@ -1,3 +1,29 @@
+# Sprint 09 handoff
+
+**18 December 2026** · `sprint/advanced-report-09` from camera hotfix `6048d3f`.
+
+Owner confirmed capture and report generation on a physical Android phone for the base build. Sprint 09 device review is pending.
+
+## Audit checkpoint
+
+The front contour and eye centres support four primary ratios in v2. V1 has three. Brow and nose data are optional. The base report hid the numbers and repeated style advice. A timeout could allow another capture on the old native view. See [Sprint 09](SPRINT_09_REPORT.md) for the audit, formulas and device checklist.
+
+## Implementation checkpoint
+
+Implemented the report, four translations, style picker and fresh camera retry. Preferences are session-only. Synthetic preview reviewed with bundled fonts and art. No photo or raw landmark is needed for the report. The [scoring review](BEAUTY_SCORE_SPEC.md) keeps D27 and separates the proposed owner study. No added angles, attractiveness score, new models, service calls or schema changes.
+
+## Verification checkpoint
+
+Formatting checked 192 files. Analysis was clean. After localizing the multiplier and using AssetImage, the final full suite passed all 284 tests. Native scripts passed 16 capture and 30 reminder assertions. The internal release rebuild passed signer, manifest and ML Kit registrar checks.
+
+## Resume here
+
+Use `sprint/advanced-report-09` and the [Sprint 09 device checklist](SPRINT_09_REPORT.md#physical-acceptance-still-required). The local APK is `build/app/outputs/flutter-apk/app-internal-release.apk`, 95,918,944 bytes. SHA-256 is `a33566f32afeceeddf21cc52852223133a7aab4755bc4da4681df4f7ada89bad`. The local synthetic layout preview is `build/sprint09-synthetic-report.png`. Both are build artifacts outside Git.
+
+Owner review is pending for physical acceptance, TalkBack, translation quality, ten-second comprehension and calibration. Keep the cooldown during checks. Do not merge into main or mark M22 or production approved.
+
+---
+
 # Codex handoff — Sprint 05A
 
 **December 8, 2026** · `sprint/security-review` · Base `b1a565e`

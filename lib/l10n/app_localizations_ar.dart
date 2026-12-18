@@ -917,6 +917,101 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appearanceShapeEstimate => 'شكل الوجه التقريبي';
 
   @override
+  String get scanCaptureTimeout =>
+      'استغرق التقاط الصورة وقتًا طويلًا. اضغط على إعادة المحاولة لتشغيل الكاميرا من جديد.';
+
+  @override
+  String get appearanceFour => '٤ من ٤ قياسات';
+
+  @override
+  String get appearanceThree => '٣ من ٤ قياسات';
+
+  @override
+  String get appearanceRatio => 'نسبة الوجه';
+
+  @override
+  String appearanceMultiplier(String ratio) {
+    return '$ratio×';
+  }
+
+  @override
+  String get appearanceRatioHint => 'الطول مقارنة بالعرض';
+
+  @override
+  String get appearanceSpacing => 'تباعد العينين';
+
+  @override
+  String get appearanceSpacingHint => 'بين مركزي العينين كنسبة من عرض الوجه';
+
+  @override
+  String get appearanceSides => 'فرق الجانبين';
+
+  @override
+  String get appearanceSidesHint => 'مدى اختلاف عرض الجانبين';
+
+  @override
+  String get appearanceLower => 'عرض أسفل الوجه';
+
+  @override
+  String get appearanceLowerHint => 'العرض قرب الفك مقارنة بعرض الخدّين';
+
+  @override
+  String get appearanceMissing => 'غير محفوظ';
+
+  @override
+  String get appearanceStyles => 'إطلالات للتجربة';
+
+  @override
+  String get appearanceHome => 'في المنزل';
+
+  @override
+  String get appearanceSalon => 'في الصالون';
+
+  @override
+  String get appearancePart => 'فرق جانبي ناعم';
+
+  @override
+  String get appearanceVolume => 'شعر أكثف على الجانبين';
+
+  @override
+  String get appearanceTaper => 'تدرّج بتموّجات';
+
+  @override
+  String get appearanceRounded => 'لحية مستديرة';
+
+  @override
+  String get appearanceStubble => 'لحية خفيفة';
+
+  @override
+  String get appearanceBoxed => 'لحية قصيرة مربّعة';
+
+  @override
+  String get appearanceClean => 'بدون لحية';
+
+  @override
+  String get appearanceRoundFrames => 'إطار دائري';
+
+  @override
+  String get appearanceWideFrames => 'إطار عريض';
+
+  @override
+  String get appearanceSlimFrames => 'إطار مستطيل رفيع';
+
+  @override
+  String get appearanceNoFrames => 'بدون نظارات';
+
+  @override
+  String get appearanceSalonPart => 'اطلب طبقات ناعمة حول فرق جانبي.';
+
+  @override
+  String get appearanceSalonVolume =>
+      'اطلب الحفاظ على كثافة الجانبين وتقليل الارتفاع في الأعلى.';
+
+  @override
+  String get appearanceSalonTaper =>
+      'اعرض مثال التدرّج واطلب إبقاء التموجات في الأعلى.';
+
+  @override
   String get faceShapeOval => 'بيضاوي';
 
   @override
@@ -939,7 +1034,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get appearanceUncertainty =>
-      'تصف هذه التقديرات هذه الصورة. قد تتغيّر القياسات حسب وضع الرأس والتعبير والمسافة من الكاميرا. الاختلاف الطبيعي بين جانبي الوجه مألوف.';
+      'قد تتغيّر التقديرات مع الوضعية والتعبير والمسافة. الفروق البسيطة بين الجانبين شائعة.';
 
   @override
   String get appearanceReportBasis =>
@@ -947,14 +1042,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get appearanceMeasureHint =>
-      'الاختلاف الطبيعي بين الجانبين شائع. قارن تقارير أُخذت في إضاءة ووضعية متشابهتين.';
+      'نقارن الجانبين عند خمسة مستويات انطلاقًا من منتصف المسافة بين العينين. يُحسب كل فرق كنسبة من العرض عند مستواه.';
 
   @override
   String get appearanceSuggestionNote =>
-      'الاقتراحات نقاط بداية عامة. اختر ما يناسب شعرك ونموّ لحيتك وراحتك وميزانيتك.';
+      'أفكار أولية. اضغط على أي نمط لتغييره خلال هذه الزيارة.';
 
   @override
-  String get appearanceGeometry => 'النسب والتماثل';
+  String get appearanceGeometry => 'عرض التفاصيل';
 
   @override
   String get appearanceHeightRatio => 'ارتفاع الوجه ÷ عرضه';
@@ -993,15 +1088,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get appearanceLegacyGeometry =>
-      'يستخدم هذا التقرير المحفوظ طريقة القياس الأصلية.';
+      'يستخدم هذا التقرير القديم عرضًا واحدًا للمقارنات الخمس بين الجانبين. تستخدم الفحوص الجديدة العرض عند كل مستوى.';
 
   @override
-  String get appearanceBeardByGrowth =>
-      'اختر شكلاً يناسب نمو اللحية وروتينك. إذا كان النمو متفاوتاً فجرّب لحية خفيفة أو حلاقة كاملة. وإذا كنت تفضّل لحية أكثف، فابدأ بتهذيب خط الرقبة المعتاد.';
-
-  @override
-  String get appearanceSkinPlan =>
-      'اختر خطوة صباحية أو مسائية تتحملها بشرتك بالفعل ويمكنك تكرارها. استند إلى ملاحظاتك لتقرر إن كانت تناسبك.';
+  String get appearanceSkinPlan => 'كرّر خطوة عناية اعتادت عليها بشرتك.';
 
   @override
   String get appearanceOpenRoutine => 'فتح روتين العناية بالبشرة';
@@ -1019,78 +1109,45 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appearanceGrooming => 'العناية الشخصية';
 
   @override
-  String get appearanceHairSoft =>
-      'جرّب طبقات خفيفة أو فرقًا جانبيًا. اسأل مصفف الشعر عن الخيار المناسب لطبيعة شعرك.';
+  String get appearanceHairSoft => 'صفّف شعرك الرطب إلى جانب واحد واتركه يجف.';
 
   @override
   String get appearanceHairWidth =>
-      'جرّب إبقاء بعض الكثافة على الجانبين. أحضر صورة مرجعية واطلب تسريحة يسهل ترتيبها صباحًا.';
+      'ارفع الشعر على الجانبين بأصابعك أثناء جفافه.';
 
   @override
   String get appearanceHairAngles =>
-      'جرّب إضافة ملمس في الأعلى مع تدرّج الجانبين. اختر طولًا يتناسب مع الوقت المتاح لتصفيفه.';
+      'شكّل الشعر في الأعلى بأصابعك وملّس الجانبين.';
 
   @override
-  String get appearanceHairGeneral =>
-      'احفظ صورة مرجعية تشبه طبيعة شعرك وطوله. ابدأ بتغيير بسيط يسهل تصفيفه في يوم عادي.';
-
-  @override
-  String get appearanceBeardSoft =>
-      'إذا كنت تترك لحية، جرّب تحديدًا قصيرًا ومستديرًا واختر الطول الذي يريحك.';
+  String get appearanceBeardSoft => 'مشّط لحيتك إلى الأسفل ودوّر الأطراف.';
 
   @override
   String get appearanceBeardWidth =>
-      'إذا كنت تترك لحية، جرّب طولًا قصيرًا ومتساويًا عند الذقن والخدين قبل تغيير التحديد.';
+      'استخدم مشط التشذيب القصير نفسه للخدّين والذقن.';
 
   @override
   String get appearanceBeardAngles =>
-      'إذا كنت تترك لحية، قارن بين لحية خفيفة مرتبة وتحديد قصير بزوايا ناعمة.';
-
-  @override
-  String get appearanceBeardGeneral =>
-      'إذا كنت تترك لحية، ابدأ بطولك المعتاد ورتّب حدودها عند الرقبة. احتفظ بالشكل إذا سهلت العناية به.';
+      'أبقِ شعر الذقن قصيرًا وشذّب الأطراف بشكل مربّع.';
 
   @override
   String get appearanceGlassesSoft =>
-      'جرّب إطارات دائرية أو بيضاوية ناعمة. تأكّد من راحتها عند الابتسام.';
+      'ابتسم للتأكد من أن الإطار الدائري لا يلامس خدّيك.';
 
   @override
   String get appearanceGlassesWidth =>
-      'جرّب إطارًا أعرض قليلًا بعدسات أعلى. تحقّق من ملاءمته عند الأنف والصدغين.';
+      'جرّب إطارًا عريضًا وتأكّد من راحة الصدغين.';
 
   @override
   String get appearanceGlassesAngles =>
-      'قارن بين إطار مستطيل رفيع وآخر مربع بزوايا ناعمة. اختر الأريح على الأنف.';
+      'جرّب إطارًا رفيعًا وتأكّد من ثباته على الأنف.';
 
   @override
-  String get appearanceGlassesGeneral =>
-      'جرّب شكلين من الإطارات شخصيًا. تحقّق من راحتهما على الأنف وثباتهما عند الصدغين.';
-
-  @override
-  String get appearanceGroomingAdvice =>
-      'خصص عشر دقائق للعناية بتفصيل يهمّك، مثل تصفيف شعرك أو تنظيف نظارتك.';
-
-  @override
-  String get appearancePlan => 'خطوتك القادمة';
+  String get appearancePlan => 'خطواتك الثلاث التالية';
 
   @override
   String get appearancePlanAdvice =>
-      'اختر تغييرًا واحدًا من الاقتراحات. جرّبه أسبوعًا واحتفظ بما تجده مريحًا وعمليًا.';
-
-  @override
-  String get appearanceOpenToday => 'عرض عادات اليوم';
-
-  @override
-  String get appearanceFocusSoft =>
-      'ابدأ بتجربة النظارات. قارن شكلين مستديرين ولاحظ أيهما يبقى مريحًا بعد بضع دقائق.';
-
-  @override
-  String get appearanceFocusWidth =>
-      'في التصفيف القادم، اترك حجمًا أكبر قليلًا على الجانبين. لاحظ سهولة تكرار التسريحة صباح اليوم التالي.';
-
-  @override
-  String get appearanceFocusAngles =>
-      'جرّب طريقة تصفيف جديدة في يوم لديك فيه وقت. احتفظ بها إذا ناسبت روتين العناية المعتاد.';
+      'شاهد الإطلالة في ضوء النهار قبل الاختيار.';
 
   @override
   String get progressWeek => 'آخر 7 أيام';

@@ -937,6 +937,104 @@ class AppLocalizationsEs extends AppLocalizations {
   String get appearanceShapeEstimate => 'Forma estimada del rostro';
 
   @override
+  String get scanCaptureTimeout =>
+      'La foto tardó demasiado. Pulsa Reintentar para reiniciar la cámara.';
+
+  @override
+  String get appearanceFour => '4 de 4 medidas';
+
+  @override
+  String get appearanceThree => '3 de 4 medidas';
+
+  @override
+  String get appearanceRatio => 'Proporción';
+
+  @override
+  String appearanceMultiplier(String ratio) {
+    return '$ratio×';
+  }
+
+  @override
+  String get appearanceRatioHint => 'Altura respecto al ancho';
+
+  @override
+  String get appearanceSpacing => 'Distancia ocular';
+
+  @override
+  String get appearanceSpacingHint =>
+      'De centro a centro, en % del ancho facial';
+
+  @override
+  String get appearanceSides => 'Diferencia lateral';
+
+  @override
+  String get appearanceSidesHint => 'Cuánto difiere el ancho de cada lado';
+
+  @override
+  String get appearanceLower => 'Ancho inferior';
+
+  @override
+  String get appearanceLowerHint =>
+      'Ancho cerca de la mandíbula respecto a las mejillas';
+
+  @override
+  String get appearanceMissing => 'Sin datos';
+
+  @override
+  String get appearanceStyles => 'Estilos para probar';
+
+  @override
+  String get appearanceHome => 'En casa';
+
+  @override
+  String get appearanceSalon => 'En el salón';
+
+  @override
+  String get appearancePart => 'Raya lateral suave';
+
+  @override
+  String get appearanceVolume => 'Volumen lateral';
+
+  @override
+  String get appearanceTaper => 'Degradado con textura';
+
+  @override
+  String get appearanceRounded => 'Barba redondeada';
+
+  @override
+  String get appearanceStubble => 'Barba de unos días';
+
+  @override
+  String get appearanceBoxed => 'Barba corta cuadrada';
+
+  @override
+  String get appearanceClean => 'Sin barba';
+
+  @override
+  String get appearanceRoundFrames => 'Montura redonda';
+
+  @override
+  String get appearanceWideFrames => 'Montura ancha';
+
+  @override
+  String get appearanceSlimFrames => 'Rectángulos finos';
+
+  @override
+  String get appearanceNoFrames => 'Sin gafas';
+
+  @override
+  String get appearanceSalonPart =>
+      'Pide capas suaves alrededor de una raya lateral.';
+
+  @override
+  String get appearanceSalonVolume =>
+      'Pide volumen en los lados y menos altura arriba.';
+
+  @override
+  String get appearanceSalonTaper =>
+      'Enseña el degradado y pide mantener la textura arriba.';
+
+  @override
   String get faceShapeOval => 'Ovalada';
 
   @override
@@ -959,7 +1057,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get appearanceUncertainty =>
-      'Estas estimaciones describen esta foto. La postura, la expresión y la distancia de la cámara pueden cambiar las medidas. Las diferencias naturales entre ambos lados son comunes.';
+      'La postura, la expresión y la distancia influyen en los resultados. Es habitual que los lados difieran un poco.';
 
   @override
   String get appearanceReportBasis =>
@@ -967,14 +1065,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get appearanceMeasureHint =>
-      'La asimetría natural es habitual. Compara informes tomados con luz y postura similares.';
+      'Comparamos ambos lados a cinco alturas desde el punto medio entre los ojos. Cada diferencia se calcula respecto al ancho a esa altura.';
 
   @override
   String get appearanceSuggestionNote =>
-      'Las sugerencias son puntos de partida generales. Elige lo que encaje con tu cabello, tu barba, tu comodidad y tu presupuesto.';
+      'Son ideas iniciales. Toca un estilo para cambiarlo durante esta visita.';
 
   @override
-  String get appearanceGeometry => 'Proporciones y simetría';
+  String get appearanceGeometry => 'Ver detalles';
 
   @override
   String get appearanceHeightRatio => 'Altura ÷ anchura del rostro';
@@ -1016,15 +1114,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get appearanceLegacyGeometry =>
-      'Este informe guardado usa el método de medición original.';
-
-  @override
-  String get appearanceBeardByGrowth =>
-      'Elige un estilo que encaje con tu crecimiento y tu rutina. Si el crecimiento es irregular, prueba una barba corta o un afeitado al ras. Si prefieres más volumen, empieza por arreglar la línea habitual del cuello.';
+      'Este informe anterior usa un mismo ancho para las cinco comparaciones laterales. Los nuevos usan el ancho de cada nivel.';
 
   @override
   String get appearanceSkinPlan =>
-      'Elige un paso de tu rutina de mañana o de noche que tu piel ya tolere y puedas repetir. Usa tus propias observaciones para decidir si te conviene.';
+      'Repite un paso de cuidado que tu piel ya tolere.';
 
   @override
   String get appearanceOpenRoutine => 'Abrir la rutina de cuidado de la piel';
@@ -1043,77 +1137,46 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get appearanceHairSoft =>
-      'Prueba capas suaves o una raya lateral. Pregunta a tu peluquero qué opción funciona con tu textura natural.';
+      'Peina el pelo húmedo hacia un lado y deja que se seque.';
 
   @override
   String get appearanceHairWidth =>
-      'Prueba a dejar volumen en los laterales. Lleva una foto de referencia y pide una versión fácil de arreglar cada mañana.';
+      'Levanta los laterales con los dedos mientras se seca el pelo.';
 
   @override
   String get appearanceHairAngles =>
-      'Prueba textura arriba con un degradado gradual. Ajusta el largo al tiempo que quieras dedicar al peinado.';
-
-  @override
-  String get appearanceHairGeneral =>
-      'Guarda una referencia parecida a tu textura y largo. Empieza con un cambio pequeño que puedas peinar un día normal.';
+      'Da textura arriba con los dedos y alisa los lados.';
 
   @override
   String get appearanceBeardSoft =>
-      'Si llevas barba, prueba un contorno corto y redondeado a un largo que te resulte cómodo.';
+      'Peina la barba hacia abajo y redondea las esquinas.';
 
   @override
   String get appearanceBeardWidth =>
-      'Si llevas barba, prueba un largo corto y uniforme en barbilla y mejillas antes de cambiar el contorno.';
+      'Usa el mismo peine corto en mejillas y barbilla.';
 
   @override
   String get appearanceBeardAngles =>
-      'Si llevas barba, compara una barba corta de pocos días con un contorno corto de ángulos suaves.';
-
-  @override
-  String get appearanceBeardGeneral =>
-      'Si llevas barba, empieza con tu largo habitual y arregla el cuello. Mantén el estilo si te resulta fácil de cuidar.';
+      'Deja corta la barba del mentón y perfila las esquinas.';
 
   @override
   String get appearanceGlassesSoft =>
-      'Prueba monturas redondas u ovaladas suaves. Comprueba que sean cómodas al sonreír.';
+      'Sonríe y comprueba que la montura redonda no toque las mejillas.';
 
   @override
   String get appearanceGlassesWidth =>
-      'Prueba una montura algo más ancha con lentes de cierta altura. Comprueba el ajuste en el puente y las sienes.';
+      'Prueba una montura ancha que no presione las sienes.';
 
   @override
   String get appearanceGlassesAngles =>
-      'Compara una montura rectangular fina con una cuadrada de bordes suaves. Elige la que se apoye cómodamente en el puente.';
+      'Prueba una montura fina y comprueba que no se deslice.';
 
   @override
-  String get appearanceGlassesGeneral =>
-      'Prueba dos formas de montura en persona. Comprueba la comodidad en el puente y la sujeción en las sienes.';
-
-  @override
-  String get appearanceGroomingAdvice =>
-      'Dedica diez minutos a cuidar un detalle que te importe, como peinarte o limpiar tus gafas.';
-
-  @override
-  String get appearancePlan => 'Tu próximo paso';
+  String get appearancePlan => 'Tus 3 próximos pasos';
 
   @override
   String get appearancePlanAdvice =>
-      'Elige un cambio entre las sugerencias. Pruébalo durante una semana y quédate con lo que te resulte cómodo y práctico.';
-
-  @override
-  String get appearanceOpenToday => 'Ver los hábitos de hoy';
-
-  @override
-  String get appearanceFocusSoft =>
-      'Empieza probando gafas. Compara dos formas redondeadas y anota cuál sigue siendo cómoda tras unos minutos.';
-
-  @override
-  String get appearanceFocusWidth =>
-      'En tu próximo peinado, deja algo más de volumen en los laterales. Comprueba si puedes repetirlo rápido a la mañana siguiente.';
-
-  @override
-  String get appearanceFocusAngles =>
-      'Prueba una técnica de peinado nueva un día sin prisas. Consérvala si encaja en tu rutina habitual.';
+      'Mira el resultado con luz natural antes de decidir.';
 
   @override
   String get progressWeek => 'Últimos 7 días';
