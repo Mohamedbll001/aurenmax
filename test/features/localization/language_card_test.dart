@@ -17,9 +17,14 @@ void main() {
   testWidgets('the language can be changed and is saved', (tester) async {
     final db = await pumpAurenMax(tester, onboarded: true);
 
-    await tester.tap(find.text('Me'));
+    await tester.tap(find.text('Profile'));
     await settle(tester);
-    await tester.ensureVisible(find.byKey(const ValueKey('lang-fr')));
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('lang-fr')),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await settle(tester);
     expect(find.text('Language'), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('lang-fr')));
@@ -74,12 +79,15 @@ void main() {
       matching: find.text(label),
     );
 
-    expect(Directionality.of(tester.element(tab('اليوم'))), TextDirection.rtl);
     expect(
-      tester.getCenter(tab('اليوم')).dx,
+      Directionality.of(tester.element(tab('الرئيسية'))),
+      TextDirection.rtl,
+    );
+    expect(
+      tester.getCenter(tab('الرئيسية')).dx,
       greaterThan(tester.getCenter(tab('حسابي')).dx),
     );
-    for (final label in ['الفحص', 'المدرّب', 'التقدّم', 'حسابي', 'اليوم']) {
+    for (final label in ['الفحص', 'التقدّم', 'حسابي', 'الرئيسية']) {
       await tester.tap(tab(label));
       await settle(tester);
       expect(tester.takeException(), isNull, reason: label);

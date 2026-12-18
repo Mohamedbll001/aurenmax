@@ -9,10 +9,17 @@ void main() {
     tester,
   ) async {
     final db = await pumpAurenMax(tester, onboarded: true);
-    await tester.tap(find.text('Me'));
+    await tester.tap(find.text('Profile'));
     await settle(tester);
-    final entry = find.text('Coach memory');
-    await tester.scrollUntilVisible(entry, 250);
+    final entry = find.byKey(const ValueKey('coach-memory-card'));
+    await tester.scrollUntilVisible(
+      entry,
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(entry);
+    await tester.pumpAndSettle();
     await tester.tap(entry);
     await settle(tester);
     expect(find.byType(CoachMemoryScreen), findsOneWidget);

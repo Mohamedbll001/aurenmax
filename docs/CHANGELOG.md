@@ -173,3 +173,11 @@
 - Rebuilt the Premium preview as an honest free/planned comparison with one return action, no purchase flow and an unavailable label for planned features.
 - Added six accessibility acceptance tests covering 48 dp targets, Arabic RTL, 200% text, reduced motion and 4.5:1 contrast.
 - Added a truthful marketing asset plan with store screenshots, listing drafts, 10 short-form concepts and free/planned Premium rules. [Sprint 07B report](SPRINT_07B_REPORT.md) · [Marketing plan](MARKETING_ASSETS_PLAN.md)
+
+## Sprint 11B — Profile, rank badges and local Community preview
+
+- Redesigned Profile around a customizable local identity hero (nickname plus original avatar and banner presets stored in existing encrypted app settings), level/XP/rank/streak metrics, rank progression, achievement badge grid, honest Free/planned Premium entry, daily care cards and existing privacy/settings cards.
+- Added original custom-painted rank badges for Bronze, Silver, Gold, Platinum, Diamond, Master and Legend. The stored `elite` domain value stays unchanged and is presented as Legend; reduce-motion stops tier animations.
+- Added a Community route using real local data only: local habit challenges, local total XP and Monday–Sunday weekly task XP, plus clearly labelled Preview / Not connected global and weekly leaderboards, a local public-profile preview and an Appearance Rank concept marked Concept / Unavailable with a no-attractiveness-rating explanation. No accounts, network calls or fabricated members.
+- Moved Coach to a top-level Home app-bar route and reduced the shell to four tabs (Home, Scan, Progress, Profile). Polished onboarding with a step indicator and welcome benefit tiles; Premium preview remains informational and unavailable for purchase.
+- Added 61 new localized keys across all four ARB files (505 keys each in en, fr, ar, es) and regenerated localization code. Added profile/community/onboarding tests (294 tests total) and synthetic host screenshots under `docs/screenshots/sprint-11b/`. Built the internal release APK. [Sprint 11B report](SPRINT_11B_REPORT.md)

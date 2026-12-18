@@ -56,7 +56,7 @@ void main() {
 
     expect(scope.read(todayKeyProvider), '2026-11-28');
     expect(await scope.read(todayWaterMlProvider.future), 0);
-    await tester.tap(find.descendant(of: nav, matching: find.text('Today')));
+    await tester.tap(find.descendant(of: nav, matching: find.text('Home')));
     await settle(tester);
     expect(
       await tester.runAsync(() => db.dailyTasksDao.tasksFor('2026-11-28')),
@@ -111,7 +111,7 @@ void main() {
 
     final nav = find.byType(AppNavigationBar);
     final tabs = find.descendant(of: nav, matching: find.byType(InkWell));
-    expect(tabs, findsNWidgets(5));
+    expect(tabs, findsNWidgets(4));
     final targets = tabs.evaluate().map(
       (element) => tester.getRect(find.byWidget(element.widget)),
     );
@@ -130,20 +130,22 @@ void main() {
       ),
     );
 
-    expect(selected('Today'), findsOneWidget);
-    await tester.tap(find.descendant(of: nav, matching: find.text('Coach')));
-    await settle(tester);
-    expect(selected('Coach'), findsOneWidget);
-    tester.view.viewInsets = const FakeViewPadding(bottom: 270);
+    expect(selected('Home'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('open-coach')));
     await settle(tester);
     expect(nav, findsNothing);
+    expect(find.byKey(const ValueKey('coach-input')), findsOneWidget);
+    tester.view.viewInsets = const FakeViewPadding(bottom: 270);
+    await settle(tester);
     expect(
       tester.getBottomLeft(find.byKey(const ValueKey('coach-input'))).dy,
       lessThanOrEqualTo(740 - 270),
     );
     tester.view.resetViewInsets();
     await settle(tester);
-    expect(selected('Coach'), findsOneWidget);
+    await tester.tap(find.byType(BackButton));
+    await settle(tester);
+    expect(selected('Home'), findsOneWidget);
     expect(tester.takeException(), isNull);
     await disposeApp(tester);
   });

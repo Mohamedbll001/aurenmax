@@ -45,6 +45,7 @@
 - [x] Commercial sprint: habit score, ranks, local challenges, badges, profile customization and share cards. Native share-target acceptance is pending.
 
 - Sprint 07: addressed onboarding retry, foreground midnight, private scan history and Coach output buffering. Physical acceptance remains blocked on an authorized device. [Sprint 07 report](SPRINT_07_REPORT.md)
+- Sprint 11B: redesigned Profile with local avatar/banner presets, seven original rank badges (the stored domain `elite` value presented as Legend), achievement badges, honest Free/Premium presentation and a local-only Community preview with explicit unavailable labels. Moved Coach to a top-level Home route with four-tab navigation and polished onboarding. Host checks, synthetic screenshots and internal APK build pass; physical device, RTL/TalkBack and native-speaker acceptance remain pending. [Sprint 11B report](SPRINT_11B_REPORT.md)
 
 ## Phase 6: Wellbeing and body tools
 - [ ] M22: Wellbeing remediation implemented. Approval remains withheld pending independent re-review, physical Android checks and native-speaker acceptance.

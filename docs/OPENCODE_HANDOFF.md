@@ -1,122 +1,139 @@
-# OpenCode handoff — Sprint 05C UI/UX polish
+# OpenCode handoff — Sprint 11B profile, ranks and community UI
 
-**Branch:** `sprint/ui-polish` · **Base:** `b1a565e` (Sprint 04 remediation)
+**Branch:** `sprint/profile-community-11b` · **Base:** `46e5d1a`
+(Sprint 09 advanced appearance report)
 
-**Status:** implementation and host verification complete; uncommitted when this
-file was written. Physical Android acceptance and screenshots remain open.
+**Status:** complete and ready for owner review. Host checks are green and the
+internal release APK is built. This branch has not been merged. Codex branch
+`sprint/ranking-11a` was not modified or merged.
 
 ## Goal
 
-Give the existing screens a coherent premium dark-violet identity without
-changing behavior, data, camera, AI safety, encryption or billing. Preserve
-localization, RTL, small screens, large text and reduce-motion behavior.
+Turn AurenMax into a polished, competitive self-improvement app focused on the
+Profile and a clearly-labelled Community preview:
 
-## What changed
+1. Profile redesign: customizable banners and avatars, display name, level, XP,
+   current rank, streak, rank progression, achievement badges, Free/planned
+   Premium presentation, accessible settings and privacy controls.
+2. Original rank badge artwork for Bronze, Silver, Gold, Platinum, Diamond,
+   Master and Legend (custom-painted, no image dependencies).
+3. Community interface using real local data only: global XP leaderboard and
+   weekly leaderboard (clearly labelled previews, not connected, no fabricated
+   users), weekly challenges (from the local habit journey), public profile
+   preview (local only) and an Appearance Rank concept preview marked
+   unavailable.
+4. Whole-app polish: streamlined onboarding, four-tab navigation (Home, Scan,
+   Progress, Profile) with Coach moved to a top-level route, Premium benefits
+   preview, consistent dark-violet identity, lightweight motion that honours
+   reduce-motion.
+5. Verification: format, analyze, tests, synthetic UI screenshots and the
+   internal release APK.
 
-### Design foundation
+## Outcome
 
-- Refined the palette in `lib/app/theme/app_colors.dart`: deeper background,
-  raised/elevated surfaces, stronger violet accents, shared gradients
-  (`page`, `hero`, `surface`, `glow`) and border tokens.
-- Extended typography in `lib/app/theme/app_typography.dart` with display,
-  metric, overline and label styles on the existing bundled fonts.
-- Reworked `lib/app/theme/app_theme.dart`: cards, app bars, buttons, chips,
-  dialogs, bottom sheets, inputs, switches, sliders, progress indicators,
-  navigation bars and snackbars.
-- Added `lib/app/ui/app_components.dart` with `AppBackdrop`,
-  `AppSectionHeader`, `AppSurface`, `AppPill`, `AppIconBadge`,
-  `AppProgressBar`, `AppStatePanel` and `AppMetric`.
-- The ambient background uses gradients only, no blur filters or looping
-  animation.
+- **Profile:** identity hero with nickname + avatar/banner presets stored in
+  existing encrypted settings (`profile_avatar` compatible, new
+  `profile_banner`), community entry, rank progression, achievement grid,
+  membership preview, daily care cards, existing reminders/language/wellbeing/
+  Coach memory settings and privacy summary.
+- **Rank art:** custom-painted `RankBadge` for all seven tiers. Domain
+  `HabitRank` unchanged; `elite` is presented as **Legend**. Tier row is
+  horizontal-scrollable and honours reduce-motion.
+- **Community:** local weekly challenges, real local total/week XP, global and
+  weekly leaderboards marked Preview / Not connected with no other members,
+  local-only public profile preview, and Appearance Rank marked Concept /
+  Unavailable with an explicit no-attractiveness-rating note. Weekly XP is
+  read-only from existing `xp_events` for task completions in the local
+  Monday–Sunday week.
+- **Navigation/onboarding:** four-tab shell, `/coach` opened from Home app bar,
+  `/community` top-level route, onboarding step indicator and benefit tiles.
+- **Localization:** 61 new ARB keys in all four locales (505 keys each).
+- **Evidence:** 294 tests passing, synthetic screenshots in
+  `docs/screenshots/sprint-11b/`, full report in `docs/SPRINT_11B_REPORT.md`.
 
-### Navigation and brand
-
-- `lib/app/navigation_bar.dart`: floating navigation with a selected gradient
-  capsule, clearer icon/text contrast, safe-area padding and reduce-motion
-  support.
-- `lib/app/app_brand.dart`: richer mark with gradient, border and glow, and a
-  tightened lockup.
-- Pre-Android-12 splash (`launch_background.xml`, `brand_colors.xml`,
-  `styles.xml`) now shows the brand mark; launcher vectors use the updated
-  violet palette. These are visual-only native changes.
-
-### Screens
-
-- **Today:** stronger greeting/hierarchy, section header for the plan, summary
-  ring in `today_cards.dart`, task rows, water card and empty/loading states.
-- **Gamification:** streak/XP card, achievements sheet, Auren Score ring, rank
-  pill, challenge cards and share sheet.
-- **Progress:** report card, statistic tiles, challenge progress, comparison and
-  routine entry points.
-- **Scan:** scan entry, saved report (`AppearanceCards`, `SavedScanScreen`) and
-  photo timeline comparison with a reveal slider, date labels, private-storage
-  cues and explicit loading/error/empty panels.
-- **Premium preview:** honest free/planned tiers, current-plan badge,
-  non-purchase note and a single back action. No purchase flow was added.
-- **Me and supporting screens:** profile card, tracker cards, reminders,
-  language card, coach memory, wellbeing resources, skin routine, theme
-  preview, database gate, onboarding and startup fallback are visually aligned.
-- Existing copy keys and test-visible strings were preserved. The only copy
-  presentation change is the saved-scan date pill, which now uses a localized
-  day/month/year date instead of the long weekday form so it stays readable at
-  large text sizes.
-
-## Verification (actual results)
-
-Run from the repository root on 2026-12-08:
+## Baseline (before Sprint 11B changes)
 
 | Check | Result |
 | --- | --- |
-| `dart format --output=none --set-exit-if-changed lib test` | 185 files checked, 0 changed |
-| `flutter analyze --no-pub` | **No issues found** |
-| `flutter test --no-pub` | **244 passed, 0 failed** |
+| `flutter analyze --no-pub` | No issues found |
+| `flutter test --no-pub` | 284 passed, 0 failed |
+| `flutter pub get --offline` | dependencies resolved from local cache |
 
-New or extended coverage:
+## Final verification
 
-- `test/features/ui/ui_polish_test.dart`: Today at 320 px with 155% text,
-  Progress score/rank/challenges, Premium preview in narrow Arabic RTL,
-  SavedScanScreen at 320 px RTL with 160% text.
-- `test/features/scan/appearance_report_test.dart`: added a 320 px RTL /
-  160% text report check; existing geometry and uncertainty tests still pass.
-- `test/features/scan/face_scan_test.dart`: comparison now asserts both date
-  labels are present.
+| Check | Result |
+| --- | --- |
+| `dart format --output=none --set-exit-if-changed lib test` | 208 files checked, 0 changes |
+| `flutter analyze --no-pub` | No issues found |
+| `flutter test --no-pub` | 294 passed, 0 failed |
+| `flutter test --no-pub tool/screenshot_capture_test.dart` | 3 passed |
+| `flutter build apk --flavor internal --release --no-pub` | succeeded |
 
-## Constraints honored
+Internal APK: `build/app/outputs/flutter-apk/app-internal-release.apk`
+(96,231,976 bytes; SHA-256
+`8dd4e6e1a07bf3865669a1c00c7afc920b2bb4657b2c54aab828ed20ea6eb8e0`;
+`com.aurenmax.ai.internal` `1.0.0+1`; verified internal signer
+`9cbe6fb1b3361450aef28439b13871c6dbb7f57df473ec4517de2cab03bcaa45`).
+Manifest checks: no `INTERNET`, `allowBackup=false`, backup exclusion
+resources present, non-debuggable.
 
-- No database schema, migration, camera algorithm, AI safety, encryption or
-  billing changes.
-- No new dependencies or paid services.
-- No M22-dependent feature work; no merge into `main`.
-- Widgets still call providers and use cases, not the database or AI directly.
-- Localized strings, semantics and the water `ElevatedButton` (asserted by an
-  existing tracker test) were kept.
+## Decisions taken
 
-## Blockers and remaining acceptance
+- Keep `/today`, `/scan`, `/progress`, `/me` and `/coach` route paths for
+  compatibility. The shell has four branches in the order Home, Scan, Progress,
+  Profile. `/coach` and `/community` are top-level pushed routes.
+- Keep the existing `HabitRank` domain values unchanged (`elite` included).
+  Presentation maps `elite` to the new Legend badge and label. No domain or DAO
+  files are edited.
+- Weekly XP for the community screen is read through the existing public
+  `AppDatabase.xpEvents` table getter (a read-only query in a new application
+  provider), keyed by the date prefix of task XP source ids. No schema or DAO
+  changes.
+- Profile banner and avatar presets are stored in existing `app_settings` keys
+  (`profile_avatar` stays compatible with existing values; new
+  `profile_banner` key). Defaults are Star and Aurora.
+- New UI strings are added to all four ARB files (en, fr, ar, es) and generated
+  with `flutter gen-l10n`. No hardcoded user-visible copy.
+- Screenshots are synthetic host renders from `tool/screenshot_capture_test.dart`
+  with bundled fonts and a host Arabic fallback for QA only; not store assets.
 
-- **No Android device or emulator is available in this workspace**, so there are
-  no screenshots and no device-level visual acceptance. Host widget tests cover
-  layout, RTL and large text, but gesture feel, real fonts and system insets on
-  hardware still need a pass.
-- The branch was not committed or pushed at the time of writing; see the sprint
-  report for the final state.
-- M22 approval remains withheld; this branch does not change that.
+## Work log
 
-## Next steps
-
-1. Run the app on a small Android phone and a large-text setting; check Today,
-   navigation, scan report, comparison sheet, Premium preview and Me.
-2. Capture before/after screenshots and attach them to the sprint report or PR.
-3. Review the final `git diff` for unintended changes, then commit and push
-   `sprint/ui-polish`.
-4. Keep the branch unmerged until M22 and visual acceptance are approved.
+- [x] Explored repository, tests, l10n rules and baseline checks.
+- [x] Shared profile identity presets and original rank badge artwork.
+- [x] Localization keys and generated bundle.
+- [x] Profile redesign.
+- [x] Community interface.
+- [x] Navigation, Home, Progress, onboarding and Premium polish.
+- [x] Tests, format, analyze.
+- [x] Synthetic screenshots.
+- [x] Internal APK build and verification.
+- [x] Sprint report, project docs, commit and push.
 
 ## File map
 
-- Shared UI: `lib/app/ui/app_components.dart`
-- Theme: `lib/app/theme/{app_colors,app_theme,app_typography}.dart`
-- Navigation and brand: `lib/app/{navigation_bar,app_brand}.dart`
-- Primary screens: `lib/features/{today,gamification,progress,scan,commercial,me}/presentation/`
-- Supporting screens: `lib/features/{coach_memory,localization,onboarding,reminders,theme_preview,wellbeing}/presentation/`
-- Native splash and icons: `android/app/src/main/res/`
-- Tests: `test/features/ui/ui_polish_test.dart`, `test/features/scan/`
-- Sprint report: `docs/SPRINT_05C_REPORT.md`
+- Shared profile presets: `lib/shared/profile/profile_identity.dart`
+- Original artwork: `lib/app/ui/profile_art.dart`, `lib/app/ui/rank_badge.dart`
+- Profile: `lib/features/me/` (application customization + presentation cards,
+  edit sheet, rank progression, achievements, membership/settings/privacy)
+- Community: `lib/features/community/` (local providers, route constant,
+  honest preview screen)
+- Navigation: `lib/app/router.dart`, `lib/app/navigation_bar.dart`,
+  `lib/features/coach/application/coach_routes.dart`
+- Onboarding: `lib/features/onboarding/presentation/welcome_page.dart`,
+  `onboarding_screen.dart`
+- Localization: `lib/l10n/app_{en,fr,ar,es}.arb` + generated files
+- Tests: `test/features/profile/profile_screen_test.dart`,
+  `test/features/community/community_test.dart`,
+  `test/features/onboarding/onboarding_welcome_test.dart`, plus updated
+  navigation/language/Coach memory/UI acceptance tests
+- Synthetic captures: `tool/screenshot_capture_test.dart`,
+  `docs/screenshots/sprint-11b/*.png`
+- Report: `docs/SPRINT_11B_REPORT.md`
+
+## Remaining / follow-up
+
+- Physical Android, TalkBack, RTL/native-speaker and large-text acceptance on
+  the internal APK remain pending because no device/emulator is available.
+- Owner approval is required before merging this branch; integration order with
+  `sprint/ranking-11a` is up to the owner.

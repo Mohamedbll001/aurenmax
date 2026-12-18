@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../app/app_brand.dart';
 import '../../../app/theme/app_typography.dart';
 import '../../../app/ui/app_components.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../localization/application/localized_numbers.dart';
 import '../application/onboarding_controller.dart';
 import '../application/onboarding_done_provider.dart';
 import '../domain/onboarding_constants.dart';
 import 'birth_date_page.dart';
 import 'onboarding_page_layout.dart';
+import 'welcome_page.dart';
 
 const int _stepCount = 4;
 
@@ -32,7 +33,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     }
     switch (_step) {
       case 0:
-        return _WelcomePage(onNext: () => _go(1));
+        return WelcomePage(onNext: () => _go(1));
       case 1:
         return BirthDatePage(onAdult: () => _go(2), onUnderAge: _block);
       case 2:
@@ -52,6 +53,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     if (_blocked) {
       return _UnderAgeView(onRetry: () => setState(() => _blocked = false));
     }
+    final l10n = AppLocalizations.of(context);
+    final step = recheck ? 1 : _step + 1;
+    final total = recheck ? 1 : _stepCount;
     return PopScope(
       canPop: _step == 0,
       onPopInvokedWithResult: (didPop, result) {
@@ -64,10 +68,21 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
               child: Column(
                 children: [
-                  AppProgressBar(
-                    value: recheck ? 1 : (_step + 1) / _stepCount,
-                    height: 4,
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          l10n.stepOf(
+                            localizedNumber(l10n, step),
+                            localizedNumber(l10n, total),
+                          ),
+                          style: AppTypography.labelSmall,
+                        ),
+                      ),
+                    ],
                   ),
+                  const SizedBox(height: 10),
+                  AppProgressBar(value: step / total, height: 4),
                   const SizedBox(height: 24),
                   Expanded(
                     child: AnimatedSwitcher(
@@ -86,24 +101,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           ),
         ),
       ),
-    );
-  }
-}
-
-class _WelcomePage extends StatelessWidget {
-  final VoidCallback onNext;
-
-  const _WelcomePage({required this.onNext});
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return OnboardingPageLayout(
-      title: l10n.welcome,
-      subtitle: l10n.welcomeBody,
-      buttonLabel: l10n.getStarted,
-      onPressed: onNext,
-      child: const Center(child: AppBrandMark(size: 84)),
     );
   }
 }

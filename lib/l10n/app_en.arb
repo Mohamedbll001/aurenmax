@@ -616,5 +616,100 @@
   "wellbeingDeleteHistoryError": "Couldn’t delete wellbeing history. Try again.",
   "coachDistress": "Thank you for saying that. What you feel matters, and you do not have to carry it alone. If it feels too heavy, talk to someone you trust or a professional. If you think about hurting yourself, contact your local emergency services.",
   "remindersPaused": "Some saved reminders are paused. Change their times or turn them off to clear this message.",
-  "reminderScheduleError": "Couldn’t update notifications. Reopen the app or try changing the reminder again."
+  "reminderScheduleError": "Couldn’t update notifications. Reopen the app or try changing the reminder again.",
+  "tabHome": "Home",
+  "tabProfile": "Profile",
+  "backLabel": "Back",
+  "stepOf": "Step {step} of {total}",
+  "@stepOf": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingPrivateTitle": "Private by design",
+  "onboardingPrivateBody": "Plans, scans and photos stay encrypted on your phone.",
+  "onboardingHabitsTitle": "Simple daily habits",
+  "onboardingHabitsBody": "One short plan, water and sleep, and a streak you can keep.",
+  "onboardingProgressTitle": "See your progress",
+  "onboardingProgressBody": "XP, habit ranks and private scan reports without pressure.",
+  "profileEdit": "Edit profile",
+  "profileBanner": "Choose a banner",
+  "profileAvatarFlame": "Flame",
+  "profileAvatarCrown": "Crown",
+  "profileBannerAurora": "Aurora",
+  "profileBannerEmber": "Ember",
+  "profileBannerTide": "Tide",
+  "profileBannerMidnight": "Midnight",
+  "profileLevel": "Level {level}",
+  "profileLevelLabel": "Level",
+  "@profileLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "profileTotalXp": "Total XP",
+  "profileRank": "Current rank",
+  "profileStreak": "Streak",
+  "rankProgression": "Rank progression",
+  "rankProgressionHint": "Ranks grow from consistent habit days, never from scans or appearance.",
+  "rankLegend": "Legend",
+  "rankCurrent": "Current",
+  "rankNext": "Next: {rank}",
+  "@rankNext": {
+    "placeholders": {
+      "rank": {
+        "type": "String"
+      }
+    }
+  },
+  "rankNextRequirement": "{score} score and {days} active days needed",
+  "@rankNextRequirement": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "rankTop": "Top rank reached.",
+  "achievementsLocked": "Locked",
+  "achievementsUnlocked": "Unlocked",
+  "achievementsShowAll": "See all",
+  "profileMembership": "Membership",
+  "profileFreePlanHint": "All core features are included offline, with no account.",
+  "profileSettings": "Settings",
+  "profilePrivacy": "Privacy and data",
+  "profilePrivacyLocal": "Your profile, plans, scans, chat and wellbeing signals stay encrypted on this phone. There is no account or cloud sync.",
+  "profileDailyCare": "Daily care",
+  "communityEntry": "Community & challenges",
+  "communityEntryHint": "Local challenges, leaderboards and profile previews",
+  "communityTitle": "Community",
+  "communityIntro": "Local challenges and honest previews. Online features are not connected in this build.",
+  "communityPreview": "Preview",
+  "communityUnavailable": "Unavailable",
+  "communityNotConnected": "Not connected",
+  "leaderboardGlobalTitle": "Global XP leaderboard",
+  "leaderboardGlobalHint": "Planned for opt-in members ranked by verified habit XP.",
+  "leaderboardWeeklyTitle": "Weekly leaderboard",
+  "leaderboardWeeklyHint": "Planned for this week's verified habit XP.",
+  "leaderboardUnavailable": "No accounts or online service are connected, so no other members are shown here.",
+  "leaderboardYourTotalXp": "Your XP on this device",
+  "leaderboardYourWeekXp": "Your XP this week",
+  "weeklyChallengesTitle": "Weekly challenges",
+  "weeklyChallengesHint": "Real progress from your habits on this phone.",
+  "publicProfilePreviewTitle": "Public profile preview",
+  "publicProfilePreviewNote": "Preview on this device only. Public profiles and online sharing are not available yet, and nothing leaves your phone.",
+  "publicProfileNameFallback": "AurenMax member",
+  "appearanceRankTitle": "Appearance Rank",
+  "appearanceRankNote": "Concept preview only. AurenMax does not rate attractiveness or rank people by appearance. This feature is unavailable, and habit ranks never use scans or photos.",
+  "appearanceRankConcept": "Concept"
 }

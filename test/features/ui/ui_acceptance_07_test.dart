@@ -29,7 +29,7 @@ void main() {
 
     final nav = find.byType(AppNavigationBar);
     final tabs = find.descendant(of: nav, matching: find.byType(InkWell));
-    expect(tabs, findsNWidgets(5));
+    expect(tabs, findsNWidgets(4));
     for (final element in tabs.evaluate()) {
       final rect = tester.getRect(find.byWidget(element.widget));
       expect(rect.height, greaterThanOrEqualTo(48));
