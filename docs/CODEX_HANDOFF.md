@@ -24,18 +24,36 @@ task awards joined to their plans. XP thresholds follow levels 1–7, with
 the previous distinct-day gates. `rankProgressProvider` and
 `habitJourneyProvider` share the result. `HabitRank.elite` is a compatibility
 alias for Legend until OpenCode updates the label. Initial checks passed
-28 baseline gamification tests and 36 after implementation. Adding race,
-rollback, boundary and encrypted restart coverage.
+28 baseline gamification tests and 36 after implementation.
 
 ## Contract and verification checkpoint
 
 49 focused tests passed, including encrypted v9 replay and rollback. Added
-unwired pseudonymous account, claim, board and moderation ports and three
-UTC week tests. All 297 Flutter tests passed. Flutter analysis found no
+interfaces for pseudonymous accounts, claims, boards and moderation and
+three UTC week tests. All 297 Flutter tests passed. Flutter analysis found no
 issues. The host camera and reminder scripts passed 16 and 30 assertions.
-No remote branch existed at the initial exact-ref check. Publish only
-`HEAD:refs/heads/sprint/ranking-11a` because the worktree initially tracked
-Sprint 09. Backend feasibility and OpenCode integration notes follow.
+The worktree initially tracked Sprint 09. The publication target is
+`origin/sprint/ranking-11a` only.
+
+## Design checkpoint
+
+Implementation committed as `9ab2f18`. The [Sprint 11A report](SPRINT_11A_REPORT.md)
+records award rules, the tier table and the OpenCode presentation contract.
+The [backend design](RANKING_BACKEND.md) covers access, verification, abuse,
+erasure, costs and launch gates. Local checkmarks cannot independently
+verify competitive activity. No Supabase project or account integration
+was activated.
+
+## Resume here
+
+The final focused suite passed all 52 tests and all 15 changed Dart files
+passed formatting. Follow the [OpenCode handoff](SPRINT_11A_REPORT.md#opencode-integration)
+for the Legend label and the two progress requirements. No presentation
+files were edited. The separate [Appearance Rank feasibility review](APPEARANCE_RANK_FEASIBILITY.md)
+recommends against attractiveness scoring. No study or appearance feature
+is authorized. Keep M22, device acceptance and production approval withheld.
+Do not merge or enable accounts, public boards, synchronization, billing
+or Gemini without a separate owner decision.
 
 ---
 

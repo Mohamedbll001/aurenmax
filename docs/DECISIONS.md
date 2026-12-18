@@ -174,3 +174,8 @@ record ID even when its geometry cannot be read.
 - The Premium preview may describe planned features but must mark them unavailable and must not include a price, purchase action or false availability.
 - Marketing assets use real device captures and consented or synthetic demo data. They must not include fabricated testimonials, user counts, scan accuracy, revenue, before/after transformations or medical claims. Device-dependent claims wait for recorded acceptance.
 - UI acceptance covers 320–340 dp layouts, 160–200% text, Arabic RTL, 48 dp targets, 4.5:1 semantic contrast, semantics and reduced motion. [Sprint report](SPRINT_07B_REPORT.md) · [Marketing plan](MARKETING_ASSETS_PLAN.md)
+
+## D28 — Lifetime habit rank and private progress (Sprint 11A)
+
+- Retain D19's distinct-day gates. Use lifetime credited plan dates and the XP starts of levels 1–7 for Bronze through Legend. Keep the 28-day score independent so missed days cannot undo earned rank. Reuse encrypted v9 task identities. [Rules and upgrade behavior](SPRINT_11A_REPORT.md)
+- No premium, wellbeing or appearance input affects progress. Any future public XP requires independent validation, separate adult opt-in and owner approval. [Competition design](RANKING_BACKEND.md) · [Appearance feasibility](APPEARANCE_RANK_FEASIBILITY.md)

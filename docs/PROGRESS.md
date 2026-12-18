@@ -43,6 +43,7 @@
 - [x] M20: Morning and evening routine builder connected to existing tasks.
 - [x] M21: Rolling seven- and thirty-day habit reports.
 - [x] Commercial sprint: habit score, ranks, local challenges, badges, profile customization and share cards. Native share-target acceptance is pending.
+- Sprint 11A added offline XP safeguards and lifetime habit ranks. OpenCode label integration, device review and any online implementation remain pending. [Sprint 11A report](SPRINT_11A_REPORT.md)
 
 - Sprint 07: addressed onboarding retry, foreground midnight, private scan history and Coach output buffering. Physical acceptance remains blocked on an authorized device. [Sprint 07 report](SPRINT_07_REPORT.md)
 

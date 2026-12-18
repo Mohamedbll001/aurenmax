@@ -121,9 +121,10 @@ publishing it or adding it to local history.
 
 ## Habit ranks and challenges
 
-- Auren Score averages the fraction of planned habits checked off each day over up to 28 calendar days since the first plan. Missed days count as zero. Rank requires both a score threshold and sufficient distinct active days.
+- Auren Score averages the fraction of planned habits checked off each day over up to 28 calendar days since the first plan. Missed days count as zero. Lifetime rank uses earned task XP and distinct credited dates. Both providers read the same [rank rules](SPRINT_11A_REPORT.md#rules-for-users).
+- Today and Routine use one completion transaction. The conditional task update and unique ledger insert prevent duplicate awards. Rank joins credited events to their original plans even after undo. No rank fields or migration are required. See the [OpenCode interface](SPRINT_11A_REPORT.md#opencode-integration).
 - Daily, Monday-start weekly and monthly season challenges credit at most one active day per calendar date. They read existing task state and preserve the XP ledger and achievement keys. Avatar selection is a local preset in encrypted settings.
-- Share sheets render only the score, rank and brand. Android shares a bounded PNG via a FileProvider restricted to a cache subdirectory and prunes recent exports. The app has no leaderboard backend. The `LeaderboardGateway` interface reserves enrollment, reads and withdrawal for a future verified service.
+- Share sheets render only the score, rank and brand. Android shares a bounded PNG via a FileProvider restricted to a cache subdirectory and prunes recent exports. The [proposed competition service](RANKING_BACKEND.md) has only Dart interfaces and a UTC week contract. No service is connected.
 
 ## Commercial preview
 

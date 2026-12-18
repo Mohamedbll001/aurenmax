@@ -173,3 +173,8 @@
 - Rebuilt the Premium preview as an honest free/planned comparison with one return action, no purchase flow and an unavailable label for planned features.
 - Added six accessibility acceptance tests covering 48 dp targets, Arabic RTL, 200% text, reduced motion and 4.5:1 contrast.
 - Added a truthful marketing asset plan with store screenshots, listing drafts, 10 short-form concepts and free/planned Premium rules. [Sprint 07B report](SPRINT_07B_REPORT.md) · [Marketing plan](MARKETING_ASSETS_PLAN.md)
+
+## Sprint 11A — Offline habit ranks
+
+- Restricted XP to completed plan tasks and preserved prior credits across retries, undo and encrypted restarts.
+- Introduced lifetime Bronze through Legend progression and documented the OpenCode label handoff. Added offline contracts for a proposed competition service. [Sprint 11A report](SPRINT_11A_REPORT.md)
