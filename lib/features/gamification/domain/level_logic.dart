@@ -1,3 +1,6 @@
+/// Persisted ledger identifier. Keep stable across upgrades.
+const String taskSourceType = 'task';
+
 /// XP given for the first completion of a task.
 const int xpPerTask = 10;
 

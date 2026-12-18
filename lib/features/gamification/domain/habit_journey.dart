@@ -1,18 +1,7 @@
 import '../../../core/date_key.dart';
+import 'rank_progress.dart';
 
-enum HabitRank {
-  bronze(0, 0),
-  silver(30, 3),
-  gold(45, 5),
-  platinum(60, 8),
-  diamond(72, 12),
-  master(85, 18),
-  elite(95, 24);
-
-  const HabitRank(this.minimumScore, this.activeDays);
-  final int minimumScore;
-  final int activeDays;
-}
+export 'rank_progress.dart';
 
 class LocalSeason {
   const LocalSeason(this.startsOn, this.endsOn, {this.targetDays = 12});
@@ -51,6 +40,7 @@ HabitJourney buildHabitJourney(
   Iterable<({String day, bool done})> entries, {
   required DateTime today,
   required String? firstPlan,
+  required HabitRank rank,
 }) {
   final todayKey = dateKey(today);
   final season = LocalSeason.forDate(today);
@@ -64,7 +54,6 @@ HabitJourney buildHabitJourney(
     );
   }
   var elapsed = 0;
-  var active = 0;
   var fraction = 0.0;
   var week = 0;
   var month = 0;
@@ -80,12 +69,8 @@ HabitJourney buildHabitJourney(
     }
     elapsed++;
     if (tally != null) fraction += done / tally.planned;
-    if (done > 0) active++;
   }
   final score = elapsed == 0 ? 0 : (100 * fraction / elapsed).round();
-  final rank = HabitRank.values.lastWhere(
-    (rank) => rank.minimumScore <= score && rank.activeDays <= active,
-  );
   return HabitJourney(
     score: score,
     rank: rank,

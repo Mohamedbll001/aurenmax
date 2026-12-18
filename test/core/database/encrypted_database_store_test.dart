@@ -1,4 +1,5 @@
 import 'package:aurenmax/features/coach_memory/domain/memory_rules.dart';
+import 'package:aurenmax/features/gamification/application/gamification_service.dart';
 import 'package:aurenmax/features/wellbeing/domain/wellbeing_rules.dart';
 
 import 'dart:convert';
@@ -28,6 +29,34 @@ void main() {
     );
   });
   tearDown(() => dir.delete(recursive: true));
+
+  test(
+    'legacy task awards survive encrypted reopen and cannot pay twice',
+    () async {
+      const day = '2026-12-06';
+      final original = await store.open();
+      await original.dailyTasksDao.createPlanIfMissing(day, ['water']);
+      // Existing v9 undo, orphan and unrelated records. No automatic rewrites.
+      await original.customStatement("""
+      INSERT INTO xp_events (source_type, source_id, xp) VALUES
+        ('task', '2026-12-06:water', 10),
+        ('task', '2026-12-07:missing', 10),
+        ('other', '2026-12-06:water', 20)
+    """);
+      await store.close(original);
+      final db = await store.open();
+      addTearDown(() => store.close(db));
+      expect(await db.gamificationDao.watchTaskCredits().first, (
+        xp: 10,
+        days: 1,
+      ));
+      final result = await GamificationService(db).completeTask(day, 'water');
+      expect(result.xpGained, 0);
+      expect(result.totalXp, 40);
+      expect((await db.select(db.xpEvents).get()).length, 3);
+      expect((await db.dailyTasksDao.tasksFor(day)).single.done, isTrue);
+    },
+  );
 
   test(
     'missing and incorrect keys preserve the original encrypted database',

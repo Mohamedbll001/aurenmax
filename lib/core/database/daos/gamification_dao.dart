@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 
+import '../../../features/gamification/domain/level_logic.dart';
 import '../app_database.dart';
 import '../tables.dart';
 
@@ -12,24 +13,47 @@ class GamificationDao extends DatabaseAccessor<AppDatabase>
 
   // ---- XP ledger ----
 
-  Future<bool> hasEvent(String sourceType, String sourceId) async {
-    final row =
-        await (select(xpEvents)..where(
-              (t) =>
-                  t.sourceType.equals(sourceType) & t.sourceId.equals(sourceId),
-            ))
-            .getSingleOrNull();
-    return row != null;
+  /// Credit only a saved, completed task. Use the affected row count because
+  /// the last insert id can belong to an earlier award after a conflict.
+  Future<bool> creditTaskOnce(String date, String taskKey) async {
+    final inserted = await customUpdate(
+      '''
+      INSERT INTO xp_events (source_type, source_id, xp)
+      SELECT ?, date || ':' || task_key, ?
+      FROM daily_tasks WHERE date = ? AND task_key = ? AND done = 1
+      ON CONFLICT(source_type, source_id) DO NOTHING
+      ''',
+      variables: [
+        Variable.withString(taskSourceType),
+        Variable.withInt(xpPerTask),
+        Variable.withString(date),
+        Variable.withString(taskKey),
+      ],
+      updates: {xpEvents},
+      updateKind: UpdateKind.insert,
+    );
+    return inserted == 1;
   }
 
-  Future<void> addEvent(String sourceType, String sourceId, int xp) async {
-    await into(xpEvents).insert(
-      XpEventsCompanion.insert(
-        sourceType: sourceType,
-        sourceId: sourceId,
-        xp: xp,
-      ),
-    );
+  /// Match the original plan even after undo. Orphan events from older
+  /// versions stay in total XP but cannot qualify for habit rank.
+  Stream<({int xp, int days})> watchTaskCredits() {
+    return customSelect(
+          '''
+      SELECT COALESCE(SUM(e.xp), 0) AS xp, COUNT(DISTINCT t.date) AS days
+      FROM daily_tasks t JOIN xp_events e
+        ON e.source_type = ? AND e.source_id = t.date || ':' || t.task_key
+      WHERE e.xp = ?
+      ''',
+          variables: [
+            Variable.withString(taskSourceType),
+            Variable.withInt(xpPerTask),
+          ],
+          readsFrom: {xpEvents, attachedDatabase.dailyTasks},
+        )
+        .map((row) => (xp: row.read<int>('xp'), days: row.read<int>('days')))
+        .watchSingle()
+        .distinct();
   }
 
   Stream<int> watchTotalXp() {

@@ -70,7 +70,14 @@ void main() {
     expect(tasks.single.done, isTrue);
 
     expect(await old.gamificationDao.totalXp(), 0);
-    await old.gamificationDao.addEvent('task', 'x', 10);
+    expect(
+      await old.gamificationDao.creditTaskOnce('2026-11-27', 'water'),
+      isTrue,
+    );
+    expect(
+      await old.gamificationDao.creditTaskOnce('2026-11-27', 'water'),
+      isFalse,
+    );
     expect(await old.gamificationDao.totalXp(), 10);
     await old.gamificationDao.unlock('first_step');
     expect(await old.gamificationDao.unlockedKeys(), {'first_step'});

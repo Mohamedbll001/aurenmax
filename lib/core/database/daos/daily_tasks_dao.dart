@@ -51,14 +51,21 @@ class DailyTasksDao extends DatabaseAccessor<AppDatabase>
     });
   }
 
-  Future<void> setDone(String date, String taskKey, bool done) {
-    return (update(
-      dailyTasks,
-    )..where((t) => t.date.equals(date) & t.taskKey.equals(taskKey))).write(
-      DailyTasksCompanion(
-        done: Value(done),
-        doneAt: Value(done ? DateTime.now() : null),
-      ),
-    );
+  /// A missing task or a repeated tap leaves the original timestamp intact.
+  Future<bool> setDone(String date, String taskKey, bool done) async {
+    final changed =
+        await (update(dailyTasks)..where(
+              (t) =>
+                  t.date.equals(date) &
+                  t.taskKey.equals(taskKey) &
+                  t.done.equals(!done),
+            ))
+            .write(
+              DailyTasksCompanion(
+                done: Value(done),
+                doneAt: Value(done ? DateTime.now() : null),
+              ),
+            );
+    return changed == 1;
   }
 }

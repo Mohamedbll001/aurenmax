@@ -14,6 +14,7 @@ void main() {
       [(day: '2026-12-06', done: true)],
       today: now,
       firstPlan: '2026-12-06',
+      rank: RankProgress.fromCredits(xp: 10, days: 1).rank,
     );
     expect(single.score, 100);
     expect(single.rank, HabitRank.bronze);
@@ -21,37 +22,36 @@ void main() {
       [(day: '2026-12-06', done: true), (day: '2026-12-07', done: true)],
       today: now,
       firstPlan: '2026-12-03',
+      rank: RankProgress.fromCredits(xp: 10, days: 1).rank,
     );
     expect(missed.score, 25);
     expect(missed.weekDays, 1);
     expect(missed.seasonDays, 1);
   });
 
-  test(
-    'rank eligibility and challenges use unique days and local boundaries',
-    () {
-      final entries = [
-        for (var day = 0; day < 28; day++)
-          for (var habit = 0; habit < 3; habit++)
-            (
-              day: dateKey(DateTime(now.year, now.month, now.day - day)),
-              done: true,
-            ),
-      ];
-      final journey = buildHabitJourney(
-        entries,
-        today: now,
-        firstPlan: entries.last.day,
-      );
-      expect(journey.rank, HabitRank.elite);
-      expect(journey.weekDays, 7);
-      expect(journey.seasonDays, 6);
-      expect(journey.season.targetDays, 12);
-      expect(journey.season.startsOn, DateTime(2026, 12));
-      expect(journey.season.endsOn, DateTime(2026, 12, 31));
-      expect(journey.todayCompleted, isTrue);
-    },
-  );
+  test('journey keeps lifetime rank and counts local challenge dates once', () {
+    final entries = [
+      for (var day = 0; day < 28; day++)
+        for (var habit = 0; habit < 3; habit++)
+          (
+            day: dateKey(DateTime(now.year, now.month, now.day - day)),
+            done: true,
+          ),
+    ];
+    final journey = buildHabitJourney(
+      entries,
+      today: now,
+      firstPlan: entries.last.day,
+      rank: RankProgress.fromCredits(xp: 1050, days: 35).rank,
+    );
+    expect(journey.rank, HabitRank.legend);
+    expect(journey.weekDays, 7);
+    expect(journey.seasonDays, 6);
+    expect(journey.season.targetDays, 12);
+    expect(journey.season.startsOn, DateTime(2026, 12));
+    expect(journey.season.endsOn, DateTime(2026, 12, 31));
+    expect(journey.todayCompleted, isTrue);
+  });
 
   test(
     'profile edits preserve onboarding data and store preset avatar locally',

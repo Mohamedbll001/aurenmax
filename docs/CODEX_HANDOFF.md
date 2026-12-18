@@ -1,3 +1,44 @@
+# Sprint 11A handoff
+
+**18 December 2026** · `sprint/ranking-11a` · Base `46e5d1a` from Sprint 09
+
+## Audit checkpoint
+
+Today and Routine share the encrypted v9 XP ledger. The unique task reward
+key survives undo, but the completion path ignores a zero-row task update.
+An unplanned key can earn XP, streak credit and achievements. The rolling
+28-day habit score currently drives seven badges ending in Elite. It can
+fall after missed days or undo. Levels already use lifetime XP.
+
+Keep the stored keys and score. Derive one Bronze through Legend progression
+from ledger XP and distinct credited dates. Keep UI, profile, localization,
+camera, wellbeing and vault code untouched. Prepare contracts and review
+documents only for online features and Appearance Rank. No merge, M22 or
+production approval.
+
+## Offline implementation checkpoint
+
+The completion transaction now requires a real pending task and uses the
+existing unique ledger key for a conflict-safe insert. Rank reads lifetime
+task awards joined to their plans. XP thresholds follow levels 1–7, with
+the previous distinct-day gates. `rankProgressProvider` and
+`habitJourneyProvider` share the result. `HabitRank.elite` is a compatibility
+alias for Legend until OpenCode updates the label. Initial checks passed
+28 baseline gamification tests and 36 after implementation. Adding race,
+rollback, boundary and encrypted restart coverage.
+
+## Contract and verification checkpoint
+
+49 focused tests passed, including encrypted v9 replay and rollback. Added
+unwired pseudonymous account, claim, board and moderation ports and three
+UTC week tests. All 297 Flutter tests passed. Flutter analysis found no
+issues. The host camera and reminder scripts passed 16 and 30 assertions.
+No remote branch existed at the initial exact-ref check. Publish only
+`HEAD:refs/heads/sprint/ranking-11a` because the worktree initially tracked
+Sprint 09. Backend feasibility and OpenCode integration notes follow.
+
+---
+
 # Sprint 09 handoff
 
 **18 December 2026** · `sprint/advanced-report-09` from camera hotfix `6048d3f`.

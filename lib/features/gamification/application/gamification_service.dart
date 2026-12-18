@@ -1,9 +1,8 @@
 import '../../../core/database/app_database.dart';
+import '../../../core/date_key.dart';
 import '../domain/achievement_rules.dart';
 import '../domain/level_logic.dart';
 import '../domain/streak_logic.dart';
-
-const String taskSourceType = 'task';
 
 class GamificationResult {
   final int xpGained;
@@ -33,35 +32,43 @@ class GamificationService {
   Future<GamificationResult> completeTask(String date, String taskKey) {
     return db.transaction(() async {
       final g = db.gamificationDao;
-      await db.dailyTasksDao.setDone(date, taskKey, true);
-
-      final xpBefore = await g.totalXp();
-      var gained = 0;
-      final sourceId = '$date:$taskKey';
-      if (!await g.hasEvent(taskSourceType, sourceId)) {
-        await g.addEvent(taskSourceType, sourceId, xpPerTask);
-        gained = xpPerTask;
-      }
-      final xpAfter = xpBefore + gained;
-
+      final day = DateTime.tryParse('${date}T00:00:00Z');
+      final changed =
+          day != null &&
+          dateKey(day) == date &&
+          taskKey.trim().isNotEmpty &&
+          await db.dailyTasksDao.setDone(date, taskKey, true);
+      final credited = changed && await g.creditTaskOnce(date, taskKey);
+      final gained = credited ? xpPerTask : 0;
+      final xpAfter = await g.totalXp();
+      final level = levelForXp(xpAfter);
       final row = await g.getStreak(dailyStreakKind);
-      final streak = applyActivity(
-        StreakState(
-          current: row?.currentCount ?? 0,
-          best: row?.bestCount ?? 0,
-          lastActiveDate: row?.lastActiveDate,
-        ),
-        date,
+      final previous = StreakState(
+        current: row?.currentCount ?? 0,
+        best: row?.bestCount ?? 0,
+        lastActiveDate: row?.lastActiveDate,
       );
-      await g.saveStreak(
-        kind: dailyStreakKind,
-        current: streak.current,
-        best: streak.best,
-        lastActiveDate: streak.lastActiveDate,
-      );
+      if (!changed) {
+        return GamificationResult(
+          xpGained: 0,
+          totalXp: xpAfter,
+          level: level,
+          leveledUp: false,
+          streak: previous,
+          unlocked: const [],
+        );
+      }
+      final streak = credited ? applyActivity(previous, date) : previous;
+      if (streak != previous) {
+        await g.saveStreak(
+          kind: dailyStreakKind,
+          current: streak.current,
+          best: streak.best,
+          lastActiveDate: streak.lastActiveDate,
+        );
+      }
 
       final tasks = await db.dailyTasksDao.tasksFor(date);
-      final level = levelForXp(xpAfter);
       final unlocked = newlyUnlocked(
         AchievementContext(
           totalTasksDone: await g.countEvents(taskSourceType),
@@ -79,7 +86,7 @@ class GamificationService {
         xpGained: gained,
         totalXp: xpAfter,
         level: level,
-        leveledUp: level > levelForXp(xpBefore),
+        leveledUp: level > levelForXp(xpAfter - gained),
         streak: streak,
         unlocked: unlocked,
       );
