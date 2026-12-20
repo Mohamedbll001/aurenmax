@@ -3,10 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'navigation_bar.dart';
+import '../features/coach/application/coach_routes.dart';
 import '../features/coach/presentation/coach_screen.dart';
 import '../features/coach_memory/presentation/coach_memory_screen.dart';
 import '../features/commercial/application/commercial_routes.dart';
 import '../features/commercial/presentation/premium_preview_screen.dart';
+import '../features/community/application/community_routes.dart';
+import '../features/community/presentation/community_screen.dart';
 import '../features/me/presentation/me_screen.dart';
 import '../features/onboarding/application/onboarding_done_provider.dart';
 import '../features/onboarding/presentation/onboarding_screen.dart';
@@ -60,6 +63,14 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const ScanCaptureScreen(),
       ),
       GoRoute(
+        path: coachPath,
+        builder: (context, state) => const CoachScreen(),
+      ),
+      GoRoute(
+        path: communityPath,
+        builder: (context, state) => const CommunityScreen(),
+      ),
+      GoRoute(
         path: premiumPreviewPath,
         builder: (context, state) => const PremiumPreviewScreen(),
       ),
@@ -106,14 +117,6 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/scan',
                 builder: (context, state) => const ScanScreen(),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: '/coach',
-                builder: (context, state) => const CoachScreen(),
               ),
             ],
           ),

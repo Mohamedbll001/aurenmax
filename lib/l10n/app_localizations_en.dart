@@ -1304,9 +1304,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get habitRankMaster => 'Master';
 
   @override
-  String get habitRankElite => 'Elite';
-
-  @override
   String get dailyHabitChallenge => 'Daily challenge';
 
   @override
@@ -1505,4 +1502,222 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reminderScheduleError =>
       'Couldn’t update notifications. Reopen the app or try changing the reminder again.';
+
+  @override
+  String get tabHome => 'Home';
+
+  @override
+  String get tabProfile => 'Profile';
+
+  @override
+  String get backLabel => 'Back';
+
+  @override
+  String stepOf(String step, String total) {
+    return 'Step $step of $total';
+  }
+
+  @override
+  String get onboardingPrivateTitle => 'Private by design';
+
+  @override
+  String get onboardingPrivateBody =>
+      'Plans, scans and photos stay encrypted on your phone.';
+
+  @override
+  String get onboardingHabitsTitle => 'Simple daily habits';
+
+  @override
+  String get onboardingHabitsBody =>
+      'One short plan, water and sleep, and a streak you can keep.';
+
+  @override
+  String get onboardingProgressTitle => 'See your progress';
+
+  @override
+  String get onboardingProgressBody =>
+      'XP, habit ranks and private scan reports without pressure.';
+
+  @override
+  String get profileEdit => 'Edit profile';
+
+  @override
+  String get profileBanner => 'Choose a banner';
+
+  @override
+  String get profileAvatarFlame => 'Flame';
+
+  @override
+  String get profileAvatarCrown => 'Crown';
+
+  @override
+  String get profileBannerAurora => 'Aurora';
+
+  @override
+  String get profileBannerEmber => 'Ember';
+
+  @override
+  String get profileBannerTide => 'Tide';
+
+  @override
+  String get profileBannerMidnight => 'Midnight';
+
+  @override
+  String profileLevel(String level) {
+    return 'Level $level';
+  }
+
+  @override
+  String get profileLevelLabel => 'Level';
+
+  @override
+  String get profileTotalXp => 'Total XP';
+
+  @override
+  String get profileRank => 'Current rank';
+
+  @override
+  String get profileStreak => 'Streak';
+
+  @override
+  String get rankProgression => 'Rank progression';
+
+  @override
+  String get lifetimeRank => 'Lifetime habit rank';
+
+  @override
+  String get rankLoadError => 'Your rank could not be loaded.';
+
+  @override
+  String get rankProgressionHint =>
+      'Each day you earn task XP counts once toward your lifetime rank. Scans and appearance never affect it.';
+
+  @override
+  String get rankLegend => 'Legend';
+
+  @override
+  String rankNext(String rank) {
+    return 'Next: $rank';
+  }
+
+  @override
+  String rankCredits(String xp, String days) {
+    return 'Task XP $xp · Credited days $days';
+  }
+
+  @override
+  String rankNextRequirement(String xp, String days) {
+    return 'Requires $xp XP and $days credited days';
+  }
+
+  @override
+  String rankRemaining(String xp, String days) {
+    return 'XP left $xp · Days left $days';
+  }
+
+  @override
+  String get rankTop => 'Top rank reached.';
+
+  @override
+  String get achievementsLocked => 'Locked';
+
+  @override
+  String get achievementsUnlocked => 'Unlocked';
+
+  @override
+  String get achievementsShowAll => 'See all';
+
+  @override
+  String get profileMembership => 'Membership';
+
+  @override
+  String get profileFreePlanHint =>
+      'All core features are included offline, with no account.';
+
+  @override
+  String get profileSettings => 'Settings';
+
+  @override
+  String get profilePrivacy => 'Privacy and data';
+
+  @override
+  String get profilePrivacyLocal =>
+      'Your profile, plans, scans, chat and wellbeing signals stay encrypted on this phone. There is no account or cloud sync.';
+
+  @override
+  String get profileDailyCare => 'Daily care';
+
+  @override
+  String get communityEntry => 'Community & challenges';
+
+  @override
+  String get communityEntryHint =>
+      'Local challenges, leaderboards and profile previews';
+
+  @override
+  String get communityTitle => 'Community';
+
+  @override
+  String get communityIntro =>
+      'Local challenges and honest previews. Online features are not connected in this build.';
+
+  @override
+  String get communityPreview => 'Preview';
+
+  @override
+  String get communityUnavailable => 'Unavailable';
+
+  @override
+  String get communityNotConnected => 'Not connected';
+
+  @override
+  String get leaderboardGlobalTitle => 'Global XP leaderboard';
+
+  @override
+  String get leaderboardGlobalHint =>
+      'Planned for opt-in members ranked by verified habit XP.';
+
+  @override
+  String get leaderboardWeeklyTitle => 'Weekly leaderboard';
+
+  @override
+  String get leaderboardWeeklyHint =>
+      'This device counts task XP from Monday to Sunday in local time. A future online leaderboard would use server-verified XP and UTC weeks.';
+
+  @override
+  String get leaderboardUnavailable =>
+      'No accounts or online service are connected, so no other members are shown here.';
+
+  @override
+  String get leaderboardYourTotalXp => 'Your XP on this device';
+
+  @override
+  String get leaderboardYourWeekXp => 'Your local weekly XP';
+
+  @override
+  String get weeklyChallengesTitle => 'Weekly challenges';
+
+  @override
+  String get weeklyChallengesHint =>
+      'Real progress from your habits on this phone.';
+
+  @override
+  String get publicProfilePreviewTitle => 'Public profile preview';
+
+  @override
+  String get publicProfilePreviewNote =>
+      'Preview on this device only. Public profiles and online sharing are not available yet, and nothing leaves your phone.';
+
+  @override
+  String get publicProfileNameFallback => 'AurenMax member';
+
+  @override
+  String get appearanceRankTitle => 'Appearance Rank';
+
+  @override
+  String get appearanceRankNote =>
+      'Concept preview only. AurenMax does not rate attractiveness or rank people by appearance. This feature is unavailable, and habit ranks never use scans or photos.';
+
+  @override
+  String get appearanceRankConcept => 'Concept';
 }

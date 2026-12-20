@@ -63,6 +63,7 @@ void main() {
       ),
     );
     await old.settingsDao.setValue('language', 'fr');
+    await old.settingsDao.setValue('profile_avatar', 'leaf');
     await old.settingsDao.setValue(
       scanAttemptsSettingKey,
       encodeScanAttempts([now]),
@@ -118,6 +119,11 @@ void main() {
     }
     expect((await upgraded.profileDao.getProfile())?.displayName, 'Sam');
     expect(await upgraded.settingsDao.getValue('language'), 'fr');
+    expect(await upgraded.settingsDao.getValue('profile_avatar'), 'leaf');
+    expect(await upgraded.gamificationDao.watchTaskCredits().first, (
+      xp: 10,
+      days: 1,
+    ));
 
     final flags = await upgraded.select(upgraded.wellbeingFlags).get();
     expect(flags, hasLength(5));

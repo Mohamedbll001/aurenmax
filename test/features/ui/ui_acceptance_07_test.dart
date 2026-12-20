@@ -2,6 +2,7 @@ import 'package:aurenmax/app/navigation_bar.dart';
 import 'package:aurenmax/app/theme/app_colors.dart';
 import 'package:aurenmax/app/theme/app_theme.dart';
 import 'package:aurenmax/app/ui/app_components.dart';
+import 'package:aurenmax/app/ui/rank_badge.dart';
 import 'package:aurenmax/features/commercial/presentation/premium_preview_screen.dart';
 import 'package:aurenmax/features/gamification/application/gamification_providers.dart';
 import 'package:aurenmax/features/gamification/application/habit_journey_provider.dart';
@@ -29,7 +30,7 @@ void main() {
 
     final nav = find.byType(AppNavigationBar);
     final tabs = find.descendant(of: nav, matching: find.byType(InkWell));
-    expect(tabs, findsNWidgets(5));
+    expect(tabs, findsNWidgets(4));
     for (final element in tabs.evaluate()) {
       final rect = tester.getRect(find.byWidget(element.widget));
       expect(rect.height, greaterThanOrEqualTo(48));
@@ -51,7 +52,7 @@ void main() {
     final l10n = lookupAppLocalizations(const Locale('ar'));
     final journey = HabitJourney(
       score: 72,
-      rank: HabitRank.gold,
+      rank: HabitRank.legend,
       todayCompleted: true,
       weekDays: 2,
       seasonDays: 5,
@@ -98,6 +99,26 @@ void main() {
 
     await tester.scrollUntilVisible(find.text(l10n.shareHabitCard), 250);
     expect(find.text(l10n.achievements), findsOneWidget);
+    expect(find.text(l10n.rankLegend), findsOneWidget);
+    expect(
+      tester.widget<RankBadge>(find.byType(RankBadge)).tier,
+      RankBadgeTier.legend,
+    );
+    await tester.tap(find.text(l10n.shareHabitCard));
+    await tester.pumpAndSettle();
+    final sheet = find.byType(BottomSheet);
+    for (final label in [
+      l10n.rankLegend,
+      l10n.lifetimeRank,
+      l10n.aurenScoreHint,
+    ]) {
+      expect(
+        find.descendant(of: sheet, matching: find.text(label)),
+        findsOneWidget,
+      );
+    }
+    final medal = find.descendant(of: sheet, matching: find.byType(RankBadge));
+    expect(tester.widget<RankBadge>(medal).tier, RankBadgeTier.legend);
     expect(tester.takeException(), isNull);
   });
 

@@ -1,3 +1,46 @@
+# Sprint 12 integration handoff
+
+**20 December 2026 · `sprint/integration-12` · Internal QA only**
+
+This branch combines Sprint 11A (`d2f118a`) and Sprint 11B (`1696a04`) in a
+two-parent merge from the Sprint 09 base (`46e5d1a`). It retains the camera
+hotfix, offline report, four tabs, Coach from Home, onboarding and encrypted
+Profile settings. See the [Sprint 12 report](SPRINT_12_REPORT.md) for the
+verification commands, APK evidence and [21 synthetic captures](screenshots/sprint-12/).
+The previous two handoffs describe their individual branches before integration.
+
+## Behavior to verify
+
+1. Complete a task in Today and its corresponding Routine, undo it and reopen
+   the app. The plan and score follow current checkboxes. One eligible task
+   earns 10 XP once per local date. Rank and weekly XP retain that credit.
+2. In Profile check lifetime XP, credited days and both remaining amounts.
+   Legend is the final tier in all four languages. Progress and the share
+   preview distinguish lifetime rank from the 28-day Auren Score. Sharing
+   excludes the nickname, avatar, banner, scan data and measurements.
+3. In Community check that the weekly total changes on local Monday. Only
+   personal device totals are shown. The proposed server week starts Monday
+   at 00:00 UTC and has no live connection or local credit import.
+4. Upgrade a disposable encrypted installation on a consenting adult's
+   Android device. Check vault access and existing scans, identity presets,
+   streak, achievements, reminders, onboarding and navigation after restart.
+   Repeat the [camera checks](SPRINT_09_REPORT.md) and verify the native
+   share target, TalkBack, reduced motion, large text and Arabic RTL.
+
+## Release status
+
+Host formatting, analysis, 310 Flutter tests, the five encrypted checks,
+16 native capture assertions, 30 reminder assertions and four screenshot
+tests passed. The internal release APK verified against the expected
+development signer for `com.aurenmax.ai.internal`. Compare its
+[SHA-256](SPRINT_12_REPORT.md#internal-apk-verification) before device tests.
+Physical Android, native-speaker and wellbeing review remain
+open under the [device checklist](DEVICE_TEST_CHECKLIST.md). M22 and
+production release remain unapproved. Keep public competition, appearance
+scoring, billing and Gemini disabled. No merge into `main` is authorized.
+
+---
+
 # Sprint 06 integration handoff
 
 **December 8, 2026** · `sprint/integration-06` · Sprint 04 base `b1a565e`

@@ -6,7 +6,7 @@ import '../l10n/app_localizations.dart';
 import 'theme/app_colors.dart';
 import 'theme/app_typography.dart';
 
-/// Floating pill bottom navigation for the five main tabs.
+/// Floating pill bottom navigation for the four main tabs.
 class AppNavigationBar extends StatelessWidget {
   final StatefulNavigationShell shell;
 
@@ -16,19 +16,18 @@ class AppNavigationBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final items = [
-      _NavSpec(Icons.today_outlined, Icons.today_rounded, l10n.today),
+      _NavSpec(Icons.home_outlined, Icons.home_rounded, l10n.tabHome),
       _NavSpec(Icons.camera_alt_outlined, Icons.camera_alt_rounded, l10n.scan),
-      _NavSpec(
-        Icons.chat_bubble_outline,
-        Icons.chat_bubble_rounded,
-        l10n.coach,
-      ),
       _NavSpec(
         Icons.trending_up_rounded,
         Icons.trending_up_rounded,
         l10n.progress,
       ),
-      _NavSpec(Icons.person_outline_rounded, Icons.person_rounded, l10n.me),
+      _NavSpec(
+        Icons.person_outline_rounded,
+        Icons.person_rounded,
+        l10n.tabProfile,
+      ),
     ];
     return SafeArea(
       top: false,
@@ -110,6 +109,8 @@ class _NavItem extends StatelessWidget {
     final duration = reduceMotion
         ? Duration.zero
         : const Duration(milliseconds: 180);
+    final labelStyle = DefaultTextStyle.of(context).style
+        .merge(AppTypography.labelSmall);
     return Semantics(
       button: true,
       selected: selected,
@@ -160,7 +161,7 @@ class _NavItem extends StatelessWidget {
                     AnimatedDefaultTextStyle(
                       duration: duration,
                       curve: Curves.easeOut,
-                      style: AppTypography.labelSmall.copyWith(
+                      style: labelStyle.copyWith(
                         fontSize: 11,
                         height: 1.2,
                         fontWeight: selected

@@ -1,5 +1,7 @@
 # Sprint 11A handoff
 
+> This records the source branch before integration. The [Sprint 12 handoff](INTEGRATION_HANDOFF.md) supersedes the merge and rank presentation instructions below.
+
 **18 December 2026** · `sprint/ranking-11a` · Base `46e5d1a` from Sprint 09
 
 ## Audit checkpoint

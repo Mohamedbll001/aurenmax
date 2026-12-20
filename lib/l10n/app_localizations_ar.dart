@@ -1291,9 +1291,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get habitRankMaster => 'ماستر';
 
   @override
-  String get habitRankElite => 'نخبة';
-
-  @override
   String get dailyHabitChallenge => 'التحدي اليومي';
 
   @override
@@ -1491,4 +1488,220 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get reminderScheduleError =>
       'تعذّر تحديث الإشعارات. أعد فتح التطبيق أو حاول تغيير التذكير مرة أخرى.';
+
+  @override
+  String get tabHome => 'الرئيسية';
+
+  @override
+  String get tabProfile => 'حسابي';
+
+  @override
+  String get backLabel => 'رجوع';
+
+  @override
+  String stepOf(String step, String total) {
+    return 'الخطوة $step من $total';
+  }
+
+  @override
+  String get onboardingPrivateTitle => 'خصوصية بالتصميم';
+
+  @override
+  String get onboardingPrivateBody =>
+      'تبقى خططك وفحوصاتك وصورك مشفّرة على هاتفك.';
+
+  @override
+  String get onboardingHabitsTitle => 'عادات يومية بسيطة';
+
+  @override
+  String get onboardingHabitsBody =>
+      'خطة قصيرة، ماء ونوم، وسلسلة يمكنك الحفاظ عليها.';
+
+  @override
+  String get onboardingProgressTitle => 'تابع تقدّمك';
+
+  @override
+  String get onboardingProgressBody =>
+      'نقاط XP ورتب العادات وتقارير فحص خاصة دون ضغط.';
+
+  @override
+  String get profileEdit => 'تعديل الملف';
+
+  @override
+  String get profileBanner => 'اختر الخلفية';
+
+  @override
+  String get profileAvatarFlame => 'لهب';
+
+  @override
+  String get profileAvatarCrown => 'تاج';
+
+  @override
+  String get profileBannerAurora => 'الشفق';
+
+  @override
+  String get profileBannerEmber => 'الجمر';
+
+  @override
+  String get profileBannerTide => 'المدّ';
+
+  @override
+  String get profileBannerMidnight => 'منتصف الليل';
+
+  @override
+  String profileLevel(String level) {
+    return 'المستوى $level';
+  }
+
+  @override
+  String get profileLevelLabel => 'المستوى';
+
+  @override
+  String get profileTotalXp => 'مجموع XP';
+
+  @override
+  String get profileRank => 'الرتبة الحالية';
+
+  @override
+  String get profileStreak => 'السلسلة';
+
+  @override
+  String get rankProgression => 'تقدّم الرتب';
+
+  @override
+  String get lifetimeRank => 'رتبة العادات التراكمية';
+
+  @override
+  String get rankLoadError => 'تعذّر تحميل رتبتك.';
+
+  @override
+  String get rankProgressionHint =>
+      'يُحتسب كل يوم تكسب فيه نقاط خبرة من المهام مرة واحدة لرتبتك التراكمية. لا تؤثر الفحوص أو المظهر فيها.';
+
+  @override
+  String get rankLegend => 'الأسطورة';
+
+  @override
+  String rankNext(String rank) {
+    return 'التالي: $rank';
+  }
+
+  @override
+  String rankCredits(String xp, String days) {
+    return 'نقاط خبرة المهام $xp · الأيام المحتسبة $days';
+  }
+
+  @override
+  String rankNextRequirement(String xp, String days) {
+    return 'نقاط الخبرة المطلوبة $xp · الأيام المطلوبة $days';
+  }
+
+  @override
+  String rankRemaining(String xp, String days) {
+    return 'نقاط الخبرة المتبقية $xp · الأيام المتبقية $days';
+  }
+
+  @override
+  String get rankTop => 'بلغت أعلى رتبة.';
+
+  @override
+  String get achievementsLocked => 'مقفل';
+
+  @override
+  String get achievementsUnlocked => 'مفتوح';
+
+  @override
+  String get achievementsShowAll => 'عرض الكل';
+
+  @override
+  String get profileMembership => 'العضوية';
+
+  @override
+  String get profileFreePlanHint =>
+      'كل الميزات الأساسية متاحة دون اتصال ودون حساب.';
+
+  @override
+  String get profileSettings => 'الإعدادات';
+
+  @override
+  String get profilePrivacy => 'الخصوصية والبيانات';
+
+  @override
+  String get profilePrivacyLocal =>
+      'يبقى ملفك وخططك وفحوصاتك ومحادثاتك ومؤشرات رفاهيتك مشفّرة على هذا الهاتف. لا يوجد حساب ولا مزامنة سحابية.';
+
+  @override
+  String get profileDailyCare => 'العناية اليومية';
+
+  @override
+  String get communityEntry => 'المجتمع والتحديات';
+
+  @override
+  String get communityEntryHint => 'تحديات محلية ولوحات ترتيب ومعاينات للملف';
+
+  @override
+  String get communityTitle => 'المجتمع';
+
+  @override
+  String get communityIntro =>
+      'تحديات محلية ومعاينات صادقة. الميزات عبر الإنترنت غير متصلة في هذه النسخة.';
+
+  @override
+  String get communityPreview => 'معاينة';
+
+  @override
+  String get communityUnavailable => 'غير متاح';
+
+  @override
+  String get communityNotConnected => 'غير متصل';
+
+  @override
+  String get leaderboardGlobalTitle => 'لوحة صدارة XP العالمية';
+
+  @override
+  String get leaderboardGlobalHint =>
+      'مخطط لها لأعضاء يختارون المشاركة، بترتيب حسب XP العادات الموثّق.';
+
+  @override
+  String get leaderboardWeeklyTitle => 'لوحة الصدارة الأسبوعية';
+
+  @override
+  String get leaderboardWeeklyHint =>
+      'يجمع هذا الجهاز نقاط خبرة المهام من الاثنين إلى الأحد بالتوقيت المحلي. ستعتمد أي لوحة صدارة مستقبلية عبر الإنترنت على نقاط يتحقق منها الخادم وأسابيع بالتوقيت العالمي المنسق (UTC).';
+
+  @override
+  String get leaderboardUnavailable =>
+      'لا توجد حسابات أو خدمة عبر الإنترنت متصلة، لذلك لا يُعرض أي عضو آخر هنا.';
+
+  @override
+  String get leaderboardYourTotalXp => 'نقاط XP على هذا الجهاز';
+
+  @override
+  String get leaderboardYourWeekXp => 'نقاط خبرتك لهذا الأسبوع المحلي';
+
+  @override
+  String get weeklyChallengesTitle => 'تحديات الأسبوع';
+
+  @override
+  String get weeklyChallengesHint => 'تقدّم حقيقي من عاداتك على هذا الهاتف.';
+
+  @override
+  String get publicProfilePreviewTitle => 'معاينة الملف العام';
+
+  @override
+  String get publicProfilePreviewNote =>
+      'معاينة على هذا الجهاز فقط. الملفات العامة والمشاركة عبر الإنترنت غير متاحة بعد، ولا شيء يغادر هاتفك.';
+
+  @override
+  String get publicProfileNameFallback => 'عضو AurenMax';
+
+  @override
+  String get appearanceRankTitle => 'رتبة المظهر';
+
+  @override
+  String get appearanceRankNote =>
+      'معاينة تصوّرية فقط. لا يقيّم AurenMax الجاذبية ولا يرتّب الأشخاص حسب المظهر. هذه الميزة غير متاحة، ورتب العادات لا تستخدم الفحوصات أو الصور أبدًا.';
+
+  @override
+  String get appearanceRankConcept => 'تصوّر';
 }

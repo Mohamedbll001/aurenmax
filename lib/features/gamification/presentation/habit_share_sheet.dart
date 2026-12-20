@@ -11,7 +11,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../localization/application/localized_numbers.dart';
 import '../data/progress_share_channel.dart';
 import '../domain/habit_journey.dart';
-import 'rank_palette.dart';
+import 'lifetime_rank.dart';
 
 Future<void> showHabitShareSheet(BuildContext context, HabitJourney journey) =>
     showModalBottomSheet<void>(
@@ -131,23 +131,15 @@ class _HabitShareSheetState extends State<_HabitShareSheet> {
                                   ),
                                 ),
                                 const SizedBox(height: 10),
-                                AppPill(
-                                  label: habitRankLabel(
-                                    l10n,
-                                    widget.journey.rank,
-                                  ),
-                                  icon: Icons.workspace_premium_rounded,
-                                  tone: habitRankTone(widget.journey.rank),
-                                  filled: true,
-                                ),
-                                const SizedBox(height: 22),
-                                Container(height: 1, color: AppColors.border),
-                                const SizedBox(height: 14),
                                 Text(
                                   l10n.aurenScoreHint,
                                   textAlign: TextAlign.center,
                                   style: AppTypography.labelSmall,
                                 ),
+                                const SizedBox(height: 20),
+                                Container(height: 1, color: AppColors.border),
+                                const SizedBox(height: 16),
+                                LifetimeRank(rank: widget.journey.rank),
                               ],
                             ),
                           ),

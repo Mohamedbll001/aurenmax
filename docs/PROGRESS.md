@@ -43,9 +43,10 @@
 - [x] M20: Morning and evening routine builder connected to existing tasks.
 - [x] M21: Rolling seven- and thirty-day habit reports.
 - [x] Commercial sprint: habit score, ranks, local challenges, badges, profile customization and share cards. Native share-target acceptance is pending.
-- Sprint 11A added offline XP safeguards and lifetime habit ranks. OpenCode label integration, device review and any online implementation remain pending. [Sprint 11A report](SPRINT_11A_REPORT.md)
-
-- Sprint 07: addressed onboarding retry, foreground midnight, private scan history and Coach output buffering. Physical acceptance remains blocked on an authorized device. [Sprint 07 report](SPRINT_07_REPORT.md)
+- Sprint 07 addressed onboarding retry, foreground midnight, private scan history and Coach output buffering. [Sprint 07 report](SPRINT_07_REPORT.md)
+- Sprint 11A added offline XP safeguards and lifetime habit ranks. [Sprint 11A report](SPRINT_11A_REPORT.md)
+- Sprint 11B redesigned Profile with encrypted avatar and banner presets, seven original rank medals, achievements and a local Community preview. It moved Coach to Home, reduced the shell to four tabs and polished onboarding. [Sprint 11B report](SPRINT_11B_REPORT.md)
+- Sprint 12 integrated both branches. Profile uses lifetime task credits, while the 28-day score remains independent. Shared Legend artwork, localized progress and weekly ledger eligibility are covered by tests and synthetic screenshots. Physical Android, TalkBack, native-speaker and release reviews remain open. [Sprint 12 report](SPRINT_12_REPORT.md)
 
 ## Phase 6: Wellbeing and body tools
 - [ ] M22: Wellbeing remediation implemented. Approval remains withheld pending independent re-review, physical Android checks and native-speaker acceptance.

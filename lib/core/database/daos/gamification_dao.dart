@@ -37,21 +37,35 @@ class GamificationDao extends DatabaseAccessor<AppDatabase>
 
   /// Match the original plan even after undo. Orphan events from older
   /// versions stay in total XP but cannot qualify for habit rank.
-  Stream<({int xp, int days})> watchTaskCredits() {
+  Stream<({int xp, int days})> watchTaskCredits() => watchTaskCreditCounts()
+      .map((counts) => (xp: counts.tasks * xpPerTask, days: counts.days));
+
+  /// The same eligibility rule applies to lifetime and local calendar totals.
+  /// Date bounds refer to saved plan keys, independent of insertion time.
+  Stream<({int tasks, int days})> watchTaskCreditCounts({
+    ({String start, String endExclusive})? range,
+  }) {
     return customSelect(
           '''
-      SELECT COALESCE(SUM(e.xp), 0) AS xp, COUNT(DISTINCT t.date) AS days
+      SELECT COUNT(*) AS tasks, COUNT(DISTINCT t.date) AS days
       FROM daily_tasks t JOIN xp_events e
         ON e.source_type = ? AND e.source_id = t.date || ':' || t.task_key
       WHERE e.xp = ?
+      ${range == null ? '' : 'AND t.date >= ? AND t.date < ?'}
       ''',
           variables: [
             Variable.withString(taskSourceType),
             Variable.withInt(xpPerTask),
+            if (range != null) ...[
+              Variable.withString(range.start),
+              Variable.withString(range.endExclusive),
+            ],
           ],
           readsFrom: {xpEvents, attachedDatabase.dailyTasks},
         )
-        .map((row) => (xp: row.read<int>('xp'), days: row.read<int>('days')))
+        .map(
+          (row) => (tasks: row.read<int>('tasks'), days: row.read<int>('days')),
+        )
         .watchSingle()
         .distinct();
   }

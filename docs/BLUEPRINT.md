@@ -11,7 +11,7 @@
 
 The offline beta includes Android face capture and shape estimates, private photo history, a visual comparison slider, styling suggestions, habit progression, skincare routines, subjective skin appearance notes and a Premium preview. Camera thresholds and measurement repeatability still need physical-device validation. The app compares saved photos visually and allows the user to record their own skin observations.
 
-Auren Score and the Bronze-to-Elite ranks come from saved habit completion only. The app counts at most one qualifying day toward daily, weekly and seasonal challenges. Photo capture, face measurements and skin notes have no effect on ranks or rewards.
+Auren Score reflects up to 28 days of habit completion. Bronze through Legend use lifetime task XP and distinct credited dates. [Integrated rank rules](SPRINT_12_REPORT.md) The app counts at most one qualifying day toward daily, weekly and seasonal challenges. Photo capture, face measurements and skin notes have no effect on ranks or rewards.
 
 The Free experience stays account-free. The preview proposes additional styling, report export and optional extended coaching as Premium features. Entitlements and the leaderboard have interfaces. Paid services, account infrastructure and the Gemini gateway remain proposals. See the commercial plan for privacy controls, pricing assumptions and release gates. [Commercial preparation](COMMERCIAL_PREPARATION.md) · [Sprint 02 report](SPRINT_02_REPORT.md)
 
@@ -843,7 +843,7 @@ updated docs. Do them in order.
 |----|----|----|----|
 | M0 | Environment and CLAUDE.md | Flutter installed, Android emulator running, repo, CLAUDE.md with the rules from Section 15 | flutter doctor is clean; empty app runs |
 | M1 | Scaffold and theme | Folder structure, dark theme, typography, shared widgets | Theme preview screen renders |
-| M2 | Navigation shell | go_router, five tabs, placeholder screens | Tab switching works, back stack correct |
+| M2 | Navigation shell | go_router, four tabs and a separate Coach route | Tab switching works, back stack correct |
 | M3 | Encrypted database | Drift + SQLCipher, core tables, migrations, DAO tests | Tests pass; data persists across restarts |
 | M4 | Onboarding, age gate, consent | 7-step flow, consent log | Under-18 is blocked; consents saved |
 

@@ -4,130 +4,221 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_typography.dart';
 import '../../../app/ui/app_components.dart';
+import '../../../app/ui/profile_art.dart';
+import '../../../app/ui/rank_badge.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../onboarding/domain/onboarding_constants.dart';
+import '../../gamification/application/gamification_providers.dart';
+import '../../gamification/application/habit_journey_provider.dart';
+import '../../localization/application/localized_numbers.dart';
 import '../../today/application/today_providers.dart';
 import '../application/profile_customization.dart';
+import 'profile_edit_sheet.dart';
 
+/// Profile hero: banner, painted avatar, display name, XP and key metrics.
 class ProfileCustomizationCard extends ConsumerWidget {
   const ProfileCustomizationCard({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final name = ref.watch(profileProvider).valueOrNull?.displayName;
+    final profile = ref.watch(profileProvider).valueOrNull;
+    final name = profile?.displayName?.trim();
     final avatar =
         ref.watch(profileAvatarProvider).valueOrNull ?? ProfileAvatar.star;
-    return AppSurface(
-      radius: 22,
-      padding: const EdgeInsets.all(16),
-      onTap: () => showModalBottomSheet<void>(
-        context: context,
-        isScrollControlled: true,
-        useSafeArea: true,
-        showDragHandle: true,
-        builder: (_) => _EditProfile(name: name, avatar: avatar),
-      ),
-      child: Row(
+    final banner =
+        ref.watch(profileBannerProvider).valueOrNull ?? ProfileBanner.aurora;
+    final progress = ref.watch(levelProgressProvider);
+    final streak = ref.watch(streakDaysProvider).valueOrNull ?? 0;
+    final rank = ref.watch(rankProgressProvider).valueOrNull?.rank;
+    final tier = rank == null ? null : rankTierFor(rank);
+    final xpLabel = l10n.xpProgress(
+      localizedNumber(l10n, progress.totalXp),
+      localizedNumber(l10n, progress.nextLevelXp),
+      localizedNumber(l10n, progress.level),
+    );
+    final displayName = name == null || name.isEmpty
+        ? l10n.publicProfileNameFallback
+        : name;
+
+    return ProfileBannerSurface(
+      banner: banner,
+      radius: 26,
+      padding: const EdgeInsets.all(18),
+      scrim: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          AppIconBadge(icon: _avatarIcon(avatar), size: 46),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(name ?? l10n.me, style: AppTypography.h3),
-                const SizedBox(height: 2),
-                Text(l10n.profileCustomize, style: AppTypography.bodyMedium),
-              ],
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ProfileAvatarArt(avatar: avatar, size: 68),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Semantics(
+                      header: true,
+                      child: Text(
+                        displayName,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTypography.h1.copyWith(fontSize: 24),
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 6,
+                      children: [
+                        AppPill(
+                          label: l10n.profileLevel(
+                            localizedNumber(l10n, progress.level),
+                          ),
+                          icon: Icons.military_tech_outlined,
+                          tone: AppColors.accentSoft,
+                          filled: true,
+                        ),
+                        AppPill(
+                          label: l10n.premiumFree,
+                          icon: Icons.verified_user_outlined,
+                          tone: AppColors.success,
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 4),
+              IconButton(
+                key: const ValueKey('profile-edit'),
+                tooltip: l10n.profileEdit,
+                onPressed: () => showProfileEditSheet(
+                  context,
+                  name: name,
+                  avatar: avatar,
+                  banner: banner,
+                ),
+                style: IconButton.styleFrom(
+                  backgroundColor: AppColors.background.withValues(alpha: .4),
+                  foregroundColor: AppColors.textPrimary,
+                ),
+                icon: const Icon(Icons.edit_outlined),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Text(
+            xpLabel,
+            style: AppTypography.bodyMedium.copyWith(
+              color: AppColors.textPrimary,
             ),
           ),
-          const Icon(Icons.edit_outlined, color: AppColors.textTertiary),
+          const SizedBox(height: 8),
+          AppProgressBar(
+            value: progress.fraction,
+            height: 9,
+            semanticsLabel: xpLabel,
+          ),
+          const SizedBox(height: 16),
+          Row(
+            children: [
+              Expanded(
+                child: _HeroStat(
+                  label: l10n.profileLevelLabel,
+                  value: localizedNumber(l10n, progress.level),
+                  icon: Icons.stairs_outlined,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: _HeroStat(
+                  label: l10n.profileTotalXp,
+                  value: localizedNumber(l10n, progress.totalXp),
+                  icon: Icons.bolt_rounded,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Expanded(
+                child: _HeroStat(
+                  label: l10n.profileRank,
+                  value: tier == null ? '' : rankTierLabel(l10n, tier),
+                  tier: tier,
+                  icon: Icons.workspace_premium_outlined,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: _HeroStat(
+                  label: l10n.profileStreak,
+                  value: localizedNumber(l10n, streak),
+                  icon: Icons.local_fire_department_rounded,
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );
   }
 }
 
-class _EditProfile extends ConsumerStatefulWidget {
-  const _EditProfile({required this.name, required this.avatar});
+class _HeroStat extends StatelessWidget {
+  const _HeroStat({
+    required this.label,
+    required this.value,
+    required this.icon,
+    this.tier,
+  });
 
-  final String? name;
-  final ProfileAvatar avatar;
-
-  @override
-  ConsumerState<_EditProfile> createState() => _EditProfileState();
-}
-
-class _EditProfileState extends ConsumerState<_EditProfile> {
-  late final _name = TextEditingController(text: widget.name);
-  late var _avatar = widget.avatar;
-  var _saving = false;
-  var _error = false;
-
-  @override
-  void dispose() {
-    _name.dispose();
-    super.dispose();
-  }
-
-  Future<void> _save() async {
-    if (_saving) return;
-    setState(() {
-      _saving = true;
-      _error = false;
-    });
-    try {
-      final editor = await ref.read(profileEditorProvider.future);
-      if (!mounted) return;
-      await editor.save(_name.text, _avatar);
-      if (mounted) Navigator.pop(context);
-    } catch (_) {
-      if (mounted) setState(() => _error = true);
-    } finally {
-      if (mounted) setState(() => _saving = false);
-    }
-  }
+  final String label;
+  final String value;
+  final IconData icon;
+  final RankBadgeTier? tier;
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final keyboard = MediaQuery.viewInsetsOf(context).bottom;
-    return SafeArea(
-      child: SingleChildScrollView(
-        padding: EdgeInsets.fromLTRB(24, 20, 24, 24 + keyboard),
+    return Semantics(
+      container: true,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        decoration: BoxDecoration(
+          color: AppColors.background.withValues(alpha: .36),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: AppColors.border),
+        ),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(l10n.profileCustomize, style: AppTypography.h2),
-            const SizedBox(height: 12),
-            TextField(
-              controller: _name,
-              maxLength: maxDisplayNameLength,
-              decoration: InputDecoration(labelText: l10n.nickname),
-            ),
-            const SizedBox(height: 8),
-            Text(l10n.profileAvatar),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
+            Row(
               children: [
-                for (final avatar in ProfileAvatar.values)
-                  ChoiceChip(
-                    avatar: Icon(_avatarIcon(avatar)),
-                    label: Text(_avatarLabel(l10n, avatar)),
-                    selected: _avatar == avatar,
-                    onSelected: _saving
-                        ? null
-                        : (_) => setState(() => _avatar = avatar),
+                if (tier case final rankTier?)
+                  RankBadge(tier: rankTier, size: 18)
+                else
+                  Icon(icon, size: 15, color: AppColors.accentSoft),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypography.labelSmall.copyWith(
+                      color: AppColors.textSecondary,
+                    ),
                   ),
+                ),
               ],
             ),
-            const SizedBox(height: 16),
-            if (_error) Text(l10n.profileSaveError),
-            FilledButton(
-              onPressed: _saving ? null : _save,
-              child: Text(l10n.save),
+            const SizedBox(height: 4),
+            Text(
+              value,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTypography.h3.copyWith(fontWeight: FontWeight.w700),
             ),
           ],
         ),
@@ -135,18 +226,3 @@ class _EditProfileState extends ConsumerState<_EditProfile> {
     );
   }
 }
-
-IconData _avatarIcon(ProfileAvatar avatar) => switch (avatar) {
-  ProfileAvatar.star => Icons.auto_awesome,
-  ProfileAvatar.moon => Icons.dark_mode_outlined,
-  ProfileAvatar.leaf => Icons.eco_outlined,
-  ProfileAvatar.peak => Icons.terrain,
-};
-
-String _avatarLabel(AppLocalizations l10n, ProfileAvatar avatar) =>
-    switch (avatar) {
-      ProfileAvatar.star => l10n.profileAvatarStar,
-      ProfileAvatar.moon => l10n.profileAvatarMoon,
-      ProfileAvatar.leaf => l10n.profileAvatarLeaf,
-      ProfileAvatar.peak => l10n.profileAvatarPeak,
-    };

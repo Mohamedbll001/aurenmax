@@ -1335,9 +1335,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get habitRankMaster => 'Maître';
 
   @override
-  String get habitRankElite => 'Élite';
-
-  @override
   String get dailyHabitChallenge => 'Défi du jour';
 
   @override
@@ -1543,4 +1540,222 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get reminderScheduleError =>
       'Impossible de mettre à jour les notifications. Rouvrez l’application ou modifiez de nouveau le rappel.';
+
+  @override
+  String get tabHome => 'Accueil';
+
+  @override
+  String get tabProfile => 'Profil';
+
+  @override
+  String get backLabel => 'Retour';
+
+  @override
+  String stepOf(String step, String total) {
+    return 'Étape $step sur $total';
+  }
+
+  @override
+  String get onboardingPrivateTitle => 'Privé par défaut';
+
+  @override
+  String get onboardingPrivateBody =>
+      'Les plans, scans et photos restent chiffrés sur votre téléphone.';
+
+  @override
+  String get onboardingHabitsTitle => 'Des habitudes simples';
+
+  @override
+  String get onboardingHabitsBody =>
+      'Un petit plan, de l’eau, du sommeil et une série que vous pouvez tenir.';
+
+  @override
+  String get onboardingProgressTitle => 'Suivez vos progrès';
+
+  @override
+  String get onboardingProgressBody =>
+      'XP, rangs d’habitudes et rapports de scan privés, sans pression.';
+
+  @override
+  String get profileEdit => 'Modifier le profil';
+
+  @override
+  String get profileBanner => 'Choisir une bannière';
+
+  @override
+  String get profileAvatarFlame => 'Flamme';
+
+  @override
+  String get profileAvatarCrown => 'Couronne';
+
+  @override
+  String get profileBannerAurora => 'Aurore';
+
+  @override
+  String get profileBannerEmber => 'Braise';
+
+  @override
+  String get profileBannerTide => 'Marée';
+
+  @override
+  String get profileBannerMidnight => 'Minuit';
+
+  @override
+  String profileLevel(String level) {
+    return 'Niveau $level';
+  }
+
+  @override
+  String get profileLevelLabel => 'Niveau';
+
+  @override
+  String get profileTotalXp => 'XP total';
+
+  @override
+  String get profileRank => 'Rang actuel';
+
+  @override
+  String get profileStreak => 'Série';
+
+  @override
+  String get rankProgression => 'Progression des rangs';
+
+  @override
+  String get lifetimeRank => 'Rang d’habitudes à vie';
+
+  @override
+  String get rankLoadError => 'Impossible de charger votre rang.';
+
+  @override
+  String get rankProgressionHint =>
+      'Chaque jour où vous gagnez de l’XP de tâches compte une fois pour votre rang à vie. Les scans et l’apparence ne l’influencent jamais.';
+
+  @override
+  String get rankLegend => 'Légende';
+
+  @override
+  String rankNext(String rank) {
+    return 'Suivant : $rank';
+  }
+
+  @override
+  String rankCredits(String xp, String days) {
+    return 'XP des tâches $xp · Jours crédités $days';
+  }
+
+  @override
+  String rankNextRequirement(String xp, String days) {
+    return 'Il faut $xp XP et $days jours crédités';
+  }
+
+  @override
+  String rankRemaining(String xp, String days) {
+    return 'XP à gagner $xp · Jours restants $days';
+  }
+
+  @override
+  String get rankTop => 'Rang le plus élevé atteint.';
+
+  @override
+  String get achievementsLocked => 'Verrouillé';
+
+  @override
+  String get achievementsUnlocked => 'Débloqué';
+
+  @override
+  String get achievementsShowAll => 'Tout voir';
+
+  @override
+  String get profileMembership => 'Abonnement';
+
+  @override
+  String get profileFreePlanHint =>
+      'Toutes les fonctions essentielles sont incluses hors ligne, sans compte.';
+
+  @override
+  String get profileSettings => 'Paramètres';
+
+  @override
+  String get profilePrivacy => 'Confidentialité et données';
+
+  @override
+  String get profilePrivacyLocal =>
+      'Votre profil, vos plans, scans, discussions et signaux de bien-être restent chiffrés sur ce téléphone. Aucun compte ni synchronisation cloud.';
+
+  @override
+  String get profileDailyCare => 'Soins quotidiens';
+
+  @override
+  String get communityEntry => 'Communauté et défis';
+
+  @override
+  String get communityEntryHint =>
+      'Défis locaux, classements et aperçus du profil';
+
+  @override
+  String get communityTitle => 'Communauté';
+
+  @override
+  String get communityIntro =>
+      'Défis locaux et aperçus honnêtes. Les fonctions en ligne ne sont pas connectées dans cette version.';
+
+  @override
+  String get communityPreview => 'Aperçu';
+
+  @override
+  String get communityUnavailable => 'Indisponible';
+
+  @override
+  String get communityNotConnected => 'Non connecté';
+
+  @override
+  String get leaderboardGlobalTitle => 'Classement XP mondial';
+
+  @override
+  String get leaderboardGlobalHint =>
+      'Prévu pour les membres volontaires classés par XP d’habitudes vérifié.';
+
+  @override
+  String get leaderboardWeeklyTitle => 'Classement hebdomadaire';
+
+  @override
+  String get leaderboardWeeklyHint =>
+      'Cet appareil compte l’XP des tâches du lundi au dimanche en heure locale. Un futur classement en ligne utiliserait l’XP vérifiée par le serveur et des semaines en UTC.';
+
+  @override
+  String get leaderboardUnavailable =>
+      'Aucun compte ni service en ligne n’est connecté, donc aucun autre membre n’est affiché ici.';
+
+  @override
+  String get leaderboardYourTotalXp => 'Votre XP sur cet appareil';
+
+  @override
+  String get leaderboardYourWeekXp => 'Votre XP de la semaine locale';
+
+  @override
+  String get weeklyChallengesTitle => 'Défis de la semaine';
+
+  @override
+  String get weeklyChallengesHint =>
+      'Progrès réels de vos habitudes sur ce téléphone.';
+
+  @override
+  String get publicProfilePreviewTitle => 'Aperçu du profil public';
+
+  @override
+  String get publicProfilePreviewNote =>
+      'Aperçu sur cet appareil uniquement. Les profils publics et le partage en ligne ne sont pas encore disponibles, et rien ne quitte votre téléphone.';
+
+  @override
+  String get publicProfileNameFallback => 'Membre AurenMax';
+
+  @override
+  String get appearanceRankTitle => 'Rang d’apparence';
+
+  @override
+  String get appearanceRankNote =>
+      'Aperçu conceptuel uniquement. AurenMax n’évalue pas l’attractivité et ne classe pas les personnes selon leur apparence. Cette fonction est indisponible et les rangs d’habitudes n’utilisent jamais les scans ni les photos.';
+
+  @override
+  String get appearanceRankConcept => 'Concept';
 }

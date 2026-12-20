@@ -18,9 +18,6 @@ enum HabitRank {
   final int minimumLevel;
   final int activeDays;
   int get minimumXp => xpToReachLevel(minimumLevel);
-
-  /// Compatibility for the existing palette until the UI adopts Legend.
-  static const elite = legend;
 }
 
 class RankProgress {

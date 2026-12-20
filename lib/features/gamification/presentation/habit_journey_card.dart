@@ -12,7 +12,7 @@ import '../domain/achievement_rules.dart';
 import '../domain/habit_journey.dart';
 import 'achievement_copy.dart';
 import 'habit_share_sheet.dart';
-import 'rank_palette.dart';
+import 'lifetime_rank.dart';
 
 class HabitJourneyCard extends ConsumerWidget {
   const HabitJourneyCard({super.key});
@@ -44,7 +44,7 @@ class _JourneyCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final tone = habitRankTone(journey.rank);
+    const tone = AppColors.accentSoft;
     return AppSurface(
       gradient: AppGradients.hero,
       borderColor: tone.withValues(alpha: .28),
@@ -52,21 +52,7 @@ class _JourneyCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(l10n.aurenScore, style: AppTypography.overline),
-              ),
-              Flexible(
-                child: AppPill(
-                  label: habitRankLabel(l10n, journey.rank),
-                  icon: Icons.workspace_premium_rounded,
-                  tone: tone,
-                  filled: true,
-                ),
-              ),
-            ],
-          ),
+          Text(l10n.aurenScore, style: AppTypography.overline),
           const SizedBox(height: 16),
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -87,6 +73,8 @@ class _JourneyCard extends StatelessWidget {
               ),
             ],
           ),
+          const SizedBox(height: 16),
+          LifetimeRank(rank: journey.rank),
           const SizedBox(height: 14),
           AppInfoNote(
             message: l10n.aurenScoreHabitOnly,

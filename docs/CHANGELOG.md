@@ -178,3 +178,17 @@
 
 - Restricted XP to completed plan tasks and preserved prior credits across retries, undo and encrypted restarts.
 - Introduced lifetime Bronze through Legend progression and documented the OpenCode label handoff. Added offline contracts for a proposed competition service. [Sprint 11A report](SPRINT_11A_REPORT.md)
+
+## Sprint 11B — Profile, rank badges and local Community preview
+
+- Redesigned Profile around a customizable local identity hero (nickname plus original avatar and banner presets stored in existing encrypted app settings), level/XP/rank/streak metrics, rank progression, achievement badge grid, honest Free/planned Premium entry, daily care cards and existing privacy/settings cards.
+- Added original custom-painted rank badges for Bronze, Silver, Gold, Platinum, Diamond, Master and Legend. Reduced motion stops tier animations.
+- Added a Community route using real local data only: local habit challenges, local total XP and Monday–Sunday weekly task XP, plus clearly labelled Preview / Not connected global and weekly leaderboards, a local public-profile preview and an Appearance Rank concept marked Concept / Unavailable with a no-attractiveness-rating explanation. No accounts, network calls or fabricated members.
+- Moved Coach to a top-level Home app-bar route and reduced the shell to four tabs (Home, Scan, Progress, Profile). Polished onboarding with a step indicator and welcome benefit tiles; Premium preview remains informational and unavailable for purchase.
+- Added 61 new localized keys across all four ARB files (505 keys each in en, fr, ar, es) and regenerated localization code. Added profile/community/onboarding tests (294 tests total) and synthetic host screenshots under `docs/screenshots/sprint-11b/`. Built the internal release APK. [Sprint 11B report](SPRINT_11B_REPORT.md)
+
+## Sprint 12 — Offline rank and Profile integration
+
+- Merged Sprint 11B into the Sprint 11A history on `sprint/integration-12`. Profile shows lifetime task XP, credited dates and both amounts left. Progress and its share preview label the 28-day score and lifetime rank separately.
+- Unified Legend artwork and labels in four languages. Local weekly XP and rank now use the same saved-task checks. Community explains how its local calendar differs from the proposed UTC competition week.
+- Added encrypted settings and rank regressions and regenerated [synthetic QA screenshots](screenshots/sprint-12/). [Sprint 12 report](SPRINT_12_REPORT.md)

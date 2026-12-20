@@ -3,12 +3,14 @@ import 'package:aurenmax/features/localization/application/localized_numbers.dar
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../app/app_brand.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_typography.dart';
 import '../../../app/ui/app_components.dart';
 import '../../../core/database/app_database.dart';
+import '../../coach/application/coach_routes.dart';
 import '../../gamification/application/gamification_providers.dart';
 import '../../gamification/presentation/achievement_copy.dart';
 import '../../gamification/presentation/gamification_widgets.dart';
@@ -114,6 +116,15 @@ class TodayScreen extends ConsumerWidget {
             Flexible(child: Text(l10n.today)),
           ],
         ),
+        actions: [
+          IconButton(
+            key: const ValueKey('open-coach'),
+            tooltip: l10n.coach,
+            onPressed: () => context.push(coachPath),
+            icon: const Icon(Icons.chat_bubble_outline_rounded),
+          ),
+          const SizedBox(width: 8),
+        ],
       ),
       body: AppBackdrop(
         child: ListView(

@@ -1,5 +1,7 @@
 # Sprint 11A · Offline habit ranks and competition design
 
+> This records the source branch before integration. The [Sprint 12 handoff](INTEGRATION_HANDOFF.md) supersedes the merge and rank presentation instructions below.
+
 **18 December 2026** · `sprint/ranking-11a` · Base `46e5d1a` · Implementation `9ab2f18`
 
 Rank now advances from Bronze through Legend using earned task XP and distinct

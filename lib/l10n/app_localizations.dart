@@ -2400,12 +2400,6 @@ abstract class AppLocalizations {
   /// **'Master'**
   String get habitRankMaster;
 
-  /// No description provided for @habitRankElite.
-  ///
-  /// In en, this message translates to:
-  /// **'Elite'**
-  String get habitRankElite;
-
   /// No description provided for @dailyHabitChallenge.
   ///
   /// In en, this message translates to:
@@ -2765,6 +2759,390 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn’t update notifications. Reopen the app or try changing the reminder again.'**
   String get reminderScheduleError;
+
+  /// No description provided for @tabHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get tabHome;
+
+  /// No description provided for @tabProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get tabProfile;
+
+  /// No description provided for @backLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get backLabel;
+
+  /// No description provided for @stepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total}'**
+  String stepOf(String step, String total);
+
+  /// No description provided for @onboardingPrivateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Private by design'**
+  String get onboardingPrivateTitle;
+
+  /// No description provided for @onboardingPrivateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans, scans and photos stay encrypted on your phone.'**
+  String get onboardingPrivateBody;
+
+  /// No description provided for @onboardingHabitsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Simple daily habits'**
+  String get onboardingHabitsTitle;
+
+  /// No description provided for @onboardingHabitsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'One short plan, water and sleep, and a streak you can keep.'**
+  String get onboardingHabitsBody;
+
+  /// No description provided for @onboardingProgressTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'See your progress'**
+  String get onboardingProgressTitle;
+
+  /// No description provided for @onboardingProgressBody.
+  ///
+  /// In en, this message translates to:
+  /// **'XP, habit ranks and private scan reports without pressure.'**
+  String get onboardingProgressBody;
+
+  /// No description provided for @profileEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get profileEdit;
+
+  /// No description provided for @profileBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a banner'**
+  String get profileBanner;
+
+  /// No description provided for @profileAvatarFlame.
+  ///
+  /// In en, this message translates to:
+  /// **'Flame'**
+  String get profileAvatarFlame;
+
+  /// No description provided for @profileAvatarCrown.
+  ///
+  /// In en, this message translates to:
+  /// **'Crown'**
+  String get profileAvatarCrown;
+
+  /// No description provided for @profileBannerAurora.
+  ///
+  /// In en, this message translates to:
+  /// **'Aurora'**
+  String get profileBannerAurora;
+
+  /// No description provided for @profileBannerEmber.
+  ///
+  /// In en, this message translates to:
+  /// **'Ember'**
+  String get profileBannerEmber;
+
+  /// No description provided for @profileBannerTide.
+  ///
+  /// In en, this message translates to:
+  /// **'Tide'**
+  String get profileBannerTide;
+
+  /// No description provided for @profileBannerMidnight.
+  ///
+  /// In en, this message translates to:
+  /// **'Midnight'**
+  String get profileBannerMidnight;
+
+  /// No description provided for @profileLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String profileLevel(String level);
+
+  /// No description provided for @profileLevelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get profileLevelLabel;
+
+  /// No description provided for @profileTotalXp.
+  ///
+  /// In en, this message translates to:
+  /// **'Total XP'**
+  String get profileTotalXp;
+
+  /// No description provided for @profileRank.
+  ///
+  /// In en, this message translates to:
+  /// **'Current rank'**
+  String get profileRank;
+
+  /// No description provided for @profileStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak'**
+  String get profileStreak;
+
+  /// No description provided for @rankProgression.
+  ///
+  /// In en, this message translates to:
+  /// **'Rank progression'**
+  String get rankProgression;
+
+  /// No description provided for @lifetimeRank.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifetime habit rank'**
+  String get lifetimeRank;
+
+  /// No description provided for @rankLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rank could not be loaded.'**
+  String get rankLoadError;
+
+  /// No description provided for @rankProgressionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Each day you earn task XP counts once toward your lifetime rank. Scans and appearance never affect it.'**
+  String get rankProgressionHint;
+
+  /// No description provided for @rankLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Legend'**
+  String get rankLegend;
+
+  /// No description provided for @rankNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {rank}'**
+  String rankNext(String rank);
+
+  /// No description provided for @rankCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'Task XP {xp} · Credited days {days}'**
+  String rankCredits(String xp, String days);
+
+  /// No description provided for @rankNextRequirement.
+  ///
+  /// In en, this message translates to:
+  /// **'Requires {xp} XP and {days} credited days'**
+  String rankNextRequirement(String xp, String days);
+
+  /// No description provided for @rankRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'XP left {xp} · Days left {days}'**
+  String rankRemaining(String xp, String days);
+
+  /// No description provided for @rankTop.
+  ///
+  /// In en, this message translates to:
+  /// **'Top rank reached.'**
+  String get rankTop;
+
+  /// No description provided for @achievementsLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked'**
+  String get achievementsLocked;
+
+  /// No description provided for @achievementsUnlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocked'**
+  String get achievementsUnlocked;
+
+  /// No description provided for @achievementsShowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get achievementsShowAll;
+
+  /// No description provided for @profileMembership.
+  ///
+  /// In en, this message translates to:
+  /// **'Membership'**
+  String get profileMembership;
+
+  /// No description provided for @profileFreePlanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'All core features are included offline, with no account.'**
+  String get profileFreePlanHint;
+
+  /// No description provided for @profileSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get profileSettings;
+
+  /// No description provided for @profilePrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy and data'**
+  String get profilePrivacy;
+
+  /// No description provided for @profilePrivacyLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile, plans, scans, chat and wellbeing signals stay encrypted on this phone. There is no account or cloud sync.'**
+  String get profilePrivacyLocal;
+
+  /// No description provided for @profileDailyCare.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily care'**
+  String get profileDailyCare;
+
+  /// No description provided for @communityEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Community & challenges'**
+  String get communityEntry;
+
+  /// No description provided for @communityEntryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Local challenges, leaderboards and profile previews'**
+  String get communityEntryHint;
+
+  /// No description provided for @communityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Community'**
+  String get communityTitle;
+
+  /// No description provided for @communityIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Local challenges and honest previews. Online features are not connected in this build.'**
+  String get communityIntro;
+
+  /// No description provided for @communityPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get communityPreview;
+
+  /// No description provided for @communityUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get communityUnavailable;
+
+  /// No description provided for @communityNotConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected'**
+  String get communityNotConnected;
+
+  /// No description provided for @leaderboardGlobalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Global XP leaderboard'**
+  String get leaderboardGlobalTitle;
+
+  /// No description provided for @leaderboardGlobalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned for opt-in members ranked by verified habit XP.'**
+  String get leaderboardGlobalHint;
+
+  /// No description provided for @leaderboardWeeklyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly leaderboard'**
+  String get leaderboardWeeklyTitle;
+
+  /// No description provided for @leaderboardWeeklyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This device counts task XP from Monday to Sunday in local time. A future online leaderboard would use server-verified XP and UTC weeks.'**
+  String get leaderboardWeeklyHint;
+
+  /// No description provided for @leaderboardUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No accounts or online service are connected, so no other members are shown here.'**
+  String get leaderboardUnavailable;
+
+  /// No description provided for @leaderboardYourTotalXp.
+  ///
+  /// In en, this message translates to:
+  /// **'Your XP on this device'**
+  String get leaderboardYourTotalXp;
+
+  /// No description provided for @leaderboardYourWeekXp.
+  ///
+  /// In en, this message translates to:
+  /// **'Your local weekly XP'**
+  String get leaderboardYourWeekXp;
+
+  /// No description provided for @weeklyChallengesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly challenges'**
+  String get weeklyChallengesTitle;
+
+  /// No description provided for @weeklyChallengesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Real progress from your habits on this phone.'**
+  String get weeklyChallengesHint;
+
+  /// No description provided for @publicProfilePreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Public profile preview'**
+  String get publicProfilePreviewTitle;
+
+  /// No description provided for @publicProfilePreviewNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview on this device only. Public profiles and online sharing are not available yet, and nothing leaves your phone.'**
+  String get publicProfilePreviewNote;
+
+  /// No description provided for @publicProfileNameFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'AurenMax member'**
+  String get publicProfileNameFallback;
+
+  /// No description provided for @appearanceRankTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance Rank'**
+  String get appearanceRankTitle;
+
+  /// No description provided for @appearanceRankNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Concept preview only. AurenMax does not rate attractiveness or rank people by appearance. This feature is unavailable, and habit ranks never use scans or photos.'**
+  String get appearanceRankNote;
+
+  /// No description provided for @appearanceRankConcept.
+  ///
+  /// In en, this message translates to:
+  /// **'Concept'**
+  String get appearanceRankConcept;
 }
 
 class _AppLocalizationsDelegate
